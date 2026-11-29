@@ -13,7 +13,8 @@
   "nav": {
     "watch": "İzle",
     "scenario": "Top kimde?",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "draw": "Çiz"
   },
   "home": {
     "hello": "Merhaba!",
@@ -23,7 +24,8 @@
     "desc": {
       "izle": "Oyunları adım adım izle.",
       "senaryo": "Topu ver, savunmanın nasıl yerleştiğini gör.",
-      "quiz": "Nerede durmalısın? Oyuncunu doğru yere sürükle."
+      "quiz": "Nerede durmalısın? Oyuncunu doğru yere sürükle.",
+      "ciz": "Kendi oyununu çiz, kaydet ve paylaş."
     }
   },
   "onboarding": {
@@ -89,7 +91,8 @@
     "replay": "Bu adımı tekrar göster",
     "speed": "Hız",
     "speed1": "1x",
-    "speed05": "0,5x"
+    "speed05": "0,5x",
+    "more": "Paylaş ve düzenle"
   },
   "legend": {
     "title": "Lejant",
@@ -166,5 +169,77 @@
     "doneTry": "Güzel başlangıç! İzle modunda oyunlara bakıp tekrar dene.",
     "again": "Yeniden oyna",
     "ghostHint": "Yeşil halkalı soluk oyuncu doğru yeri gösteriyor."
+  },
+  "editor": {
+    "homeTitle": "Oyun çiz",
+    "continueDraft": "Taslağa devam et: {title}",
+    "untitled": "Yeni oyunum",
+    "newHalf": "Boş yarım saha",
+    "newFull": "Boş tam saha",
+    "copyTitle": "Bir oyunu kopyalayarak başla",
+    "copyPick": "Oyun seç",
+    "copyStart": "Kopyasını düzenle",
+    "copyName": "{title} (kopya)",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteConfirm": "Bu oyun silinsin mi?",
+    "title": "Oyunun adı",
+    "titlePlaceholder": "Oyunun adı",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "tools": "Araçlar",
+    "tool": {
+      "move": "Taşı",
+      "ball": "Top",
+      "pass": "Pas",
+      "cut": "Kesme",
+      "dribble": "Sürme",
+      "screen": "Perde"
+    },
+    "hintFirst": "İlk adım başlangıç dizilişi: oyuncuları sürükleyip yerleştir. Ok çizmek için adım ekle.",
+    "hint": {
+      "move": "Oyuncuyu sürükleyerek yerini değiştir.",
+      "ball": "Topu vermek istediğin oyuncuya dokun.",
+      "pass": "Pas veren oyuncudan topu alacak oyuncuya sürükle ya da sırayla ikisine dokun.",
+      "cut": "Oyuncuyu koşacağı yere sürükle: düz ok çizilir.",
+      "dribble": "Topu süren oyuncuyu gideceği yere sürükle: zikzak ok çizilir.",
+      "screen": "Perde yapacak oyuncuyu perde yerine sürükle: ucu T olan çizgi çizilir."
+    },
+    "passTo": "Kime pas?",
+    "courtAria": "Çizim sahası",
+    "addStep": "Adım ekle",
+    "deleteStep": "Adımı sil",
+    "moveLeft": "Adımı öne al",
+    "moveRight": "Adımı sona al",
+    "stepText": "Bu adımda ne oluyor?",
+    "stepTextPlaceholder": "Örnek: 1 numara 2'ye pas verir.",
+    "deleteArrow": "Oku sil",
+    "details": "Oyun bilgileri",
+    "summary": "Kısa açıklama",
+    "category": "Kategori",
+    "team": "Kimin gözünden?",
+    "teamOffense": "Hücum",
+    "teamDefense": "Savunma",
+    "difficulty": "Zorluk (1–3)",
+    "addDefense": "Savunmayı ekle",
+    "removeDefense": "Savunmayı kaldır",
+    "preview": "Önizle",
+    "backToEdit": "Düzenlemeye dön",
+    "saved": "Kaydedildi! \"Benim oyunlarım\" listesinde."
+  },
+  "share": {
+    "title": "Paylaş",
+    "share": "Paylaş",
+    "whatsapp": "WhatsApp",
+    "copy": "Linki kopyala",
+    "copied": "Link kopyalandı!",
+    "copyManual": "Linki kopyala:",
+    "text": "Basket Taktik oyunu: {title}",
+    "namePlaceholder": "Oyuncu",
+    "nameRemoved": "Gizlilik için adın linkten çıkarıldı.",
+    "preview": "Paylaşılan oyun",
+    "save": "Bu oyunu kaydet",
+    "badTitle": "Bu link açılamadı",
+    "badText": "Link eksik ya da bozuk olabilir. Gönderen kişiden yeniden iste."
   }
 }

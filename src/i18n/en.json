@@ -13,7 +13,8 @@
   "nav": {
     "watch": "TODO",
     "scenario": "TODO",
-    "quiz": "TODO"
+    "quiz": "TODO",
+    "draw": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -23,7 +24,8 @@
     "desc": {
       "izle": "TODO",
       "senaryo": "TODO",
-      "quiz": "TODO"
+      "quiz": "TODO",
+      "ciz": "TODO"
     }
   },
   "onboarding": {
@@ -89,7 +91,8 @@
     "replay": "TODO",
     "speed": "TODO",
     "speed1": "TODO",
-    "speed05": "TODO"
+    "speed05": "TODO",
+    "more": "TODO"
   },
   "legend": {
     "title": "TODO",
@@ -166,5 +169,77 @@
     "doneTry": "TODO",
     "again": "TODO",
     "ghostHint": "TODO"
+  },
+  "editor": {
+    "homeTitle": "TODO",
+    "continueDraft": "TODO",
+    "untitled": "TODO",
+    "newHalf": "TODO",
+    "newFull": "TODO",
+    "copyTitle": "TODO",
+    "copyPick": "TODO",
+    "copyStart": "TODO",
+    "copyName": "TODO",
+    "edit": "TODO",
+    "delete": "TODO",
+    "deleteConfirm": "TODO",
+    "title": "TODO",
+    "titlePlaceholder": "TODO",
+    "undo": "TODO",
+    "redo": "TODO",
+    "tools": "TODO",
+    "tool": {
+      "move": "TODO",
+      "ball": "TODO",
+      "pass": "TODO",
+      "cut": "TODO",
+      "dribble": "TODO",
+      "screen": "TODO"
+    },
+    "hintFirst": "TODO",
+    "hint": {
+      "move": "TODO",
+      "ball": "TODO",
+      "pass": "TODO",
+      "cut": "TODO",
+      "dribble": "TODO",
+      "screen": "TODO"
+    },
+    "passTo": "TODO",
+    "courtAria": "TODO",
+    "addStep": "TODO",
+    "deleteStep": "TODO",
+    "moveLeft": "TODO",
+    "moveRight": "TODO",
+    "stepText": "TODO",
+    "stepTextPlaceholder": "TODO",
+    "deleteArrow": "TODO",
+    "details": "TODO",
+    "summary": "TODO",
+    "category": "TODO",
+    "team": "TODO",
+    "teamOffense": "TODO",
+    "teamDefense": "TODO",
+    "difficulty": "TODO",
+    "addDefense": "TODO",
+    "removeDefense": "TODO",
+    "preview": "TODO",
+    "backToEdit": "TODO",
+    "saved": "TODO"
+  },
+  "share": {
+    "title": "TODO",
+    "share": "TODO",
+    "whatsapp": "TODO",
+    "copy": "TODO",
+    "copied": "TODO",
+    "copyManual": "TODO",
+    "text": "TODO",
+    "namePlaceholder": "TODO",
+    "nameRemoved": "TODO",
+    "preview": "TODO",
+    "save": "TODO",
+    "badTitle": "TODO",
+    "badText": "TODO"
   }
 }

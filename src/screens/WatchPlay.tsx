@@ -1,5 +1,10 @@
 import { findBuiltin } from '../plays';
-import { useMyPlays } from '../state/myPlays';
+import { deleteMyPlay, isMyPlayId, useMyPlays } from '../state/myPlays';
+import { ShareButtons } from '../components/ShareButtons';
+import { startDraft } from './EditorHome';
+import { copyOf } from '../editor/ops';
+import { newPlayId } from '../state/myPlays';
+import { go } from '../lib/router';
 import { PlayPlayer } from '../components/PlayPlayer';
 import { href } from '../lib/router';
 import { lt, t } from '../i18n';
@@ -24,6 +29,21 @@ export function WatchPlay({ id }: { id: string }) {
         <h1>{lt(play.title)}</h1>
       </div>
       <PlayPlayer play={play} />
+      <details className="card">
+        <summary>{t('watch.more')}</summary>
+        <h2>{t('share.title')}</h2>
+        <ShareButtons play={play} />
+        <div className="btn-row">
+          {isMyPlayId(play.id) ? (
+            <>
+              <button className="btn" onClick={() => startDraft(play)}>{t('editor.edit')}</button>
+              <button className="btn btn-danger" onClick={() => { if (window.confirm(t('editor.deleteConfirm'))) { deleteMyPlay(play.id); go('izle'); } }}>{t('editor.delete')}</button>
+            </>
+          ) : (
+            <button className="btn" onClick={() => startDraft(copyOf(play, newPlayId(), t('editor.copyName', { title: lt(play.title) })))}>{t('editor.copyStart')}</button>
+          )}
+        </div>
+      </details>
     </div>
   );
 }

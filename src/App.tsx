@@ -8,6 +8,8 @@ import { WatchPlay } from './screens/WatchPlay';
 import { Settings } from './screens/Settings';
 import { Scenario } from './screens/Scenario';
 import { Quiz } from './screens/Quiz';
+import { EditorRoute } from './screens/EditorHome';
+import { SharedPlay } from './screens/SharedPlay';
 import { Legend } from './components/Legend';
 import { Icon } from './components/Icon';
 import { NAV } from './nav';
@@ -24,6 +26,10 @@ function screenFor(route: string[]): ReactNode {
       return <Scenario />;
     case 'quiz':
       return <Quiz />;
+    case 'ciz':
+      return <EditorRoute sub={b} />;
+    case 'p':
+      return b ? <SharedPlay payload={b} /> : <Home />;
     case 'ayarlar':
       return <Settings />;
     default:
