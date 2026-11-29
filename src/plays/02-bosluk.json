@@ -1,0 +1,94 @@
+{
+  "id": "bosluk",
+  "title": "Boşluk: topa yığılma!",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Önce kötü örnek, sonra iyi örnek: neden arkadaşlarından uzak durmalısın?",
+  "steps": [
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 },
+        "D1": { "x": 7.5, "y": 7.9 }, "D2": { "x": 11.9, "y": 5.8 }, "D3": { "x": 3.1, "y": 5.7 },
+        "D4": { "x": 2.2, "y": 2.2 }, "D5": { "x": 9.8, "y": 1.9 }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1 numarada. Şimdi önce kötü bir örnek görelim."
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 9.3, "y": 8.1 }, "O3": { "x": 5.7, "y": 8.0 },
+        "O4": { "x": 5.6, "y": 6.3 }, "O5": { "x": 8.8, "y": 6.5 },
+        "D1": { "x": 7.5, "y": 7.9 }, "D2": { "x": 9.0, "y": 7.2 }, "D3": { "x": 6.0, "y": 7.1 },
+        "D4": { "x": 6.0, "y": 5.4 }, "D5": { "x": 8.5, "y": 5.6 }
+      },
+      "ball": "O1",
+      "arrows": [
+        { "type": "cut", "from": "O2" }, { "type": "cut", "from": "O3" },
+        { "type": "cut", "from": "O4" }, { "type": "cut", "from": "O5" }
+      ],
+      "text": "Kötü örnek: herkes topa koştu! Böyle yığılınca pas verecek boş kimse kalmaz.",
+      "focusNote": {
+        "2": "Sen de topa koştun. Bu yanlış!", "3": "Sen de topa koştun. Bu yanlış!",
+        "4": "Sen de topa koştun. Bu yanlış!", "5": "Sen potadan uzaklaştın. Bu yanlış!"
+      }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 9.3, "y": 8.1 }, "O3": { "x": 5.7, "y": 8.0 },
+        "O4": { "x": 5.6, "y": 6.3 }, "O5": { "x": 8.8, "y": 6.5 },
+        "D1": { "x": 7.5, "y": 7.9 }, "D2": { "x": 9.0, "y": 7.2 }, "D3": { "x": 6.4, "y": 8.3 },
+        "D4": { "x": 6.0, "y": 5.4 }, "D5": { "x": 8.5, "y": 5.6 }
+      },
+      "ball": "D3",
+      "arrows": [],
+      "text": "Herkes bir arada olunca bir savunmacı iki kişiyi tutar. Top kolayca kaybedilir.",
+      "focusNote": { "1": "Pas verecek boş arkadaşın yoktu." }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 },
+        "D1": { "x": 7.5, "y": 7.9 }, "D2": { "x": 11.9, "y": 5.8 }, "D3": { "x": 3.1, "y": 5.7 },
+        "D4": { "x": 2.2, "y": 2.2 }, "D5": { "x": 9.8, "y": 1.9 }
+      },
+      "ball": "O1",
+      "arrows": [
+        { "type": "cut", "from": "O2" }, { "type": "cut", "from": "O3" },
+        { "type": "cut", "from": "O4" }, { "type": "cut", "from": "O5" }
+      ],
+      "text": "İyi örnek: herkes kendi yerine döner. Arkadaşınla aranda en az 4 büyük adım olsun.",
+      "focusNote": {
+        "2": "Sağ kanattaki yerine dön.", "3": "Sol kanattaki yerine dön.",
+        "4": "Sol köşedeki yerine dön.", "5": "Pota yanındaki yerine dön."
+      }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 },
+        "D1": { "x": 8.6, "y": 7.3 }, "D2": { "x": 12.1, "y": 5.7 }, "D3": { "x": 5.4, "y": 4.8 },
+        "D4": { "x": 3.0, "y": 2.4 }, "D5": { "x": 9.9, "y": 1.8 }
+      },
+      "ball": "O2",
+      "arrows": [{ "type": "pass", "from": "O1", "to": "O2" }],
+      "text": "Şimdi pas yolu açık, 1 rahatça 2'ye pas verir. Pas yolu, topun havada gittiği yoldur.",
+      "focusNote": { "1": "Boşluk olunca pas vermek kolay.", "2": "Topu sen aldın. Önüne bak!" }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 9.7, "y": 3.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 },
+        "D1": { "x": 8.6, "y": 7.3 }, "D2": { "x": 10.6, "y": 4.1 }, "D3": { "x": 5.4, "y": 4.8 },
+        "D4": { "x": 3.0, "y": 2.4 }, "D5": { "x": 9.9, "y": 1.8 }
+      },
+      "ball": "O2",
+      "arrows": [{ "type": "dribble", "from": "O2" }],
+      "text": "Boşluk olunca potaya giden yol da açılır. 2 numara sürerek potaya gider.",
+      "focusNote": { "2": "Önün boş: sür ve potaya git!" }
+    }
+  ]
+}

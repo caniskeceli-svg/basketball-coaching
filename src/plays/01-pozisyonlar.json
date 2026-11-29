@@ -1,0 +1,73 @@
+{
+  "id": "pozisyonlar",
+  "title": "Pozisyonlar: kim nerede durur?",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Beş oyuncunun adını ve sahadaki yerini öğren.",
+  "steps": [
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 13 }, "O2": { "x": 11.5, "y": 13 }, "O3": { "x": 3.5, "y": 13 },
+        "O4": { "x": 5.5, "y": 13 }, "O5": { "x": 9.5, "y": 13 }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Sahada her takımdan 5 oyuncu var. Herkesin bir numarası ve kendi yeri var."
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 11.5, "y": 13 }, "O3": { "x": 3.5, "y": 13 },
+        "O4": { "x": 5.5, "y": 13 }, "O5": { "x": 9.5, "y": 13 }
+      },
+      "ball": "O1",
+      "arrows": [{ "type": "dribble", "from": "O1" }],
+      "text": "1 numara oyun kurucudur. Topu getirir ve üç sayı çizgisinin tepesinde durur.",
+      "focusNote": { "1": "Sen oyun kurucusun: topu sen getirirsin!" }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 5.5, "y": 13 }, "O5": { "x": 9.5, "y": 13 }
+      },
+      "ball": "O1",
+      "arrows": [{ "type": "cut", "from": "O2" }, { "type": "cut", "from": "O3" }],
+      "text": "2 numara şutör sağ kanada, 3 numara sol kanada koşar. Kanat, sahanın yan tarafıdır.",
+      "focusNote": { "2": "Sen şutörsün: sağ kanatta şuta hazır ol.", "3": "Sen kanat oyuncususun: sol kanatta topu bekle." }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 9.5, "y": 13 }
+      },
+      "ball": "O1",
+      "arrows": [{ "type": "cut", "from": "O4", "via": [{ "x": 3.6, "y": 6.5 }] }],
+      "text": "4 numara uzun forvet sol köşeye gider. Köşe, dip çizgi ile yan çizginin buluştuğu yerdir.",
+      "focusNote": { "4": "Sen uzun forvetsin: köşede bekle, gerekirse potaya koş." }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 }
+      },
+      "ball": "O1",
+      "arrows": [{ "type": "cut", "from": "O5" }],
+      "text": "5 numara pivot, potanın hemen yanına gider. Pivot, potaya en yakın oynayan uzun oyuncudur.",
+      "focusNote": { "5": "Sen pivotsun: potanın yanında, boyalı alanın kenarında dur." }
+    },
+    {
+      "players": {
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "İşte dizilişimiz! Herkes kendi yerinde ve aralarda boşluk var.",
+      "focusNote": {
+        "1": "Senin yerin tepe.", "2": "Senin yerin sağ kanat.", "3": "Senin yerin sol kanat.",
+        "4": "Senin yerin sol köşe.", "5": "Senin yerin pota yanı."
+      }
+    }
+  ]
+}

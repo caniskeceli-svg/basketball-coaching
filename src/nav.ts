@@ -1,0 +1,7 @@
+import type { IconName } from './components/Icon';
+import type { TKey } from './i18n';
+
+export type NavItem = { route: string; icon: IconName; label: TKey; desc: TKey };
+export const NAV: NavItem[] = [
+  { route: 'izle', icon: 'watch', label: 'nav.watch', desc: 'home.desc.izle' },
+];

@@ -1,0 +1,81 @@
+{
+  "app": { "name": "Basket Taktik" },
+  "common": { "close": "Kapat", "back": "Geri", "save": "Kaydet", "cancel": "Vazgeç", "yes": "Evet", "no": "Hayır" },
+  "nav": { "watch": "İzle" },
+  "home": {
+    "hello": "Merhaba!",
+    "helloName": "Merhaba {name}!",
+    "yourPosition": "Senin pozisyonun: {n} – {pos}",
+    "noPosition": "Pozisyonunu bilmiyorsan sorun değil, hepsini öğreneceğiz.",
+    "desc": { "izle": "Oyunları adım adım izle." }
+  },
+  "onboarding": {
+    "welcome": "Sahadaki yerini, oyunları ve savunmayı adım adım öğren.",
+    "start": "Başla"
+  },
+  "profile": {
+    "name": "Adın",
+    "namePlaceholder": "Adını yaz",
+    "jersey": "Forma numaran",
+    "position": "Pozisyonun",
+    "dontKnow": "Bilmiyorum",
+    "teamColor": "Takım rengin",
+    "privacy": "Bu bilgiler sadece bu cihazda kalır. Hiçbir yere gönderilmez."
+  },
+  "position": { "1": "Oyun kurucu", "2": "Şutör", "3": "Kanat", "4": "Uzun forvet", "5": "Pivot" },
+  "colors": { "red": "Kırmızı", "blue": "Mavi", "green": "Yeşil", "orange": "Turuncu", "purple": "Mor", "navy": "Lacivert", "black": "Siyah" },
+  "category": {
+    "mine": "Benim oyunlarım",
+    "temel": "Temel",
+    "set": "Set oyunları",
+    "cizgi-disi": "Çizgi dışı",
+    "hizli-hucum": "Hızlı hücum",
+    "savunma": "Savunma (adam adama)",
+    "pres-geri-donus": "Pres ve geri dönüş"
+  },
+  "court": { "aria": "Basketbol sahası", "half": "Yarım saha", "full": "Tam saha" },
+  "player": { "youAreHere": "Sen buradasın", "you": "Sen" },
+  "watch": {
+    "title": "Oyunlar",
+    "difficulty": "Zorluk: {n} / 3",
+    "notFound": "Bu oyun bulunamadı.",
+    "backToList": "Oyun listesine dön",
+    "courtAria": "Saha, adım {step} / {total}",
+    "steps": "Adımlar",
+    "stepN": "Adım {n}",
+    "stepOf": "Adım {n} / {total}",
+    "prev": "Önceki adım",
+    "next": "Sonraki adım",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "replay": "Bu adımı tekrar göster",
+    "speed": "Hız",
+    "speed1": "1x",
+    "speed05": "0,5x"
+  },
+  "legend": {
+    "title": "Lejant",
+    "button": "Lejant",
+    "cut": "Düz ok: koşu ya da kesme",
+    "pass": "Kesikli ok: pas",
+    "dribble": "Zikzak ok: top sürme",
+    "screen": "Ucu T olan çizgi: perde",
+    "playersKid": "Solda bizim takım, sağda rakip. Rakibin numarası, tuttuğu oyuncunun numarasıdır.",
+    "playersCoach": "O: hücum oyuncusu, X: savunma oyuncusu. X'in numarası, tuttuğu oyuncunun numarasıdır.",
+    "ball": "Top",
+    "you": "Parlayan halka: sen"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "theme": "Görünüm",
+    "themeKid": "Çocuk modu",
+    "themeCoach": "Koç modu",
+    "profile": "Oyuncu bilgileri",
+    "saved": "Kaydedildi!",
+    "data": "Verilerim",
+    "dataInfo": "Bütün bilgiler ve çizdiğin oyunlar sadece bu cihazda saklanır.",
+    "clear": "Bütün verileri sil",
+    "clearConfirm": "Bütün bilgiler ve çizdiğin oyunlar silinsin mi?",
+    "about": "Basket Taktik · MIT lisansı · Reklam ve takip yok."
+  }
+}

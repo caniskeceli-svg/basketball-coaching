@@ -1,0 +1,115 @@
+{
+  "app": {
+    "name": "Basket Taktik"
+  },
+  "common": {
+    "close": "TODO",
+    "back": "TODO",
+    "save": "TODO",
+    "cancel": "TODO",
+    "yes": "TODO",
+    "no": "TODO"
+  },
+  "nav": {
+    "watch": "TODO"
+  },
+  "home": {
+    "hello": "TODO",
+    "helloName": "TODO",
+    "yourPosition": "TODO",
+    "noPosition": "TODO",
+    "desc": {
+      "izle": "TODO"
+    }
+  },
+  "onboarding": {
+    "welcome": "TODO",
+    "start": "TODO"
+  },
+  "profile": {
+    "name": "TODO",
+    "namePlaceholder": "TODO",
+    "jersey": "TODO",
+    "position": "TODO",
+    "dontKnow": "TODO",
+    "teamColor": "TODO",
+    "privacy": "TODO"
+  },
+  "position": {
+    "1": "TODO",
+    "2": "TODO",
+    "3": "TODO",
+    "4": "TODO",
+    "5": "TODO"
+  },
+  "colors": {
+    "red": "TODO",
+    "blue": "TODO",
+    "green": "TODO",
+    "orange": "TODO",
+    "purple": "TODO",
+    "navy": "TODO",
+    "black": "TODO"
+  },
+  "category": {
+    "mine": "TODO",
+    "temel": "TODO",
+    "set": "TODO",
+    "cizgi-disi": "TODO",
+    "hizli-hucum": "TODO",
+    "savunma": "TODO",
+    "pres-geri-donus": "TODO"
+  },
+  "court": {
+    "aria": "TODO",
+    "half": "TODO",
+    "full": "TODO"
+  },
+  "player": {
+    "youAreHere": "TODO",
+    "you": "TODO"
+  },
+  "watch": {
+    "title": "TODO",
+    "difficulty": "TODO",
+    "notFound": "TODO",
+    "backToList": "TODO",
+    "courtAria": "TODO",
+    "steps": "TODO",
+    "stepN": "TODO",
+    "stepOf": "TODO",
+    "prev": "TODO",
+    "next": "TODO",
+    "play": "TODO",
+    "pause": "TODO",
+    "replay": "TODO",
+    "speed": "TODO",
+    "speed1": "TODO",
+    "speed05": "TODO"
+  },
+  "legend": {
+    "title": "TODO",
+    "button": "TODO",
+    "cut": "TODO",
+    "pass": "TODO",
+    "dribble": "TODO",
+    "screen": "TODO",
+    "playersKid": "TODO",
+    "playersCoach": "TODO",
+    "ball": "TODO",
+    "you": "TODO"
+  },
+  "settings": {
+    "title": "TODO",
+    "theme": "TODO",
+    "themeKid": "TODO",
+    "themeCoach": "TODO",
+    "profile": "TODO",
+    "saved": "TODO",
+    "data": "TODO",
+    "dataInfo": "TODO",
+    "clear": "TODO",
+    "clearConfirm": "TODO",
+    "about": "TODO"
+  }
+}
