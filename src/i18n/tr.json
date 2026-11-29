@@ -1,13 +1,28 @@
 {
-  "app": { "name": "Basket Taktik" },
-  "common": { "close": "Kapat", "back": "Geri", "save": "Kaydet", "cancel": "Vazgeç", "yes": "Evet", "no": "Hayır" },
-  "nav": { "watch": "İzle" },
+  "app": {
+    "name": "Basket Taktik"
+  },
+  "common": {
+    "close": "Kapat",
+    "back": "Geri",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "yes": "Evet",
+    "no": "Hayır"
+  },
+  "nav": {
+    "watch": "İzle",
+    "scenario": "Top kimde?"
+  },
   "home": {
     "hello": "Merhaba!",
     "helloName": "Merhaba {name}!",
     "yourPosition": "Senin pozisyonun: {n} – {pos}",
     "noPosition": "Pozisyonunu bilmiyorsan sorun değil, hepsini öğreneceğiz.",
-    "desc": { "izle": "Oyunları adım adım izle." }
+    "desc": {
+      "izle": "Oyunları adım adım izle.",
+      "senaryo": "Topu ver, savunmanın nasıl yerleştiğini gör."
+    }
   },
   "onboarding": {
     "welcome": "Sahadaki yerini, oyunları ve savunmayı adım adım öğren.",
@@ -22,8 +37,22 @@
     "teamColor": "Takım rengin",
     "privacy": "Bu bilgiler sadece bu cihazda kalır. Hiçbir yere gönderilmez."
   },
-  "position": { "1": "Oyun kurucu", "2": "Şutör", "3": "Kanat", "4": "Uzun forvet", "5": "Pivot" },
-  "colors": { "red": "Kırmızı", "blue": "Mavi", "green": "Yeşil", "orange": "Turuncu", "purple": "Mor", "navy": "Lacivert", "black": "Siyah" },
+  "position": {
+    "1": "Oyun kurucu",
+    "2": "Şutör",
+    "3": "Kanat",
+    "4": "Uzun forvet",
+    "5": "Pivot"
+  },
+  "colors": {
+    "red": "Kırmızı",
+    "blue": "Mavi",
+    "green": "Yeşil",
+    "orange": "Turuncu",
+    "purple": "Mor",
+    "navy": "Lacivert",
+    "black": "Siyah"
+  },
   "category": {
     "mine": "Benim oyunlarım",
     "temel": "Temel",
@@ -33,8 +62,15 @@
     "savunma": "Savunma (adam adama)",
     "pres-geri-donus": "Pres ve geri dönüş"
   },
-  "court": { "aria": "Basketbol sahası", "half": "Yarım saha", "full": "Tam saha" },
-  "player": { "youAreHere": "Sen buradasın", "you": "Sen" },
+  "court": {
+    "aria": "Basketbol sahası",
+    "half": "Yarım saha",
+    "full": "Tam saha"
+  },
+  "player": {
+    "youAreHere": "Sen buradasın",
+    "you": "Sen"
+  },
   "watch": {
     "title": "Oyunlar",
     "difficulty": "Zorluk: {n} / 3",
@@ -77,5 +113,32 @@
     "clear": "Bütün verileri sil",
     "clearConfirm": "Bütün bilgiler ve çizdiğin oyunlar silinsin mi?",
     "about": "Basket Taktik · MIT lisansı · Reklam ve takip yok."
+  },
+  "scenario": {
+    "title": "Top kimde?",
+    "help": "Bir hücumcuya dokun: top ona geçer. Sürükle: yerini değiştir. Savunma kendini yerleştirir.",
+    "courtAria": "Senaryo sahası: hücumcuları sürükle, topu ver",
+    "reset": "Başa dön",
+    "hideLabels": "Etiketleri gizle",
+    "showLabels": "Etiketleri göster",
+    "you": "Sen:"
+  },
+  "engine": {
+    "short": {
+      "onBall": "Topa yakın",
+      "deny": "Pası kapat",
+      "helpMidline": "Yardım: ortada",
+      "helpPaint": "Yardım: boyalıda",
+      "postBehind": "Pivotun arkası",
+      "postSide": "Pivotun yanı"
+    },
+    "long": {
+      "onBall": "Topa sahip adam: yakın dur, pota senin arkanda kalsın.",
+      "deny": "Bir pas uzakta: adamınla top arasındaki pas yolunu kapat.",
+      "helpMidline": "Yardım tarafı: orta çizgiye kay, hem topu hem adamını gör.",
+      "helpPaint": "Yardım tarafı: boyalının kenarında dur, hem topu hem adamını gör.",
+      "postBehind": "Pivot, top yukarıda: pivotun arkasında, pota tarafında dur.",
+      "postSide": "Pivot, top köşede: pivotun yanında, top tarafında dur."
+    }
   }
 }

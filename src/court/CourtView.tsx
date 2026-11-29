@@ -33,7 +33,7 @@ export type CourtViewProps = {
   ariaLabel?: string;
 };
 
-export const playerRadius = (court: CourtKind) => (court === 'full' ? 0.78 : 0.62);
+export const playerRadius = (court: CourtKind) => (court === 'full' ? 0.78 : 0.56);
 const MIN_TOUCH_PX = 26; // yarıçap → en az 52 px dokunma hedefi
 
 function PlayerGlyph({ id, p, r, pal, highlighted, ghost }: { id: PlayerId; p: Point; r: number; pal: CourtPalette; highlighted: boolean; ghost?: boolean }) {
@@ -90,11 +90,14 @@ function Ball({ p, pal }: { p: Point; pal: CourtPalette }) {
   );
 }
 
-function Pill({ x, y, text, bg, fg, fs }: { x: number; y: number; text: string; bg: string; fg: string; fs: number }) {
+type Box = { x: number; y: number; w: number; h: number };
+function Pill({ x, y, text, bg, fg, fs, box }: { x: number; y: number; text: string; bg: string; fg: string; fs: number; box: Box }) {
   const w = Math.max(1, text.length * fs * 0.56 + fs * 0.9);
   const h = fs * 1.45;
+  const cx = clamp(x, box.x + w / 2 + 0.05, box.x + box.w - w / 2 - 0.05);
+  const cy = clamp(y, box.y + h / 2 + 0.05, box.y + box.h - h / 2 - 0.05);
   return (
-    <g transform={`translate(${x} ${y})`} pointerEvents="none">
+    <g transform={`translate(${cx} ${cy})`} pointerEvents="none">
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2} fill={bg} opacity={0.94} />
       <text y={fs * 0.35} textAnchor="middle" fontSize={fs} fontWeight={700} fill={fg}>
         {text}
@@ -167,7 +170,8 @@ export function CourtView(props: CourtViewProps) {
     else props.onPlayerTap?.(g.id);
   };
 
-  const order = PLAYER_IDS.filter((id) => players[id] && id !== highlightId);
+  // Önce savunma, sonra hücum: hücumcunun numarası hep görünsün. Vurgulu oyuncu en üstte.
+  const order = [...PLAYER_IDS.filter((id) => !isOffense(id)), ...PLAYER_IDS.filter(isOffense)].filter((id) => players[id] && id !== highlightId);
   if (highlightId && players[highlightId]) order.push(highlightId);
   const hp = highlightId ? players[highlightId] : undefined;
   const fs = court === 'full' ? 0.62 : 0.5;
@@ -206,22 +210,22 @@ export function CourtView(props: CourtViewProps) {
       {ghosts.map((g) => (
         <PlayerGlyph key={g.key} id={g.id} p={g.pos} r={r} pal={pal} highlighted={false} ghost />
       ))}
-      {order.map((id) => (
-        <PlayerGlyph key={id} id={id} p={players[id]!} r={r} pal={pal} highlighted={id === highlightId} />
-      ))}
-      {ball && <Ball p={ball} pal={pal} />}
       {labels &&
         order.map((id) => {
           const l = labels[id];
           const p = players[id];
           if (!l || !p) return null;
-          return <Pill key={'l' + id} x={p.x} y={p.y + r + fs * 1.0} text={l} bg={id === highlightId ? pal.highlight : '#111827'} fg={id === highlightId ? '#111827' : '#ffffff'} fs={fs * 0.8} />;
+          return <Pill key={'l' + id} x={p.x} y={p.y + r + fs * 1.0} text={l} bg={id === highlightId ? pal.highlight : '#111827'} fg={id === highlightId ? '#111827' : '#ffffff'} fs={fs * 0.8} box={vb} />;
         })}
       {hp && (
         <g pointerEvents="none">
-          <Pill x={hp.x} y={hp.y - r * 1.75 - fs * 0.9} text={name ? `${name} · ${t('player.youAreHere')}` : t('player.youAreHere')} bg={pal.highlight} fg="#111827" fs={fs} />
+          <Pill x={hp.x} y={hp.y - r * 1.75 - fs * 0.9} text={name ? `${name} · ${t('player.youAreHere')}` : t('player.youAreHere')} bg={pal.highlight} fg="#111827" fs={fs} box={vb} />
         </g>
       )}
+      {order.map((id) => (
+        <PlayerGlyph key={id} id={id} p={players[id]!} r={r} pal={pal} highlighted={id === highlightId} />
+      ))}
+      {ball && <Ball p={ball} pal={pal} />}
       {props.overlay}
     </svg>
   );

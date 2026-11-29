@@ -11,7 +11,8 @@
     "no": "TODO"
   },
   "nav": {
-    "watch": "TODO"
+    "watch": "TODO",
+    "scenario": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -19,7 +20,8 @@
     "yourPosition": "TODO",
     "noPosition": "TODO",
     "desc": {
-      "izle": "TODO"
+      "izle": "TODO",
+      "senaryo": "TODO"
     }
   },
   "onboarding": {
@@ -111,5 +113,32 @@
     "clear": "TODO",
     "clearConfirm": "TODO",
     "about": "TODO"
+  },
+  "scenario": {
+    "title": "TODO",
+    "help": "TODO",
+    "courtAria": "TODO",
+    "reset": "TODO",
+    "hideLabels": "TODO",
+    "showLabels": "TODO",
+    "you": "TODO"
+  },
+  "engine": {
+    "short": {
+      "onBall": "TODO",
+      "deny": "TODO",
+      "helpMidline": "TODO",
+      "helpPaint": "TODO",
+      "postBehind": "TODO",
+      "postSide": "TODO"
+    },
+    "long": {
+      "onBall": "TODO",
+      "deny": "TODO",
+      "helpMidline": "TODO",
+      "helpPaint": "TODO",
+      "postBehind": "TODO",
+      "postSide": "TODO"
+    }
   }
 }

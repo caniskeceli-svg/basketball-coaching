@@ -35,3 +35,6 @@ Belirsiz noktalarda seçilen yollar:
 - **Hash yönlendirme:** GitHub Pages'te sunucu ayarı gerekmesin diye adresler `#/izle/...` biçimindedir.
 - **Saha hep dikey:** Masaüstünde de saha dikey durur, metin ve düğmeler yanda yer alır.
 - **Temel diziliş:** 4 dış 1 iç. 1 tepe, 2 sağ kanat, 3 sol kanat, 4 sol köşe, 5 sağ pota yanı. 8 yaş için en çok boşluk bırakan, öğretmesi kolay diziliş.
+- **Kural motoru:** `src/engine/manToMan.ts` saf fonksiyonlardan oluşur, bütün sabitler `src/engine/config.ts` içindedir. Top hayali orta çizgiye 1,2 m'den yakınsa "ortada" sayılır; o zaman topa 7,5 m'den yakın olanlar bir pas uzaktadır. Pivot bölgesi: orta çizgiye 3,3 m, dip çizgiye 5 m mesafe. Pivot kuralı yalnız pivot top tarafındayken uygulanır; yardım tarafındaki pivotu yardım kuralı yerleştirir. Yardımcı adamından en fazla 6,5 m uzaklaşır. Kanattaki topta pivot savunmacısı "arkada" kalır (kurallarda sadece "yukarıda" ve "dip köşede" tanımlı).
+- **Senaryo vurgusu:** Senaryo modu savunmayı öğrettiği için çocuğun numarasındaki *savunmacı* vurgulanır.
+- **Genişletme:** Yeni bir savunma tipi `DefenseScheme` arayüzünü uygulayıp `DEFENSE_SCHEMES` içine eklenir. Şimdilik sadece adam adama var.
