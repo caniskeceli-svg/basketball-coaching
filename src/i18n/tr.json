@@ -12,7 +12,8 @@
   },
   "nav": {
     "watch": "İzle",
-    "scenario": "Top kimde?"
+    "scenario": "Top kimde?",
+    "quiz": "Quiz"
   },
   "home": {
     "hello": "Merhaba!",
@@ -21,7 +22,8 @@
     "noPosition": "Pozisyonunu bilmiyorsan sorun değil, hepsini öğreneceğiz.",
     "desc": {
       "izle": "Oyunları adım adım izle.",
-      "senaryo": "Topu ver, savunmanın nasıl yerleştiğini gör."
+      "senaryo": "Topu ver, savunmanın nasıl yerleştiğini gör.",
+      "quiz": "Nerede durmalısın? Oyuncunu doğru yere sürükle."
     }
   },
   "onboarding": {
@@ -140,5 +142,29 @@
       "postBehind": "Pivot, top yukarıda: pivotun arkasında, pota tarafında dur.",
       "postSide": "Pivot, top köşede: pivotun yanında, top tarafında dur."
     }
+  },
+  "quiz": {
+    "title": "Nerede durmalısın?",
+    "progress": "Soru {n} / {total}",
+    "scopeMine": "Benim pozisyonum",
+    "scopeAll": "Bütün pozisyonlar",
+    "kindDefense": "Savunma",
+    "kindOffense": "Hücum",
+    "defensePrompt": "Top {ball} numarada. Sen {n} numarayı tutan savunmacısın. Nerede durmalısın?",
+    "offensePrompt": "{title}: {text} {n} numarayı doğru yere sürükle.",
+    "dragMe": "Beni sürükle",
+    "courtAria": "Quiz sahası: oyuncunu doğru yere sürükle",
+    "check": "Kontrol et",
+    "correct": "Harika!",
+    "wrong": "Az kaldı, şuraya bak!",
+    "next": "Sonraki soru",
+    "finish": "Sonucu gör",
+    "doneTitle": "Bitti!",
+    "summary": "{total} sorudan {correct} doğru",
+    "doneGreat": "Süpersin! Sahayı çok iyi biliyorsun.",
+    "doneGood": "Çok iyi! Biraz daha çalışınca hepsini bileceksin.",
+    "doneTry": "Güzel başlangıç! İzle modunda oyunlara bakıp tekrar dene.",
+    "again": "Yeniden oyna",
+    "ghostHint": "Yeşil halkalı soluk oyuncu doğru yeri gösteriyor."
   }
 }

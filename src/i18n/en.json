@@ -12,7 +12,8 @@
   },
   "nav": {
     "watch": "TODO",
-    "scenario": "TODO"
+    "scenario": "TODO",
+    "quiz": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -21,7 +22,8 @@
     "noPosition": "TODO",
     "desc": {
       "izle": "TODO",
-      "senaryo": "TODO"
+      "senaryo": "TODO",
+      "quiz": "TODO"
     }
   },
   "onboarding": {
@@ -140,5 +142,29 @@
       "postBehind": "TODO",
       "postSide": "TODO"
     }
+  },
+  "quiz": {
+    "title": "TODO",
+    "progress": "TODO",
+    "scopeMine": "TODO",
+    "scopeAll": "TODO",
+    "kindDefense": "TODO",
+    "kindOffense": "TODO",
+    "defensePrompt": "TODO",
+    "offensePrompt": "TODO",
+    "dragMe": "TODO",
+    "courtAria": "TODO",
+    "check": "TODO",
+    "correct": "TODO",
+    "wrong": "TODO",
+    "next": "TODO",
+    "finish": "TODO",
+    "doneTitle": "TODO",
+    "summary": "TODO",
+    "doneGreat": "TODO",
+    "doneGood": "TODO",
+    "doneTry": "TODO",
+    "again": "TODO",
+    "ghostHint": "TODO"
   }
 }

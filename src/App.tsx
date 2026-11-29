@@ -7,6 +7,7 @@ import { WatchList } from './screens/WatchList';
 import { WatchPlay } from './screens/WatchPlay';
 import { Settings } from './screens/Settings';
 import { Scenario } from './screens/Scenario';
+import { Quiz } from './screens/Quiz';
 import { Legend } from './components/Legend';
 import { Icon } from './components/Icon';
 import { NAV } from './nav';
@@ -21,6 +22,8 @@ function screenFor(route: string[]): ReactNode {
       return b ? <WatchPlay id={b} /> : <WatchList />;
     case 'senaryo':
       return <Scenario />;
+    case 'quiz':
+      return <Quiz />;
     case 'ayarlar':
       return <Settings />;
     default:
