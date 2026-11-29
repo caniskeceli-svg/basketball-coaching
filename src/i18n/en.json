@@ -14,7 +14,8 @@
     "watch": "TODO",
     "scenario": "TODO",
     "quiz": "TODO",
-    "draw": "TODO"
+    "draw": "TODO",
+    "glossary": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -25,7 +26,8 @@
       "izle": "TODO",
       "senaryo": "TODO",
       "quiz": "TODO",
-      "ciz": "TODO"
+      "ciz": "TODO",
+      "sozluk": "TODO"
     }
   },
   "onboarding": {
@@ -241,5 +243,149 @@
     "save": "TODO",
     "badTitle": "TODO",
     "badText": "TODO"
+  },
+  "glossary": {
+    "title": "TODO",
+    "search": "TODO",
+    "searchPlaceholder": "TODO",
+    "empty": "TODO",
+    "items": {
+      "adamAdama": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "boyaliAlan": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "bosluk": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "kesme": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "perde": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "topsuzPerde": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "perdeleDon": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "verKac": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "arkaKapi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "pasYolu": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "topTarafi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "yardimTarafi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "hayaliCizgi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "yardimEtDon": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "adamDegistir": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "ribaund": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "ribaundKapatma": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "turnike": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "oyunKurucu": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "sutor": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "kanat": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "uzunForvet": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "pivot": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "kose": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "ucSayi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "dipCizgi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "cizgiDisi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "cikisPasi": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "hizliHucum": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "koridor": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "geriDonus": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "pres": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "ortayaGelme": {
+        "term": "TODO",
+        "def": "TODO"
+      },
+      "durus": {
+        "term": "TODO",
+        "def": "TODO"
+      }
+    }
   }
 }

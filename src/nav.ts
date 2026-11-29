@@ -7,4 +7,5 @@ export const NAV: NavItem[] = [
   { route: 'senaryo', icon: 'ball', label: 'nav.scenario', desc: 'home.desc.senaryo' },
   { route: 'quiz', icon: 'quiz', label: 'nav.quiz', desc: 'home.desc.quiz' },
   { route: 'ciz', icon: 'draw', label: 'nav.draw', desc: 'home.desc.ciz' },
+  { route: 'sozluk', icon: 'book', label: 'nav.glossary', desc: 'home.desc.sozluk' },
 ];

@@ -1,0 +1,351 @@
+{
+  "id": "perdele-don",
+  "title": "Perdele-dön",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "5 perde yapar, 1 sürer, 5 potaya döner.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de. 5 numara perde yapmaya geliyor."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.1,
+          "y": 6.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        }
+      ],
+      "text": "5, 1'in savunmacısının yanında durur. Perde, arkadaşının savunmacısının yolunu vücudunla kapatmaktır.",
+      "focusNote": {
+        "1": "Bekle, perde gelsin.",
+        "5": "Sen perdeye gidiyorsun: dur ve kıpırdama!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8
+        },
+        "D1": {
+          "x": 7.9,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 2.5
+        },
+        "D5": {
+          "x": 10.2,
+          "y": 5.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 9.6,
+              "y": 9.3
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 1
+        }
+      ],
+      "text": "1 perdenin yanından sürer, savunmacısı perdeye takılır. 5'in savunmacısı topu durdurmaya çıkar.",
+      "focusNote": {
+        "1": "Perdeye omzunu sürterek geç.",
+        "2": "Köşeye açıl, sürene yer aç."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 3.1
+        },
+        "D1": {
+          "x": 9,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 2.5
+        },
+        "D5": {
+          "x": 10,
+          "y": 5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5",
+          "via": [
+            {
+              "x": 9,
+              "y": 6.4
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "5 dönüp potaya koşar: buna dönmek denir. Artık potanın dibinde boş!",
+      "focusNote": {
+        "5": "Dön ve potaya koş, elini göster!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 3.1
+        },
+        "D1": {
+          "x": 9,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 2.5
+        },
+        "D5": {
+          "x": 10,
+          "y": 5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5"
+        }
+      ],
+      "text": "1, boşta kalan 5'e pas verir.",
+      "focusNote": {
+        "1": "Boştaki 5'e pas ver.",
+        "5": "Topu iki elinle yakala."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 3.1
+        },
+        "D1": {
+          "x": 9,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 2.5
+        },
+        "D5": {
+          "x": 10,
+          "y": 5
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "5 potanın dibinden kolayca atar. Perde yap, dön, topu iste!"
+    }
+  ]
+}

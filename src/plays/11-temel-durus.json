@@ -1,0 +1,296 @@
+{
+  "id": "temel-durus",
+  "title": "Temel duruş: top, adam, pota",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 1,
+  "summary": "Savunmada her zaman adamınla pota arasında dur.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10.2
+        },
+        "D2": {
+          "x": 13.7,
+          "y": 7.2
+        },
+        "D3": {
+          "x": 1.3,
+          "y": 7.2
+        },
+        "D4": {
+          "x": 0.4,
+          "y": 0.8
+        },
+        "D5": {
+          "x": 11.2,
+          "y": 2.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Yanlış: savunmacılar adamlarının arkasında kaldı, pota açık! Numaran, tuttuğun rakibin numarasıdır.",
+      "focusNote": {
+        "1": "Sen 1 numarayı tutuyorsun.",
+        "2": "Sen 2 numarayı tutuyorsun.",
+        "3": "Sen 3 numarayı tutuyorsun.",
+        "4": "Sen 4 numarayı tutuyorsun.",
+        "5": "Sen 5 numarayı tutuyorsun."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": "Doğru: herkes adamı ile potanın arasına geçer. Kural: önce pota, sonra adam.",
+      "focusNote": {
+        "1": "1 ile potanın arasına geç.",
+        "2": "2 ile potanın arasına geç.",
+        "3": "3 ile potanın arasına geç.",
+        "4": "4 ile potanın arasına geç.",
+        "5": "5 ile potanın arasına geç."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": "Top hareket edince sen de yer değiştirirsin. Topu tutanın savunmacısı ona yakın durur.",
+      "focusNote": {
+        "2": "Adamında top var: yakın dur!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "Dizlerini bük, kollarını aç, ayak parmaklarının üstünde dur. Hep topu ve adamını gör."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        }
+      ],
+      "text": "Top geri dönünce herkes yeniden yerini bulur. Önce pota, sonra adam!"
+    }
+  ]
+}

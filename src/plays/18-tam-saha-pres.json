@@ -1,0 +1,286 @@
+{
+  "id": "tam-saha-pres",
+  "title": "Tam saha adam adama pres",
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": "Top oyuna sokulurken pası kapat, pas girerse hemen adamını al.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 23.4
+        },
+        "O2": {
+          "x": 12,
+          "y": 22
+        },
+        "O3": {
+          "x": 8.6,
+          "y": 28.5
+        },
+        "O4": {
+          "x": 3,
+          "y": 22
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 17
+        },
+        "D1": {
+          "x": 7,
+          "y": 21.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 20.6
+        },
+        "D3": {
+          "x": 8.4,
+          "y": 26
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 20.6
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 15.6
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": "Sayı attık, rakip topu oyuna sokacak! Pres, rakibi sahanın her yerinde sıkıştırmaktır."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 23.4
+        },
+        "O2": {
+          "x": 12,
+          "y": 22
+        },
+        "O3": {
+          "x": 8.6,
+          "y": 28.5
+        },
+        "O4": {
+          "x": 3,
+          "y": 22
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 17
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 24.5
+        },
+        "D2": {
+          "x": 11.5,
+          "y": 22.9
+        },
+        "D3": {
+          "x": 8.5,
+          "y": 27.3
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 15.6
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": "Herkes adamı ile top arasına girip pası kapatır. En arkadaki X5 uzun pası bekler.",
+      "focusNote": {
+        "1": "Adamınla top arasına gir.",
+        "2": "Adamınla top arasına gir.",
+        "3": "Topu sokanın önünde kollarını kaldır.",
+        "4": "Adamınla top arasına gir.",
+        "5": "En arkada kal, uzun pası kap."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.8,
+          "y": 25
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 24.6
+        },
+        "O3": {
+          "x": 8.6,
+          "y": 28.5
+        },
+        "O4": {
+          "x": 3,
+          "y": 22
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 17
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 25.9
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 25.4
+        },
+        "D3": {
+          "x": 8.5,
+          "y": 27.3
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 15.6
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1",
+          "via": [
+            {
+              "x": 6.4,
+              "y": 22.6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        }
+      ],
+      "text": "Rakipler boşa çıkmaya çalışır, ama herkes adamına yapışık. Topu sokanın sadece 5 saniyesi var!",
+      "focusNote": {
+        "1": "Adamına yapış, pası kapat."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.8,
+          "y": 25
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 26.6
+        },
+        "O3": {
+          "x": 9,
+          "y": 27.2
+        },
+        "O4": {
+          "x": 3,
+          "y": 22
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 17
+        },
+        "D1": {
+          "x": 6,
+          "y": 23.9
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 25.5
+        },
+        "D3": {
+          "x": 9,
+          "y": 26
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 15.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 3
+        },
+        {
+          "type": "cut",
+          "from": "D2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "D3",
+          "order": 3
+        },
+        {
+          "type": "cut",
+          "from": "D1",
+          "order": 3
+        }
+      ],
+      "text": "Pas girerse hemen adamını al: adamınla kendi potamızın arasına geç. Topu tutana yakın dur.",
+      "focusNote": {
+        "1": "Adamınla potamızın arasına geç.",
+        "2": "Topu tutanın önüne geç, yakın dur."
+      }
+    }
+  ]
+}

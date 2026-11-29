@@ -2,9 +2,11 @@ import { dist } from '../lib/geom';
 import { lt } from '../i18n';
 import { PLAYER_IDS, type Play } from './schema';
 
-/** Cümle sayısı: . ! ? ile biten parçalar. */
+/** Cümle sayısı: . ! ? ile biten parçalar. Sıra sayıları ("1.") ve tırnak içi sözler sayılmaz. */
 export function sentenceCount(text: string): number {
   return text
+    .replace(/"[^"]*"/g, 'söz')
+    .replace(/(\d)\./g, '$1')
     .split(/[.!?…]+(?:\s|$)/)
     .map((s) => s.trim())
     .filter((s) => s.length > 0).length;

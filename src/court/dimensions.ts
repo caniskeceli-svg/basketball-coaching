@@ -39,7 +39,7 @@ export type CourtKind = 'half' | 'full';
 export function viewBoxFor(court: CourtKind): { x: number; y: number; w: number; h: number } {
   const m = 1.0;
   const h = court === 'half' ? COURT.halfLength + 0.6 : COURT.length;
-  return { x: -m, y: -1.2, w: COURT.width + 2 * m, h: h + 1.2 + (court === 'half' ? 0 : 1.2) };
+  return { x: -m, y: -1.2, w: COURT.width + 2 * m, h: h + 1.2 + (court === 'half' ? 0 : 1.6) };
 }
 
 /** Oyuncuların konabileceği sınırlar. */

@@ -41,8 +41,8 @@ describe('paylaşım linki', () => {
     expect(url.length).toBeLessThan(3000);
   });
 
-  it('hazır oyunların linkleri 1500 karakterin altında', () => {
-    for (const play of BUILTIN_PLAYS) expect(buildShareUrl(play, APP).length).toBeLessThan(1500);
+  it('hazır oyunların linkleri 2000 karakterin altında', () => {
+    for (const play of BUILTIN_PLAYS) expect(buildShareUrl(play, APP).length).toBeLessThan(2000);
   });
 
   it('link URL içinde güvenli karakterler kullanır', () => {

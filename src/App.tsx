@@ -10,6 +10,7 @@ import { Scenario } from './screens/Scenario';
 import { Quiz } from './screens/Quiz';
 import { EditorRoute } from './screens/EditorHome';
 import { SharedPlay } from './screens/SharedPlay';
+import { Glossary } from './screens/Glossary';
 import { Legend } from './components/Legend';
 import { Icon } from './components/Icon';
 import { NAV } from './nav';
@@ -30,6 +31,8 @@ function screenFor(route: string[]): ReactNode {
       return <EditorRoute sub={b} />;
     case 'p':
       return b ? <SharedPlay payload={b} /> : <Home />;
+    case 'sozluk':
+      return <Glossary />;
     case 'ayarlar':
       return <Settings />;
     default:

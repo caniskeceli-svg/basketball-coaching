@@ -92,5 +92,7 @@ describe('cümle sayacı', () => {
     expect(sentenceCount('Tek cümle')).toBe(1);
     expect(sentenceCount('Bir. İki. Üç?')).toBe(3);
     expect(sentenceCount("1, 2'ye pas verir.")).toBe(1);
+    expect(sentenceCount('2. Koş! Hızlı ol.')).toBe(2);
+    expect(sentenceCount('Bağır: "Top bende!", "Ben 2\'deyim!" diye.')).toBe(1);
   });
 });

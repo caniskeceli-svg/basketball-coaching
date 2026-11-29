@@ -1,0 +1,297 @@
+{
+  "id": "dip-cizgi-kutu",
+  "title": "Dip çizgiden: Kutu",
+  "category": "cizgi-disi",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Dört oyuncu boyalının köşelerinde durur, perdeyle biri boşa çıkar.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 10.8,
+          "y": -0.6
+        },
+        "O2": {
+          "x": 9.8,
+          "y": 5.6
+        },
+        "O3": {
+          "x": 5.2,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 2.2
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 11.3,
+          "y": 0.6
+        },
+        "D2": {
+          "x": 9,
+          "y": 4.9
+        },
+        "D3": {
+          "x": 6,
+          "y": 4.9
+        },
+        "D4": {
+          "x": 6,
+          "y": 1.8
+        },
+        "D5": {
+          "x": 9.7,
+          "y": 1.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top dip çizgiden oyuna girecek, 1 topu sokar. Diğer dört oyuncu boyalının köşelerinde bir kutu gibi durur.",
+      "focusNote": {
+        "1": "Topu sen sokacaksın: herkese bak."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.8,
+          "y": -0.6
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O3": {
+          "x": 5.2,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 6.5,
+          "y": 4
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 11.3,
+          "y": 0.6
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 2.3
+        },
+        "D3": {
+          "x": 6,
+          "y": 4.9
+        },
+        "D4": {
+          "x": 6.1,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.7,
+          "y": 1.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 1
+        }
+      ],
+      "text": "4 yukarı çıkıp 3'ün savunmacısına perde yapar. 2 de köşeye açılır.",
+      "focusNote": {
+        "2": "Köşeye açıl: sen güvenli pas seçeneğisin.",
+        "4": "Yukarı çık, 3'ün savunmacısının yanında dur."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.8,
+          "y": -0.6
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O3": {
+          "x": 7.9,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 6.5,
+          "y": 4
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 11.3,
+          "y": 0.6
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 2.3
+        },
+        "D3": {
+          "x": 5.9,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 6.1,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.7,
+          "y": 1.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3",
+          "via": [
+            {
+              "x": 7.3,
+              "y": 4.9
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "3 perdenin yanından potanın önüne keser. Savunmacısı perdeye takılır.",
+      "focusNote": {
+        "3": "Perde gelince potanın önüne kes!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.5,
+          "y": 1.4
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O3": {
+          "x": 7.9,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 6.5,
+          "y": 4
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 11.3,
+          "y": 0.6
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 2.3
+        },
+        "D3": {
+          "x": 5.9,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 6.1,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.7,
+          "y": 1.3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": "1, potaya kesen 3'e pas verir. 3 kapalıysa köşedeki 2 güvenli seçenektir.",
+      "focusNote": {
+        "1": "Pası ver, hemen sahaya gir."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.5,
+          "y": 1.4
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O3": {
+          "x": 7.9,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 6.5,
+          "y": 4
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 11.3,
+          "y": 0.6
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 2.3
+        },
+        "D3": {
+          "x": 5.9,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 6.1,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.7,
+          "y": 1.3
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "3 potanın dibinden atar, sayı! Herkes yerini bilince kutu çok kolay."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "id": "ribaund-kapatma",
+  "title": "Ribaund kapatma",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 1,
+  "summary": "Şut atılınca adamını bul, önünü kapat, topu kap.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "Top 2'de, şut atmaya hazırlanıyor. Herkes adamını biliyor."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": {
+        "x": 9.4,
+        "y": 3.6
+      },
+      "arrows": [],
+      "text": "2 şut attı! Top havadayken ilk iş: adamını bul.",
+      "focusNote": {
+        "1": "Topa bakma, önce 1'i bul!",
+        "2": "Topa bakma, önce 2'i bul!",
+        "3": "Topa bakma, önce 3'i bul!",
+        "4": "Topa bakma, önce 4'i bul!",
+        "5": "Topa bakma, önce 5'i bul!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7
+        },
+        "O2": {
+          "x": 11.6,
+          "y": 5
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 4.6
+        },
+        "O4": {
+          "x": 2,
+          "y": 2
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 2.9
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "D2": {
+          "x": 11,
+          "y": 4.5
+        },
+        "D3": {
+          "x": 4,
+          "y": 4.2
+        },
+        "D4": {
+          "x": 2.7,
+          "y": 1.9
+        },
+        "D5": {
+          "x": 9,
+          "y": 2.5
+        }
+      },
+      "ball": {
+        "x": 7.9,
+        "y": 2.2
+      },
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": "Adamına dön, sırtını ona yasla ve önünü kapat. Buna ribaund kapatma denir.",
+      "focusNote": {
+        "1": "Dön, sırtını yasla, kollarını aç!",
+        "2": "Dön, sırtını yasla, kollarını aç!",
+        "3": "Dön, sırtını yasla, kollarını aç!",
+        "4": "Dön, sırtını yasla, kollarını aç!",
+        "5": "Dön, sırtını yasla, kollarını aç!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7
+        },
+        "O2": {
+          "x": 11.6,
+          "y": 5
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 4.6
+        },
+        "O4": {
+          "x": 2,
+          "y": 2
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 2.9
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "D2": {
+          "x": 11,
+          "y": 4.5
+        },
+        "D3": {
+          "x": 4,
+          "y": 4.2
+        },
+        "D4": {
+          "x": 2.7,
+          "y": 1.9
+        },
+        "D5": {
+          "x": 9,
+          "y": 2.5
+        }
+      },
+      "ball": "D5",
+      "arrows": [],
+      "text": "Top yere düşmeden sıçra ve iki elinle kap. Ribaund bizim!",
+      "focusNote": {
+        "5": "Sıçra, iki elinle kap!"
+      }
+    }
+  ]
+}

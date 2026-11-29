@@ -1,0 +1,354 @@
+{
+  "id": "pres-kirma",
+  "title": "Pres kırma: ortaya gel",
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": "Pres yapan takıma karşı topu oyuna sok, ortaya gelen arkadaşı kullan.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 23.4
+        },
+        "O2": {
+          "x": 12,
+          "y": 22
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 28.5
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 16.8
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 24.5
+        },
+        "D2": {
+          "x": 11.5,
+          "y": 22.9
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 27.3
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 15.4
+        }
+      },
+      "ball": "O4",
+      "arrows": [],
+      "text": "Rakip pres yapıyor, bizi her yerde sıkıştırıyor. 4 topu dip çizgiden oyuna sokacak.",
+      "focusNote": {
+        "4": "Sakin ol, herkese bak."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.6,
+          "y": 25.4
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 25
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 28.5
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 16.8
+        },
+        "D1": {
+          "x": 6,
+          "y": 26.4
+        },
+        "D2": {
+          "x": 12,
+          "y": 25.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 27.3
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 15.4
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1",
+          "via": [
+            {
+              "x": 6,
+              "y": 22.2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 12.8,
+              "y": 21.6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        }
+      ],
+      "text": "1 ve 2 önce uzaklaşır, sonra hızla topa gelir. Ama savunma ikisini de kapattı.",
+      "focusNote": {
+        "1": "Bir adım uzaklaş, sonra topa gel.",
+        "2": "Bir adım uzaklaş, sonra topa gel."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.6,
+          "y": 25.4
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 25
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 28.5
+        },
+        "O5": {
+          "x": 7.7,
+          "y": 21.4
+        },
+        "D1": {
+          "x": 6,
+          "y": 26.4
+        },
+        "D2": {
+          "x": 12,
+          "y": 25.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 27.3
+        },
+        "D5": {
+          "x": 7.6,
+          "y": 19.6
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": "Herkes kapalıysa 5 sahanın ortasına gelir. Buna ortaya gelme denir.",
+      "focusNote": {
+        "5": "Ortaya koş, elini göster!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.6,
+          "y": 25.4
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 25
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 28.5
+        },
+        "O5": {
+          "x": 7.7,
+          "y": 21.4
+        },
+        "D1": {
+          "x": 6,
+          "y": 26.4
+        },
+        "D2": {
+          "x": 12,
+          "y": 25.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 22.8
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 27.3
+        },
+        "D5": {
+          "x": 7.6,
+          "y": 19.6
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O5"
+        }
+      ],
+      "text": "4, ortaya gelen 5'e pas verir. Top ortadayken bütün saha açılır!",
+      "focusNote": {
+        "4": "Ortadaki 5'e ver.",
+        "5": "Topu al ve hemen öne dön."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.6,
+          "y": 25.4
+        },
+        "O2": {
+          "x": 13,
+          "y": 15.6
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 16
+        },
+        "O4": {
+          "x": 9.2,
+          "y": 26.2
+        },
+        "O5": {
+          "x": 7.7,
+          "y": 21.4
+        },
+        "D1": {
+          "x": 6,
+          "y": 26.4
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 19.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 19.4
+        },
+        "D4": {
+          "x": 8.8,
+          "y": 25
+        },
+        "D5": {
+          "x": 7.6,
+          "y": 19.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 13.4,
+              "y": 21
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O4",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D2",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D3",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D4",
+          "order": 1
+        }
+      ],
+      "text": "5 dönüp öne koşan 2'ye pas verir. Pas, top sürmekten hızlıdır!",
+      "focusNote": {
+        "2": "Kenardan koş, pası al.",
+        "4": "Topu verdin, hemen sahaya gir.",
+        "5": "Dön ve öne bak, koşana ver."
+      }
+    }
+  ]
+}

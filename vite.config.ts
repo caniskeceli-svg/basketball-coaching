@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages bir proje sitesini /<repo-adı>/ altında yayınlar.
 // Actions içinde GITHUB_REPOSITORY "sahip/repo" biçimindedir; yoksa repo adını kullan.
@@ -9,7 +10,35 @@ const base = process.env.BASE_PATH ?? `/${repoName}/`;
 
 export default defineConfig({
   base,
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+      manifest: {
+        name: 'Basket Taktik',
+        short_name: 'Basket Taktik',
+        description: '8 yaş çocuklar için kuşbakışı basketbol taktik uygulaması',
+        lang: 'tr',
+        start_url: '.',
+        scope: '.',
+        display: 'standalone',
+        orientation: 'portrait',
+        theme_color: '#f97316',
+        background_color: '#fff7ed',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

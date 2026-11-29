@@ -1,0 +1,409 @@
+{
+  "id": "uc-koridor",
+  "title": "Hızlı hücum: üç koridor",
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Ribaundu al, ilk pası ver, üç koridordan potaya koş.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 8.8,
+          "y": 20.6
+        },
+        "O2": {
+          "x": 11.6,
+          "y": 22.6
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 22.6
+        },
+        "O4": {
+          "x": 6,
+          "y": 24.6
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 25.6
+        },
+        "D1": {
+          "x": 8,
+          "y": 18.4
+        },
+        "D2": {
+          "x": 12.6,
+          "y": 20.6
+        },
+        "D3": {
+          "x": 2.4,
+          "y": 20.6
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 23.2
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 24.2
+        }
+      },
+      "ball": "O5",
+      "arrows": [],
+      "text": "5 ribaundu alır. Ribaund, girmeyen şuttan sonra topu kapmaktır.",
+      "focusNote": {
+        "1": "Hemen kenara açıl, ilk pası iste.",
+        "5": "Topu iki elle kap, dirseklerini aç!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13,
+          "y": 21.4
+        },
+        "O2": {
+          "x": 11.6,
+          "y": 22.6
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 22.6
+        },
+        "O4": {
+          "x": 6,
+          "y": 24.6
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 25.6
+        },
+        "D1": {
+          "x": 10,
+          "y": 17.4
+        },
+        "D2": {
+          "x": 12.6,
+          "y": 20.6
+        },
+        "D3": {
+          "x": 2.4,
+          "y": 20.6
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 23.2
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 24.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O1",
+          "order": 2
+        }
+      ],
+      "text": "1 kenara açılır, 5 ona ilk pası verir. Bu pasa çıkış pası denir.",
+      "focusNote": {
+        "1": "Kenarda, topun tarafında pası al.",
+        "5": "Dön ve hemen 1'e ver."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 13.4
+        },
+        "O2": {
+          "x": 13.2,
+          "y": 12.6
+        },
+        "O3": {
+          "x": 1.8,
+          "y": 12.6
+        },
+        "O4": {
+          "x": 9.2,
+          "y": 21.4
+        },
+        "O5": {
+          "x": 7,
+          "y": 19.6
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 17.2
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 17
+        },
+        "D4": {
+          "x": 6.4,
+          "y": 20.6
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 22.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 10.2,
+              "y": 17.6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": "1 topu ortadan sürer, 2 ve 3 iki kenardan koşar. Sağ, orta, sol: işte üç koridor!",
+      "focusNote": {
+        "1": "Ortadan sür, başını kaldır.",
+        "2": "Sağ kenardan hızla koş.",
+        "3": "Sol kenardan hızla koş.",
+        "4": "Arkada kal, top geri gelirse sen al.",
+        "5": "Potaya doğru koş."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7.2
+        },
+        "O2": {
+          "x": 11.4,
+          "y": 3.6
+        },
+        "O3": {
+          "x": 3.6,
+          "y": 3.6
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 14.6
+        },
+        "O5": {
+          "x": 7.3,
+          "y": 11.2
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 4.6
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 10.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 10.4
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 14.2
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 15.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 13,
+              "y": 6.4
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "via": [
+            {
+              "x": 2,
+              "y": 6.4
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": "Kanatlar çapraz koşup potaya keser. 1 serbest atış çizgisinde durur ve bakar.",
+      "focusNote": {
+        "1": "Serbest atış çizgisinde dur, kim boş bak.",
+        "2": "Potaya kes, elini göster.",
+        "3": "Potaya kes, elini göster."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7.2
+        },
+        "O2": {
+          "x": 11.4,
+          "y": 3.6
+        },
+        "O3": {
+          "x": 3.6,
+          "y": 3.6
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 14.6
+        },
+        "O5": {
+          "x": 7.3,
+          "y": 11.2
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 10.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 10.4
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 14.2
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 15.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": "Savunmacı 1'in önüne çıkınca, 1 boştaki 3'e pas verir.",
+      "focusNote": {
+        "1": "Savunmacı sana geldi: boştakine ver.",
+        "3": "Topu al, potaya git!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7.2
+        },
+        "O2": {
+          "x": 11.4,
+          "y": 3.6
+        },
+        "O3": {
+          "x": 3.6,
+          "y": 3.6
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 14.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 3.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6
+        },
+        "D2": {
+          "x": 11,
+          "y": 8
+        },
+        "D3": {
+          "x": 4.2,
+          "y": 7.4
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 14.2
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 15.8
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": "3 turnike atar! 5 de potaya koşar, top dönerse ribaundu alır.",
+      "focusNote": {
+        "5": "Potaya koş, ribaunda hazır ol."
+      }
+    }
+  ]
+}

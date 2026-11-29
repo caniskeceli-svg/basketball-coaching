@@ -1,0 +1,287 @@
+{
+  "id": "arka-kapi",
+  "title": "Arka kapı kesmesi",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Savunma pası kapatınca arkasından potaya koş.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de, 2 sağ kanatta."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 8
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 8.5
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": "2'nin savunmacısı pas yolunu kapattı, 1 pas veremiyor. 5 de potanın önünü boşaltır.",
+      "focusNote": {
+        "2": "Savunmacın pas yolunda. Topa doğru bir adım gel.",
+        "5": "Yolu aç: öbür tarafa geç."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 9,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 10.8,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 11.8,
+              "y": 5.6
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "2 savunmacısının arkasından hızla potaya keser. Buna arka kapı kesmesi denir.",
+      "focusNote": {
+        "2": "Şimdi arkasından potaya kes, elini göster!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 9,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 10,
+          "y": 3.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": "1, potaya kesen 2'ye pas verir.",
+      "focusNote": {
+        "1": "Kesen 2'ye yerden sektirerek pas ver.",
+        "2": "Topu al, potaya git."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 9,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 10,
+          "y": 3.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.2
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "2 turnikeyle sayı yapar! Savunma pası kapatınca arkasına koş."
+    }
+  ]
+}

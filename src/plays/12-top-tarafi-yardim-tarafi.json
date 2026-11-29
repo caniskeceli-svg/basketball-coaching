@@ -1,0 +1,285 @@
+{
+  "id": "top-tarafi-yardim-tarafi",
+  "title": "Top tarafı ve yardım tarafı",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 2,
+  "summary": "Hayali orta çizgi sahayı ikiye böler: topun olduğu taraf ve yardım tarafı.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Hayali bir çizgi sahayı ortadan ikiye böler. Bu çizgi iki potayı birleştirir."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": "Top soldayken sol taraf top tarafıdır. Oradaki savunmacılar pas yolunu kapatır.",
+      "focusNote": {
+        "1": "Adamınla top arasına gir.",
+        "4": "Sen top tarafındasın: 4'e gidecek pası kapat."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": "Öbür taraf yardım tarafıdır. Oradakiler orta çizgiye kayar, hem topu hem adamını görür.",
+      "focusNote": {
+        "2": "Sen yardım tarafındasın: ortaya kay, topu da adamını da gör.",
+        "5": "Sen yardım tarafındasın: boyalıda bekle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O1",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": "Top sağa geçince taraflar değişir. Herkes yeni yerine koşar.",
+      "focusNote": {
+        "2": "Adamında top var: yakın dur.",
+        "3": "Şimdi yardım tarafındasın: ortaya kay."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 13.2,
+          "y": 1.6
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 3.3
+        },
+        "D4": {
+          "x": 7.3,
+          "y": 1
+        },
+        "D5": {
+          "x": 11.1,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O2"
+        }
+      ],
+      "text": "Top köşeye gidince pivotun savunmacısı onun yanına, top tarafına geçer.",
+      "focusNote": {
+        "5": "Top köşede: pivotun yanına, top tarafına geç."
+      }
+    }
+  ]
+}

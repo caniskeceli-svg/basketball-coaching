@@ -1,0 +1,336 @@
+{
+  "id": "topsuz-perde",
+  "title": "Topsuz perde ve kesme",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Pas veren, topsuz arkadaşına perde yapar; arkadaşı topa doğru keser.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de, herkes yerinde."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": "1, sol kanattaki 3'e pas verir."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.7,
+          "y": 5.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.3,
+          "y": 6.7
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O1"
+        }
+      ],
+      "text": "1, toptan uzaktaki 2'nin savunmacısına perde yapar. Buna topsuz perde denir.",
+      "focusNote": {
+        "1": "Topsuz perdeye git: 2'nin savunmacısının yanında dur.",
+        "2": "Bekle, perde geliyor."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.7,
+          "y": 5.6
+        },
+        "O2": {
+          "x": 5.4,
+          "y": 3.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 6.6
+        },
+        "D2": {
+          "x": 8.1,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 9.9,
+              "y": 5.4
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "2 perdenin yanından geçip topa doğru keser. Savunmacısı perdeye takılır.",
+      "focusNote": {
+        "1": "Kıpırdama, perde sağlam olsun.",
+        "2": "Perdeye sürtünerek topa doğru kes!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.7,
+          "y": 5.6
+        },
+        "O2": {
+          "x": 5.4,
+          "y": 3.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 6.6
+        },
+        "D2": {
+          "x": 8.1,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O2"
+        }
+      ],
+      "text": "3, kesen 2'ye pas verir.",
+      "focusNote": {
+        "3": "Kesen 2'ye pas ver."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.7,
+          "y": 5.6
+        },
+        "O2": {
+          "x": 5.4,
+          "y": 3.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 6.6
+        },
+        "D2": {
+          "x": 8.1,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "2 potanın dibinden atar, sayı! Topsuz perde, arkadaşını boşa çıkarır."
+    }
+  ]
+}

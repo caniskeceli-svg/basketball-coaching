@@ -1,0 +1,288 @@
+{
+  "id": "ver-kac",
+  "title": "Ver-kaç",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Pas ver, hemen potaya koş, topu geri al.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Herkes yerinde, top 1 numarada. Şimdi ver-kaç oynayacağız."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": "1, sol kanattaki 3'e pas verir.",
+      "focusNote": {
+        "1": "Pas verdin, şimdi kaçma zamanı!",
+        "3": "Topu aldın. Kesen 1'e bak."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.3,
+          "y": 2.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 4.7
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1",
+          "via": [
+            {
+              "x": 8.4,
+              "y": 8.2
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "1 önce bir adım uzağa gider, sonra hızla potaya koşar. Buna ver-kaç denir.",
+      "focusNote": {
+        "1": "Savunmacının önünden potaya koş, elini göster!",
+        "4": "Köşede kal ki kesen arkadaşına yer olsun."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.3,
+          "y": 2.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.2,
+          "y": 3.9
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O1"
+        }
+      ],
+      "text": "3, potaya kesen 1'e topu geri verir.",
+      "focusNote": {
+        "1": "Topu al, potaya bak!",
+        "3": "Topu kesen 1'e geri ver."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.3,
+          "y": 2.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.2,
+          "y": 3.9
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "1 turnike atar ve sayı olur! Turnike, koşarak potanın dibinden atılan şuttur.",
+      "focusNote": {
+        "1": "Sayı! Pas verince kesmeyi unutma."
+      }
+    }
+  ]
+}

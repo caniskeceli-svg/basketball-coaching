@@ -1,0 +1,372 @@
+{
+  "id": "perdeye-karsi",
+  "title": "Perdeye karşı savunma",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": "Perdenin üstünden geç ya da adam değiştir. İkisinde de konuş!",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de. 5 numara perde yapmaya geliyor."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.1,
+          "y": 6.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        }
+      ],
+      "text": "5, X1'e perde yapıyor. X5 arkadaşına bağırır: \"Perde var!\"",
+      "focusNote": {
+        "1": "Perdeyi duy, hazır ol.",
+        "5": "\"Perde var!\" diye bağır."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8
+        },
+        "D1": {
+          "x": 10.1,
+          "y": 5.3
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9,
+          "y": 6.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 9.6,
+              "y": 9.3
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D1",
+          "via": [
+            {
+              "x": 9.4,
+              "y": 8.6
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "1. yol: X1 perdenin üstünden, topun tarafından geçer. Adamına yapışır ve onunla potanın arasına girer.",
+      "focusNote": {
+        "1": "Perdenin üstünden geç, adamını bırakma!",
+        "5": "Adamının yanında kal."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.9
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.1,
+          "y": 6.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Şimdi 2. yolu görelim. Perde yine geliyor."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 3.1
+        },
+        "D1": {
+          "x": 8,
+          "y": 2.4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.8,
+          "y": 5.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 9.6,
+              "y": 9.3
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O5",
+          "via": [
+            {
+              "x": 9,
+              "y": 6.4
+            }
+          ],
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "D5",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D1",
+          "via": [
+            {
+              "x": 8,
+              "y": 6.2
+            }
+          ],
+          "order": 2
+        }
+      ],
+      "text": "2. yol: adam değiştirin! X5 topu durdurur, X1 de potaya koşan 5'i tutar.",
+      "focusNote": {
+        "1": "\"Değiş!\" diye bağır ve 5'i tut.",
+        "5": "\"Değiş!\" de ve topu durdur."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 3.1
+        },
+        "D1": {
+          "x": 8,
+          "y": 2.4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.8,
+          "y": 5.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Hangi yolu seçeceğinizi önceden konuşun. En önemlisi bağırmak: \"Perde var!\", \"Değiş!\""
+    }
+  ]
+}

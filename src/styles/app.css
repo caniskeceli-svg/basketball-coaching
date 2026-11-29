@@ -235,3 +235,10 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .btn-whatsapp { background: #25d366; border-color: #25d366; color: #073b1c; }
 .share-box .btn-row .btn { flex: 1 1 30%; padding: 0 10px; }
 .save-shared { margin-top: 12px; }
+
+/* Sözlük */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.glossary { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.gloss-item { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+.gloss-item dt { font-weight: 900; font-size: 1.08rem; }
+.gloss-item dd { margin: 4px 0 0; }

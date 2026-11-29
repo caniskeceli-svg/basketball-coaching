@@ -1,0 +1,301 @@
+{
+  "id": "top-kaybettik",
+  "title": "Top kaybettik! Geri koş",
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "defense",
+  "difficulty": 1,
+  "summary": "En yakın oyuncu topa baskı yapar, diğerleri önce potaya koşar.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 20.6
+        },
+        "O2": {
+          "x": 3.4,
+          "y": 22.6
+        },
+        "O3": {
+          "x": 11.8,
+          "y": 22.6
+        },
+        "O4": {
+          "x": 12.8,
+          "y": 25.4
+        },
+        "O5": {
+          "x": 6,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 19.2
+        },
+        "D2": {
+          "x": 2.2,
+          "y": 21.4
+        },
+        "D3": {
+          "x": 12.9,
+          "y": 21.2
+        },
+        "D4": {
+          "x": 14,
+          "y": 26.6
+        },
+        "D5": {
+          "x": 5,
+          "y": 26
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Eyvah, top kaybettik! Rakip 1 topu çaldı, bizim potamıza koşacak.",
+      "focusNote": {
+        "1": "Topa en yakın sensin!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 20.6
+        },
+        "O2": {
+          "x": 2.8,
+          "y": 16.4
+        },
+        "O3": {
+          "x": 12.4,
+          "y": 16.4
+        },
+        "O4": {
+          "x": 12,
+          "y": 20.6
+        },
+        "O5": {
+          "x": 6.2,
+          "y": 19.8
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 19.5
+        },
+        "D2": {
+          "x": 5.6,
+          "y": 8.6
+        },
+        "D3": {
+          "x": 9.4,
+          "y": 8.6
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 4
+        },
+        "D5": {
+          "x": 6.4,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": "En yakındaki X1 hemen topa baskı yapar. Diğerleri koşarak kendi potamıza döner.",
+      "focusNote": {
+        "1": "Topa baskı yap, hızını kes!",
+        "2": "Koş! Önce potaya.",
+        "3": "Koş! Önce potaya.",
+        "4": "Koş! Önce potaya.",
+        "5": "Koş! Önce potaya."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 15.4
+        },
+        "O2": {
+          "x": 2.6,
+          "y": 9.6
+        },
+        "O3": {
+          "x": 12.6,
+          "y": 9.6
+        },
+        "O4": {
+          "x": 11,
+          "y": 15.6
+        },
+        "O5": {
+          "x": 7,
+          "y": 12.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 14.2
+        },
+        "D2": {
+          "x": 5.4,
+          "y": 6
+        },
+        "D3": {
+          "x": 9.6,
+          "y": 6
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 4
+        },
+        "D5": {
+          "x": 6.4,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": "Kural: önce pota, sonra adam! Geri dönen önce boyalı alana koşar.",
+      "focusNote": {
+        "1": "Geri geri git, topun önünde kal."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 15.4
+        },
+        "O2": {
+          "x": 2.6,
+          "y": 9.6
+        },
+        "O3": {
+          "x": 12.6,
+          "y": 9.6
+        },
+        "O4": {
+          "x": 11,
+          "y": 15.6
+        },
+        "O5": {
+          "x": 7,
+          "y": 12.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 14.2
+        },
+        "D2": {
+          "x": 3.8,
+          "y": 8.6
+        },
+        "D3": {
+          "x": 11.4,
+          "y": 8.6
+        },
+        "D4": {
+          "x": 9.4,
+          "y": 10.6
+        },
+        "D5": {
+          "x": 7.1,
+          "y": 10.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": "Pota korununca herkes kendi adamını bulur. Bulunca bağır: \"Ben 3'teyim!\"",
+      "focusNote": {
+        "2": "Şimdi 2'yi bul, onunla potanın arasına geç.",
+        "3": "Şimdi 3'ü bul, onunla potanın arasına geç.",
+        "4": "Adamın uzakta: ortada yardımda bekle.",
+        "5": "Şimdi 5'i bul."
+      }
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "id": "yardim-ve-don",
+  "title": "Yardım et ve adamına dön",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 2,
+  "summary": "Arkadaşın geçilince yardım et, top gidince hemen adamına dön.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "Top sağ kanatta, 2'de. 3'ün savunmacısı yardım tarafında bekliyor.",
+      "focusNote": {
+        "3": "Hem topu hem adamını gör."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 9.6,
+          "y": 4.2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 11,
+          "y": 4.9
+        },
+        "D3": {
+          "x": 8.4,
+          "y": 3.3
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 10,
+          "y": 1.8
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O2",
+          "via": [
+            {
+              "x": 11.6,
+              "y": 5.2
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "2 savunmacısını geçip potaya sürüyor. X3 topun önüne çıkar: buna yardım denir.",
+      "focusNote": {
+        "2": "Geçildin: arkasından koş.",
+        "3": "Yardım et! Topun önüne çık."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 9.6,
+          "y": 4.2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 3.8
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O3"
+        }
+      ],
+      "text": "2, boş kalan 3'e pas verir. X3 hızla adamına döner.",
+      "focusNote": {
+        "3": "Top adamına gitti: hemen dön!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 9.6,
+          "y": 4.2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 3.8
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": "Adamına koşarken son adımlarda yavaşla, kollarını kaldır. Böylece ne şut atar ne de seni geçer."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O1",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 1
+        }
+      ],
+      "text": "Herkes yeniden yerini bulur. Yardım et, sonra adamına dön!"
+    }
+  ]
+}

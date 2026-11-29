@@ -2,14 +2,21 @@
 
 8 yaşındaki çocuklar için kuşbakışı basketbol taktik uygulaması. Çocuk; sahadaki yerini, set oyunlarını, adam adama savunmayı, presi ve geri dönüşü telefonda ya da tablette adım adım izleyerek öğrenir.
 
-- Hesap, sunucu, reklam, analytics ya da takip kodu **yok**. Bütün bilgiler cihazda (`localStorage`) durur.
-- Lisans: [MIT](LICENSE)
+- **İzle:** 19 hazır oyun, kategoriye göre gruplu. İleri/geri, oynat/duraklat, 0,5x/1x hız, adım açıklaması ve sana özel not.
+- **Top kimde?:** Topu bir hücumcuya ver, hücumcuları sürükle. Adam adama savunma kural motoruyla canlı yerleşir, her savunmacının yanında nedeni yazar.
+- **Quiz:** "Nerede durmalısın?" Oyuncunu doğru yere sürükle, "Kontrol et"e bas. Puan ya da rozet yok, sadece anlık geri bildirim ve oturum özeti var.
+- **Çiz:** Kendi oyununu çiz, cihazına kaydet, linkle (WhatsApp) paylaş.
+- **Sözlük**, **Lejant**, iki görünüm (**Çocuk modu**, **Koç modu**), ana ekrana eklenebilir ve çevrimdışı çalışır (PWA).
+
+Hesap, sunucu, reklam, analytics ya da takip kodu **yok**. Bütün bilgiler cihazda (`localStorage`) durur. Çocuğun adı, numarası ve pozisyonu hiçbir zaman paylaşım linkine girmez.
+
+Lisans: [MIT](LICENSE)
 
 ## Kurulum
 
 ```bash
 npm install
-npm run dev        # geliştirme sunucusu
+npm run dev        # geliştirme sunucusu (http://localhost:5173/basketball-coaching/)
 npm test           # birim testleri (Vitest)
 npm run build      # tip denetimi + üretim derlemesi (dist/)
 npm run preview    # derlenmiş sürümü yerelde aç
@@ -22,6 +29,75 @@ Node 20 veya üstü gerekir.
 `main` dalına yapılan her push, `.github/workflows/deploy.yml` ile test edilir, derlenir ve GitHub Pages'e yayınlanır.
 İlk sefer için repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçilmelidir.
 Vite `base` ayarı repo adından otomatik gelir (`/basketball-coaching/`); gerekirse `BASE_PATH` ortam değişkeniyle değiştirilebilir.
+
+## Klasörler
+
+| Yol | İçerik |
+| --- | --- |
+| `src/plays/*.json` | Hazır oyunlar (veri) |
+| `src/plays/schema.ts` | Oyun şeması: TypeScript tipleri + zod doğrulaması |
+| `src/plays/lint.ts` | Hazır oyunlar için içerik kuralları (3–8 adım, en fazla iki cümle, pas zinciri…) |
+| `src/engine/` | Adam adama savunma kural motoru (`manToMan.ts`) ve ayarları (`config.ts`) |
+| `src/court/` | FIBA ölçülü SVG saha ve oyuncu/ok çizimi |
+| `src/anim/timeline.ts` | Adımlar arası animasyon zaman çizelgesi |
+| `src/quiz/` | Quiz sorusu üretimi |
+| `src/editor/ops.ts` | Editörün saf işlemleri |
+| `src/share/link.ts` | Paylaşım linki kodlama/çözme |
+| `src/i18n/` | `tr.json` (bütün arayüz metinleri), `en.json` (aynı anahtarlar, çevrilmeyi bekliyor) |
+
+## Yeni oyun ekleme
+
+1. `src/plays/` altına sıradaki numarayla bir JSON dosyası ekle, örneğin `20-yeni-oyun.json`. Dosya adına göre sıralanır.
+2. Biçim aşağıda. `npm test` şemayı ve içerik kurallarını denetler: adım sayısı, cümle sayısı, üst üste binen oyuncular, pas zinciri, top sürenin topa sahip olması vb.
+3. Bütün adımları gözle kontrol etmek için: `npx vite-node scripts/contact-sheet.tsx sayfa.html`. Bu komut her adımı tek bir HTML sayfasında çizer.
+
+Kendi oyununu uygulamadaki **Çiz** ekranında çizip paylaşarak da ekleyebilirsin.
+
+> `scripts/build-plays.ts`, 04–19 numaralı oyunları ilk yazarken kullanılan yardımcıdır. Savunmayı kural motoruyla yerleştirir. Esas kaynak JSON dosyalarıdır; betiği yeniden çalıştırmak 04–19'un üzerine yazar.
+
+## Oyun JSON formatı
+
+```jsonc
+{
+  "id": "ver-kac",                 // küçük harf, rakam, tire
+  "title": "Ver-kaç",             // düz metin ya da { "tr": "...", "en": "..." }
+  "category": "set",              // temel | set | cizgi-disi | hizli-hucum | savunma | pres-geri-donus
+  "court": "half",                // half (yarım saha) | full (tam saha)
+  "team": "offense",              // kimin gözünden: offense (vurgu O#) | defense (vurgu X#)
+  "difficulty": 1,                // 1–3
+  "summary": "Pas ver, potaya koş, topu geri al.",
+  "steps": [
+    {
+      "players": {                // bu adımın SONUNDA oyuncuların yeri (metre)
+        "O1": { "x": 7.5, "y": 9 }, "O2": { "x": 12.9, "y": 6.4 }, "O3": { "x": 2.1, "y": 6.4 },
+        "O4": { "x": 0.8, "y": 1.4 }, "O5": { "x": 10.3, "y": 2.4 },
+        "D1": { "x": 7.5, "y": 7.9 }  // D1–D5 isteğe bağlı: ya beşi birden ya hiçbiri
+      },
+      "ball": "O1",               // oyuncu, { "x", "y" } noktası (şut, ribaund) ya da null
+      "arrows": [                 // önceki adımdan bu adıma nasıl gelindi (ilk adımda boş)
+        { "type": "pass", "from": "O1", "to": "O3", "order": 1 },
+        { "type": "cut", "from": "O1", "order": 2, "via": [{ "x": 8.4, "y": 8.2 }] }
+      ],
+      "text": "1, 3'e pas verir ve potaya koşar.",          // en fazla iki kısa cümle
+      "focusNote": { "1": "Pas verdin, şimdi kaç!" }      // pozisyon numarasına göre kişisel not
+    }
+  ]
+}
+```
+
+- **Koordinatlar:** x 0→15 (soldan sağa), y 0→28 (üstteki dip çizgiden aşağı), metre. Hücum her zaman üstteki potaya (7,5; 1,575) hücum eder. Yarım saha y ≤ 14. Çizgi dışından top sokan oyuncu için sahanın biraz dışı (−1,5 … 16,5 / 29,5) kullanılabilir.
+- **Ok tipleri:** `pass` (kesikli ok, `to` bir oyuncu), `cut` (düz ok), `dribble` (zikzak ok), `screen` (ucu T çizgi). Koşu/sürme/perde oklarının ucu, oyuncunun bu adımdaki yeridir. `via` eğri yol için ara noktalar verir.
+- **`order`:** Okların sırası. Aynı sayıdakiler birlikte, küçük sayı önce oynar (ör. önce pas, sonra kesme). Varsayılan 1.
+- **Oyuncu kimlikleri:** `O1`–`O5` hücum (1 oyun kurucu, 2 şutör, 3 kanat, 4 uzun forvet, 5 pivot), `D1`–`D5` savunma. `D3`, `O3`'ü tutar.
+
+## Çeviri (i18n)
+
+Arayüzdeki bütün metinler `src/i18n/tr.json` içindedir. Kodda gömülü metin olmadığını bir test denetler. İngilizce eklemek için:
+
+1. `node scripts/sync-en.mjs` çalıştır. Bu komut `en.json`'u `tr.json`'un anahtarlarıyla eşitler, eksikleri `"TODO"` yapar.
+2. `en.json`'daki `TODO`'ları çevir. Çevrilmemiş anahtarlar Türkçe gösterilir.
+3. Oyun metinleri için `"text": "..."` yerine `"text": { "tr": "...", "en": "..." }` yaz.
+4. `src/i18n/index.ts` içindeki `setLang('en')` ile dil değişir. Ayarlara bir dil seçici eklemek tek satırlık iş.
 
 ## Kararlar
 
@@ -39,7 +115,12 @@ Belirsiz noktalarda seçilen yollar:
 - **Senaryo vurgusu:** Senaryo modu savunmayı öğrettiği için çocuğun numarasındaki *savunmacı* vurgulanır.
 - **Genişletme:** Yeni bir savunma tipi `DefenseScheme` arayüzünü uygulayıp `DEFENSE_SCHEMES` içine eklenir. Şimdilik sadece adam adama var.
 - **Quiz:** Oturum 10 soru. Sorular sırayla savunma (kural motorundan) ve hücum (hazır oyunların adımlarından) olarak dağılır. "Benim pozisyonum" seçiliyse bütün sorular o pozisyondan sorulur; o pozisyon için hücum sorusu kalmazsa savunma sorusu gelir. Başlangıç yeri, çocukların sık yaptığı bir hatadan (adamına yapışmak, çok geride kalmak vb.) seçilir. Pozisyon "bilmiyorum" ise vurgu yerine "Beni sürükle" etiketi gösterilir.
-- **Paylaşım linki:** `#/p/1.<lz-string verisi>`. Veri, oyunun kompakt bir hâlidir: koordinatlar 10 cm'ye yuvarlanır, adımlar arasında sadece yer değiştiren oyuncular yazılır. Önce zod şemasından geçirildiği için şemada olmayan hiçbir alan linke giremez. Oyun metinlerinde çocuğun adı geçiyorsa paylaşmadan önce "Oyuncu" ile değiştirilir. Hazır oyunların linkleri 1500, 8 adımlı dolu bir tam saha oyunu 3000 karakterin altında kalır (testle doğrulanır).
+- **Paylaşım linki:** `#/p/1.<lz-string verisi>`. Veri, oyunun kompakt bir hâlidir: koordinatlar 10 cm'ye yuvarlanır, adımlar arasında sadece yer değiştiren oyuncular yazılır. Önce zod şemasından geçirildiği için şemada olmayan hiçbir alan linke giremez. Oyun metinlerinde çocuğun adı geçiyorsa paylaşmadan önce "Oyuncu" ile değiştirilir. Hazır oyunların linkleri 2000, 8 adımlı dolu bir tam saha oyunu 3000 karakterin altında kalır (testle doğrulanır).
 - **WhatsApp:** Telefonda "Paylaş" düğmesi Web Share menüsünü açar (WhatsApp orada çıkar). Ayrıca doğrudan `wa.me` bağlantısı ve "Linki kopyala" düğmesi var.
 - **Editör okları:** Ok araçlarıyla bir oyuncuyu sürüklemek, onu yeni yerine taşır ve önceki adımdaki yerinden bir ok çizer. Her yeni ok bir sonraki sıra numarasını (`order`) alır, yani çizildiği sırayla oynatılır. İlk adım başlangıç dizilişidir, orada ok çizilmez.
 - **Taslak:** Editördeki oyun her değişiklikte cihaza taslak olarak yazılır. "Kaydet" ile "Benim oyunlarım"a eklenir.
+- **Vurgu ve isim:** Çocuğun adı sadece "Sen buradasın" etiketinde ve kişisel notta görünür. Pozisyon "bilmiyorum" ise hiçbir oyuncu vurgulanmaz.
+- **Temalar:** Çocuk modunda parke dokulu saha, renkli yuvarlak oyuncular (rakip, takım renginin zıttı bir renk ve kesikli iç halka) ve daha büyük düğmeler var. Koç modunda beyaz taktik tahtası, hücum O, savunma X.
+- **Sözlük ve oyun metinleri:** Terimler, oyun listesindeki sırayla ilk geçtikleri adımda açıklanır (ör. kesme 3. oyunda, perde 5. oyunda). Hepsi Sözlük'te de var.
+- **Çevrimdışı:** Service worker bütün uygulamayı önbelleğe alır. Hash yönlendirme sayesinde paylaşım linkleri çevrimdışıyken de açılır.
+- **Oyun metinlerinin dili:** Oyun metinleri JSON içinde durur (veri), arayüz metinleri `tr.json` içinde. Oyun metinleri `{ "tr", "en" }` biçimini destekler.

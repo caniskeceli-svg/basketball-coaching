@@ -1,0 +1,355 @@
+{
+  "id": "geri-donus",
+  "title": "Geri dönüş savunması",
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "defense",
+  "difficulty": 2,
+  "summary": "Koş, topu durdur, adamını bul, konuş.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": 22.6
+        },
+        "O2": {
+          "x": 12,
+          "y": 23
+        },
+        "O3": {
+          "x": 3.2,
+          "y": 23
+        },
+        "O4": {
+          "x": 6.2,
+          "y": 24.4
+        },
+        "O5": {
+          "x": 8,
+          "y": 25.8
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 20.8
+        },
+        "D2": {
+          "x": 13,
+          "y": 21.6
+        },
+        "D3": {
+          "x": 2,
+          "y": 21.6
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 25.8
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 24.4
+        }
+      },
+      "ball": "O5",
+      "arrows": [],
+      "text": "Şutumuz girmedi, rakip ribaundu aldı. Şimdi geri dönüş zamanı!"
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.6,
+          "y": 20.8
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 17.6
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 17
+        },
+        "O4": {
+          "x": 6.4,
+          "y": 21.6
+        },
+        "O5": {
+          "x": 8,
+          "y": 25.8
+        },
+        "D1": {
+          "x": 8.6,
+          "y": 14
+        },
+        "D2": {
+          "x": 5.4,
+          "y": 7.6
+        },
+        "D3": {
+          "x": 10,
+          "y": 7.6
+        },
+        "D4": {
+          "x": 8.4,
+          "y": 4
+        },
+        "D5": {
+          "x": 6.6,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O1",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": "1. Koş! Herkes en hızlı şekilde kendi potamıza koşar.",
+      "focusNote": {
+        "1": "Topa bakma, potaya koş!",
+        "2": "Topa bakma, potaya koş!",
+        "3": "Topa bakma, potaya koş!",
+        "4": "Topa bakma, potaya koş!",
+        "5": "Topa bakma, potaya koş!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 15.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 10.4
+        },
+        "O4": {
+          "x": 6.6,
+          "y": 16.8
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 20.2
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 13.6
+        },
+        "D2": {
+          "x": 5.4,
+          "y": 7.6
+        },
+        "D3": {
+          "x": 10,
+          "y": 7.6
+        },
+        "D4": {
+          "x": 8.4,
+          "y": 4
+        },
+        "D5": {
+          "x": 6.6,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": "2. Topu durdur! Topa en yakın olan önüne geçer ve onu yavaşlatır.",
+      "focusNote": {
+        "1": "Topun önüne geç, onu yavaşlat."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 15.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 10.4
+        },
+        "O4": {
+          "x": 6.6,
+          "y": 16.8
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 20.2
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 13.6
+        },
+        "D2": {
+          "x": 3.6,
+          "y": 8.8
+        },
+        "D3": {
+          "x": 11.6,
+          "y": 8.8
+        },
+        "D4": {
+          "x": 7,
+          "y": 10.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 12
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": "3. Adamını bul! Kendi numaranı bul ama potadan çok uzaklaşma.",
+      "focusNote": {
+        "2": "2 numarayı bul.",
+        "3": "3 numarayı bul.",
+        "4": "Adamın arkada: ortada bekle.",
+        "5": "Adamın arkada: ortada bekle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 15.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 10.4
+        },
+        "O4": {
+          "x": 6.6,
+          "y": 16.8
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 20.2
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 13.6
+        },
+        "D2": {
+          "x": 3.6,
+          "y": 8.8
+        },
+        "D3": {
+          "x": 11.6,
+          "y": 8.8
+        },
+        "D4": {
+          "x": 7,
+          "y": 10.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 12
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "4. Konuş! \"Top bende!\", \"Ben 2'deyim!\" diye bağırın.",
+      "focusNote": {
+        "1": "\"Ben 1'deyim!\" diye bağır.",
+        "2": "\"Ben 2'deyim!\" diye bağır.",
+        "3": "\"Ben 3'deyim!\" diye bağır.",
+        "4": "\"Ben 4'deyim!\" diye bağır.",
+        "5": "\"Ben 5'deyim!\" diye bağır."
+      }
+    }
+  ]
+}

@@ -14,7 +14,8 @@
     "watch": "İzle",
     "scenario": "Top kimde?",
     "quiz": "Quiz",
-    "draw": "Çiz"
+    "draw": "Çiz",
+    "glossary": "Sözlük"
   },
   "home": {
     "hello": "Merhaba!",
@@ -25,7 +26,8 @@
       "izle": "Oyunları adım adım izle.",
       "senaryo": "Topu ver, savunmanın nasıl yerleştiğini gör.",
       "quiz": "Nerede durmalısın? Oyuncunu doğru yere sürükle.",
-      "ciz": "Kendi oyununu çiz, kaydet ve paylaş."
+      "ciz": "Kendi oyununu çiz, kaydet ve paylaş.",
+      "sozluk": "Basketbol kelimelerinin anlamı."
     }
   },
   "onboarding": {
@@ -241,5 +243,149 @@
     "save": "Bu oyunu kaydet",
     "badTitle": "Bu link açılamadı",
     "badText": "Link eksik ya da bozuk olabilir. Gönderen kişiden yeniden iste."
+  },
+  "glossary": {
+    "title": "Sözlük",
+    "search": "Ara",
+    "searchPlaceholder": "Bir kelime yaz",
+    "empty": "Bu kelime sözlükte yok.",
+    "items": {
+      "adamAdama": {
+        "term": "Adam adama savunma",
+        "def": "Her savunmacının bir rakibi tutması. Numaran, tuttuğun rakibin numarasıdır."
+      },
+      "boyaliAlan": {
+        "term": "Boyalı alan",
+        "def": "Potanın önündeki renkli dikdörtgen. Hücumcu burada 3 saniyeden fazla duramaz."
+      },
+      "bosluk": {
+        "term": "Boşluk",
+        "def": "Hücumda arkadaşlarından uzak durmak. Böylece pas vermek ve potaya gitmek kolaylaşır."
+      },
+      "kesme": {
+        "term": "Kesme",
+        "def": "Boş bir yere, çoğu zaman potaya doğru hızla koşmak."
+      },
+      "perde": {
+        "term": "Perde",
+        "def": "Arkadaşının savunmacısının yolunu vücudunla kapatmak. Perde yaparken kıpırdamazsın."
+      },
+      "topsuzPerde": {
+        "term": "Topsuz perde",
+        "def": "Topu olmayan bir arkadaşına yapılan perde. Arkadaşın perdeden çıkıp boşa düşer."
+      },
+      "perdeleDon": {
+        "term": "Perdele-dön",
+        "def": "Topu tutan arkadaşına perde yap, sonra dönüp potaya koş."
+      },
+      "verKac": {
+        "term": "Ver-kaç",
+        "def": "Pas ver ve hemen potaya koş, topu geri iste."
+      },
+      "arkaKapi": {
+        "term": "Arka kapı kesmesi",
+        "def": "Savunmacı pas yolunu kapatınca onun arkasından potaya koşmak."
+      },
+      "pasYolu": {
+        "term": "Pas yolu",
+        "def": "Topun bir oyuncudan ötekine havada gittiği yol."
+      },
+      "topTarafi": {
+        "term": "Top tarafı",
+        "def": "Hayali orta çizgiye göre topun olduğu taraf. Burada savunma pas yolunu kapatır."
+      },
+      "yardimTarafi": {
+        "term": "Yardım tarafı",
+        "def": "Topun olmadığı taraf. Buradaki savunmacılar ortaya kayar, hem topu hem adamını görür."
+      },
+      "hayaliCizgi": {
+        "term": "Hayali orta çizgi",
+        "def": "İki potayı birleştiren, sahayı sağ ve sol diye ikiye bölen çizgi. Sahada çizili değildir."
+      },
+      "yardimEtDon": {
+        "term": "Yardım et ve dön",
+        "def": "Arkadaşın geçilince topun önüne çık, top gidince hemen kendi adamına dön."
+      },
+      "adamDegistir": {
+        "term": "Adam değiştirme",
+        "def": "Perdeden sonra iki savunmacının tuttukları oyuncuları değiştirmesi. \"Değiş!\" diye bağırılır."
+      },
+      "ribaund": {
+        "term": "Ribaund",
+        "def": "Girmeyen şuttan sonra topu kapmak."
+      },
+      "ribaundKapatma": {
+        "term": "Ribaund kapatma",
+        "def": "Şut atılınca adamına dönüp sırtını ona yaslamak ve potaya gitmesini engellemek."
+      },
+      "turnike": {
+        "term": "Turnike",
+        "def": "Koşarak potanın dibine gidip tek elle atılan şut."
+      },
+      "oyunKurucu": {
+        "term": "Oyun kurucu (1)",
+        "def": "Topu getiren ve oyunu başlatan oyuncu."
+      },
+      "sutor": {
+        "term": "Şutör (2)",
+        "def": "Uzaktan iyi şut atan, genelde kanatta oynayan oyuncu."
+      },
+      "kanat": {
+        "term": "Kanat (3)",
+        "def": "Sahanın yan tarafında oynayan oyuncu. Kanat, sahanın yan tarafının da adıdır."
+      },
+      "uzunForvet": {
+        "term": "Uzun forvet (4)",
+        "def": "Hem dışarıda hem potaya yakın oynayabilen uzun oyuncu."
+      },
+      "pivot": {
+        "term": "Pivot (5)",
+        "def": "Potaya en yakın oynayan uzun oyuncu."
+      },
+      "kose": {
+        "term": "Köşe",
+        "def": "Dip çizgi ile yan çizginin buluştuğu yer."
+      },
+      "ucSayi": {
+        "term": "Üç sayı çizgisi",
+        "def": "Potanın çevresindeki büyük yay. Dışından atılan şut 3 sayıdır."
+      },
+      "dipCizgi": {
+        "term": "Dip çizgi",
+        "def": "Potanın arkasındaki çizgi."
+      },
+      "cizgiDisi": {
+        "term": "Çizgi dışı",
+        "def": "Topun saha dışından oyuna sokulması. Topu sokanın 5 saniyesi vardır."
+      },
+      "cikisPasi": {
+        "term": "Çıkış pası",
+        "def": "Ribaunddan sonra topu kenardaki arkadaşına verilen ilk pas."
+      },
+      "hizliHucum": {
+        "term": "Hızlı hücum",
+        "def": "Savunma yerleşmeden potaya hızla koşmak."
+      },
+      "koridor": {
+        "term": "Koridor",
+        "def": "Hızlı hücumda koşulan yol: sağ kenar, orta ve sol kenar."
+      },
+      "geriDonus": {
+        "term": "Geri dönüş",
+        "def": "Top kaybedince ya da rakip ribaund alınca kendi potamıza hızla koşmak. Önce pota, sonra adam."
+      },
+      "pres": {
+        "term": "Pres",
+        "def": "Rakibi sahanın her yerinde, top oyuna girerken bile sıkıştırmak."
+      },
+      "ortayaGelme": {
+        "term": "Ortaya gelme",
+        "def": "Pres kırarken sahanın ortasına koşup pas istemek."
+      },
+      "durus": {
+        "term": "Savunma duruşu",
+        "def": "Dizler bükük, kollar açık, ağırlık ayak parmaklarının üstünde."
+      }
+    }
   }
 }
