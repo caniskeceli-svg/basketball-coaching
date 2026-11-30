@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Celebration } from '../components/Celebration';
 import { CHAPTERS, chapterPassed } from '../games/likeStory';
 import { useAppState } from '../state/AppState';
 import { TEAM_COLORS } from '../state/theme';
@@ -103,6 +104,7 @@ export function LikeChapter({ index }: { index: number }) {
       }} />}
       {phase === 'pass' && (
         <div className="card center story-card">
+          <Celebration kind={last ? 'champion' : 'swish'} label={t('like.celebratePower')} />
           <p className="big-score">{last ? t('like.champion') : t('like.powerUnlocked')}</p>
           <p className="story-text">{last ? t('like.ending', { name }) : tDyn(`${k}.power`)}</p>
           <div className="btn-row">

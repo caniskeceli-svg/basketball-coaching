@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Celebration } from '../components/Celebration';
 import { CourtView } from '../court/CourtView';
 import { placeManToMan } from '../engine/manToMan';
 import { BASE_FORMATION } from '../engine/spots';
@@ -137,6 +138,7 @@ export function GuidedRun({ sc, embedded, onDone }: { sc: GuidedScenario; embedd
         )}
         {finished && (
           <div className="feedback ok" role="status">
+            <Celebration kind="swish" label={t('learn.plusLesson')} />
             <b>{t('scenario.allDone')}</b>
             <p>{t('scenario.allDoneText')}</p>
             <div className="btn-row">

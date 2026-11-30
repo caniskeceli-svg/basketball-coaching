@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Celebration } from '../components/Celebration';
 import { CourtView } from '../court/CourtView';
 import { ANIM } from '../anim/timeline';
 import { BUILTIN_PLAYS } from '../plays';
@@ -46,6 +47,7 @@ export function Quiz() {
   if (i >= questions.length) {
     return (
       <div className="page center">
+        <Celebration kind={score >= 8 ? 'record' : 'swish'} label={t('quiz.plusScore', { n: score })} />
         <h1>{t('quiz.doneTitle')}</h1>
         <p className="big-score">{t('quiz.summary', { total: QUESTIONS_PER_SESSION, correct: score })}</p>
         <p>{score >= 8 ? t('quiz.doneGreat') : score >= 5 ? t('quiz.doneGood') : t('quiz.doneTry')}</p>

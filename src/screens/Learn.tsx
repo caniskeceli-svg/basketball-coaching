@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Celebration } from '../components/Celebration';
 import { ALL_LESSONS, PATH, findLesson, nextLesson } from '../learn';
 import type { Lesson } from '../learn/schema';
 import { findBuiltin } from '../plays';
@@ -142,6 +143,7 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
       )}
       {part === 'done' && (
         <div className="card center story-card">
+          <Celebration kind={after ? 'swish' : 'record'} label={t('learn.plusLesson')} />
           <p className="big-score">{t('learn.lessonDone')}</p>
           <p className="story-text">{lt(lesson.why)}</p>
           <div className="btn-row">

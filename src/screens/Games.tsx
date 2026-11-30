@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Celebration } from '../components/Celebration';
 import { GAMES } from '../games/registry';
 import { useAppState } from '../state/AppState';
 import { href } from '../lib/router';
@@ -75,6 +76,7 @@ export function GameScreen({ id }: { id: string }) {
       )}
       {phase === 'done' && result && (
         <div className="card center">
+          <Celebration kind={result.record ? 'record' : 'swish'} label={t('games.plus', { n: result.score })} />
           <p className="big-score">{tDyn(`games.${k}.result`, { n: result.score })}</p>
           <p>{result.record ? t('games.newRecord') : t('games.best', { n: Math.max(best, result.score) })}</p>
           <div className="btn-row">

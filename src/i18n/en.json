@@ -222,7 +222,8 @@
     "doneGood": "TODO",
     "doneTry": "TODO",
     "again": "TODO",
-    "ghostHint": "TODO"
+    "ghostHint": "TODO",
+    "plusScore": "TODO"
   },
   "editor": {
     "homeTitle": "TODO",
@@ -693,7 +694,8 @@
       "charged": "TODO",
       "wait": "TODO",
       "result": "TODO"
-    }
+    },
+    "plus": "TODO"
   },
   "sync": {
     "title": "TODO",
@@ -778,7 +780,8 @@
         "goal": "TODO",
         "power": "TODO"
       }
-    }
+    },
+    "celebratePower": "TODO"
   },
   "positionSwitch": {
     "label": "TODO"
@@ -805,7 +808,8 @@
     "videos": "TODO",
     "videosHint": "TODO",
     "langTr": "TODO",
-    "langEn": "TODO"
+    "langEn": "TODO",
+    "plusLesson": "TODO"
   },
   "live": {
     "title": "TODO",

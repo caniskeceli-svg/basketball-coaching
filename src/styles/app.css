@@ -356,3 +356,46 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .rack-map { width: 128px; height: auto; flex-shrink: 0; border-radius: 8px; }
 .racks-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .money-note { color: #2563eb; font-weight: 800; }
+
+/* Kutlama animasyonları */
+.celebration { position: relative; display: flex; justify-content: center; }
+.swish-anim { width: 170px; height: 140px; overflow: visible; }
+.swish-ball { animation: swish-arc 1.4s cubic-bezier(.3,.1,.5,1) 0.1s both; }
+@keyframes swish-arc {
+  0% { transform: translate(14px, 120px) rotate(0deg); }
+  45% { transform: translate(90px, -6px) rotate(220deg); }
+  70% { transform: translate(156px, 52px) rotate(360deg); }
+  100% { transform: translate(156px, 128px) rotate(420deg); opacity: 0; }
+}
+.swish-net { transform-origin: 156px 56px; animation: net-shake 0.5s ease-out 1.05s both; }
+@keyframes net-shake { 0% { transform: scaleY(1); } 40% { transform: scaleY(1.25) scaleX(0.92); } 70% { transform: scaleY(0.95); } 100% { transform: scaleY(1); } }
+.swish-label { animation: label-up 0.9s ease-out 1.1s both; }
+@keyframes label-up { 0% { opacity: 0; transform: translateY(14px); } 30% { opacity: 1; } 100% { opacity: 1; transform: translateY(-6px); } }
+
+.trophy-anim { width: 170px; height: 180px; overflow: visible; }
+.trophy-body { animation: trophy-drop 0.9s cubic-bezier(.2,1.6,.4,1) both; transform-origin: 80px 140px; }
+@keyframes trophy-drop { 0% { transform: translateY(-120px) scale(0.6); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) scale(1); } }
+.trophy-ball { animation: trophy-ball 1.2s ease-in-out 0.8s infinite alternate both; }
+@keyframes trophy-ball { 0% { transform: translate(80px, 40px) rotate(0deg); } 100% { transform: translate(80px, 26px) rotate(25deg); } }
+.sparkle { opacity: 0; animation: sparkle 1.6s ease-in-out infinite; }
+.sparkle.s0 { transform: translate(26px, 40px); animation-delay: 1s; }
+.sparkle.s1 { transform: translate(136px, 46px); animation-delay: 1.4s; }
+.sparkle.s2 { transform: translate(30px, 128px); animation-delay: 1.8s; }
+.sparkle.s3 { transform: translate(132px, 124px); animation-delay: 2.2s; }
+@keyframes sparkle { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.confetti-piece { position: absolute; top: -24px; border-radius: 2px; animation: confetti-fall linear both; }
+.confetti-piece.ball { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fdba74, #e8701a 55%, #9a3412); box-shadow: inset 0 0 0 1px #7c2d12; }
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(calc(var(--spin) * 540deg)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swish-ball, .swish-net, .swish-label, .trophy-body, .trophy-ball, .sparkle, .confetti-piece { animation: none !important; }
+  .swish-ball { transform: translate(156px, 56px); }
+  .trophy-ball { transform: translate(80px, 36px); }
+  .sparkle { opacity: 1; }
+  .confetti { display: none; }
+}

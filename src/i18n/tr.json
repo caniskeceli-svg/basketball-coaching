@@ -222,7 +222,8 @@
     "doneGood": "Çok iyi! Biraz daha çalışınca hepsini bileceksin.",
     "doneTry": "Güzel başlangıç! İzle modunda oyunlara bakıp tekrar dene.",
     "again": "Yeniden oyna",
-    "ghostHint": "Yeşil halkalı soluk oyuncu doğru yeri gösteriyor."
+    "ghostHint": "Yeşil halkalı soluk oyuncu doğru yeri gösteriyor.",
+    "plusScore": "{n} / 10"
   },
   "editor": {
     "homeTitle": "Oyun çiz",
@@ -693,7 +694,8 @@
       "charged": "Top elektrikli! Hemen at: 3 puan!",
       "wait": "Yıldırımı bekle… ya da normal at: 1 puan.",
       "result": "{n} puan topladın!"
-    }
+    },
+    "plus": "+{n}"
   },
   "sync": {
     "title": "Cihazlar arası eşitleme",
@@ -778,7 +780,8 @@
         "goal": "Üç sayı çizgisinden son saniye şutunu sok (3 hak).",
         "power": "Şampiyonluk!"
       }
-    }
+    },
+    "celebratePower": "Yeni güç!"
   },
   "positionSwitch": {
     "label": "Sen kaçsın?"
@@ -805,7 +808,8 @@
     "videos": "Videoda izle",
     "videosHint": "YouTube'da açılır. Videoları bir büyüğünle birlikte izle.",
     "langTr": "Türkçe",
-    "langEn": "İngilizce"
+    "langEn": "İngilizce",
+    "plusLesson": "+1"
   },
   "live": {
     "title": "Canlı izle",
