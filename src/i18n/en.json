@@ -21,7 +21,8 @@
     "positions": "TODO",
     "star": "TODO",
     "progress": "TODO",
-    "home": "TODO"
+    "home": "TODO",
+    "films": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -38,7 +39,8 @@
       "ogren": "TODO",
       "pozisyonlar": "TODO",
       "yildizim": "TODO",
-      "gelisim": "TODO"
+      "gelisim": "TODO",
+      "filmler": "TODO"
     },
     "rotatePosition": "TODO"
   },
@@ -1242,5 +1244,22 @@
         "power": "TODO"
       }
     }
+  },
+  "films": {
+    "title": "TODO",
+    "lead": "TODO",
+    "filter": {
+      "all": "TODO",
+      "family": "TODO",
+      "doc": "TODO"
+    },
+    "rating": {
+      "family": "TODO",
+      "teen": "TODO",
+      "adult": "TODO"
+    },
+    "doc": "TODO",
+    "trailer": "TODO",
+    "note": "TODO"
   }
 }

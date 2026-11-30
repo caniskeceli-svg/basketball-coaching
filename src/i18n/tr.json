@@ -21,7 +21,8 @@
     "positions": "Pozisyonlar",
     "star": "Yıldızım",
     "progress": "Gelişim",
-    "home": "Ana sayfa"
+    "home": "Ana sayfa",
+    "films": "Filmler"
   },
   "home": {
     "hello": "Merhaba!",
@@ -38,7 +39,8 @@
       "ogren": "Adım adım öğrenme yolu: izle, nedenini anla, dene, karar ver.",
       "pozisyonlar": "Beş pozisyonu tanı: nerede durur, ne yapar?",
       "yildizim": "Favori NBA yıldızın ve takımın: videolar, bilgiler.",
-      "gelisim": "Cevap istatistikleri ve haftalık gelişim."
+      "gelisim": "Cevap istatistikleri ve haftalık gelişim.",
+      "filmler": "En iyi 50 basketbol filmi ve fragmanları."
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -1242,5 +1244,22 @@
         "power": "Galaksi Şampiyonu!"
       }
     }
+  },
+  "films": {
+    "title": "Basketbol filmleri",
+    "lead": "En iyiden en kötüye 50 basketbol filmi. Fragmanlar YouTube'da açılır; bazı filmler yetişkinler için, yaş etiketine bak.",
+    "filter": {
+      "all": "Hepsi",
+      "family": "Aile için",
+      "doc": "Belgeseller"
+    },
+    "rating": {
+      "family": "Aile",
+      "teen": "13+",
+      "adult": "18+"
+    },
+    "doc": "Belgesel",
+    "trailer": "Fragmanı izle",
+    "note": "Sıralama eleştirmen ve izleyici beğenisine göre derlendi, resmî bir liste değil. Yaş etiketleri ABD film derecelendirmesine göre: Aile (G/PG), 13+ (PG-13), 18+ (R). Fragman linki YouTube aramasını açar; bir büyüğünle birlikte izle."
   }
 }

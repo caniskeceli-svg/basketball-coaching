@@ -15,6 +15,7 @@ export const NAV: NavItem[] = [
 export const EXTRA: NavItem[] = [
   { route: 'gelisim', icon: 'legend', label: 'nav.progress', desc: 'home.desc.gelisim' },
   { route: 'yildizim', icon: 'star', label: 'nav.star', desc: 'home.desc.yildizim' },
+  { route: 'filmler', icon: 'watch', label: 'nav.films', desc: 'home.desc.filmler' },
   { route: 'pozisyonlar', icon: 'ball', label: 'nav.positions', desc: 'home.desc.pozisyonlar' },
   { route: 'ciz', icon: 'draw', label: 'nav.draw', desc: 'home.desc.ciz' },
   { route: 'sozluk', icon: 'book', label: 'nav.glossary', desc: 'home.desc.sozluk' },
