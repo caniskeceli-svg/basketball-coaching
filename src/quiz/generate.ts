@@ -4,6 +4,7 @@ import { BASE_FORMATION, SPOTS } from '../engine/spots';
 import type { DefenderRole } from '../engine/types';
 import type { CourtKind } from '../court/dimensions';
 import { BASKET } from '../court/dimensions';
+import { SITUATIONS, type Situation } from './situations';
 import {
   DEFENSE_IDS, OFFENSE_IDS, POSITIONS, defenseIdOf, offenseIdOf,
   type LocalizedText, type OffenseId, type Play, type PlayerId, type PlayerPositions, type Position, type Step,
@@ -42,9 +43,33 @@ export type Question =
       playTitle: LocalizedText;
       stepText: LocalizedText;
       explanation: LocalizedText;
+    }
+  | {
+      /** Elle yazılmış durum sorusu (situations.ts). */
+      kind: 'situation';
+      court: CourtKind;
+      playerId: PlayerId;
+      position: Position;
+      players: PlayerPositions;
+      ball: Step['ball'];
+      start: Point;
+      target: Point;
+      team: 'offense' | 'defense';
+      radius: number;
+      situationId: string;
+      title: string;
+      text: string;
+      explanation: string;
     };
 
-export const isCorrect = (q: Question, p: Point) => dist(p, q.target) <= CORRECT_RADIUS;
+export const isCorrect = (q: Question, p: Point) => dist(p, q.target) <= (q.kind === 'situation' ? q.radius : CORRECT_RADIUS);
+
+export function makeSituationQuestion(s: Situation): Question {
+  return {
+    kind: 'situation', court: 'half', playerId: s.mover, position: s.position, players: s.players, ball: s.ball,
+    start: s.start, target: s.target, team: s.team, radius: s.radius, situationId: s.id, title: s.title, text: s.text, explanation: s.explanation,
+  };
+}
 
 type Rng = () => number;
 const pick = <T,>(rng: Rng, arr: readonly T[]): T => arr[Math.floor(rng() * arr.length)]!;
@@ -170,15 +195,27 @@ export function makeOffenseQuestion(c: OffenseCandidate): Question {
  * Bir oturumluk soru üretir. position verilmişse ona öncelik verilir
  * (o pozisyon için hücum sorusu kalmazsa savunma sorusu sorulur).
  */
-export function generateQuiz(opts: { seed: number; plays: Play[]; position: Position | null; count?: number }): Question[] {
+export function generateQuiz(opts: { seed: number; plays: Play[]; position: Position | null; count?: number; situations?: Situation[] }): Question[] {
   const rng = makeRng(opts.seed);
   const count = opts.count ?? QUESTIONS_PER_SESSION;
   const all = offenseCandidates(opts.plays);
+  const situations = opts.situations ?? SITUATIONS;
   const qs: Question[] = [];
   const used = new Set<string>();
   for (let i = 0; i < count; i++) {
     const pos: Position = opts.position ?? pick(rng, POSITIONS);
-    const wantOffense = i % 2 === 1 || rng() < 0.2;
+    // Sıra: tek sorular oyunlardan (hücum), 4. ve 8. sıra rastgele savunma, kalanlar durum soruları.
+    const slot = i % 2 === 1 ? 'play' : i % 4 === 0 && i > 0 ? 'defense' : 'situation';
+    if (slot === 'situation') {
+      const pool = situations.filter((s) => s.position === pos && !used.has(`s:${s.id}`));
+      if (pool.length) {
+        const s = pick(rng, pool);
+        used.add(`s:${s.id}`);
+        qs.push(makeSituationQuestion(s));
+        continue;
+      }
+    }
+    const wantOffense = slot === 'play' && rng() >= 0.2;
     // Pozisyon önceliği: o pozisyon için hücum sorusu kalmadıysa aynı pozisyonla savunma sorusu sorulur.
     const pool = all.filter((c) => c.position === pos && !used.has(`${c.play.id}:${c.stepIndex}:${c.position}`));
     if (wantOffense && pool.length) {

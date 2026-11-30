@@ -21,6 +21,7 @@ function ballPoint(q: Question, players: PlayerPositions): Point | null {
 
 function prompt(q: Question): string {
   if (q.kind === 'defense') return t('quiz.defensePrompt', { ball: q.ballHolder.slice(1), n: q.position });
+  if (q.kind === 'situation') return `${q.title}: ${q.text}`;
   return t('quiz.offensePrompt', { title: lt(q.playTitle), text: lt(q.stepText), n: q.position });
 }
 
@@ -60,7 +61,8 @@ export function Quiz() {
   const current = pos ?? q.start;
   const players: PlayerPositions = { ...q.players, [q.playerId]: current };
   // Her soruda çocuk o sorunun oyuncusudur.
-  const hl = highlightFor({ position: q.position }, q.kind === 'defense' ? 'defense' : q.team);
+  const team = q.kind === 'defense' ? 'defense' : q.team;
+  const hl = highlightFor({ position: q.position }, team);
   const check = () => {
     const ok = isCorrect(q, current);
     setAnswered(ok);
@@ -74,7 +76,7 @@ export function Quiz() {
   const move = (id: PlayerId, p: Point) => {
     if (id === q.playerId && answered === null) setPos(p);
   };
-  const explanation = q.kind === 'defense' ? roleLong(q.role) : lt(q.explanation);
+  const explanation = q.kind === 'defense' ? roleLong(q.role) : q.kind === 'situation' ? q.explanation : lt(q.explanation);
 
   return (
     <div className="page page-player">
@@ -93,7 +95,7 @@ export function Quiz() {
       )}
       <div className="player">
         <div className="step-text">
-          <span className="step-num">{t(q.kind === 'defense' ? 'quiz.kindDefense' : 'quiz.kindOffense')} · {tDyn(`position.${q.position}`)}</span>
+          <span className="step-num">{t(team === 'defense' ? 'quiz.kindDefense' : 'quiz.kindOffense')} · {tDyn(`position.${q.position}`)}</span>
           <p>{prompt(q)}</p>
         </div>
         <div className="court-wrap">
