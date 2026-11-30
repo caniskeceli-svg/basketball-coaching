@@ -1,4 +1,4 @@
-import { NAV } from '../nav';
+import { EXTRA, NAV } from '../nav';
 import { Icon } from '../components/Icon';
 import { href } from '../lib/router';
 import { useAppState } from '../state/AppState';
@@ -13,7 +13,7 @@ export function Home() {
         {profile?.position ? t('home.yourPosition', { n: profile.position, pos: tDyn(`position.${profile.position}`) }) : t('home.noPosition')}
       </p>
       <div className="tiles">
-        {NAV.map((n) => (
+        {[...NAV, ...EXTRA].map((n) => (
           <a key={n.route} className={`tile tile-${n.route}`} href={href(n.route)}>
             <Icon name={n.icon} size={40} />
             <b>{t(n.label)}</b>

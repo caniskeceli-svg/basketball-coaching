@@ -1,34 +1,23 @@
-import { useCallback, useEffect, useState } from 'react';
-import { playSchema, type Play } from '../plays/schema';
-import { readJSON, writeJSON } from './storage';
+import { useEffect, useState } from 'react';
+import type { Play } from '../plays/schema';
+import * as store from './store';
 
-const KEY = 'myPlays';
-const EVENT = 'basket-taktik:myplays';
+/** "Benim oyunlarım": bütün profiller için ortak, ana veri deposunda saklanır. */
+export const loadMyPlays = (): Play[] => store.load().data.myPlays;
 
-export function loadMyPlays(): Play[] {
-  const raw = readJSON<unknown[]>(KEY, []);
-  if (!Array.isArray(raw)) return [];
-  return raw.flatMap((p) => {
-    const r = playSchema.safeParse(p);
-    return r.success ? [r.data] : [];
+export function saveMyPlay(play: Play): void {
+  store.update((d) => {
+    const i = d.myPlays.findIndex((p) => p.id === play.id);
+    const myPlays = [...d.myPlays];
+    if (i >= 0) myPlays[i] = play;
+    else myPlays.unshift(play);
+    return { ...d, myPlays };
   });
 }
 
-function store(plays: Play[]) {
-  writeJSON(KEY, plays);
-  window.dispatchEvent(new Event(EVENT));
-}
-
-export function saveMyPlay(play: Play): void {
-  const all = loadMyPlays();
-  const i = all.findIndex((p) => p.id === play.id);
-  if (i >= 0) all[i] = play;
-  else all.unshift(play);
-  store(all);
-}
-
 export function deleteMyPlay(id: string): void {
-  store(loadMyPlays().filter((p) => p.id !== id));
+  store.safetySnapshot('delete-play');
+  store.update((d) => ({ ...d, myPlays: d.myPlays.filter((p) => p.id !== id) }));
 }
 
 export function newPlayId(): string {
@@ -39,14 +28,14 @@ export const isMyPlayId = (id: string) => id.startsWith('benim-');
 
 export function useMyPlays(): [Play[], () => void] {
   const [plays, setPlays] = useState<Play[]>(() => loadMyPlays());
-  const refresh = useCallback(() => setPlays(loadMyPlays()), []);
   useEffect(() => {
-    window.addEventListener(EVENT, refresh);
+    const refresh = () => setPlays(loadMyPlays());
+    window.addEventListener(store.STORE_EVENT, refresh);
     window.addEventListener('storage', refresh);
     return () => {
-      window.removeEventListener(EVENT, refresh);
+      window.removeEventListener(store.STORE_EVENT, refresh);
       window.removeEventListener('storage', refresh);
     };
-  }, [refresh]);
-  return [plays, refresh];
+  }, []);
+  return [plays, () => setPlays(loadMyPlays())];
 }

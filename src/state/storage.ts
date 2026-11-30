@@ -1,4 +1,4 @@
-/** localStorage etrafında güvenli küçük bir sarmalayıcı. Hiçbir veri cihazdan çıkmaz. */
+/** localStorage etrafında küçük sarmalayıcı: sadece editör taslağı için. Asıl veri store.ts'te. */
 const PREFIX = 'basket-taktik.';
 
 export function readJSON<T>(key: string, fallback: T): T {
@@ -21,21 +21,6 @@ export function writeJSON(key: string, value: unknown): void {
 export function removeKey(key: string): void {
   try {
     globalThis.localStorage?.removeItem(PREFIX + key);
-  } catch {
-    /* yok say */
-  }
-}
-
-export function clearAll(): void {
-  try {
-    const ls = globalThis.localStorage;
-    if (!ls) return;
-    const keys: string[] = [];
-    for (let i = 0; i < ls.length; i++) {
-      const k = ls.key(i);
-      if (k?.startsWith(PREFIX)) keys.push(k);
-    }
-    keys.forEach((k) => ls.removeItem(k));
   } catch {
     /* yok say */
   }

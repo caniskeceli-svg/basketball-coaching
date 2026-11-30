@@ -3,7 +3,7 @@ import { useAppState } from '../state/AppState';
 import { t } from '../i18n';
 
 export function Onboarding() {
-  const { saveProfile } = useAppState();
+  const { addProfile, problems } = useAppState();
   return (
     <div className="page onboarding">
       <div className="hero">
@@ -14,7 +14,8 @@ export function Onboarding() {
         <h1>{t('app.name')}</h1>
         <p>{t('onboarding.welcome')}</p>
       </div>
-      <ProfileForm initial={null} submitLabel={t('onboarding.start')} onSubmit={saveProfile} />
+      {problems.includes('lost') && <p className="banner banner-warn">{t('data.lost')}</p>}
+      <ProfileForm initial={null} submitLabel={t('onboarding.start')} onSubmit={addProfile} />
     </div>
   );
 }

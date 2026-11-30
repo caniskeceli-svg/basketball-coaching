@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { POSITIONS, type Position } from '../plays/schema';
 import { TEAM_COLORS, TEAM_COLOR_IDS } from '../state/theme';
-import type { Profile } from '../state/AppState';
+import type { ProfileInput as Profile } from '../state/AppState';
 import { t, tDyn } from '../i18n';
 
 export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profile | null; submitLabel: string; onSubmit: (p: Profile) => void }) {

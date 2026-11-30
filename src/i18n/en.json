@@ -15,7 +15,8 @@
     "scenario": "TODO",
     "quiz": "TODO",
     "draw": "TODO",
-    "glossary": "TODO"
+    "glossary": "TODO",
+    "games": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -27,7 +28,8 @@
       "senaryo": "TODO",
       "quiz": "TODO",
       "ciz": "TODO",
-      "sozluk": "TODO"
+      "sozluk": "TODO",
+      "oyunlar": "TODO"
     }
   },
   "onboarding": {
@@ -119,7 +121,8 @@
     "dataInfo": "TODO",
     "clear": "TODO",
     "clearConfirm": "TODO",
-    "about": "TODO"
+    "about": "TODO",
+    "clearWord": "TODO"
   },
   "scenario": {
     "title": "TODO",
@@ -385,6 +388,197 @@
       "durus": {
         "term": "TODO",
         "def": "TODO"
+      }
+    }
+  },
+  "confirm": {
+    "typeToConfirm": "TODO"
+  },
+  "profiles": {
+    "title": "TODO",
+    "whoIsPlaying": "TODO",
+    "add": "TODO",
+    "newTitle": "TODO",
+    "create": "TODO",
+    "noName": "TODO",
+    "active": "TODO",
+    "switch": "TODO",
+    "switchHint": "TODO",
+    "deleteTitle": "TODO",
+    "deleteMessage": "TODO",
+    "deleted": "TODO",
+    "placeholderName": "TODO"
+  },
+  "backup": {
+    "title": "TODO",
+    "info": "TODO",
+    "persisted": "TODO",
+    "notPersisted": "TODO",
+    "download": "TODO",
+    "upload": "TODO",
+    "noNames": "TODO",
+    "autoTitle": "TODO",
+    "today": "TODO",
+    "prev": "TODO",
+    "safety": "TODO",
+    "counts": "TODO",
+    "restore": "TODO",
+    "restoreConfirm": "TODO",
+    "restored": "TODO",
+    "importOk": "TODO",
+    "importBad": "TODO"
+  },
+  "data": {
+    "restored": "TODO",
+    "dropped": "TODO",
+    "lost": "TODO",
+    "writeFailed": "TODO"
+  },
+  "games": {
+    "title": "TODO",
+    "lead": "TODO",
+    "best": "TODO",
+    "new": "TODO",
+    "start": "TODO",
+    "again": "TODO",
+    "back": "TODO",
+    "newRecord": "TODO",
+    "points": "TODO",
+    "shotN": "TODO",
+    "lives": "TODO",
+    "timeLeft": "TODO",
+    "sut": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "shoot": "TODO",
+      "in": "TODO",
+      "short": "TODO",
+      "long": "TODO",
+      "kind": {
+        "close": "TODO",
+        "freeThrow": "TODO",
+        "three": "TODO"
+      },
+      "result": "TODO"
+    },
+    "pas": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "hint": "TODO",
+      "good": "TODO",
+      "stolen": "TODO",
+      "score": "TODO",
+      "result": "TODO"
+    },
+    "slalom": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "hint": "TODO",
+      "hit": "TODO",
+      "score": "TODO",
+      "runs": "TODO",
+      "result": "TODO"
+    },
+    "ikiUc": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "question": "TODO",
+      "two": "TODO",
+      "three": "TODO",
+      "right": "TODO",
+      "wrong": "TODO",
+      "result": "TODO"
+    },
+    "ribaund": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "watch": "TODO",
+      "tapNow": "TODO",
+      "caught": "TODO",
+      "missed": "TODO",
+      "score": "TODO",
+      "result": "TODO"
+    },
+    "hakem": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "wrong": "TODO",
+      "result": "TODO",
+      "call": {
+        "travel": "TODO",
+        "double": "TODO",
+        "foul": "TODO",
+        "out": "TODO",
+        "threeSec": "TODO",
+        "ok": "TODO"
+      },
+      "q": {
+        "steps3": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "runNoDribble": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "doubleStop": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "twoHands": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "paint5s": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "paintLong": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "armHit": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "push": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "charge": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "lineStep": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "ballOut": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "pivot": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "walkDribble": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "armsUp": {
+          "text": "TODO",
+          "why": "TODO"
+        },
+        "bounceStop": {
+          "text": "TODO",
+          "why": "TODO"
+        }
       }
     }
   }

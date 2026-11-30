@@ -11,6 +11,11 @@ import { Quiz } from './screens/Quiz';
 import { EditorRoute } from './screens/EditorHome';
 import { SharedPlay } from './screens/SharedPlay';
 import { Glossary } from './screens/Glossary';
+import { GameScreen, GamesList } from './screens/Games';
+import { WhoIsPlaying } from './screens/WhoIsPlaying';
+import { ProfilePicker } from './components/ProfilePicker';
+import { Avatar } from './components/Avatar';
+import { Modal } from './components/Modal';
 import { Legend } from './components/Legend';
 import { Icon } from './components/Icon';
 import { NAV } from './nav';
@@ -31,6 +36,8 @@ function screenFor(route: string[]): ReactNode {
       return <EditorRoute sub={b} />;
     case 'p':
       return b ? <SharedPlay payload={b} /> : <Home />;
+    case 'oyunlar':
+      return b ? <GameScreen key={b} id={b} /> : <GamesList />;
     case 'sozluk':
       return <Glossary />;
     case 'ayarlar':
@@ -40,15 +47,39 @@ function screenFor(route: string[]): ReactNode {
   }
 }
 
+const PICKED_KEY = 'basket-taktik.session.picked';
+const pickedThisSession = () => {
+  try {
+    return sessionStorage.getItem(PICKED_KEY) === '1';
+  } catch {
+    return true;
+  }
+};
+const markPicked = () => {
+  try {
+    sessionStorage.setItem(PICKED_KEY, '1');
+  } catch {
+    /* yok say */
+  }
+};
+
 export function App() {
-  const { profile, settings } = useAppState();
+  const { profile, profiles, settings, problems, writeFailed } = useAppState();
   const route = useRoute();
   const [legend, setLegend] = useState(false);
+  const [picker, setPicker] = useState(false);
+  // Sadece açılışta birden fazla profil varsa sor; oturum içinde eklenen profil soruyu tetiklemez.
+  const [needPick, setNeedPick] = useState(() => profiles.length > 1 && !pickedThisSession());
+  const [banner, setBanner] = useState(problems.includes('restored') || problems.includes('dropped'));
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
     document.title = t('app.name');
   }, [settings.theme]);
   if (!profile) return <Onboarding />;
+  // Paylaşım linkiyle gelindiyse soru sormadan aç.
+  if (needPick && profiles.length > 1 && route[0] !== 'p') {
+    return <WhoIsPlaying onDone={() => { markPicked(); setNeedPick(false); }} />;
+  }
   return (
     <div className="app">
       <header className="topbar">
@@ -59,13 +90,22 @@ export function App() {
         <div className="topbar-actions">
           <button className="icon-btn" onClick={() => setLegend(true)} aria-label={t('legend.title')}>
             <Icon name="legend" />
-            <span className="icon-btn-label">{t('legend.button')}</span>
           </button>
           <a className="icon-btn" href={href('ayarlar')} aria-label={t('settings.title')}>
             <Icon name="gear" />
           </a>
+          <button className="icon-btn" onClick={() => setPicker(true)} aria-label={t('profiles.switch', { name: profile.name || t('profiles.noName') })}>
+            <Avatar profile={profile} size={34} />
+          </button>
         </div>
       </header>
+      {banner && (
+        <div className="banner banner-warn" role="status">
+          {t(problems.includes('restored') ? 'data.restored' : 'data.dropped')}
+          <button className="icon-btn" onClick={() => setBanner(false)} aria-label={t('common.close')}><Icon name="close" /></button>
+        </div>
+      )}
+      {writeFailed && <div className="banner banner-warn" role="alert">{t('data.writeFailed')}</div>}
       <main>{screenFor(route)}</main>
       <nav className="bottomnav">
         {NAV.map((n) => (
@@ -76,6 +116,11 @@ export function App() {
         ))}
       </nav>
       {legend && <Legend onClose={() => setLegend(false)} />}
+      {picker && (
+        <Modal title={t('profiles.whoIsPlaying')} onClose={() => setPicker(false)}>
+          <ProfilePicker onDone={() => setPicker(false)} />
+        </Modal>
+      )}
     </div>
   );
 }

@@ -6,6 +6,8 @@
 - **Top kimde?:** Topu bir hücumcuya ver, hücumcuları sürükle. Adam adama savunma kural motoruyla canlı yerleşir, her savunmacının yanında nedeni yazar.
 - **Quiz:** "Nerede durmalısın?" Oyuncunu doğru yere sürükle, "Kontrol et"e bas. Puan ya da rozet yok, sadece anlık geri bildirim ve oturum özeti var.
 - **Çiz:** Kendi oyununu çiz, cihazına kaydet, linkle (WhatsApp) paylaş.
+- **Oyunlar:** 6 basketbol mini oyunu: Şut Ustası, Pas Yolu, Top Sürme Slalomu, 2 mi 3 mü?, Ribaund Kap, Hakem Ol. Her oyuncunun en iyi skoru ayrı tutulur.
+- **Birden fazla oyuncu:** Açılışta "Kim oynuyor?" diye sorulur. Pozisyon, tema ve skorlar oyuncuya özeldir.
 - **Sözlük**, **Lejant**, iki görünüm (**Çocuk modu**, **Koç modu**), ana ekrana eklenebilir ve çevrimdışı çalışır (PWA).
 
 Hesap, sunucu, reklam, analytics ya da takip kodu **yok**. Bütün bilgiler cihazda (`localStorage`) durur. Çocuğun adı, numarası ve pozisyonu hiçbir zaman paylaşım linkine girmez.
@@ -41,6 +43,8 @@ Vite `base` ayarı repo adından otomatik gelir (`/basketball-coaching/`); gerek
 | `src/court/` | FIBA ölçülü SVG saha ve oyuncu/ok çizimi |
 | `src/anim/timeline.ts` | Adımlar arası animasyon zaman çizelgesi |
 | `src/quiz/` | Quiz sorusu üretimi |
+| `src/games/` | Mini oyunlar ve saf oyun mantığı (`logic.ts`) |
+| `src/state/store.ts` | Kalıcı veri: profiller, skorlar, çizilen oyunlar, yedekler |
 | `src/editor/ops.ts` | Editörün saf işlemleri |
 | `src/share/link.ts` | Paylaşım linki kodlama/çözme |
 | `src/i18n/` | `tr.json` (bütün arayüz metinleri), `en.json` (aynı anahtarlar, çevrilmeyi bekliyor) |
@@ -124,3 +128,15 @@ Belirsiz noktalarda seçilen yollar:
 - **Sözlük ve oyun metinleri:** Terimler, oyun listesindeki sırayla ilk geçtikleri adımda açıklanır (ör. kesme 3. oyunda, perde 5. oyunda). Hepsi Sözlük'te de var.
 - **Çevrimdışı:** Service worker bütün uygulamayı önbelleğe alır. Hash yönlendirme sayesinde paylaşım linkleri çevrimdışıyken de açılır.
 - **Oyun metinlerinin dili:** Oyun metinleri JSON içinde durur (veri), arayüz metinleri `tr.json` içinde. Oyun metinleri `{ "tr", "en" }` biçimini destekler.
+
+### Veri güvenliği
+
+- Bütün kalıcı veri tek anahtarda durur (`basket-taktik.data.v2`) ve sürüm numarası taşır. Eski tek profilli veri ilk açılışta kayıpsız taşınır, eski anahtarlar silinmez.
+- **Okunamayan veri asla üzerine yazılmaz.** Önce `corrupt.*` anahtarına kopyalanır, sonra en yeni sağlam yedekten devam edilir. Bozuk tek kayıtlar (ör. bozuk bir çizim) ayıklanır, gerisi korunur.
+- Her yazma "en güncel veriyi oku → değiştir → yaz" biçimindedir. İki sekme açık olsa da biri ötekinin değişikliğini ezmez.
+- Otomatik yedekler: bugünün ve önceki günün hâli, ayrıca her silme/geri yükleme/içe aktarma öncesi bir güvenlik yedeği. Hepsi Ayarlar → Yedekler'den geri yüklenebilir.
+- Silme işlemleri ad ya da "SİL" yazmadan onaylanmaz.
+- Tarayıcıdan kalıcı depolama izni istenir (`navigator.storage.persist`). iPhone/iPad'de Safari, ana ekrana eklenmemiş sitelerin verisini bir süre kullanılmazsa silebilir; bu yüzden ana ekrana eklemek önerilir.
+- Yedek dosyası (JSON) indirilip başka cihaza yüklenebilir. Gizlilik kuralı gereği dosyaya **isim ve forma numarası yazılmaz**; aynı cihaza geri yüklenince isimler korunur, yeni cihazda "Oyuncu 1" gibi yer tutucu ad verilir.
+- Mini oyun skorları "en iyi skor" olarak tutulur. Quiz'de puan yoktur (ilk şartnameye uygun).
+- Alt menü 5 öğe: İzle, Top kimde?, Quiz, Oyunlar, Çiz. Sözlük ana sayfada.

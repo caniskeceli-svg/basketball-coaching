@@ -242,3 +242,33 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .gloss-item { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
 .gloss-item dt { font-weight: 900; font-size: 1.08rem; }
 .gloss-item dd { margin: 4px 0 0; }
+
+/* Profiller */
+.avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-weight: 900; flex-shrink: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--border); }
+.avatar-add { background: var(--bg); color: var(--text); }
+.profile-picker { display: flex; flex-direction: column; gap: 8px; }
+.profile-row { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 14px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.profile-row span { display: flex; flex-direction: column; }
+.profile-row small { color: var(--muted); }
+.profile-row.selected { border-color: var(--primary); }
+.row-gap { display: inline-flex; align-items: center; gap: 10px; }
+.btn-small { min-height: 44px; padding: 0 12px; }
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; margin: 0; font-weight: 700; }
+.banner-warn { background: #fef3c7; color: #78350f; border-bottom: 2px solid #fcd34d; }
+
+/* Mini oyunlar */
+.game { display: flex; flex-direction: column; gap: 8px; }
+.game-hud { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; padding: 0 4px; }
+.game-svg { width: 100%; height: auto; border-radius: 12px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.game-msg { text-align: center; font-weight: 800; font-size: 1.15rem; min-height: 1.6em; margin: 4px 0; }
+.game-msg.ok { color: var(--good); }
+.game-msg.bad { color: var(--bad); }
+.game-rules { font-size: 1.1rem; }
+.big-choices .btn { flex: 1 1 40%; font-size: 1.3rem; }
+.ref-card { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.ref-card p { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.choice-list { display: flex; flex-direction: column; gap: 8px; }
+.choice.right { background: #dcfce7; border-color: #22c55e; }
+.choice.wrong { background: #fee2e2; border-color: #ef4444; }
+.choice:disabled { opacity: 1; }
+.choice:disabled:not(.right):not(.wrong) { opacity: 0.5; }

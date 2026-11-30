@@ -1,55 +1,162 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ProfileForm } from '../components/ProfileForm';
+import { ConfirmTyped } from '../components/ConfirmTyped';
+import { Avatar } from '../components/Avatar';
 import { useAppState } from '../state/AppState';
-import { clearAll } from '../state/storage';
+import * as store from '../state/store';
 import { t } from '../i18n';
 
+function downloadText(filename: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function Settings() {
-  const { profile, saveProfile, settings, updateSettings } = useAppState();
-  const [saved, setSaved] = useState(false);
+  const { data, profile, profiles, saveProfile, settings, updateSettings, deleteProfile, writeFailed } = useAppState();
+  const [msg, setMsg] = useState('');
+  const [confirm, setConfirm] = useState<null | { kind: 'profile'; id: string; name: string } | { kind: 'wipe' }>(null);
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  const [backups, setBackups] = useState(() => store.listBackups());
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    void navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
+    setBackups(store.listBackups());
+  }, [data]);
+
+  const flash = (m: string) => {
+    setMsg(m);
+    window.setTimeout(() => setMsg(''), 2500);
+  };
+
+  const onImport = async (file: File) => {
+    const text = await file.text();
+    store.safetySnapshot('before-import');
+    let ok = false;
+    store.update((d) => {
+      const merged = store.importBackup(d, text, (i) => t('profiles.placeholderName', { n: i }));
+      ok = !!merged;
+      return merged ?? d;
+    });
+    flash(ok ? t('backup.importOk') : t('backup.importBad'));
+  };
+
   return (
     <div className="page">
       <h1>{t('settings.title')}</h1>
+      {writeFailed && <p className="banner banner-warn">{t('data.writeFailed')}</p>}
+      {msg && <p className="toast" role="status">{msg}</p>}
+
+      {profile && (
+        <section className="card">
+          <h2>{t('settings.theme')}</h2>
+          <div className="seg">
+            {(['kid', 'coach'] as const).map((th) => (
+              <button key={th} className={settings.theme === th ? 'selected' : ''} aria-pressed={settings.theme === th} onClick={() => updateSettings({ theme: th })}>
+                {t(th === 'kid' ? 'settings.themeKid' : 'settings.themeCoach')}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {profile && (
+        <section className="card">
+          <h2>{t('settings.profile')}</h2>
+          <ProfileForm key={profile.id} initial={profile} submitLabel={t('common.save')} onSubmit={(p) => { saveProfile(p); flash(t('settings.saved')); }} />
+        </section>
+      )}
+
       <section className="card">
-        <h2>{t('settings.theme')}</h2>
-        <div className="seg">
-          {(['kid', 'coach'] as const).map((th) => (
-            <button key={th} className={settings.theme === th ? 'selected' : ''} aria-pressed={settings.theme === th} onClick={() => updateSettings({ theme: th })}>
-              {t(th === 'kid' ? 'settings.themeKid' : 'settings.themeCoach')}
-            </button>
+        <h2>{t('profiles.title')}</h2>
+        <ul className="arrow-list">
+          {profiles.map((p) => (
+            <li key={p.id}>
+              <span className="row-gap">
+                <Avatar profile={p} size={32} />
+                {p.name || t('profiles.noName')}
+                {p.id === profile?.id && <span className="badge">{t('profiles.active')}</span>}
+              </span>
+              <button className="btn btn-danger btn-small" onClick={() => setConfirm({ kind: 'profile', id: p.id, name: p.name || t('profiles.noName') })}>
+                {t('editor.delete')}
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
+        <p className="hint">{t('profiles.switchHint')}</p>
       </section>
+
       <section className="card">
-        <h2>{t('settings.profile')}</h2>
-        <ProfileForm
-          initial={profile}
-          submitLabel={t('common.save')}
-          onSubmit={(p) => {
-            saveProfile(p);
-            setSaved(true);
-            window.setTimeout(() => setSaved(false), 1800);
-          }}
-        />
-        {saved && <p className="toast" role="status">{t('settings.saved')}</p>}
+        <h2>{t('backup.title')}</h2>
+        <p className="hint">{t('backup.info')}</p>
+        <p className={persisted ? 'toast' : 'hint'}>{persisted ? t('backup.persisted') : t('backup.notPersisted')}</p>
+        <div className="btn-row">
+          <button className="btn btn-primary" onClick={() => downloadText(`basket-taktik-yedek-${new Date().toISOString().slice(0, 10)}.json`, store.exportBackup(store.load().data))}>
+            {t('backup.download')}
+          </button>
+          <button className="btn" onClick={() => fileRef.current?.click()}>{t('backup.upload')}</button>
+          <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); e.target.value = ''; }} />
+        </div>
+        <p className="hint">{t('backup.noNames')}</p>
+        {backups.length > 0 && (
+          <>
+            <h3>{t('backup.autoTitle')}</h3>
+            <ul className="arrow-list">
+              {backups.map((b) => (
+                <li key={b.key}>
+                  <span>
+                    {t(b.key === 'safety' ? 'backup.safety' : b.key === 'today' ? 'backup.today' : 'backup.prev')} · {b.date.slice(0, 10)}
+                    <br />
+                    <small className="hint">{t('backup.counts', { profiles: b.profiles, plays: b.plays })}</small>
+                  </span>
+                  <button
+                    className="btn btn-small"
+                    onClick={() => {
+                      if (window.confirm(t('backup.restoreConfirm'))) flash(store.restoreBackup(b.key) ? t('backup.restored') : t('backup.importBad'));
+                    }}
+                  >
+                    {t('backup.restore')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
+
       <section className="card">
         <h2>{t('settings.data')}</h2>
         <p className="hint">{t('settings.dataInfo')}</p>
-        <button
-          className="btn btn-danger"
-          onClick={() => {
-            if (window.confirm(t('settings.clearConfirm'))) {
-              clearAll();
-              window.location.hash = '';
-              window.location.reload();
-            }
-          }}
-        >
-          {t('settings.clear')}
-        </button>
+        <button className="btn btn-danger" onClick={() => setConfirm({ kind: 'wipe' })}>{t('settings.clear')}</button>
       </section>
       <p className="hint center">{t('settings.about')}</p>
+
+      {confirm?.kind === 'profile' && (
+        <ConfirmTyped
+          title={t('profiles.deleteTitle')}
+          message={t('profiles.deleteMessage', { name: confirm.name })}
+          word={confirm.name}
+          actionLabel={t('editor.delete')}
+          onConfirm={() => { deleteProfile(confirm.id); flash(t('profiles.deleted')); }}
+          onClose={() => setConfirm(null)}
+        />
+      )}
+      {confirm?.kind === 'wipe' && (
+        <ConfirmTyped
+          title={t('settings.clear')}
+          message={t('settings.clearConfirm')}
+          word={t('settings.clearWord')}
+          actionLabel={t('settings.clear')}
+          onConfirm={() => { store.wipeEverything(); window.location.hash = ''; window.location.reload(); }}
+          onClose={() => setConfirm(null)}
+        />
+      )}
     </div>
   );
 }

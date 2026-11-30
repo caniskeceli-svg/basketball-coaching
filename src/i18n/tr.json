@@ -15,7 +15,8 @@
     "scenario": "Top kimde?",
     "quiz": "Quiz",
     "draw": "Çiz",
-    "glossary": "Sözlük"
+    "glossary": "Sözlük",
+    "games": "Oyunlar"
   },
   "home": {
     "hello": "Merhaba!",
@@ -27,7 +28,8 @@
       "senaryo": "Topu ver, savunmanın nasıl yerleştiğini gör.",
       "quiz": "Nerede durmalısın? Oyuncunu doğru yere sürükle.",
       "ciz": "Kendi oyununu çiz, kaydet ve paylaş.",
-      "sozluk": "Basketbol kelimelerinin anlamı."
+      "sozluk": "Basketbol kelimelerinin anlamı.",
+      "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır."
     }
   },
   "onboarding": {
@@ -118,8 +120,9 @@
     "data": "Verilerim",
     "dataInfo": "Bütün bilgiler ve çizdiğin oyunlar sadece bu cihazda saklanır.",
     "clear": "Bütün verileri sil",
-    "clearConfirm": "Bütün bilgiler ve çizdiğin oyunlar silinsin mi?",
-    "about": "Basket Taktik · MIT lisansı · Reklam ve takip yok."
+    "clearConfirm": "Bütün oyuncular, skorlar, çizilen oyunlar ve otomatik yedekler silinecek. Önce yedek dosyası indirmen iyi olur.",
+    "about": "Basket Taktik · MIT lisansı · Reklam ve takip yok.",
+    "clearWord": "SİL"
   },
   "scenario": {
     "title": "Top kimde?",
@@ -385,6 +388,197 @@
       "durus": {
         "term": "Savunma duruşu",
         "def": "Dizler bükük, kollar açık, ağırlık ayak parmaklarının üstünde."
+      }
+    }
+  },
+  "confirm": {
+    "typeToConfirm": "Onaylamak için \"{word}\" yaz"
+  },
+  "profiles": {
+    "title": "Oyuncular",
+    "whoIsPlaying": "Kim oynuyor?",
+    "add": "Yeni oyuncu ekle",
+    "newTitle": "Yeni oyuncu",
+    "create": "Oyuncuyu ekle",
+    "noName": "İsimsiz",
+    "active": "Şu an",
+    "switch": "Oyuncu değiştir ({name})",
+    "switchHint": "Oyuncu değiştirmek için sağ üstteki yuvarlağa dokun.",
+    "deleteTitle": "Oyuncuyu sil",
+    "deleteMessage": "{name} ve oyun skorları silinecek. Çizilen oyunlar silinmez.",
+    "deleted": "Oyuncu silindi. Yedekler bölümünden geri alabilirsin.",
+    "placeholderName": "Oyuncu {n}"
+  },
+  "backup": {
+    "title": "Yedekler",
+    "info": "Uygulama her gün kendiliğinden yedek alır. Bir şey silmeden önce de güvenlik yedeği alınır.",
+    "persisted": "Tarayıcı bu verileri kendiliğinden silmeyecek.",
+    "notPersisted": "İpucu: iPhone ve iPad'de uygulamayı ana ekrana ekle. Safari, uzun süre açılmayan sitelerin verisini silebilir.",
+    "download": "Yedek dosyası indir",
+    "upload": "Yedek dosyasından yükle",
+    "noNames": "Gizlilik için yedek dosyasına isim ve forma numarası yazılmaz. Başka bir cihaza yüklersen isimleri yeniden yazman yeterli.",
+    "autoTitle": "Otomatik yedekler",
+    "today": "Bugünün yedeği",
+    "prev": "Önceki günün yedeği",
+    "safety": "Silmeden önceki yedek",
+    "counts": "{profiles} oyuncu, {plays} çizilmiş oyun",
+    "restore": "Geri yükle",
+    "restoreConfirm": "Şu anki veriler bu yedekle değiştirilsin mi? Şu anki hâli de ayrıca saklanır.",
+    "restored": "Yedek geri yüklendi.",
+    "importOk": "Yedek yüklendi.",
+    "importBad": "Bu dosya bir Basket Taktik yedeği değil."
+  },
+  "data": {
+    "restored": "Kayıtlı veriler okunamadı, son yedekten geri yüklendi. Bozuk kopya ayrıca saklandı.",
+    "dropped": "Bazı bozuk kayıtlar ayıklandı, geri kalanı korundu.",
+    "lost": "Kayıtlı veriler okunamadı ve yedek bulunamadı. Bozuk kopya cihazda saklandı.",
+    "writeFailed": "Kaydedilemedi! Cihazın depolama alanı dolu ya da gizli sekme açık olabilir."
+  },
+  "games": {
+    "title": "Mini oyunlar",
+    "lead": "Oyna, öğren, rekorunu kır!",
+    "best": "En iyi: {n}",
+    "new": "Yeni",
+    "start": "Başla",
+    "again": "Tekrar oyna",
+    "back": "Oyunlara dön",
+    "newRecord": "Yeni rekor!",
+    "points": "Sayı: {n}",
+    "shotN": "{n} / {total}",
+    "lives": "{n} hak kaldı",
+    "timeLeft": "Süre: {n}",
+    "sut": {
+      "title": "Şut Ustası",
+      "desc": "Güç çubuğu yeşildeyken şut at.",
+      "rules": "Soldaki çubuk yukarı aşağı gider. Yeşil bölgedeyken \"Şut!\" düğmesine bas. Uzaktan şut için daha çok güç gerekir. 9 şut hakkın var.",
+      "shoot": "Şut!",
+      "in": "Sayı!",
+      "short": "Kısa kaldı!",
+      "long": "Çok sert, panoya çarptı!",
+      "kind": {
+        "close": "Pota dibinden: {n} sayı",
+        "freeThrow": "Serbest atış: {n} sayı",
+        "three": "Üç sayı çizgisinden: {n} sayı"
+      },
+      "result": "{n} sayı attın!"
+    },
+    "pas": {
+      "title": "Pas Yolu",
+      "desc": "Savunmanın kapatmadığı arkadaşına pas ver.",
+      "rules": "Top sende. Önünde savunmacı olmayan bir arkadaşına dokun, pas ver. Savunmacı pas yolundaysa top çalınır. 3 hakkın var.",
+      "hint": "Pas yolu açık arkadaşına dokun!",
+      "good": "Güzel pas!",
+      "stolen": "Pas yolu kapalıydı, top çalındı!",
+      "score": "Pas: {n}",
+      "result": "{n} başarılı pas!"
+    },
+    "slalom": {
+      "title": "Top Sürme Slalomu",
+      "desc": "Savunmacılara değmeden potaya sür.",
+      "rules": "Oyuncunu parmağınla sürükle ya da gitmek istediğin yere dokun. Savunmacılara değmeden en üstteki potaya ulaş. 45 saniyede kaç kez ulaşabilirsin?",
+      "hint": "Boşluğu bekle, sonra hızla geç!",
+      "hit": "Top çalındı! Baştan dene.",
+      "score": "Ulaştın! Yeniden başla.",
+      "runs": "Varış: {n}",
+      "result": "{n} kez potaya ulaştın!"
+    },
+    "ikiUc": {
+      "title": "2 mi 3 mü?",
+      "desc": "Bu şut kaç sayı? Hızlı karar ver.",
+      "rules": "Oyuncu topla sahada bir yerde duruyor. Buradan atılan şut 2 sayı mı, 3 sayı mı? Üç sayı çizgisinin dışı 3, içi 2 sayıdır. 40 saniyen var.",
+      "question": "Buradan atılan şut kaç sayı?",
+      "two": "2 sayı",
+      "three": "3 sayı",
+      "right": "Doğru!",
+      "wrong": "Yanlış! Çizginin dışı 3, içi 2 sayı.",
+      "result": "{n} doğru cevap!"
+    },
+    "ribaund": {
+      "title": "Ribaund Kap",
+      "desc": "Kaçan şut nereye düşecek? Önce sen kap.",
+      "rules": "Arkadaşın şut atıyor ve kaçıracak. Top potaya gidince düşeceği yere hızla dokun. İpucu: kaçan şutların çoğu karşı tarafa düşer! 10 şut var.",
+      "watch": "Şutu izle…",
+      "tapNow": "Şimdi dokun: top nereye düşecek?",
+      "caught": "Kaptın!",
+      "missed": "Kaçtı! Yeşil halka topun düştüğü yer.",
+      "score": "Kapılan: {n}",
+      "result": "{n} ribaund aldın!"
+    },
+    "hakem": {
+      "title": "Hakem Ol",
+      "desc": "Kuralları bil, doğru kararı ver.",
+      "rules": "Sahada bir şey oluyor. Sen hakemsin: doğru kararı seç! 10 soru var.",
+      "wrong": "Doğrusu: {call}",
+      "result": "10 kararın {n} tanesi doğru!",
+      "call": {
+        "travel": "Adımlama",
+        "double": "Çift dripling",
+        "foul": "Faul",
+        "out": "Dışarı, top rakibin",
+        "threeSec": "3 saniye",
+        "ok": "Kural ihlali yok"
+      },
+      "q": {
+        "steps3": {
+          "text": "Oyuncu topu tuttu ve hiç sürmeden üç adım attı.",
+          "why": "Topu tutunca en fazla iki adım atabilirsin. Fazlası adımlamadır."
+        },
+        "runNoDribble": {
+          "text": "Oyuncu topu kucağına aldı ve sürmeden potaya kadar koştu.",
+          "why": "Topla koşarken topu sürmen gerekir. Sürmeden koşmak adımlamadır."
+        },
+        "doubleStop": {
+          "text": "Oyuncu top sürdü, durup topu iki eliyle tuttu, sonra yeniden sürmeye başladı.",
+          "why": "Topu tuttuktan sonra yeniden süremezsin: pas ver ya da şut at."
+        },
+        "twoHands": {
+          "text": "Oyuncu topu iki eliyle aynı anda yere vurarak sürdü.",
+          "why": "Top tek elle sürülür. İki elle aynı anda sürmek çift driplingdir."
+        },
+        "paint5s": {
+          "text": "Hücumcu topsuzken rakibin boyalı alanında 5 saniye bekledi.",
+          "why": "Hücumda boyalı alanda en fazla 3 saniye durabilirsin."
+        },
+        "paintLong": {
+          "text": "Pivot, rakibin boyalı alanından hiç çıkmadan uzun süre top bekledi.",
+          "why": "Boyalı alanda 3 saniyeden fazla kalınmaz. Çık, sonra yeniden gir."
+        },
+        "armHit": {
+          "text": "Savunmacı, şut atan oyuncunun koluna vurdu.",
+          "why": "Rakibe vurmak fauldür. Şut atana faul olursa serbest atış kullanır."
+        },
+        "push": {
+          "text": "Ribaund için zıplarken bir oyuncu rakibini iki eliyle itti.",
+          "why": "İtmek fauldür. Ribaund için yerini vücudunla al, ellerinle itme."
+        },
+        "charge": {
+          "text": "Top süren oyuncu, önünde kıpırdamadan duran savunmacıya çarptı.",
+          "why": "Yerini önceden almış savunmacıya çarpmak hücum faulüdür."
+        },
+        "lineStep": {
+          "text": "Top süren oyuncu yan çizgiye bastı.",
+          "why": "Çizgiler saha dışı sayılır. Çizgiye basınca top rakibe geçer."
+        },
+        "ballOut": {
+          "text": "Pas kimseye değmeden dip çizginin dışına gitti.",
+          "why": "Top dışarı çıkarsa, ona en son dokunan takımın rakibi topu alır."
+        },
+        "pivot": {
+          "text": "Oyuncu topu tuttu, bir ayağını yerden kaldırmadan öbür ayağıyla döndü.",
+          "why": "Buna pivot dönüşü denir. Bir ayak yerde kaldıkça dönebilirsin."
+        },
+        "walkDribble": {
+          "text": "Oyuncu yürürken topu tek eliyle sürdü.",
+          "why": "Top sürerken yürüyebilir ve koşabilirsin."
+        },
+        "armsUp": {
+          "text": "Savunmacı kollarını yukarı kaldırdı ve şut atanın önünde dokunmadan zıpladı.",
+          "why": "Dokunmadan, kollar yukarıda savunmak serbesttir."
+        },
+        "bounceStop": {
+          "text": "Oyuncu sürerken durdu, topu tuttu ve hemen arkadaşına pas verdi.",
+          "why": "Durup topu tuttuktan sonra pas vermek doğru bir hareket."
+        }
       }
     }
   }
