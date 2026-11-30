@@ -642,8 +642,12 @@
       "how": "Parmağını ekrana koy, geri çek ve bırak. Ne kadar çok çekersen o kadar güçlü atarsın.",
       "made": "Sayı!",
       "miss": "Olmadı!",
-      "howBehind": "Parmağını ekrana koy ve aşağı doğru çek, bırak. Ne kadar çok çekersen o kadar güçlü atarsın.",
-      "ariaBehind": "Şut sahası, potaya karşıdan: parmağını aşağı çek ve bırak"
+      "howBehind": "Parmağını ekrana koy ve aşağı çek. Sağdaki güç çubuğu yeşil bölgeye gelince bırak!",
+      "ariaBehind": "Şut sahası, potaya karşıdan: parmağını aşağı çek ve bırak",
+      "power": "Güç",
+      "sideView": "Yandan bakış",
+      "short": "Kısa kaldı! Bir dahakine biraz daha çok çek.",
+      "long": "Uzun gitti! Bir dahakine biraz daha az çek."
     },
     "ladder": {
       "title": "Şut Merdiveni",

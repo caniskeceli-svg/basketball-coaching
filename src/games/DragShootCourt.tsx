@@ -3,7 +3,7 @@ import { useRafLoop } from '../lib/useRaf';
 import { useAppState } from '../state/AppState';
 import { TEAM_COLORS } from '../state/theme';
 import { t } from '../i18n';
-import { BALL_R, BOARD_H, BOARD_OFF, MAX_POWER, MIN_POWER, RIM_GAP, createShot, previewPath, type Level, type Shooter, type Vec } from './hoopPhysics';
+import { BALL_R, BOARD_H, BOARD_OFF, MAX_POWER, MIN_POWER, RIM_GAP, createShot, previewPath, simulateShot, type Level, type Shooter, type Vec } from './hoopPhysics';
 
 /** Çekme uzunluğu (SVG genişliğine oranla) → güç. Yarı genişlik kadar çekmek tam güç. */
 const PULL_FULL = 0.45;
@@ -28,7 +28,9 @@ export function aimFromPull(dx: number, dy: number, widthPx: number): Aim {
 }
 
 /** Arkadan görünümde güç aralığı (m/sn): üçlük için gereken güç ortada kalır, çekme hassasiyeti yarıya iner. */
-export const BEHIND_POWER = { min: 8, max: 15 };
+export const BEHIND_POWER = { min: 10, max: 15 };
+/** Yeşil bölgenin her iki yana genişletilen payı (çubuk oranı): bu paydaki atışlar sokan aralığa çekilir. */
+export const BEHIND_ASSIST = 0.07;
 
 /** Arkadan görünüm: sadece aşağı çekme uzunluğu güç verir. */
 export function aimFromPullBehind(dy: number, heightPx: number): Aim {
@@ -37,6 +39,47 @@ export function aimFromPullBehind(dy: number, heightPx: number): Aim {
 }
 
 export type ShotView = 'side' | 'behind';
+
+const zoneCache = new Map<string, { lo: number; hi: number } | null>();
+/**
+ * Karşıdan görünümde sokan çekme aralığı (0–1): güç çubuğundaki yeşil bölge.
+ * Fizikle taranır; en geniş kesintisiz aralık döner.
+ */
+export function behindMakeZone(level: Level): { lo: number; hi: number } | null {
+  const key = `${level.id}:${level.rim.x}:${level.rim.y}`;
+  if (zoneCache.has(key)) return zoneCache.get(key)!;
+  let best: { lo: number; hi: number } | null = null;
+  let start = -1;
+  const N = 200;
+  for (let i = 0; i <= N + 1; i++) {
+    const f = i / N;
+    const made = i <= N && simulateShot(level, BEHIND_POWER.min + f * (BEHIND_POWER.max - BEHIND_POWER.min), BEHIND_ANGLE).made;
+    if (made && start < 0) start = i;
+    if (!made && start >= 0) {
+      const z = { lo: start / N, hi: (i - 1) / N };
+      if (!best || z.hi - z.lo > best.hi - best.lo) best = z;
+      start = -1;
+    }
+  }
+  zoneCache.set(key, best);
+  return best;
+}
+
+/** Çocuğa gösterilen (yardımlı) yeşil bölge. */
+export function behindShownZone(level: Level): { lo: number; hi: number } | null {
+  const z = behindMakeZone(level);
+  return z && { lo: Math.max(0, z.lo - BEHIND_ASSIST), hi: Math.min(1, z.hi + BEHIND_ASSIST) };
+}
+
+/** Yardım: gösterilen yeşil bölgedeki çekiş, gerçekten sokan aralığa doğrusal olarak taşınır. */
+export function assistBehindPull(level: Level, f: number): number {
+  const z = behindMakeZone(level);
+  const s = behindShownZone(level);
+  if (!z || !s || f < s.lo || f > s.hi) return f;
+  const u = (f - s.lo) / (s.hi - s.lo);
+  const pad = (z.hi - z.lo) * 0.15;
+  return z.lo + pad + u * (z.hi - z.lo - 2 * pad);
+}
 
 type Props = {
   level: Level;
@@ -70,6 +113,8 @@ export function DragShootCourt(props: Props) {
   const [, setTick] = useState(0);
   const [flash, setFlash] = useState<'made' | 'miss' | null>(null);
   const [released, setReleased] = useState(false);
+  const [missSide, setMissSide] = useState<'short' | 'long' | null>(null);
+  const lastPull = useRef<number | null>(null);
   const reported = useRef(false);
 
   useRafLoop(!!shot, (dt) => {
@@ -80,11 +125,15 @@ export function DragShootCourt(props: Props) {
     if (s.made && !flash) setFlash('made');
     if (s.done && !reported.current) {
       reported.current = true;
-      if (!s.made) setFlash('miss');
+      if (!s.made) {
+        setFlash('miss');
+        setMissSide(s.missSide);
+      } else setMissSide(null);
       window.setTimeout(() => {
         setShot(null);
         setFlash(null);
         setReleased(false);
+        setMissSide(null);
         onShotEnd(s.made);
       }, 500);
     }
@@ -114,7 +163,13 @@ export function DragShootCourt(props: Props) {
     reported.current = false;
     onShotStart?.();
     setReleased(true);
-    setShot(createShot(level, aim.power, aim.angle));
+    let power = aim.power;
+    if (view === 'behind') {
+      const f = (aim.power - BEHIND_POWER.min) / (BEHIND_POWER.max - BEHIND_POWER.min);
+      lastPull.current = f;
+      power = BEHIND_POWER.min + assistBehindPull(level, f) * (BEHIND_POWER.max - BEHIND_POWER.min);
+    }
+    setShot(createShot(level, power, aim.angle));
     setAim(null);
   };
 
@@ -124,14 +179,16 @@ export function DragShootCourt(props: Props) {
   const handlers = { onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up };
   const scene =
     view === 'behind' ? (
-      <BehindScene {...props} svgRef={svgRef} handlers={handlers} ball={ball} path={path} pull={pull} aiming={!!aim} released={released} flash={flash} />
+      <BehindScene {...props} svgRef={svgRef} handlers={handlers} ball={ball} path={path} pull={pull} aiming={!!aim} released={released} flash={flash} aim={aim} lastPull={lastPull.current} flight={shot ? true : false} />
     ) : (
       <SideScene {...props} svgRef={svgRef} handlers={handlers} ball={ball} path={path} pull={pull} aiming={!!aim} released={released} flash={flash} />
     );
   return (
     <div className="drag-court">
       {scene}
-      <p className="hint center">{t(view === 'behind' ? 'games.drag.howBehind' : 'games.drag.how')}</p>
+      <p className={`hint center${missSide ? ' drag-miss' : ''}`} role="status">
+        {missSide ? t(missSide === 'short' ? 'games.drag.short' : 'games.drag.long') : t(view === 'behind' ? 'games.drag.howBehind' : 'games.drag.how')}
+      </p>
     </div>
   );
 }
@@ -145,6 +202,9 @@ type SceneProps = Props & {
   aiming: boolean;
   released: boolean;
   flash: 'made' | 'miss' | null;
+  aim?: Aim | null;
+  lastPull?: number | null;
+  flight?: boolean;
 };
 
 function useJersey() {
@@ -353,9 +413,6 @@ function BehindScene(p: SceneProps) {
         strokeWidth={1.2}
       />
       <ellipse cx={rim.x} cy={(rimFront.y + rimBack.y) / 2} rx={rimRx} ry={Math.max(1.5, Math.abs(rimFront.y - rimBack.y) / 2)} fill="none" stroke="#ea580c" strokeWidth={2.6} />
-      {p.path.length > 1 && (
-        <polyline points={poly(p.path.map((q) => proj(q.x, q.y)))} fill="none" stroke="#facc15" strokeWidth={2.5} strokeDasharray="5 4" strokeLinecap="round" />
-      )}
       <ellipse cx={shadow.x} cy={shadow.y} rx={Math.max(2, 0.18 * shadow.s)} ry={Math.max(1, 0.05 * shadow.s)} fill="#000" opacity={0.2} />
       {p.overlay}
       {/* Atıcı (arkadan, omuzdan yukarısı) */}
@@ -367,17 +424,61 @@ function BehindScene(p: SceneProps) {
         <line x1={-34} y1={-84} x2={p.released ? -4 : 30} y2={p.released ? -165 : -138} stroke="#8d5a3b" strokeWidth={15} strokeLinecap="round" />
       </g>
       {!behindRim && ballEl}
-      {p.aiming && (
-        <g>
-          <rect x={12} y={12} width={110} height={10} rx={5} fill="#fff" opacity={0.85} />
-          <rect x={12} y={12} width={110 * p.pull} height={10} rx={5} fill={p.pull > 0.85 ? '#ef4444' : '#22c55e'} />
-        </g>
-      )}
+      <PowerMeter level={level} pull={p.aiming ? p.pull : null} last={p.lastPull ?? null} />
+      <SideInset level={level} aim={p.aim ?? null} ball={p.flight ? p.ball : null} />
       {p.flash && (
         <text x={VW / 2} y={48} textAnchor="middle" fontSize={30} fontWeight={900} fill={p.flash === 'made' ? '#16a34a' : '#dc2626'} stroke="#fff" strokeWidth={1}>
           {p.flash === 'made' ? t('games.drag.made') : t('games.drag.miss')}
         </text>
       )}
     </svg>
+  );
+}
+
+/** Karşıdan görünüm: dikey güç çubuğu. Yeşil bölge = sokan güç; beyaz ok = şu anki çekiş, gri çizgi = son atış. */
+function PowerMeter({ level, pull, last }: { level: Level; pull: number | null; last: number | null }) {
+  const zone = behindShownZone(level);
+  const x = VW - 34;
+  const top = 64;
+  const bottom = 292;
+  const yOf = (f: number) => bottom - f * (bottom - top);
+  return (
+    <g pointerEvents="none" className="power-meter">
+      <text x={x + 9} y={top - 10} textAnchor="middle" fontSize={13} fontWeight={900} fill="#0f172a" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+        {t('games.drag.power')}
+      </text>
+      <rect x={x} y={top} width={18} height={bottom - top} rx={9} fill="#fff" fillOpacity={0.9} stroke="#0f172a" strokeWidth={2} />
+      <rect x={x + 2} y={top + 2} width={14} height={(bottom - top) * 0.25} rx={7} fill="#fecaca" />
+      {zone && <rect x={x + 2} y={yOf(zone.hi)} width={14} height={(zone.hi - zone.lo) * (bottom - top)} rx={4} fill="#22c55e" />}
+      {pull !== null && <rect x={x + 5} y={yOf(pull)} width={8} height={bottom - 2 - yOf(pull)} rx={4} fill={zone && pull >= zone.lo && pull <= zone.hi ? '#15803d' : '#f97316'} opacity={0.9} />}
+      {last !== null && <line x1={x - 6} x2={x + 24} y1={yOf(last)} y2={yOf(last)} stroke="#475569" strokeWidth={2.5} strokeDasharray="3 2" />}
+      {pull !== null && <path d={`M ${x - 12} ${yOf(pull) - 7} L ${x - 2} ${yOf(pull)} L ${x - 12} ${yOf(pull) + 7} Z`} fill="#0f172a" stroke="#fff" strokeWidth={1.5} />}
+    </g>
+  );
+}
+
+/** Karşıdan görünüm: köşede küçük "yandan" pencere; topun yayı ne kadar gittiğini gösterir. */
+function SideInset({ level, aim, ball }: { level: Level; aim: Aim | null; ball: Vec | null }) {
+  const X = 8, Y = 8, W = 132, H = 76;
+  const x0 = level.launch.x - 0.4;
+  const x1 = level.rim.x + RIM_GAP + BOARD_OFF + 0.5;
+  const yMax = 5.2;
+  const sx = (x: number) => X + ((x - x0) / (x1 - x0)) * W;
+  const sy = (y: number) => Y + H - 6 - (y / yMax) * (H - 10);
+  const path = aim ? previewPath(level, aim.power, aim.angle, 2.5) : [];
+  const boardX = level.rim.x + RIM_GAP + BOARD_OFF;
+  return (
+    <g pointerEvents="none">
+      <rect x={X} y={Y} width={W} height={H} rx={8} fill="#f8fafc" fillOpacity={0.92} stroke="#0f172a" strokeWidth={1.5} />
+      <text x={X + 6} y={Y + 13} fontSize={10} fontWeight={800} fill="#475569">{t('games.drag.sideView')}</text>
+      <line x1={X + 4} x2={X + W - 4} y1={sy(0)} y2={sy(0)} stroke="#a8743a" strokeWidth={2} />
+      <line x1={sx(boardX)} x2={sx(boardX)} y1={sy(level.rim.y - 0.15)} y2={sy(level.rim.y + BOARD_H)} stroke="#0f172a" strokeWidth={2} />
+      <line x1={sx(level.rim.x)} x2={sx(level.rim.x + RIM_GAP)} y1={sy(level.rim.y)} y2={sy(level.rim.y)} stroke="#ea580c" strokeWidth={3} strokeLinecap="round" />
+      <circle cx={sx(level.launch.x)} cy={sy(0.9)} r={4} fill="#dc2626" />
+      {path.length > 1 && (
+        <polyline points={path.map((q) => `${sx(q.x).toFixed(1)},${sy(q.y).toFixed(1)}`).join(' ')} fill="none" stroke="#f59e0b" strokeWidth={2} strokeDasharray="3 3" />
+      )}
+      {ball && <circle cx={sx(ball.x)} cy={sy(ball.y)} r={3.5} fill="#e8701a" stroke="#7c2d12" strokeWidth={1} />}
+    </g>
   );
 }

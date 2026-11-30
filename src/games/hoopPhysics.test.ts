@@ -28,7 +28,7 @@ describe('şut fiziği', () => {
   });
 });
 
-import { BEHIND_ANGLE, aimFromPullBehind } from './DragShootCourt';
+import { BEHIND_ANGLE, BEHIND_POWER, aimFromPullBehind } from './DragShootCourt';
 
 describe('Üçlük Yarışması: karşıdan atış', () => {
   it('sabit açıyla sokulabilen güç aralığı var ve çocuğun çekebileceği aralıkta', () => {
@@ -39,5 +39,27 @@ describe('Üçlük Yarışması: karşıdan atış', () => {
     const full = aimFromPullBehind(1000, 320).power;
     expect(full).toBeGreaterThan(Math.max(...makes));
     expect(aimFromPullBehind(0, 320).power).toBeLessThan(Math.min(...makes));
+  });
+});
+
+import { assistBehindPull, behindMakeZone, behindShownZone } from './DragShootCourt';
+describe('karşıdan atış güç çubuğu', () => {
+  it('yeşil bölge var, çubuğun ortasında ve çocuğun tutturabileceği genişlikte', () => {
+    const z = behindMakeZone(THREE_POINT_LEVEL)!;
+    expect(z).toBeTruthy();
+    expect(z.hi - z.lo).toBeGreaterThan(0.03);
+    expect(z.lo).toBeGreaterThan(0.15);
+    expect(z.hi).toBeLessThan(0.9);
+    // bölgenin ortası gerçekten sokar
+    const mid = (z.lo + z.hi) / 2;
+    expect(simulateShot(THREE_POINT_LEVEL, BEHIND_POWER.min + mid * (BEHIND_POWER.max - BEHIND_POWER.min), BEHIND_ANGLE).made).toBe(true);
+  });
+  it('gösterilen yeşil bölgenin her yerinden bırakılan atış girer, dışı girmez', () => {
+    const s = behindShownZone(THREE_POINT_LEVEL)!;
+    expect(s.hi - s.lo).toBeGreaterThan(0.15);
+    const power = (f: number) => BEHIND_POWER.min + assistBehindPull(THREE_POINT_LEVEL, f) * (BEHIND_POWER.max - BEHIND_POWER.min);
+    for (let f = s.lo; f <= s.hi; f += 0.005) expect(simulateShot(THREE_POINT_LEVEL, power(f), BEHIND_ANGLE).made, `f=${f}`).toBe(true);
+    expect(simulateShot(THREE_POINT_LEVEL, power(s.lo - 0.05), BEHIND_ANGLE).missSide).toBe('short');
+    expect(simulateShot(THREE_POINT_LEVEL, power(Math.min(1, s.hi + 0.05)), BEHIND_ANGLE).made).toBe(false);
   });
 });

@@ -478,3 +478,4 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .star-btn b { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
 .star-btn .jersey { width: 34px; height: 38px; }
 .star-btn b { font-size: 0.82rem; }
+.drag-miss { color: #b91c1c; font-weight: 800; }
