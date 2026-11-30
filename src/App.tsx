@@ -15,6 +15,7 @@ import { GameScreen, GamesList } from './screens/Games';
 import { LikeChapter, LikeMap } from './screens/LikeStory';
 import { LearnPath, LessonView } from './screens/Learn';
 import { PositionsScreen } from './screens/PositionsScreen';
+import { MyStar } from './screens/MyStar';
 import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
@@ -49,6 +50,8 @@ function screenFor(route: string[]): ReactNode {
       return b ? <LikeChapter key={b} index={Number(b) - 1} /> : <LikeMap />;
     case 'pozisyonlar':
       return <PositionsScreen />;
+    case 'yildizim':
+      return <MyStar />;
     case 'sozluk':
       return <Glossary />;
     case 'ayarlar':

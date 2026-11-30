@@ -18,7 +18,8 @@
     "glossary": "TODO",
     "games": "TODO",
     "learn": "TODO",
-    "positions": "TODO"
+    "positions": "TODO",
+    "star": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -33,7 +34,8 @@
       "sozluk": "TODO",
       "oyunlar": "TODO",
       "ogren": "TODO",
-      "pozisyonlar": "TODO"
+      "pozisyonlar": "TODO",
+      "yildizim": "TODO"
     },
     "rotatePosition": "TODO"
   },
@@ -968,5 +970,175 @@
     "suggested": "TODO",
     "again": "TODO",
     "done": "TODO"
+  },
+  "nba": {
+    "title": "TODO",
+    "pickTitle": "TODO",
+    "pickLead": "TODO",
+    "starLabel": "TODO",
+    "teamLabel": "TODO",
+    "legend": "TODO",
+    "now": "TODO",
+    "turkish": "TODO",
+    "later": "TODO",
+    "change": "TODO",
+    "save": "TODO",
+    "none": "TODO",
+    "from": "TODO",
+    "position": "TODO",
+    "jersey": "TODO",
+    "move": "TODO",
+    "facts": "TODO",
+    "videos": "TODO",
+    "videoNote": "TODO",
+    "video": {
+      "best": "TODO",
+      "move": "TODO",
+      "drill": "TODO",
+      "latest": "TODO",
+      "history": "TODO"
+    },
+    "likeHim": "TODO",
+    "likeHimText": "TODO",
+    "tourLink": "TODO",
+    "quizLink": "TODO",
+    "teamCity": "TODO",
+    "conf": {
+      "east": "TODO",
+      "west": "TODO"
+    },
+    "teamStars": "TODO",
+    "teamPlayers": "TODO",
+    "legends": "TODO",
+    "yours": "TODO",
+    "chooseStarFirst": "TODO",
+    "stars": {
+      "magic": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "curry": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "luka": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "sga": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "jordan": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "kobe": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "wade": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "edwards": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "lebron": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "bird": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "tatum": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "hedo": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "duncan": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "dirk": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "giannis": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "shaq": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "hakeem": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "kareem": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "jokic": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "wemby": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      },
+      "alperen": {
+        "from": "TODO",
+        "fact1": "TODO",
+        "fact2": "TODO",
+        "move": "TODO"
+      }
+    }
   }
 }

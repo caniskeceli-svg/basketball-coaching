@@ -34,6 +34,9 @@ export const profileSchema = z.object({
   teamColor: z.enum(TEAM_COLOR_IDS as [TeamColorId, ...TeamColorId[]]).catch('red'),
   theme: z.enum(['kid', 'coach']).catch('kid'),
   quizScope: z.enum(['mine', 'all']).catch('mine'),
+  /** Favori NBA yıldızı ve takımı (src/nba/data.ts kimlikleri). */
+  favStar: z.string().max(40).nullable().catch(null),
+  favTeam: z.string().max(40).nullable().catch(null),
   createdAt: z.number().catch(0),
 });
 export type Profile = z.infer<typeof profileSchema>;

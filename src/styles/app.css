@@ -439,3 +439,42 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .pos-suggest { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: #16a34a; color: #fff; font-style: normal; font-size: 0.68rem; font-weight: 900; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
 .onboarding-actions { margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .tour-page, .tour-rotate span, .zone-pulse { animation: none; } }
+
+/* NBA yıldızı ve takımı */
+.jersey { flex-shrink: 0; }
+.star-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.star-badges em { font-style: normal; font-size: 0.7rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--border); color: var(--text); }
+.star-badges em.legend { background: #fde68a; color: #78350f; }
+.star-badges em.now { background: #bae6fd; color: #0c4a6e; }
+.star-badges em.badge-tr { background: #dc2626; color: #fff; }
+.fav-picker h2 { margin: 18px 0 6px; }
+.fav-group h3 { margin: 12px 0 6px; font-size: 0.95rem; color: var(--muted); }
+.star-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.star-btn, .team-btn { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.star-btn span, .team-btn span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.star-btn b { font-size: 0.88rem; line-height: 1.15; overflow-wrap: anywhere; }
+.star-btn.selected, .team-btn.selected { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent); }
+.team-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.team-stripe { width: 14px; align-self: stretch; border-radius: 6px; background: linear-gradient(var(--team-a) 60%, var(--team-b) 60%); flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
+.team-btn small { color: var(--muted); font-size: 0.75rem; }
+.team-btn b { font-size: 0.9rem; }
+.sticky-actions { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom)); padding-top: 10px; background: linear-gradient(transparent, var(--bg) 30%); z-index: 2; }
+.onboarding .sticky-actions { bottom: 0; padding-bottom: 8px; }
+.star-card, .team-card { border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); padding: 14px; margin: 12px 0; border-top: 8px solid var(--team-a); }
+.star-hero { display: flex; gap: 14px; align-items: center; }
+.star-hero h2 { margin: 0 0 4px; }
+.star-hero p { margin: 4px 0 0; font-size: 0.9rem; }
+.star-move { font-weight: 800; font-size: 1.1rem; }
+.team-banner { display: flex; flex-direction: column; padding: 14px; border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, var(--team-a) 65%, var(--team-b) 65%); text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+.team-banner b { font-size: 1.6rem; }
+.team-stars, .pos-stars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.team-stars li, .pos-stars li { display: flex; align-items: center; gap: 10px; }
+.pos-stars li { padding: 6px; border-radius: 12px; position: relative; }
+.pos-stars li.mine { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.pos-stars li span { display: flex; flex-direction: column; gap: 2px; }
+.pos-stars small { color: var(--muted); }
+.pos-stars .pos-suggest { position: static; transform: none; margin-left: auto; }
+.star-badges { align-self: flex-start; }
+.star-btn b { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+.star-btn .jersey { width: 34px; height: 38px; }
+.star-btn b { font-size: 0.82rem; }

@@ -19,7 +19,7 @@ const mem = new MemStorage();
 (globalThis as { localStorage?: Storage }).localStorage = mem;
 
 const prof = (over: Partial<Profile> = {}): Profile => ({
-  id: newId(), name: 'Ayaz', jersey: '7', position: 3, teamColor: 'red', theme: 'kid', quizScope: 'mine', createdAt: 1, ...over,
+  id: newId(), name: 'Ayaz', jersey: '7', position: 3, teamColor: 'red', theme: 'kid', quizScope: 'mine', favStar: null, favTeam: null, createdAt: 1, ...over,
 });
 const DAY = 86_400_000;
 

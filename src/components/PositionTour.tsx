@@ -8,6 +8,8 @@ import { POSITIONS, offenseIdOf, type Play, type PlayerId, type PlayerPositions,
 import { useAppState } from '../state/AppState';
 import { paletteFor } from '../state/theme';
 import { lt, t, tDyn } from '../i18n';
+import { starsOfPosition } from '../nba/data';
+import { Jersey, StarBadges, starColors } from './Favorites';
 
 /** Pozisyonun bölgesi: sahada renkli alan. */
 function ZoneShapes({ zones, color }: { zones: Zone[]; color: string }) {
@@ -96,6 +98,30 @@ function IntroPage() {
   );
 }
 
+/** Pozisyonun NBA yıldızları: efsaneler önce. */
+function PositionStars({ n }: { n: Position }) {
+  const { profile } = useAppState();
+  const stars = [...starsOfPosition(n)].sort((a, b) => (a.era === b.era ? 0 : a.era === 'legend' ? -1 : 1));
+  return (
+    <section className="tour-block">
+      <h3>{t('nba.legends')}</h3>
+      <ul className="pos-stars">
+        {stars.map((s) => (
+          <li key={s.id} className={profile?.favStar === s.id ? 'mine' : ''}>
+            <Jersey colors={starColors(s)} number={s.number} size={36} />
+            <span>
+              <b>{s.name}</b>
+              <StarBadges star={s} />
+              <small>{tDyn(`nba.stars.${s.id}.move`)}</small>
+            </span>
+            {profile?.favStar === s.id && <em className="pos-suggest">{t('nba.yours')}</em>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function PositionPage({ n }: { n: Position }) {
   const k = `tour.pos.${n}`;
   return (
@@ -129,6 +155,7 @@ function PositionPage({ n }: { n: Position }) {
           ))}
         </ul>
       </section>
+      <PositionStars n={n} />
       <section className="tour-block">
         <h3>{t('tour.labels.defense')}</h3>
         <p>{tDyn(`${k}.defense`)}</p>

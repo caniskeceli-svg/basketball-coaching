@@ -18,7 +18,8 @@
     "glossary": "Sözlük",
     "games": "Oyunlar",
     "learn": "Öğren",
-    "positions": "Pozisyonlar"
+    "positions": "Pozisyonlar",
+    "star": "Yıldızım"
   },
   "home": {
     "hello": "Merhaba!",
@@ -33,7 +34,8 @@
       "sozluk": "Basketbol kelimelerinin anlamı.",
       "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır.",
       "ogren": "Adım adım öğrenme yolu: izle, nedenini anla, dene, karar ver.",
-      "pozisyonlar": "Beş pozisyonu tanı: nerede durur, ne yapar?"
+      "pozisyonlar": "Beş pozisyonu tanı: nerede durur, ne yapar?",
+      "yildizim": "Favori NBA yıldızın ve takımın: videolar, bilgiler."
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -41,7 +43,7 @@
     "welcome": "Sahadaki yerini, oyunları ve savunmayı adım adım öğren.",
     "start": "Başla",
     "next": "Devam",
-    "step": "Adım {n} / 3"
+    "step": "Adım {n} / 4"
   },
   "profile": {
     "name": "Adın",
@@ -968,5 +970,175 @@
     "suggested": "Sana uyabilir",
     "again": "Pozisyonları yeniden tanı",
     "done": "Bitti"
+  },
+  "nba": {
+    "title": "Benim yıldızım",
+    "pickTitle": "Favori yıldızın ve takımın",
+    "pickLead": "En sevdiğin NBA oyuncusunu ve takımını seç. Uygulamada onlara özel bir köşen olacak.",
+    "starLabel": "Favori yıldızın",
+    "teamLabel": "Favori takımın",
+    "legend": "Efsane",
+    "now": "Bugün",
+    "turkish": "Türk",
+    "later": "Sonra seçerim",
+    "change": "Değiştir",
+    "save": "Kaydet",
+    "none": "Henüz seçmedin",
+    "from": "Ülke: {c}",
+    "position": "Pozisyon: {n} – {pos}",
+    "jersey": "Forma: {n}",
+    "move": "İmza hareketi",
+    "facts": "Biliyor musun?",
+    "videos": "Videolar",
+    "videoNote": "Videolar YouTube'da açılır. Bir büyüğünle birlikte izle.",
+    "video": {
+      "best": "En güzel hareketleri",
+      "move": "İmza hareketi: {move}",
+      "drill": "Onun gibi çalış",
+      "latest": "Son maç özetleri",
+      "history": "Tarihin en güzel anları"
+    },
+    "likeHim": "Onun gibi oyna",
+    "likeHimText": "{name} bir {pos}. Bu pozisyonu tanı ve quiz'de dene.",
+    "tourLink": "Pozisyonu tanı",
+    "quizLink": "Quiz'e git",
+    "teamCity": "Şehir: {city}",
+    "conf": {
+      "east": "Doğu Konferansı",
+      "west": "Batı Konferansı"
+    },
+    "teamStars": "Bu takımın yıldızları",
+    "teamPlayers": "Takımın oyuncuları",
+    "legends": "Bu pozisyonun yıldızları",
+    "yours": "Senin yıldızın",
+    "chooseStarFirst": "Önce bir yıldız seç, takımını biz önerelim.",
+    "stars": {
+      "magic": {
+        "from": "ABD",
+        "fact1": "2,06 m boyunda bir oyun kurucuydu: o zamana kadar bu kadar uzun bir 1 numara görülmemişti.",
+        "fact2": "Lakers ile 5 şampiyonluk kazandı.",
+        "move": "Bakmadan pas"
+      },
+      "curry": {
+        "from": "ABD",
+        "fact1": "NBA tarihinde en çok üçlük atan oyuncu.",
+        "fact2": "Warriors ile 4 şampiyonluk kazandı.",
+        "move": "Çok uzaktan üçlük"
+      },
+      "luka": {
+        "from": "Slovenya",
+        "fact1": "Gençken Real Madrid'de oynadı ve Avrupa şampiyonu oldu.",
+        "fact2": "Dallas'ta yıldız oldu, 2025'te Lakers'a geçti.",
+        "move": "Geri adım atıp şut"
+      },
+      "sga": {
+        "from": "Kanada",
+        "fact1": "2025'te hem sezonun en iyi oyuncusu (MVP) seçildi hem de Thunder ile şampiyon oldu.",
+        "fact2": "Hızını sık sık değiştirerek savunmacısını şaşırtır.",
+        "move": "Orta mesafeden şut"
+      },
+      "jordan": {
+        "from": "ABD",
+        "fact1": "Bulls ile 6 kez şampiyon oldu, 6 finalin hepsinde finalin en iyi oyuncusu seçildi.",
+        "fact2": "Smaç yarışmasında serbest atış çizgisinden sıçrayıp smaç yaptı.",
+        "move": "Geriye düşerek şut (fadeaway)"
+      },
+      "kobe": {
+        "from": "ABD",
+        "fact1": "20 sezonun hepsini Lakers'ta oynadı ve 5 şampiyonluk kazandı.",
+        "fact2": "Bir maçta tek başına 81 sayı attı.",
+        "move": "Ayak oyunu ve fadeaway"
+      },
+      "wade": {
+        "from": "ABD",
+        "fact1": "Heat ile 3 şampiyonluk kazandı.",
+        "fact2": "Bir guard olmasına rağmen çok blok yapardı.",
+        "move": "Euro step (iki yöne adım)"
+      },
+      "edwards": {
+        "from": "ABD",
+        "fact1": "2020'de NBA'e ilk sıradan seçildi.",
+        "fact2": "Lakabı \"Ant-Man\". Çok yüksek sıçrar.",
+        "move": "Güçlü smaçlar"
+      },
+      "lebron": {
+        "from": "ABD",
+        "fact1": "NBA tarihinde en çok sayı atan oyuncu.",
+        "fact2": "3 farklı takımla (Heat, Cavaliers, Lakers) 4 şampiyonluk kazandı.",
+        "move": "Arkadan yetişip blok"
+      },
+      "bird": {
+        "from": "ABD",
+        "fact1": "Celtics ile 3 şampiyonluk kazandı, 3 yıl üst üste MVP seçildi.",
+        "fact2": "Üçlük yarışmasını 3 kez kazandı.",
+        "move": "Şut ve akıllı paslar"
+      },
+      "tatum": {
+        "from": "ABD",
+        "fact1": "2024'te Celtics ile şampiyon oldu.",
+        "fact2": "ABD ile iki kez olimpiyat altın madalyası kazandı.",
+        "move": "Aldatma adımı (jab step)"
+      },
+      "hedo": {
+        "from": "Türkiye",
+        "fact1": "2008'de NBA'in en çok gelişen oyuncusu ödülünü aldı ve Orlando ile 2009 finaline çıktı.",
+        "fact2": "Türkiye ile 2010 Dünya Şampiyonası'nda gümüş madalya kazandı.",
+        "move": "Maçın son saniyesinde şut"
+      },
+      "duncan": {
+        "from": "ABD Virjin Adaları",
+        "fact1": "19 sezonun hepsini Spurs'te oynadı ve 5 şampiyonluk kazandı.",
+        "fact2": "Lakabı \"Temel Kurallar Ustası\": hiçbir şeyi gösteriş için yapmazdı.",
+        "move": "Panoya çarptırarak şut"
+      },
+      "dirk": {
+        "from": "Almanya",
+        "fact1": "21 sezonun hepsini Mavericks'te oynadı.",
+        "fact2": "2011'de Dallas'ı şampiyon yaptı ve finalin en iyi oyuncusu oldu.",
+        "move": "Tek ayak üstünde geriye düşerek şut"
+      },
+      "giannis": {
+        "from": "Yunanistan",
+        "fact1": "2021'de Bucks'ı şampiyon yaptı, iki kez MVP seçildi.",
+        "fact2": "Lakabı \"Yunan Ucube\". Üç adımda bütün sahayı geçer.",
+        "move": "Çok uzun adımlarla turnike"
+      },
+      "shaq": {
+        "from": "ABD",
+        "fact1": "2,16 m boyundaydı ve 4 şampiyonluk kazandı.",
+        "fact2": "Smaçlarıyla iki kez potanın panosunu kırdı.",
+        "move": "Güçlü smaç"
+      },
+      "hakeem": {
+        "from": "Nijerya",
+        "fact1": "Rockets ile 2 şampiyonluk kazandı.",
+        "fact2": "NBA tarihinde en çok blok yapan oyuncu.",
+        "move": "Rüya hareketi (Dream Shake)"
+      },
+      "kareem": {
+        "from": "ABD",
+        "fact1": "6 şampiyonluk kazandı, 6 kez MVP seçildi.",
+        "fact2": "Kimsenin engelleyemediği \"gök kancası\" şutuyla ünlü.",
+        "move": "Kanca şut (sky hook)"
+      },
+      "jokic": {
+        "from": "Sırbistan",
+        "fact1": "3 kez MVP seçildi, 2023'te Nuggets'ı şampiyon yaptı.",
+        "fact2": "Pivot olmasına rağmen takımın en iyi pasörü.",
+        "move": "Bakmadan pas"
+      },
+      "wemby": {
+        "from": "Fransa",
+        "fact1": "2,24 m boyunda, ama bir guard gibi top sürüp üçlük atabiliyor.",
+        "fact2": "2024'te yılın en iyi çaylağı seçildi.",
+        "move": "Blok ve uzaktan şut"
+      },
+      "alperen": {
+        "from": "Türkiye",
+        "fact1": "Beşiktaş'ta oynarken Türkiye liginin en iyi oyuncusu seçildi.",
+        "fact2": "2025'te Rockets'tan NBA All-Star maçına seçildi.",
+        "move": "Pivotken pas ve ayak oyunu"
+      }
+    }
   }
 }

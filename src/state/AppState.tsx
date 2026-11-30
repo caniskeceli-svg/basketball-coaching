@@ -7,7 +7,7 @@ import type { AppData, GameId, Profile } from './store';
 export type { Profile } from './store';
 
 /** Formdan gelen profil bilgileri. */
-export type ProfileInput = { name: string; jersey: string; position: Position | null; teamColor: TeamColorId };
+export type ProfileInput = { name: string; jersey: string; position: Position | null; teamColor: TeamColorId; favStar?: string | null; favTeam?: string | null };
 export type Settings = { theme: ThemeId; quizScope: 'mine' | 'all' };
 
 type Ctx = {
@@ -21,6 +21,7 @@ type Ctx = {
   switchProfile: (id: string) => void;
   deleteProfile: (id: string) => void;
   updateSettings: (s: Partial<Settings>) => void;
+  setFavorites: (f: { favStar?: string | null; favTeam?: string | null }) => void;
   recordGame: (game: GameId, score: number) => void;
   markLesson: (lessonId: string) => void;
   /** Açılışta veri onarıldıysa: 'restored' | 'dropped' | 'lost' */
@@ -31,7 +32,7 @@ type Ctx = {
 const AppCtx = createContext<Ctx | null>(null);
 
 function newProfile(p: ProfileInput, base?: Partial<Profile>): Profile {
-  return { theme: 'kid', quizScope: 'mine', ...base, ...p, id: base?.id ?? store.newId(), createdAt: base?.createdAt ?? Date.now() };
+  return { theme: 'kid', quizScope: 'mine', favStar: null, favTeam: null, ...base, ...p, id: base?.id ?? store.newId(), createdAt: base?.createdAt ?? Date.now() };
 }
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
@@ -83,6 +84,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         mutate((d) => {
           const cur = store.activeProfile(d);
           return cur ? store.upsertProfile(d, { ...cur, ...s }) : d;
+        }),
+      setFavorites: (f) =>
+        mutate((d) => {
+          const cur = store.activeProfile(d);
+          return cur ? store.upsertProfile(d, { ...cur, ...f }) : d;
         }),
       markLesson: (lessonId) => mutate((d) => (d.activeId ? store.markLesson(d, d.activeId, lessonId) : d)),
       recordGame: (game, score) =>

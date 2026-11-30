@@ -45,7 +45,7 @@ function fakeServer() {
 }
 
 const prof = (name: string, over: Partial<store.Profile> = {}): store.Profile => ({
-  id: store.newId(), name, jersey: '', position: 3, teamColor: 'red', theme: 'kid', quizScope: 'mine', createdAt: 1, ...over,
+  id: store.newId(), name, jersey: '', position: 3, teamColor: 'red', theme: 'kid', quizScope: 'mine', favStar: null, favTeam: null, createdAt: 1, ...over,
 });
 
 beforeAll(() => {
