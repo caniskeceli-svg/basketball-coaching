@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Basket Taktik: a Turkish-language basketball tactics PWA for an 8-year-old and his parent (Vite + React 18 + TypeScript strict, SVG court, Vitest). The user communicates in Turkish; UI text, code comments, commit messages and README are in Turkish. README.md has a "Kararlar" section recording design decisions — append to it when you make a non-obvious choice.
+
+## Commands
+
+```bash
+npm run dev            # http://localhost:5173/basketball-coaching/
+npm test               # vitest run (all tests)
+npx vitest run src/engine            # one folder / file
+npx vitest run -t "pivot"            # tests whose name matches
+npm run build          # tsc --noEmit && vite build (build = typecheck + bundle)
+npm run i18n:sync      # copy new tr.json keys into en.json as "TODO"
+npm run plays:sheet -- out.html      # render every step of every built-in play to one HTML page (visual check)
+npx vite-node scripts/build-plays.ts # REGENERATES src/plays/04–19 JSON from the helper (overwrites hand edits)
+```
+
+There is no linter; `tsc --noEmit` (strict, `noUncheckedIndexedAccess`) is the gate. CI (`.github/workflows/deploy.yml`) runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages on every push to `main`. The user wants work committed and pushed directly to `main` (no branches/PRs). `vite.config.ts` derives `base` from the repo name (`/basketball-coaching/`).
+
+## Architecture
+
+**Coordinates.** Everything on court is in meters: x 0→15 (left→right), y 0→28 from the TOP baseline. The offense always attacks the top basket at (7.5, 1.575). Half court is y ≤ 14. FIBA dimensions live in `src/court/dimensions.ts`. `CourtView` (`src/court/CourtView.tsx`) is the single SVG court used by every mode; it does nearest-player hit-testing with Pointer Events (≥26 px radius) and exposes tap/drag callbacks.
+
+**Plays are data.** `src/plays/*.json` are loaded with `import.meta.glob` (sorted by filename) and validated by the zod schema in `src/plays/schema.ts`. Key semantics: a step's `players` are positions at the END of the step; `arrows` describe how players got there from the previous step (step 0 is the setup and has no arrows); movement arrows end at the player's position (no `to`), pass arrows have `to: PlayerId`; `order` sequences arrows into phases. Defenders D1–D5 are optional per step (all or none); `D3` guards `O3`. `team: offense|defense` decides whether O# or D# is highlighted for the child's position. `focusNote` is keyed by position number "1"–"5". `src/plays/lint.ts` enforces content rules for built-ins (3–8 steps, ≤2 sentences per step, pass chain consistency, no overlapping players) and runs in tests. `src/anim/timeline.ts` turns (prevStep, step) into a timeline; tests assert every animation ends exactly at the step's positions.
+
+**Man-to-man rule engine** (`src/engine/manToMan.ts`, constants in `config.ts`): pure functions; ball side vs help side is decided by the basket-to-basket midline (x = 7.5). Roles: onBall, deny, helpMidline/helpPaint (ball–man–basket triangle), postBehind/postSide. Used by Scenario mode, Quiz defense questions, the editor's "add defense" and `scripts/build-plays.ts`. Only man-to-man exists by design (`DefenseScheme` interface is the extension point).
+
+**i18n.** All UI strings are in `src/i18n/tr.json`; `t()` keys are type-checked against it, `tDyn()` for computed keys. `src/i18n/hardcoded.test.ts` fails if any `.tsx` contains JSX text, string `aria-label/placeholder/title/alt`, or string literals with Turkish characters — put new strings in tr.json and run `npm run i18n:sync`. Play texts may be plain strings or `{ tr, en }` (resolved by `lt()`).
+
+**Persistent data** (`src/state/store.ts`) — read this before touching storage. One versioned key `basket-taktik.data.v2` holding profiles, myPlays, per-profile game stats, plus `stamps`/`deleted` (per-record timestamps and tombstones for sync). Rules: unreadable/corrupt data is never overwritten (quarantined to `corrupt.*`, then restored from backup); writes are read-modify-write via `update(fn)`; daily and pre-delete safety backups; v1 data is migrated. Always mutate through the helpers (`upsertProfile`, `removeProfile`, `upsertPlay`, `removePlay`, `recordGame`, `replaceWith`) so stamps/tombstones stay correct. `applyResetEpoch()` in `main.tsx` is a one-time-per-device wipe — do not change `RESET_EPOCH` unless a deliberate mass reset is wanted. The editor draft is a separate key (`state/storage.ts`). `AppState.tsx` exposes the active profile; theme and quizScope are per profile.
+
+**Cross-device sync** (`src/sync/`): Supabase, no accounts. Data lives under a 12-char random "family code"; devices join via `#/aile/<code>`. Only the RPCs `get_family`/`put_family` (optimistic version lock) and backup RPCs are callable; the table is locked by RLS (`supabase/schema.sql`, `supabase/002_backups.sql` — the user runs these manually in the Supabase SQL editor). `merge.ts` merges per record (latest stamp wins, tombstones win over older edits, game scores take max). `.env.production` holds the public URL and publishable key; without them sync is disabled and the app is local-only. Never put the secret/service key in the repo.
+
+**Routing.** Hash router (`src/lib/router.ts`), screens switched in `src/App.tsx`: `izle`, `senaryo`, `quiz`, `oyunlar[/id]`, `like[/n]`, `ciz[/taslak]`, `p/<payload>` (shared play), `aile/<code>`, `sozluk`, `ayarlar`. Bottom nav items are in `src/nav.ts`.
+
+**Share links** (`src/share/link.ts`): play → compact JSON (decimeter ints, per-step position diffs) → lz-string in the URL hash, re-validated by zod on decode. The child's name is redacted from play texts before sharing; tests check link length and that no non-schema data leaks.
+
+**Mini games** (`src/games/`): registered in `registry.ts` (id must also be in `GAME_IDS` in store.ts, strings under `games.<key>` in tr.json). Pure logic is in `logic.ts`/exported helpers and unit-tested. `hoopPhysics.ts` is ported from douvy/hooping (MIT, see THIRD_PARTY_NOTICES.md) and drives `DragShootCourt` (slingshot drag-to-shoot) used by Şut Merdiveni, Üçlük Yarışması, Funderstruck and the story mode. `likeStory.tsx` + `screens/LikeStory.tsx` implement the "Like {name}" chapters; progress is stored as the `like` game's best score (= chapters completed).
+
+## Constraints from the user
+
+- No analytics, ads or tracking code. Child's name/jersey must never go into share links or exported backup files (sync to Supabase is allowed, by the user's explicit request).
+- No child names hard-coded in the repo (it is public); names come from the profile (e.g. the "Like {name}" title).
+- Mobile first: check layouts at 360 px width; touch targets ≥ 48 px; court is always vertical with the basket on top.
+- Don't recreate copyrighted games/films by name or likeness; parody names the user chose (Funderstruck, Nevin Burant) are used as plain text only.
