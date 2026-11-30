@@ -880,7 +880,9 @@
         "title": "Pivota pas",
         "desc": "Top pivota gidince savunma içeri çöker, dışarı çıkınca geri açılır."
       }
-    }
+    },
+    "replay": "Yeniden oyna",
+    "flowBest": "Bu akışta en iyin: %{n}"
   },
   "tour": {
     "title": "Pozisyonları tanıyalım",

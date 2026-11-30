@@ -8,6 +8,7 @@ import { useSmoothed } from '../lib/useSmoothed';
 import type { Point } from '../lib/geom';
 import { DEFENSE_IDS, defenseIdOf, type Position, type PlayerId, type PlayerPositions } from '../plays/schema';
 import { useAppState } from '../state/AppState';
+import { flowBestKey } from '../state/store';
 import { href } from '../lib/router';
 import { t, tDyn } from '../i18n';
 import { roleLong, roleShort } from './Scenario';
@@ -28,6 +29,7 @@ function eventText(flow: LiveFlow, frame: number): string {
 export function LiveList() {
   const { data, profile } = useAppState();
   const best = profile ? data.games[profile.id]?.['canli-savun']?.best : undefined;
+  const flowBest = (id: string) => (profile ? data.progress[profile.id]?.[flowBestKey(id)] : undefined);
   return (
     <section>
       <h2 className="cat-title">{t('live.title')}</h2>
@@ -39,10 +41,11 @@ export function LiveList() {
             <div className="play-card-main">
               <b>{tDyn(`live.flows.${f.key}.title`)}</b>
               <span>{tDyn(`live.flows.${f.key}.desc`)}</span>
+              {flowBest(f.id) !== undefined && <em className="badge live-flow-best">{t('live.flowBest', { n: flowBest(f.id)! })}</em>}
             </div>
             <div className="live-btns">
               <a className="btn btn-small" href={href('senaryo', 'canli', f.id)}>{t('live.watch')}</a>
-              <a className="btn btn-small btn-primary" href={href('senaryo', 'savun', f.id)}>{t('live.defend')}</a>
+              <a className="btn btn-small btn-primary" href={href('senaryo', 'savun', f.id)}>{flowBest(f.id) !== undefined ? t('live.replay') : t('live.defend')}</a>
             </div>
           </div>
         ))}
@@ -53,7 +56,7 @@ export function LiveList() {
 
 export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
   const flow = LIVE_FLOWS.find((f) => f.id === flowId) ?? LIVE_FLOWS[0]!;
-  const { profile, recordGame } = useAppState();
+  const { profile, recordGame, recordFlowBest } = useAppState();
   // Sabit pozisyon seçiliyse o; "Her pozisyon"da bu akışta savunmacısı en çok yer değiştiren pozisyon.
   const focus = useMemo(() => flowFocus(flow), [flow]);
   const [myPos, setMyPos] = useState<Position>(profile?.position ?? focus);
@@ -89,6 +92,7 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
         const pct = acc.current.counted > 0 ? Math.round((acc.current.good / acc.current.counted) * 100) : 0;
         setResult(pct);
         recordGame('canli-savun', pct);
+        recordFlowBest(flow.id, pct);
       } else setResult(100);
     } else setTime(nt);
   });
@@ -180,7 +184,7 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
             <b>{mode === 'savun' ? t('live.score', { n: result }) : t('live.done')}</b>
             {mode === 'savun' && <p>{result >= 80 ? t('live.great') : result >= 50 ? t('live.good') : t('live.tryAgain')}</p>}
             <div className="btn-row">
-              <button className="btn btn-primary" onClick={restart}>{t('scenario.again')}</button>
+              <button className="btn btn-primary" onClick={restart}>{t('live.replay')}</button>
               {mode === 'izle' && <a className="btn" href={href('senaryo', 'savun', flow.id)}>{t('live.defendNow')}</a>}
               <a className="btn" href={href('senaryo')}>{t('scenario.backToList')}</a>
             </div>

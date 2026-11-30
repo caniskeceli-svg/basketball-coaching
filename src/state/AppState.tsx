@@ -25,6 +25,7 @@ type Ctx = {
   setFavorites: (f: { favStar?: string | null; favTeam?: string | null }) => void;
   recordGame: (game: GameId, score: number) => void;
   markLesson: (lessonId: string) => void;
+  recordFlowBest: (flowId: string, pct: number) => void;
   /** Bir cevabı etkin profile kaydeder (istatistik). */
   recordAnswer: (a: Omit<Answer, 'i' | 't'>) => void;
   /** Açılışta veri onarıldıysa: 'restored' | 'dropped' | 'lost' */
@@ -94,6 +95,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           return cur ? store.upsertProfile(d, { ...cur, ...f }) : d;
         }),
       recordAnswer: (a) => mutate((d) => (d.activeId ? store.recordAnswer(d, d.activeId, a) : d)),
+      recordFlowBest: (flowId, pct) => mutate((d) => (d.activeId ? store.recordFlowBest(d, d.activeId, flowId, pct) : d)),
       markLesson: (lessonId) => mutate((d) => (d.activeId ? store.markLesson(d, d.activeId, lessonId) : d)),
       recordGame: (game, score) =>
         mutate((d) => (d.activeId ? store.recordGame(d, d.activeId, game, score) : d)),
