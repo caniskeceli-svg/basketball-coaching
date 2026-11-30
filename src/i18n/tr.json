@@ -691,14 +691,6 @@
       "blocked": "Top kaptırıldı!",
       "result": "{n} puan! (100 ve üstü = smaç yaptın)"
     },
-    "thunder": {
-      "title": "Funderstruck",
-      "desc": "Yıldırım çarpınca top elektriklenir: şutların 3 sayı!",
-      "rules": "Fırtına var! Nevin Burant'ın imzalı topuna arada bir yıldırım çarpıyor. Top sarı yanıp elektriklenince hemen şut at: o sırada her sayı 3 puan ve topun yolu görünür. Normal şutlar 1 puan. 60 saniyen var.",
-      "charged": "Top elektrikli! Hemen at: 3 puan!",
-      "wait": "Yıldırımı bekle… ya da normal at: 1 puan.",
-      "result": "{n} puan topladın!"
-    },
     "plus": "+{n}",
     "defend": {
       "title": "Sen savun",
@@ -724,6 +716,10 @@
         "back": "Arkadan!",
         "speed": "Hızlan!"
       }
+    },
+    "thunder": {
+      "charged": "Top elektrikli! Hemen at: 3 puan!",
+      "wait": "Yıldırımı bekle… ya da normal at: 1 puan."
     }
   },
   "sync": {
@@ -1205,5 +1201,44 @@
       "lessonDecision": "Ders: {title} (karar)"
     },
     "see": "Gelişimini gör"
+  },
+  "funder": {
+    "title": "Funderstruck: Uzay Maçı",
+    "cardDesc": "Nevin Burant ve uzaylılar · {done}/{total} bölüm",
+    "intro": "Fırtınalı bir gece {name}, Nevin Burant'ın imzalı topuyla şut çalışırken topa bir yıldırım çarptı! Ertesi sabah gökyüzünde bir uzay gemisi belirdi: Potaris gezegeninden gelen Zıpzıplar, dünyanın en iyi basketbolcularının yeteneklerini çalmak için maç istiyor. Nevin Burant'ın gücü artık sende. Takımı sen kurtaracaksın!",
+    "buzzer": "Galaksi finali! Kalan hak: {n}",
+    "ending": "Sayı! Zıpzıplar kupayı uzattı ve çaldıkları yetenekleri geri bıraktı. Nevin Burant topunu bir kez daha imzaladı: \"Yıldırım değil, sen kazandın {name}!\"",
+    "ch": {
+      "yildirim": {
+        "title": "Yıldırım Çarptı",
+        "story": "Top elektrikle dolu! {name}, önce yıldırım gücünü kontrol etmeyi öğrenmelisin. Top sarı yanınca at!",
+        "goal": "Yıldırımlı şutlarla 12 puan topla.",
+        "power": "Yıldırım Eli: elektrikli şutların 3 sayı."
+      },
+      "uzayGemisi": {
+        "title": "Uzay Gemisine Smaç",
+        "story": "Zıpzıplar topu kapıp gemilerine kaçtı! {name} gemiye kadar zıplıyor, uzaylıların yeşil, upuzun kolları topa uzanıyor…",
+        "goal": "Uzaylı kollarından kaçıp smaçı yap.",
+        "power": "Roket Zıplayış: uzaylılar seni tutamıyor."
+      },
+      "sifirYercekimi": {
+        "title": "Sıfır Yerçekimi Üçlükleri",
+        "story": "Potaris'te gökyüzü mor ve yıldızlı. Zıpzıplar üçlük yarışması istiyor: beş sepet, yirmi beş top!",
+        "goal": "Uzay Üçlük Yarışması'nda 10 sayı topla.",
+        "power": "Yıldız Nişancı: uzaktan bile sokuyorsun."
+      },
+      "uzayliSlalom": {
+        "title": "Uzaylı Savunması",
+        "story": "Zıpzıplar sahaya dizildi ve yer değiştirip duruyor. {name}, topu sürüp aralarından potaya ulaşmalısın!",
+        "goal": "Uzaylılara değmeden 3 kez potaya ulaş.",
+        "power": "Kuyruklu Yıldız Hızı: kimse yetişemiyor."
+      },
+      "galaksiFinali": {
+        "title": "Galaksi Finali",
+        "story": "Son maç! Skor berabere, Nevin Burant kenardan bağırıyor: \"Sen yaparsın {name}!\" Son şut senin…",
+        "goal": "Son saniye üçlüğünü sok (3 hak).",
+        "power": "Galaksi Şampiyonu!"
+      }
+    }
   }
 }

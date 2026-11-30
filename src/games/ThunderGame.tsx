@@ -50,7 +50,8 @@ export function ThunderGame({ onFinish }: GameProps) {
       <DragShootCourt
         key={shotN}
         level={THREE_POINT_LEVEL}
-        preview={charged ? 0.9 : 0.15}
+        control="meter"
+        preview={0}
         sky="storm"
         ballColor={charged ? '#facc15' : undefined}
         onShotStart={() => (chargedAtShot.current = charged)}

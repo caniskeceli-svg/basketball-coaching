@@ -12,7 +12,7 @@ import { EditorRoute } from './screens/EditorHome';
 import { SharedPlay } from './screens/SharedPlay';
 import { Glossary } from './screens/Glossary';
 import { GameScreen, GamesList, DefendGames } from './screens/Games';
-import { LikeChapter, LikeMap } from './screens/LikeStory';
+import { FunderChapter, FunderMap, LikeChapter, LikeMap } from './screens/LikeStory';
 import { LearnPath, LessonView } from './screens/Learn';
 import { PositionsScreen } from './screens/PositionsScreen';
 import { MyStar } from './screens/MyStar';
@@ -49,6 +49,8 @@ function screenFor(route: string[]): ReactNode {
       return b === 'savun' ? <DefendGames /> : b ? <GameScreen key={b} id={b} /> : <GamesList />;
     case 'like':
       return b ? <LikeChapter key={b} index={Number(b) - 1} /> : <LikeMap />;
+    case 'funderstruck':
+      return b ? <FunderChapter key={b} index={Number(b) - 1} /> : <FunderMap />;
     case 'pozisyonlar':
       return <PositionsScreen />;
     case 'yildizim':

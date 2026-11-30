@@ -135,3 +135,19 @@ describe('Like hikâyesi', () => {
     expect(chapterPassed(4, 1)).toBe(true);
   });
 });
+
+import { FUNDER_STORY, LIKE_STORY } from './likeStory';
+import trJson from '../i18n/tr.json';
+describe('Hikâye modları', () => {
+  it('her bölümün metinleri var, hedefler pozitif', () => {
+    for (const story of [LIKE_STORY, FUNDER_STORY]) {
+      const texts = (trJson as unknown as Record<string, { ch: Record<string, Record<string, string>>; intro: string; ending: string }>)[story.i18n]!;
+      expect(texts.intro).toBeTruthy();
+      expect(texts.ending).toBeTruthy();
+      for (const c of story.chapters) {
+        expect(c.goal).toBeGreaterThan(0);
+        for (const k of ['title', 'story', 'goal', 'power']) expect(texts.ch[c.key]?.[k], `${story.id}.${c.key}.${k}`).toBeTruthy();
+      }
+    }
+  });
+});

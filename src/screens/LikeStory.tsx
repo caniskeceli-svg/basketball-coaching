@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Celebration } from '../components/Celebration';
-import { CHAPTERS, chapterPassed } from '../games/likeStory';
+import { FUNDER_STORY, LIKE_STORY, storyPassed, type Story } from '../games/likeStory';
 import { useAppState } from '../state/AppState';
 import { TEAM_COLORS } from '../state/theme';
 import { go, href } from '../lib/router';
@@ -31,32 +31,52 @@ export function MagicShoes({ size = 96, color = '#e53935' }: { size?: number; co
   );
 }
 
-/** Bölüm haritası: #/like */
-export function LikeMap() {
+/** Funderstruck kahramanı: yıldırımlı top ve uzay gemisi. */
+export function FunderHero({ size = 120 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 120 80" width={size} height={(size * 80) / 120} aria-hidden="true" className="magic-shoes">
+      <ellipse cx="84" cy="18" rx="26" ry="8" fill="#a78bfa" stroke="#1e1b4b" strokeWidth="2" />
+      <path d="M 70 16 Q 84 0 98 16" fill="#c4b5fd" stroke="#1e1b4b" strokeWidth="2" />
+      {[72, 84, 96].map((x) => <circle key={x} cx={x} cy={20} r={2} fill="#fde047" />)}
+      <path d="M 74 26 L 66 44 M 94 26 L 102 44" stroke="#fde047" strokeWidth="2" opacity="0.7" />
+      <g transform="translate(40 50)">
+        <circle r={22} fill="#e8701a" stroke="#7c2d12" strokeWidth="2.5" />
+        <path d="M -22 0 H 22 M 0 -22 V 22 M -15 -15 Q 0 0 -15 15 M 15 -15 Q 0 0 15 15" fill="none" stroke="#5b2108" strokeWidth="2" />
+      </g>
+      <path d="M 30 0 L 20 22 L 30 22 L 18 44" fill="none" stroke="#facc15" strokeWidth="4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const storyTitle = (story: Story, name: string | undefined) => (story.id === 'like' ? likeTitle(name) : t('funder.title'));
+
+/** Bölüm haritası: #/like ya da #/funderstruck */
+export function StoryMap({ story }: { story: Story }) {
   const { data, profile } = useAppState();
-  const progress = profile ? data.games[profile.id]?.like?.best ?? 0 : 0;
+  const progress = profile ? data.games[profile.id]?.[story.gameId]?.best ?? 0 : 0;
   const name = profile?.name ?? '';
   const color = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
+  const P = story.i18n;
   return (
-    <div className="page like">
+    <div className={`page like story-${story.id}`}>
       <div className="like-hero">
-        <MagicShoes size={120} color={color} />
-        <h1>{likeTitle(name)}</h1>
-        <p>{t('like.intro', { name: name || t('player.you') })}</p>
+        {story.id === 'like' ? <MagicShoes size={120} color={color} /> : <FunderHero size={140} />}
+        <h1>{storyTitle(story, name)}</h1>
+        <p>{tDyn(`${P}.intro`, { name: name || t('player.you') })}</p>
       </div>
       <ol className="chapter-list">
-        {CHAPTERS.map((c, i) => {
+        {story.chapters.map((c, i) => {
           const done = i < progress;
           const open = i <= progress;
           return (
             <li key={c.key} className={`chapter${done ? ' done' : ''}${open ? '' : ' locked'}`}>
               <span className="chapter-num">{done ? '✓' : i + 1}</span>
               <span className="chapter-main">
-                <b>{tDyn(`like.ch.${c.key}.title`)}</b>
-                <small>{done ? tDyn(`like.ch.${c.key}.power`) : open ? tDyn(`like.ch.${c.key}.goal`) : t('like.locked')}</small>
+                <b>{tDyn(`${P}.ch.${c.key}.title`)}</b>
+                <small>{done ? tDyn(`${P}.ch.${c.key}.power`) : open ? tDyn(`${P}.ch.${c.key}.goal`) : t('like.locked')}</small>
               </span>
               {open && (
-                <a className="btn btn-small btn-primary" href={href('like', String(i + 1))}>
+                <a className="btn btn-small btn-primary" href={href(story.route, String(i + 1))}>
                   {done ? t('like.replay') : t('games.start')}
                 </a>
               )}
@@ -64,27 +84,28 @@ export function LikeMap() {
           );
         })}
       </ol>
-      {progress >= CHAPTERS.length && <p className="like-ending">{t('like.ending', { name: name || t('player.you') })}</p>}
+      {progress >= story.chapters.length && <p className="like-ending">{tDyn(`${P}.ending`, { name: name || t('player.you') })}</p>}
     </div>
   );
 }
 
-/** Tek bölüm: #/like/<n> */
-export function LikeChapter({ index }: { index: number }) {
+/** Tek bölüm: #/like/<n> ya da #/funderstruck/<n> */
+export function StoryChapter({ story, index }: { story: Story; index: number }) {
   const { data, profile, recordGame } = useAppState();
-  const progress = profile ? data.games[profile.id]?.like?.best ?? 0 : 0;
+  const progress = profile ? data.games[profile.id]?.[story.gameId]?.best ?? 0 : 0;
   const [phase, setPhase] = useState<'story' | 'play' | 'pass' | 'fail'>('story');
   const [round, setRound] = useState(0);
   const [score, setScore] = useState(0);
-  const ch = CHAPTERS[index];
-  if (!ch || index > progress) return <LikeMap />;
+  const ch = story.chapters[index];
+  if (!ch || index > progress) return <StoryMap story={story} />;
   const name = profile?.name?.trim() || t('player.you');
-  const k = `like.ch.${ch.key}`;
-  const last = index === CHAPTERS.length - 1;
+  const P = story.i18n;
+  const k = `${P}.ch.${ch.key}`;
+  const last = index === story.chapters.length - 1;
   return (
-    <div className="page page-player like">
+    <div className={`page page-player like story-${story.id}`}>
       <div className="title-row">
-        <a className="icon-btn" href={href('like')} aria-label={t('common.back')}>
+        <a className="icon-btn" href={href(story.route)} aria-label={t('common.back')}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
         </a>
         <h1>{t('like.chapterN', { n: index + 1 })}: {tDyn(`${k}.title`)}</h1>
@@ -96,20 +117,27 @@ export function LikeChapter({ index }: { index: number }) {
           <button className="btn btn-primary btn-big" onClick={() => setPhase('play')}>{t('games.start')}</button>
         </div>
       )}
-      {phase === 'play' && <ChapterGame key={round} index={index} onDone={(s) => {
-        setScore(s);
-        const ok = chapterPassed(index, s);
-        if (ok) recordGame('like', index + 1);
-        setPhase(ok ? 'pass' : 'fail');
-      }} />}
+      {phase === 'play' && (
+        <ChapterGame
+          key={round}
+          story={story}
+          index={index}
+          onDone={(s) => {
+            setScore(s);
+            const ok = storyPassed(story, index, s);
+            if (ok) recordGame(story.gameId, index + 1);
+            setPhase(ok ? 'pass' : 'fail');
+          }}
+        />
+      )}
       {phase === 'pass' && (
         <div className="card center story-card">
           <Celebration kind={last ? 'champion' : 'swish'} label={t('like.celebratePower')} />
           <p className="big-score">{last ? t('like.champion') : t('like.powerUnlocked')}</p>
-          <p className="story-text">{last ? t('like.ending', { name }) : tDyn(`${k}.power`)}</p>
+          <p className="story-text">{last ? tDyn(`${P}.ending`, { name }) : tDyn(`${k}.power`)}</p>
           <div className="btn-row">
-            {!last && <button className="btn btn-primary btn-big" onClick={() => go('like', String(index + 2))}>{t('like.next')}</button>}
-            <a className="btn btn-big" href={href('like')}>{t('like.map')}</a>
+            {!last && <button className="btn btn-primary btn-big" onClick={() => go(story.route, String(index + 2))}>{t('like.next')}</button>}
+            <a className="btn btn-big" href={href(story.route)}>{t('like.map')}</a>
           </div>
         </div>
       )}
@@ -119,7 +147,7 @@ export function LikeChapter({ index }: { index: number }) {
           <p>{t('like.score', { n: score, goal: ch.goal })}</p>
           <div className="btn-row">
             <button className="btn btn-primary btn-big" onClick={() => { setRound(round + 1); setPhase('play'); }}>{t('games.again')}</button>
-            <a className="btn btn-big" href={href('like')}>{t('like.map')}</a>
+            <a className="btn btn-big" href={href(story.route)}>{t('like.map')}</a>
           </div>
         </div>
       )}
@@ -127,6 +155,11 @@ export function LikeChapter({ index }: { index: number }) {
   );
 }
 
-function ChapterGame({ index, onDone }: { index: number; onDone: (score: number) => void }) {
-  return CHAPTERS[index]!.render({ onFinish: onDone });
+function ChapterGame({ story, index, onDone }: { story: Story; index: number; onDone: (score: number) => void }) {
+  return story.chapters[index]!.render({ onFinish: onDone });
 }
+
+export const LikeMap = () => <StoryMap story={LIKE_STORY} />;
+export const LikeChapter = ({ index }: { index: number }) => <StoryChapter story={LIKE_STORY} index={index} />;
+export const FunderMap = () => <StoryMap story={FUNDER_STORY} />;
+export const FunderChapter = ({ index }: { index: number }) => <StoryChapter story={FUNDER_STORY} index={index} />;

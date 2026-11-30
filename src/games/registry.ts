@@ -10,7 +10,6 @@ import { RefereeGame } from './RefereeGame';
 import { LadderGame } from './LadderGame';
 import { ThreePointGame } from './ThreePointGame';
 import { DunkGame } from './DunkGame';
-import { ThunderGame } from './ThunderGame';
 
 /** id: rota ve kayıt anahtarı; key: i18n anahtarı (games.<key>.*) */
 export type GameDef = { id: GameId; key: string; Component: ComponentType<GameProps> };
@@ -20,7 +19,6 @@ export const GAMES: GameDef[] = [
   { id: 'ucluk-yarismasi', key: 'uclukYarisma', Component: ThreePointGame },
   { id: 'smac', key: 'dunk', Component: DunkGame },
   { id: 'top-surme', key: 'dribble', Component: DribbleGame },
-  { id: 'funderstruck', key: 'thunder', Component: ThunderGame },
   { id: 'sut-ustasi', key: 'sut', Component: ShootGame },
   { id: 'pas-yolu', key: 'pas', Component: PassGame },
   { id: 'slalom', key: 'slalom', Component: SlalomGame },

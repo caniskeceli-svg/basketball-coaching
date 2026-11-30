@@ -4,8 +4,8 @@ import { GAMES } from '../games/registry';
 import { useAppState } from '../state/AppState';
 import { href } from '../lib/router';
 import { t, tDyn } from '../i18n';
-import { MagicShoes, likeTitle } from './LikeStory';
-import { CHAPTERS } from '../games/likeStory';
+import { FunderHero, MagicShoes, likeTitle } from './LikeStory';
+import { CHAPTERS, FUNDER_CHAPTERS } from '../games/likeStory';
 import { TEAM_COLORS } from '../state/theme';
 import { LiveList } from './Live';
 
@@ -21,6 +21,13 @@ export function GamesList() {
         <span>
           <b>{likeTitle(profile?.name)}</b>
           <small>{t('like.cardDesc', { done: Math.min(stats.like?.best ?? 0, CHAPTERS.length), total: CHAPTERS.length })}</small>
+        </span>
+      </a>
+      <a className="like-card funder-card" href={href('funderstruck')}>
+        <FunderHero size={84} />
+        <span>
+          <b>{t('funder.title')}</b>
+          <small>{t('funder.cardDesc', { done: Math.min(stats['funder-hikaye']?.best ?? 0, FUNDER_CHAPTERS.length), total: FUNDER_CHAPTERS.length })}</small>
         </span>
       </a>
       <a className="defend-card" href={href('oyunlar', 'savun')}>

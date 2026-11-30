@@ -691,14 +691,6 @@
       "blocked": "TODO",
       "result": "TODO"
     },
-    "thunder": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "charged": "TODO",
-      "wait": "TODO",
-      "result": "TODO"
-    },
     "plus": "TODO",
     "defend": {
       "title": "TODO",
@@ -724,6 +716,10 @@
         "back": "TODO",
         "speed": "TODO"
       }
+    },
+    "thunder": {
+      "charged": "TODO",
+      "wait": "TODO"
     }
   },
   "sync": {
@@ -1205,5 +1201,44 @@
       "lessonDecision": "TODO"
     },
     "see": "TODO"
+  },
+  "funder": {
+    "title": "TODO",
+    "cardDesc": "TODO",
+    "intro": "TODO",
+    "buzzer": "TODO",
+    "ending": "TODO",
+    "ch": {
+      "yildirim": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "uzayGemisi": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "sifirYercekimi": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "uzayliSlalom": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "galaksiFinali": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      }
+    }
   }
 }
