@@ -1,14 +1,16 @@
 import type { AppData, GameId, GameStats } from '../state/store';
 import { playKey, profileKey } from '../state/store';
+import { mergeAnswers } from '../stats/answers';
 
 /** Sunucuda tutulan aile verisi: cihaza özel olan (etkin profil) hariç her şey. */
-export type RemoteData = Pick<AppData, 'profiles' | 'myPlays' | 'games' | 'stamps' | 'deleted'> & Partial<Pick<AppData, 'progress'>>;
+export type RemoteData = Pick<AppData, 'profiles' | 'myPlays' | 'games' | 'stamps' | 'deleted'> & Partial<Pick<AppData, 'progress' | 'answers'>>;
 
 export const toRemote = (d: AppData): RemoteData => ({
   profiles: d.profiles,
   myPlays: d.myPlays,
   games: d.games,
   progress: d.progress,
+  answers: d.answers,
   stamps: d.stamps,
   deleted: d.deleted,
 });
@@ -76,7 +78,12 @@ export function mergeData(local: AppData, remote: RemoteData): AppData {
     progress[pid] = m;
   }
 
-  return { ...local, profiles, myPlays, games, progress, stamps, deleted, activeId };
+  const answers: AppData['answers'] = {};
+  for (const pid of new Set([...Object.keys(local.answers ?? {}), ...Object.keys(remote.answers ?? {})])) {
+    if (!profiles.some((p) => p.id === pid)) continue;
+    answers[pid] = mergeAnswers(local.answers?.[pid], remote.answers?.[pid]);
+  }
+  return { ...local, profiles, myPlays, games, progress, answers, stamps, deleted, activeId };
 }
 
 /** İki uzak veri aynı mı (gereksiz yazmayı önlemek için). */

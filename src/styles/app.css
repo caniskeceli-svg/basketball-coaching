@@ -479,3 +479,35 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .star-btn .jersey { width: 34px; height: 38px; }
 .star-btn b { font-size: 0.82rem; }
 .drag-miss { color: #b91c1c; font-weight: 800; }
+
+/* Gelişim raporu */
+.progress-who { flex-wrap: wrap; }
+.progress-who button { display: inline-flex; align-items: center; gap: 6px; }
+.stat-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 12px 0; }
+.stat-tile { display: flex; flex-direction: column; padding: 12px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); }
+.stat-tile b { font-size: 1.7rem; line-height: 1.1; }
+.stat-tile span { font-weight: 800; }
+.stat-tile small { color: var(--muted); }
+.stat-tile small.up { color: #15803d; font-weight: 800; }
+.stat-tile small.down { color: #b91c1c; font-weight: 800; }
+.pbars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.pbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'label val' 'track track'; gap: 4px 8px; }
+.pbar-label { grid-area: label; font-weight: 700; font-size: 0.92rem; }
+.pbar-val { grid-area: val; font-weight: 900; text-align: right; }
+.pbar-val small { display: inline; margin-left: 6px; color: var(--muted); font-weight: 600; }
+.pbar-track { grid-area: track; height: 12px; border-radius: 6px; background: var(--border); overflow: hidden; }
+.pbar-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--primary); }
+.pbar-track i.good { background: #16a34a; }
+.pbar-track i.mid { background: #f59e0b; }
+.pbar-track i.low { background: #dc2626; }
+.pchart { width: 100%; height: auto; display: block; }
+.pchart-bar { fill: var(--primary); }
+.pchart-grid { stroke: var(--border); stroke-width: 1; }
+.pchart-base { stroke: var(--muted); stroke-width: 1; }
+.pchart-axis { fill: var(--muted); font-size: 10px; }
+.pchart-val { fill: var(--text); font-size: 11px; font-weight: 800; }
+.session-list { list-style: none; padding: 0; margin: 0; }
+.session-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); align-items: center; }
+.session-list b.good { color: #15803d; }
+.session-list b.mid { color: #b45309; }
+.session-list b.low { color: #b91c1c; }

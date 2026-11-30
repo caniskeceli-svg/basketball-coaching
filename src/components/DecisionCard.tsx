@@ -6,7 +6,7 @@ import type { Decision } from '../learn/schema';
 import { lt, t } from '../i18n';
 
 /** "Sen olsan ne yapardın?": durumun görüntüsü + 3 seçenek. Yanlışta tekrar düşünülür, doğruda neden gösterilir. */
-export function DecisionCard({ d, onDone, nextLabel }: { d: Decision; onDone: () => void; nextLabel: string }) {
+export function DecisionCard({ d, onDone, nextLabel, onAnswer }: { d: Decision; onDone: () => void; nextLabel: string; onAnswer?: (firstTry: boolean) => void }) {
   const play = findBuiltin(d.play)!;
   const frame = useMemo(() => finalFrame(play.steps[d.step]!), [play, d.step]);
   const [wrong, setWrong] = useState<number[]>([]);
@@ -27,7 +27,11 @@ export function DecisionCard({ d, onDone, nextLabel }: { d: Decision; onDone: ()
             key={i}
             className={`btn btn-big choice${right && i === correctIdx ? ' right' : wrong.includes(i) ? ' wrong' : ''}`}
             disabled={right || wrong.includes(i)}
-            onClick={() => (i === correctIdx ? setRight(true) : setWrong([...wrong, i]))}
+            onClick={() => {
+              if (wrong.length === 0) onAnswer?.(i === correctIdx);
+              if (i === correctIdx) setRight(true);
+              else setWrong([...wrong, i]);
+            }}
           >
             {lt(o.text)}
           </button>

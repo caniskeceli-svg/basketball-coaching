@@ -11,6 +11,7 @@ import { GUIDED } from '../engine/scenarioTasks';
 import { makeOffenseQuestion, placeCandidates } from '../quiz/generate';
 import { makeRng } from '../lib/geom';
 import { useAppState } from '../state/AppState';
+import { answerId } from '../stats/answers';
 import { go, href } from '../lib/router';
 import { lt, t, tDyn } from '../i18n';
 
@@ -70,7 +71,8 @@ export function LessonView({ id }: { id: string }) {
 }
 
 function LessonRun({ lesson }: { lesson: Lesson }) {
-  const { markLesson } = useAppState();
+  const { markLesson, recordAnswer } = useAppState();
+  const sessionId = useMemo(() => answerId(), [lesson.id]);
   const play = findBuiltin(lesson.play)!;
   const parts: Part[] = ['watch', 'why', ...(lesson.practice ? (['practice'] as const) : []), 'decide'];
   const [part, setPart] = useState<Part>('watch');
@@ -135,11 +137,22 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
           key={sub}
           q={questions[sub]!}
           nextLabel={t('learn.continue')}
+          onAnswer={(ok, m) => {
+            const q = questions[sub]!;
+            recordAnswer({ s: 'ders', k: q.kind === 'defense' || q.team === 'defense' ? 'def' : 'off', p: q.position, q: `ders:${lesson.id}:yer`, ok: ok ? 1 : 0, g: sessionId, m: Math.min(400, Math.round(m * 10)) });
+          }}
           onNext={() => (sub + 1 < questions.length ? setSub(sub + 1) : advance())}
         />
       )}
       {part === 'decide' && lesson.decisions[sub] && (
-        <DecisionCard key={sub} d={lesson.decisions[sub]!} nextLabel={t('learn.continue')} onDone={() => (sub + 1 < lesson.decisions.length ? setSub(sub + 1) : advance())} />
+        <DecisionCard
+          key={sub}
+          d={lesson.decisions[sub]!}
+          onAnswer={(ok) => {
+            const you = lesson.decisions[sub]!.you;
+            recordAnswer({ s: 'ders', k: 'karar', p: Number(you.slice(1)), q: `ders:${lesson.id}:karar${sub + 1}`, ok: ok ? 1 : 0, g: sessionId });
+          }}
+          nextLabel={t('learn.continue')} onDone={() => (sub + 1 < lesson.decisions.length ? setSub(sub + 1) : advance())} />
       )}
       {part === 'done' && (
         <div className="card center story-card">

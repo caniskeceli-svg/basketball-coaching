@@ -3,6 +3,7 @@ import { defenseIdOf, offenseIdOf, type PlayerId, type Position } from '../plays
 import type { TeamColorId, ThemeId } from './theme';
 import * as store from './store';
 import type { AppData, GameId, Profile } from './store';
+import type { Answer } from '../stats/answers';
 
 export type { Profile } from './store';
 
@@ -24,6 +25,8 @@ type Ctx = {
   setFavorites: (f: { favStar?: string | null; favTeam?: string | null }) => void;
   recordGame: (game: GameId, score: number) => void;
   markLesson: (lessonId: string) => void;
+  /** Bir cevabı etkin profile kaydeder (istatistik). */
+  recordAnswer: (a: Omit<Answer, 'i' | 't'>) => void;
   /** Açılışta veri onarıldıysa: 'restored' | 'dropped' | 'lost' */
   problems: string[];
   writeFailed: boolean;
@@ -90,6 +93,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           const cur = store.activeProfile(d);
           return cur ? store.upsertProfile(d, { ...cur, ...f }) : d;
         }),
+      recordAnswer: (a) => mutate((d) => (d.activeId ? store.recordAnswer(d, d.activeId, a) : d)),
       markLesson: (lessonId) => mutate((d) => (d.activeId ? store.markLesson(d, d.activeId, lessonId) : d)),
       recordGame: (game, score) =>
         mutate((d) => (d.activeId ? store.recordGame(d, d.activeId, game, score) : d)),

@@ -3,12 +3,12 @@ import { CourtView } from '../court/CourtView';
 import { ANIM } from '../anim/timeline';
 import { isCorrect, type Question } from '../quiz/generate';
 import { highlightFor } from '../state/AppState';
-import type { Point } from '../lib/geom';
+import { dist, type Point } from '../lib/geom';
 import type { PlayerId, PlayerPositions } from '../plays/schema';
 import { lt, t } from '../i18n';
 
 /** "Doğru yere sürükle" tek soru: öğrenme yolunun "Kendin dene" adımı. */
-export function PlaceQuestion({ q, onNext, nextLabel }: { q: Question; onNext: (correct: boolean) => void; nextLabel: string }) {
+export function PlaceQuestion({ q, onNext, nextLabel, onAnswer }: { q: Question; onNext: (correct: boolean) => void; nextLabel: string; onAnswer?: (ok: boolean, distM: number) => void }) {
   const [pos, setPos] = useState<Point | null>(null);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const current = pos ?? q.start;
@@ -38,7 +38,15 @@ export function PlaceQuestion({ q, onNext, nextLabel }: { q: Question; onNext: (
         />
       </div>
       {answer === null ? (
-        <button className="btn btn-primary btn-big" onClick={() => setAnswer(isCorrect(q, current))} disabled={!pos}>
+        <button
+          className="btn btn-primary btn-big"
+          onClick={() => {
+            const ok = isCorrect(q, current);
+            setAnswer(ok);
+            onAnswer?.(ok, dist(current, q.target));
+          }}
+          disabled={!pos}
+        >
           {t('quiz.check')}
         </button>
       ) : (

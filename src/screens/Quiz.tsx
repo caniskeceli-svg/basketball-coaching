@@ -5,10 +5,13 @@ import { ANIM } from '../anim/timeline';
 import { BUILTIN_PLAYS } from '../plays';
 import { generateQuiz, isCorrect, QUESTIONS_PER_SESSION, type Question } from '../quiz/generate';
 import { highlightFor, useAppState } from '../state/AppState';
-import type { Point } from '../lib/geom';
+import { dist, type Point } from '../lib/geom';
+import { answerId } from '../stats/answers';
+import { questionKey } from '../stats/keys';
 import type { PlayerId, PlayerPositions } from '../plays/schema';
 import { lt, t, tDyn } from '../i18n';
 import { roleLong } from './Scenario';
+import { href } from '../lib/router';
 
 function ballPoint(q: Question, players: PlayerPositions): Point | null {
   if (q.ball === null) return null;
@@ -26,12 +29,13 @@ function prompt(q: Question): string {
 }
 
 export function Quiz() {
-  const { profile, settings, updateSettings } = useAppState();
+  const { profile, settings, updateSettings, recordAnswer } = useAppState();
   // "Her pozisyon" modunda (sabit pozisyon yok) bütün pozisyonlardan sorulur.
   const fixed = profile?.position ?? null;
   const position = settings.quizScope === 'mine' ? fixed : null;
   const [seed, setSeed] = useState(() => Date.now() % 1e9);
   const questions = useMemo(() => generateQuiz({ seed, plays: BUILTIN_PLAYS, position }), [seed, position]);
+  const sessionId = useMemo(() => answerId(), [seed]);
   const [i, setI] = useState(0);
   const [pos, setPos] = useState<Point | null>(null);
   const [answered, setAnswered] = useState<boolean | null>(null);
@@ -53,6 +57,7 @@ export function Quiz() {
         <p className="big-score">{t('quiz.summary', { total: QUESTIONS_PER_SESSION, correct: score })}</p>
         <p>{score >= 8 ? t('quiz.doneGreat') : score >= 5 ? t('quiz.doneGood') : t('quiz.doneTry')}</p>
         <button className="btn btn-primary btn-big" onClick={restart}>{t('quiz.again')}</button>
+        <a className="btn btn-big" href={href('gelisim')}>{t('progress.see')}</a>
       </div>
     );
   }
@@ -66,6 +71,15 @@ export function Quiz() {
   const check = () => {
     const ok = isCorrect(q, current);
     setAnswered(ok);
+    recordAnswer({
+      s: 'quiz',
+      k: team === 'defense' ? 'def' : 'off',
+      p: q.position,
+      q: questionKey(q),
+      ok: ok ? 1 : 0,
+      g: sessionId,
+      m: Math.min(400, Math.round(dist(current, q.target) * 10)),
+    });
     if (ok) setScore((s) => s + 1);
   };
   const next = () => {

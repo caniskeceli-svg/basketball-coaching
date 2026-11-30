@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { answerId, cleanAnswers, mergeAnswers, MAX_ANSWERS, type Answer } from '../stats/answers';
 import { playSchema, POSITIONS, type Play, type Position } from '../plays/schema';
 import { TEAM_COLOR_IDS, type TeamColorId, type ThemeId } from './theme';
 
@@ -52,6 +53,8 @@ export type AppData = {
   games: Record<string, Partial<Record<GameId, GameStats>>>;
   /** Öğrenme yolu: profil → ders id → tamamlanma zamanı (ms). Birleştirmede büyüğü kalır. */
   progress: Record<string, Record<string, number>>;
+  /** Cevap istatistikleri: profil → cevaplar (src/stats/answers.ts). Birleştirmede kayıtların birleşimi kalır. */
+  answers: Record<string, Answer[]>;
   /** Eşitleme için: "profile:<id>" / "play:<id>" → son değişiklik zamanı (ms). */
   stamps: Record<string, number>;
   /** Silinenlerin izi (aynı anahtarlar → silinme zamanı), başka cihazda geri gelmesinler. */
@@ -62,7 +65,7 @@ export type AppData = {
 export const profileKey = (id: string) => 'profile:' + id;
 export const playKey = (id: string) => 'play:' + id;
 
-export const emptyData = (): AppData => ({ version: 2, profiles: [], activeId: null, myPlays: [], games: {}, progress: {}, stamps: {}, deleted: {}, updatedAt: 0 });
+export const emptyData = (): AppData => ({ version: 2, profiles: [], activeId: null, myPlays: [], games: {}, progress: {}, answers: {}, stamps: {}, deleted: {}, updatedAt: 0 });
 
 // ---------------------------------------------------------------------------
 // Düşük seviye depolama (hata yutmaz, sonucu bildirir)
@@ -140,6 +143,10 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
       progress:
         o.progress && typeof o.progress === 'object'
           ? Object.fromEntries(Object.entries(o.progress as Record<string, unknown>).map(([pid, m]) => [pid, numMap(m)]))
+          : {},
+      answers:
+        o.answers && typeof o.answers === 'object'
+          ? Object.fromEntries(Object.entries(o.answers as Record<string, unknown>).map(([pid, l]) => [pid, cleanAnswers(l)]))
           : {},
       stamps: numMap(o.stamps),
       deleted: numMap(o.deleted),
@@ -410,7 +417,9 @@ export function removeProfile(d: AppData, id: string, now = Date.now()): AppData
   delete games[id];
   const progress = { ...d.progress };
   delete progress[id];
-  return { ...d, profiles, games, progress, activeId: d.activeId === id ? profiles[0]?.id ?? null : d.activeId, ...tombstone(d, profileKey(id), now) };
+  const answers = { ...d.answers };
+  delete answers[id];
+  return { ...d, profiles, games, progress, answers, activeId: d.activeId === id ? profiles[0]?.id ?? null : d.activeId, ...tombstone(d, profileKey(id), now) };
 }
 
 export function upsertPlay(d: AppData, play: Play, now = Date.now()): AppData {
@@ -438,6 +447,12 @@ export function markLesson(d: AppData, profileId: string, lessonId: string, now 
   return { ...d, progress: { ...d.progress, [profileId]: { ...d.progress[profileId], [lessonId]: now } } };
 }
 
+/** Bir cevabı kaydeder (profil başına en yeni MAX_ANSWERS kayıt). */
+export function recordAnswer(d: AppData, profileId: string, a: Omit<Answer, 'i' | 't'>, now = Date.now()): AppData {
+  const list = [...(d.answers[profileId] ?? []), { ...a, i: answerId(), t: now }];
+  return { ...d, answers: { ...d.answers, [profileId]: list.slice(-MAX_ANSWERS) } };
+}
+
 /** Oyun sonucu: en iyi skor ve oynama sayısı (higherIsBetter varsayılan). */
 export function recordGame(d: AppData, profileId: string, game: GameId, score: number, now = Date.now()): AppData {
   const prev = d.games[profileId]?.[game];
@@ -459,6 +474,7 @@ export function exportBackup(d: AppData, now = Date.now()): string {
     myPlays: d.myPlays,
     games: d.games,
     progress: d.progress,
+    answers: d.answers,
   });
 }
 
@@ -471,7 +487,9 @@ export function importBackup(d: AppData, json: string, placeholderName: (i: numb
     return null;
   }
   if (o.format !== BACKUP_FORMAT) return null;
-  let next = { ...d, profiles: [...d.profiles], myPlays: [...d.myPlays], games: { ...d.games }, progress: { ...d.progress } };
+  let next = { ...d, profiles: [...d.profiles], myPlays: [...d.myPlays], games: { ...d.games }, progress: { ...d.progress }, answers: { ...d.answers } };
+  const inAnswers = salvage({ version: 2, answers: o.answers })?.data.answers ?? {};
+  for (const [pid, l] of Object.entries(inAnswers)) next.answers[pid] = mergeAnswers(next.answers[pid], l);
   const inProgress = salvage({ version: 2, progress: o.progress })?.data.progress ?? {};
   for (const [pid, m] of Object.entries(inProgress)) {
     const cur = { ...next.progress[pid] };

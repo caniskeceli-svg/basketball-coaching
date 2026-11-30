@@ -19,7 +19,8 @@
     "games": "Oyunlar",
     "learn": "Öğren",
     "positions": "Pozisyonlar",
-    "star": "Yıldızım"
+    "star": "Yıldızım",
+    "progress": "Gelişim"
   },
   "home": {
     "hello": "Merhaba!",
@@ -35,7 +36,8 @@
       "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır.",
       "ogren": "Adım adım öğrenme yolu: izle, nedenini anla, dene, karar ver.",
       "pozisyonlar": "Beş pozisyonu tanı: nerede durur, ne yapar?",
-      "yildizim": "Favori NBA yıldızın ve takımın: videolar, bilgiler."
+      "yildizim": "Favori NBA yıldızın ve takımın: videolar, bilgiler.",
+      "gelisim": "Cevap istatistikleri ve haftalık gelişim."
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -1144,5 +1146,47 @@
         "move": "Pivotken pas ve ayak oyunu"
       }
     }
+  },
+  "progress": {
+    "title": "Gelişim",
+    "empty": "{name} henüz soru cevaplamadı. Quiz çözdükçe ve ders bitirdikçe burada gelişimi görünecek.",
+    "accuracy": "Doğruluk",
+    "okOfN": "{n} sorudan {ok} doğru",
+    "last7": "Son 7 gün",
+    "up": "▲ {n} puan arttı",
+    "down": "▼ {n} puan düştü",
+    "streak": "Gün üst üste",
+    "daysTotal": "Toplam {n} gün",
+    "lessons": "Ders bitti",
+    "sessionsN": "{n} oturum",
+    "nQ": "{n} soru",
+    "nShort": "{n} soru",
+    "weekly": "Haftalara göre doğruluk",
+    "weeklyHint": "Her sütun bir hafta. Üstteki sayı o haftanın doğru yüzdesi, alttaki kaç soru çözüldüğü.",
+    "weeklyAria": "Son 8 haftanın doğruluk grafiği",
+    "weekTitle": "{date} haftası: %{pct}, {n} soru",
+    "barTitle": "%{pct}: {n} sorudan {ok} doğru",
+    "byKind": "Soru türüne göre",
+    "kind": {
+      "off": "Hücumda yer bulma",
+      "def": "Savunmada yer bulma",
+      "karar": "Karar soruları"
+    },
+    "byPos": "Pozisyona göre",
+    "byRole": "Savunma durumlarına göre",
+    "byRoleHint": "Quiz'deki savunma sorularında hangi durumu iyi biliyor?",
+    "hardest": "Zorlandığı konular",
+    "noHard": "Birden fazla kez yanlış yaptığı bir konu yok. Harika!",
+    "sessions": "Son oturumlar",
+    "lesson": "Ders",
+    "note": "İlk denemedeki cevaplar sayılır. Veriler ailenin cihazları arasında eşitlenir; reklam ya da takip yok.",
+    "label": {
+      "role": "Savunma: {role}",
+      "situation": "{title} ({n})",
+      "play": "Oyun: {title}",
+      "lessonPlace": "Ders: {title} (yer bulma)",
+      "lessonDecision": "Ders: {title} (karar)"
+    },
+    "see": "Gelişimini gör"
   }
 }

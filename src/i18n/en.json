@@ -19,7 +19,8 @@
     "games": "TODO",
     "learn": "TODO",
     "positions": "TODO",
-    "star": "TODO"
+    "star": "TODO",
+    "progress": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -35,7 +36,8 @@
       "oyunlar": "TODO",
       "ogren": "TODO",
       "pozisyonlar": "TODO",
-      "yildizim": "TODO"
+      "yildizim": "TODO",
+      "gelisim": "TODO"
     },
     "rotatePosition": "TODO"
   },
@@ -1144,5 +1146,47 @@
         "move": "TODO"
       }
     }
+  },
+  "progress": {
+    "title": "TODO",
+    "empty": "TODO",
+    "accuracy": "TODO",
+    "okOfN": "TODO",
+    "last7": "TODO",
+    "up": "TODO",
+    "down": "TODO",
+    "streak": "TODO",
+    "daysTotal": "TODO",
+    "lessons": "TODO",
+    "sessionsN": "TODO",
+    "nQ": "TODO",
+    "nShort": "TODO",
+    "weekly": "TODO",
+    "weeklyHint": "TODO",
+    "weeklyAria": "TODO",
+    "weekTitle": "TODO",
+    "barTitle": "TODO",
+    "byKind": "TODO",
+    "kind": {
+      "off": "TODO",
+      "def": "TODO",
+      "karar": "TODO"
+    },
+    "byPos": "TODO",
+    "byRole": "TODO",
+    "byRoleHint": "TODO",
+    "hardest": "TODO",
+    "noHard": "TODO",
+    "sessions": "TODO",
+    "lesson": "TODO",
+    "note": "TODO",
+    "label": {
+      "role": "TODO",
+      "situation": "TODO",
+      "play": "TODO",
+      "lessonPlace": "TODO",
+      "lessonDecision": "TODO"
+    },
+    "see": "TODO"
   }
 }

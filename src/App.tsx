@@ -16,6 +16,7 @@ import { LikeChapter, LikeMap } from './screens/LikeStory';
 import { LearnPath, LessonView } from './screens/Learn';
 import { PositionsScreen } from './screens/PositionsScreen';
 import { MyStar } from './screens/MyStar';
+import { Progress } from './screens/Progress';
 import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
@@ -52,6 +53,8 @@ function screenFor(route: string[]): ReactNode {
       return <PositionsScreen />;
     case 'yildizim':
       return <MyStar />;
+    case 'gelisim':
+      return <Progress />;
     case 'sozluk':
       return <Glossary />;
     case 'ayarlar':
