@@ -607,8 +607,10 @@
     "joining": "Bağlanıyor…",
     "joinFail": "Bağlanamadı. İnternet bağlantını kontrol edip tekrar dene.",
     "badCode": "Bu aile kodu geçersiz ya da eşitleme bu sürümde kapalı.",
-    "haveFamily": "Başka bir cihazda oyuncularım var",
+    "haveFamily": "Başka cihazda zaten oyuncu oluşturdum",
     "enterCode": "Aile kodu (Ayarlar'da yazar)",
-    "codePlaceholder": "ABCD-EFGH-JKLM"
+    "codePlaceholder": "ABCD-EFGH-JKLM",
+    "codeExplain": "Aile kodu, oyuncularınızı bütün cihazlarda aynı tutan 12 harflik anahtardır. İlk cihazda oyuncu oluşturunca kendiliğinden üretilir ve Ayarlar'da görünür. İlk cihazın buysa kodun yok: aşağıdan oyuncu oluştur.",
+    "firstDevice": "Kodum yok, ilk cihazım bu"
   }
 }

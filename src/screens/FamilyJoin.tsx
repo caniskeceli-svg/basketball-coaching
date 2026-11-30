@@ -48,6 +48,7 @@ export function JoinByCode() {
   }
   return (
     <div className="card">
+      <p className="hint">{t('sync.codeExplain')}</p>
       <label className="field">
         <span>{t('sync.enterCode')}</span>
         <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t('sync.codePlaceholder')} autoCapitalize="characters" autoComplete="off" />
@@ -55,6 +56,7 @@ export function JoinByCode() {
       <button className="btn btn-primary btn-big" disabled={!isValidCode(code)} onClick={() => go('aile', normalizeCode(code))}>
         {t('sync.joinButton')}
       </button>
+      <button className="btn btn-big" onClick={() => setOpen(false)}>{t('sync.firstDevice')}</button>
     </div>
   );
 }

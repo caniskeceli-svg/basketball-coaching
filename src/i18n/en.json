@@ -609,6 +609,8 @@
     "badCode": "TODO",
     "haveFamily": "TODO",
     "enterCode": "TODO",
-    "codePlaceholder": "TODO"
+    "codePlaceholder": "TODO",
+    "codeExplain": "TODO",
+    "firstDevice": "TODO"
   }
 }
