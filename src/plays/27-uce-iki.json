@@ -205,7 +205,7 @@
       "text": "1 sağ kanada verir. Arkadaki savunmacı 2'ye çıkar, öndeki potaya geri koşar.",
       "focusNote": {
         "2": "Topu aldın, iki savunmacıyı da gör.",
-        "3": "Potaya doğru kes!"
+        "3": "Potaya doğru kat et!"
       }
     },
     {
@@ -259,7 +259,7 @@
           "to": "O3"
         }
       ],
-      "text": "2 topu karşıdan kesen 3'e verir. İki savunmacı üç kişiye yetişemez!",
+      "text": "2 topu karşıdan kat eden 3'e verir. İki savunmacı üç kişiye yetişemez!",
       "focusNote": {
         "3": "Topu yakala, hemen at."
       }

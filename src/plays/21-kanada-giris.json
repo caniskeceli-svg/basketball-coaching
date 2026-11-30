@@ -1,6 +1,6 @@
 {
   "id": "kanada-giris",
-  "title": "Kanada giriş pası: V kesmesi",
+  "title": "Kanada giriş pası: V kat",
   "category": "set",
   "court": "half",
   "team": "offense",
@@ -169,7 +169,7 @@
           "order": 2
         }
       ],
-      "text": "Sonra hızla dışarı fırlar ve topu ister. Yolu V harfine benzediği için buna V kesmesi denir.",
+      "text": "Sonra hızla dışarı fırlar ve topu ister. Yolu V harfine benzediği için buna V kat denir.",
       "focusNote": {
         "1": "Dışarı fırlayan 2'ye ver.",
         "2": "Hızla dışarı fırla, elini göster!"

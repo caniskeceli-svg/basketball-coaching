@@ -134,7 +134,7 @@
       },
       {
         "id": "kanada-giris",
-        "title": "Kanada giriş pası: V kesmesi",
+        "title": "Kanada giriş pası: V kat",
         "play": "kanada-giris",
         "why": "Savunmacın pas yolundaysa ona doğru değil, önce içeri sonra hızla dışarı koş. Savunmacı seninle içeri gelince dışarısı boşalır.",
         "practice": {
@@ -153,7 +153,7 @@
             "question": "Savunmacın pas yolunda. Topu nasıl alırsın?",
             "options": [
               {
-                "text": "Önce içeri, sonra hızla dışarı: V kesmesi",
+                "text": "Önce içeri, sonra hızla dışarı: V kat",
                 "correct": true
               },
               {
@@ -172,7 +172,7 @@
             "question": "Savunmacın pas yolunu iyice kapattı, neredeyse önüne geçti. Ne yaparsın?",
             "options": [
               {
-                "text": "Arkasından potaya keserim",
+                "text": "Arkasından potaya kat ederim",
                 "correct": true
               },
               {
@@ -182,7 +182,7 @@
                 "text": "Topu istemekten vazgeçerim"
               }
             ],
-            "why": "Savunmacı öne geçtiyse arkası boştur: buna arka kapı kesmesi denir."
+            "why": "Savunmacı öne geçtiyse arkası boştur: buna arka kapı kat denir."
           }
         ],
         "videos": [
@@ -336,9 +336,9 @@
       },
       {
         "id": "pas-ver-doldur",
-        "title": "Pas ver, kes, boşluğu doldur",
+        "title": "Pas ver, kat et, boşluğu doldur",
         "play": "pas-ver-bosluk-doldur",
-        "why": "Pas veren durmaz, potaya keser. Boş kalan yeri de bir arkadaşı doldurur, böylece boşluk hep korunur.",
+        "why": "Pas veren durmaz, potaya kat eder. Boş kalan yeri de bir arkadaşı doldurur, böylece boşluk hep korunur.",
         "practice": {
           "kind": "place",
           "steps": [
@@ -355,7 +355,7 @@
             "question": "Topu 2'ye verdin. Şimdi ne yaparsın?",
             "options": [
               {
-                "text": "Potaya keserim",
+                "text": "Potaya kat ederim",
                 "correct": true
               },
               {
@@ -365,20 +365,20 @@
                 "text": "2'ye doğru koşarım"
               }
             ],
-            "why": "Pas verip durursan savunmacın rahatlar. Kesersen ya topu geri alırsın ya da arkadaşına yer açarsın."
+            "why": "Pas verip durursan savunmacın rahatlar. Kat edersen ya topu geri alırsın ya da arkadaşına yer açarsın."
           },
           {
             "play": "pas-ver-bosluk-doldur",
             "step": 2,
             "you": "O3",
-            "question": "1 potaya kesti, tepe boş kaldı. Sen 3'sün, ne yaparsın?",
+            "question": "1 potaya kat etti, tepe boş kaldı. Sen 3'sün, ne yaparsın?",
             "options": [
               {
                 "text": "Tepeye geçip boş yeri doldururum",
                 "correct": true
               },
               {
-                "text": "Ben de potaya keserim"
+                "text": "Ben de potaya kat ederim"
               },
               {
                 "text": "Kanatta beklerim"
@@ -679,7 +679,7 @@
             "question": "Arkadaki savunmacı sana çıktı. Ne yaparsın?",
             "options": [
               {
-                "text": "Karşıdan kesen 3'e veririm",
+                "text": "Karşıdan kat eden 3'e veririm",
                 "correct": true
               },
               {
@@ -698,7 +698,7 @@
             "question": "3'e 2 hücumdasın, sen sol kanatsın. Ne yaparsın?",
             "options": [
               {
-                "text": "Geniş koşup sonra potaya keserim",
+                "text": "Geniş koşup sonra potaya kat ederim",
                 "correct": true
               },
               {
@@ -708,7 +708,7 @@
                 "text": "Geride kalırım"
               }
             ],
-            "why": "Geniş koşup potaya kesersen iki savunmacı üç kişiye yetişemez."
+            "why": "Geniş koşup potaya kat edersen iki savunmacı üç kişiye yetişemez."
           }
         ],
         "videos": [

@@ -1,6 +1,6 @@
 {
   "id": "arka-kapi",
-  "title": "Arka kapı kesmesi",
+  "title": "Arka kapı kat",
   "category": "set",
   "court": "half",
   "team": "offense",
@@ -171,9 +171,9 @@
           "order": 1
         }
       ],
-      "text": "2 savunmacısının arkasından hızla potaya keser. Buna arka kapı kesmesi denir.",
+      "text": "2 savunmacısının arkasından hızla potaya kat eder. Buna arka kapı kat denir.",
       "focusNote": {
-        "2": "Şimdi arkasından potaya kes, elini göster!"
+        "2": "Şimdi arkasından potaya kat et, elini göster!"
       }
     },
     {
@@ -227,9 +227,9 @@
           "to": "O2"
         }
       ],
-      "text": "1, potaya kesen 2'ye pas verir.",
+      "text": "1, potaya kat eden 2'ye pas verir.",
       "focusNote": {
-        "1": "Kesen 2'ye yerden sektirerek pas ver.",
+        "1": "Kat eden 2'ye yerden sektirerek pas ver.",
         "2": "Topu al, potaya git."
       }
     },

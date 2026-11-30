@@ -108,7 +108,7 @@
       "text": "1, sol kanattaki 3'e pas verir.",
       "focusNote": {
         "1": "Pas verdin, şimdi kaçma zamanı!",
-        "3": "Topu aldın. Kesen 1'e bak."
+        "3": "Topu aldın. Kat eden 1'e bak."
       }
     },
     {
@@ -171,7 +171,7 @@
       "text": "1 önce bir adım uzağa gider, sonra hızla potaya koşar. Buna ver-kaç denir.",
       "focusNote": {
         "1": "Savunmacının önünden potaya koş, elini göster!",
-        "4": "Köşede kal ki kesen arkadaşına yer olsun."
+        "4": "Köşede kal ki kat eden arkadaşına yer olsun."
       }
     },
     {
@@ -225,10 +225,10 @@
           "to": "O1"
         }
       ],
-      "text": "3, potaya kesen 1'e topu geri verir.",
+      "text": "3, potaya kat eden 1'e topu geri verir.",
       "focusNote": {
         "1": "Topu al, potaya bak!",
-        "3": "Topu kesen 1'e geri ver."
+        "3": "Topu kat eden 1'e geri ver."
       }
     },
     {
@@ -281,7 +281,7 @@
       "arrows": [],
       "text": "1 turnike atar ve sayı olur! Turnike, koşarak potanın dibinden atılan şuttur.",
       "focusNote": {
-        "1": "Sayı! Pas verince kesmeyi unutma."
+        "1": "Sayı! Pas verince kat etmeyi unutma."
       }
     }
   ]

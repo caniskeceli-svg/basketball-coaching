@@ -113,7 +113,7 @@
   "legend": {
     "title": "Lejant",
     "button": "Lejant",
-    "cut": "Düz ok: koşu ya da kesme",
+    "cut": "Düz ok: koşu ya da kat",
     "pass": "Kesikli ok: pas",
     "dribble": "Zikzak ok: top sürme",
     "screen": "Ucu T olan çizgi: perde",
@@ -184,7 +184,7 @@
         "intro": "Sen pota dibindeki 5'i tutuyorsun. Top nerede olursa olsun pivotu yalnız bırakma."
       },
       "kesenAdam": {
-        "title": "Adamın kesiyor!",
+        "title": "Adamın kat ediyor!",
         "intro": "Sen sol kanattaki 3'ü tutuyorsun, top sağ kanatta. Adamın potaya koşarsa ne yaparsın?"
       }
     },
@@ -255,7 +255,7 @@
       "move": "Taşı",
       "ball": "Top",
       "pass": "Pas",
-      "cut": "Kesme",
+      "cut": "Kat",
       "dribble": "Sürme",
       "screen": "Perde"
     },
@@ -324,8 +324,8 @@
         "def": "Hücumda arkadaşlarından uzak durmak. Böylece pas vermek ve potaya gitmek kolaylaşır."
       },
       "kesme": {
-        "term": "Kesme",
-        "def": "Boş bir yere, çoğu zaman potaya doğru hızla koşmak."
+        "term": "Kat etmek",
+        "def": "Boş bir yere, çoğu zaman potaya doğru hızla koşmak. İngilizcesi: cut."
       },
       "perde": {
         "term": "Perde",
@@ -344,7 +344,7 @@
         "def": "Pas ver ve hemen potaya koş, topu geri iste."
       },
       "arkaKapi": {
-        "term": "Arka kapı kesmesi",
+        "term": "Arka kapı kat",
         "def": "Savunmacı pas yolunu kapatınca onun arkasından potaya koşmak."
       },
       "pasYolu": {
@@ -860,8 +860,8 @@
         "desc": "Biri potaya sürünce yardıma kim çıkar, sonra nasıl döner?"
       },
       "pasKes": {
-        "title": "Pas ver ve kes",
-        "desc": "Pas veren potaya keser, adamını takip etmen gerekir."
+        "title": "Pas ver ve kat et",
+        "desc": "Pas veren potaya kat eder, adamını takip etmen gerekir."
       },
       "pivotaPas": {
         "title": "Pivota pas",
@@ -905,7 +905,7 @@
         "tagline": "Uzaktan atan",
         "where": "Sağ kanatta ve sağ köşede.",
         "does1": "Kanatta boşa çıkıp şut atar.",
-        "does2": "Top gelmezse keser, savunmacısını yorar.",
+        "does2": "Top gelmezse kat eder, savunmacısını yorar.",
         "does3": "Hızlı hücumda kenardan koşar.",
         "defense": "Kendi adamının şut atmasını zorlaştırır, kolunu kaldırır.",
         "fact": "İyi bir şutör topu almadan önce ayaklarını hazırlar, böylece hızlı atar."
@@ -916,7 +916,7 @@
         "where": "Sol kanatta. Bazen köşeye, bazen potaya iner.",
         "does1": "Hem şut atar hem de potaya sürer.",
         "does2": "Ribaunda yardım eder.",
-        "does3": "Hızlı hücumda kenardan koşup potaya keser.",
+        "does3": "Hızlı hücumda kenardan koşup potaya kat eder.",
         "defense": "Hızlı ve uzun rakipleri tutabilir, çok yönlüdür.",
         "fact": "Kanat oyuncusu her şeyden biraz yapabildiği için takımın en esnek oyuncusudur."
       },
@@ -946,7 +946,7 @@
       "pass": "Pas",
       "shoot": "Şut",
       "drive": "Potaya sürüş",
-      "cut": "Kesme",
+      "cut": "Kat",
       "rebound": "Ribaund",
       "screen": "Perde",
       "defend": "Savunma",

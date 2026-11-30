@@ -1,11 +1,11 @@
 {
   "id": "topsuz-perde",
-  "title": "Topsuz perde ve kesme",
+  "title": "Topsuz perde ve kat",
   "category": "set",
   "court": "half",
   "team": "offense",
   "difficulty": 2,
-  "summary": "Pas veren, topsuz arkadaşına perde yapar; arkadaşı topa doğru keser.",
+  "summary": "Pas veren, topsuz arkadaşına perde yapar; arkadaşı topa doğru kat eder.",
   "steps": [
     {
       "players": {
@@ -220,10 +220,10 @@
           "order": 1
         }
       ],
-      "text": "2 perdenin yanından geçip topa doğru keser. Savunmacısı perdeye takılır.",
+      "text": "2 perdenin yanından geçip topa doğru kat eder. Savunmacısı perdeye takılır.",
       "focusNote": {
         "1": "Kıpırdama, perde sağlam olsun.",
-        "2": "Perdeye sürtünerek topa doğru kes!"
+        "2": "Perdeye sürtünerek topa doğru kat et!"
       }
     },
     {
@@ -277,9 +277,9 @@
           "to": "O2"
         }
       ],
-      "text": "3, kesen 2'ye pas verir.",
+      "text": "3, kat eden 2'ye pas verir.",
       "focusNote": {
-        "3": "Kesen 2'ye pas ver."
+        "3": "Kat eden 2'ye pas ver."
       }
     },
     {

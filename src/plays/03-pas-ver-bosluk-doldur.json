@@ -5,7 +5,7 @@
   "court": "half",
   "team": "offense",
   "difficulty": 1,
-  "summary": "Pas veren potaya keser, arkadaşları boş kalan yerleri doldurur.",
+  "summary": "Pas veren potaya kat eder, arkadaşları boş kalan yerleri doldurur.",
   "steps": [
     {
       "players": {
@@ -16,7 +16,7 @@
       },
       "ball": "O1",
       "arrows": [],
-      "text": "Herkes yerinde, top 1 numarada. Kuralımız: pas ver, kes, boşluğu doldur."
+      "text": "Herkes yerinde, top 1 numarada. Kuralımız: pas ver, kat et, boşluğu doldur."
     },
     {
       "players": {
@@ -28,7 +28,7 @@
       "ball": "O2",
       "arrows": [{ "type": "pass", "from": "O1", "to": "O2" }],
       "text": "1 numara sağ kanattaki 2'ye pas verir.",
-      "focusNote": { "1": "Pas verdin, şimdi durma!", "2": "Topu aldın, kesen arkadaşına bak." }
+      "focusNote": { "1": "Pas verdin, şimdi durma!", "2": "Topu aldın, kat eden arkadaşına bak." }
     },
     {
       "players": {
@@ -39,8 +39,8 @@
       },
       "ball": "O2",
       "arrows": [{ "type": "cut", "from": "O1", "via": [{ "x": 8.6, "y": 6.0 }] }],
-      "text": "Pas veren durmaz: 1 potaya keser. Kesme, boş bir yere hızla koşmak demektir.",
-      "focusNote": { "1": "Hızla potaya kes, elini kaldır!", "5": "Kesen arkadaşına yer aç." }
+      "text": "Pas veren durmaz: 1 potaya kat eder. Kat etmek, boş bir yere hızla koşmak demektir.",
+      "focusNote": { "1": "Hızla potaya kat et, elini kaldır!", "5": "Kat eden arkadaşına yer aç." }
     },
     {
       "players": {
@@ -70,8 +70,8 @@
       },
       "ball": "O3",
       "arrows": [{ "type": "pass", "from": "O2", "to": "O3" }],
-      "text": "2, topu tepedeki 3'e verir. Pas ver, kes, boşluğu doldur: hep böyle devam!",
-      "focusNote": { "2": "Şimdi sıra sende: pas verdin, kes!", "3": "Topu aldın, oyunu sen kur." }
+      "text": "2, topu tepedeki 3'e verir. Pas ver, kat et, boşluğu doldur: hep böyle devam!",
+      "focusNote": { "2": "Şimdi sıra sende: pas verdin, kat et!", "3": "Topu aldın, oyunu sen kur." }
     }
   ]
 }

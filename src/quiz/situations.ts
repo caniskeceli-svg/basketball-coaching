@@ -46,7 +46,7 @@ export const SITUATION_DEFS: SituationDef[] = [
   {
     id: 'pas-ver-kac', position: 1, team: 'offense', title: 'Pas ver ve kaç',
     text: 'Topu sağ kanattaki 2\'ye verdin. Pas ver ve kaç! Nereye koşarsın?',
-    explanation: 'Pas verince potaya kes. Savunman topa bakarken boşa çıkarsın ve geri pası alırsın.',
+    explanation: 'Pas verince potaya kat et. Savunman topa bakarken boşa çıkarsın ve geri pası alırsın.',
     ball: 'O2', target: P(7.4, 2.8),
   },
   {
@@ -58,7 +58,7 @@ export const SITUATION_DEFS: SituationDef[] = [
   },
   {
     id: 'kanadi-doldur', position: 1, team: 'offense', title: 'Boşluğu doldur',
-    text: 'Top sol köşede 4\'te. 3 kanattan potaya kesti, sol kanat boş kaldı. Nereye gidersin?',
+    text: 'Top sol köşede 4\'te. 3 kanattan potaya kat etti, sol kanat boş kaldı. Nereye gidersin?',
     explanation: 'Boş kalan kanadı doldur. 4\'ün pas atacak birine ihtiyacı var ve oyuncular arası boşluk korunur.',
     offense: { O3: P(6.3, 2.6) }, ball: 'O4', target: S.lWing,
   },
@@ -85,7 +85,7 @@ export const SITUATION_DEFS: SituationDef[] = [
   {
     id: 'arka-kapi', position: 2, team: 'offense', title: 'Arka kapı',
     text: 'Savunman pas yolunu kapatıyor, 1 sana pas atamıyor. Ne yaparsın, nereye koşarsın?',
-    explanation: 'Savunman öne çıktıysa arkasından potaya kes. 1 sana yerden pas verir, kolay sayı!',
+    explanation: 'Savunman öne çıktıysa arkasından potaya kat et. 1 sana yerden pas verir, kolay sayı!',
     offense: { O5: S.lBlock }, ball: 'O1', target: P(8.6, 2.4), showDefense: true,
   },
   {
@@ -128,8 +128,8 @@ export const SITUATION_DEFS: SituationDef[] = [
     ball: P(7.6, 2.0), target: P(5.8, 2.6),
   },
   {
-    id: 'kesip-cik', position: 3, team: 'offense', title: 'Kestin, pas gelmedi',
-    text: 'Potaya kestin ama pas gelmedi, boyalı alandasın. Nereye çıkarsın?',
+    id: 'kesip-cik', position: 3, team: 'offense', title: 'Kat ettin, pas gelmedi',
+    text: 'Potaya kat ettin ama pas gelmedi, boyalı alandasın. Nereye çıkarsın?',
     explanation: 'Boyalı alanda bekleme (3 saniye!). Boş köşeye çık ki saha geniş kalsın.',
     offense: { O1: S.rSlot, O3: P(6.4, 2.8), O4: S.lWing }, ball: 'O1', target: S.lCorner,
   },

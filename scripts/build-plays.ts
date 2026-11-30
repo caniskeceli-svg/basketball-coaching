@@ -3,14 +3,14 @@ import { build, p, cut, dribble, screen, pass, RIM, BASE } from './playkit';
 // 04 Ver-kaç
 build('04-ver-kac', { id: 'ver-kac', title: 'Ver-kaç', category: 'set', court: 'half', difficulty: 1, summary: 'Pas ver, hemen potaya koş, topu geri al.', defense: 'auto' }, [
   { o: BASE, ball: 'O1', text: 'Herkes yerinde, top 1 numarada. Şimdi ver-kaç oynayacağız.' },
-  { ball: 'O3', arrows: [pass('O1', 'O3')], text: '1, sol kanattaki 3\'e pas verir.', focus: { '1': 'Pas verdin, şimdi kaçma zamanı!', '3': 'Topu aldın. Kesen 1\'e bak.' } },
+  { ball: 'O3', arrows: [pass('O1', 'O3')], text: '1, sol kanattaki 3\'e pas verir.', focus: { '1': 'Pas verdin, şimdi kaçma zamanı!', '3': 'Topu aldın. Kat eden 1\'e bak.' } },
   {
     o: { O1: p(6.3, 2.8) }, d: { D1: p(7.4, 4.7) }, ball: 'O3', arrows: [cut('O1', 1, [p(8.4, 8.2)])],
     text: '1 önce bir adım uzağa gider, sonra hızla potaya koşar. Buna ver-kaç denir.',
-    focus: { '1': 'Savunmacının önünden potaya koş, elini göster!', '4': 'Köşede kal ki kesen arkadaşına yer olsun.' },
+    focus: { '1': 'Savunmacının önünden potaya koş, elini göster!', '4': 'Köşede kal ki kat eden arkadaşına yer olsun.' },
   },
-  { d: { D1: p(7.2, 3.9) }, auto: false, ball: 'O1', arrows: [pass('O3', 'O1')], text: '3, potaya kesen 1\'e topu geri verir.', focus: { '3': 'Topu kesen 1\'e geri ver.', '1': 'Topu al, potaya bak!' } },
-  { auto: false, ball: RIM, text: '1 turnike atar ve sayı olur! Turnike, koşarak potanın dibinden atılan şuttur.', focus: { '1': 'Sayı! Pas verince kesmeyi unutma.' } },
+  { d: { D1: p(7.2, 3.9) }, auto: false, ball: 'O1', arrows: [pass('O3', 'O1')], text: '3, potaya kat eden 1\'e topu geri verir.', focus: { '3': 'Topu kat eden 1\'e geri ver.', '1': 'Topu al, potaya bak!' } },
+  { auto: false, ball: RIM, text: '1 turnike atar ve sayı olur! Turnike, koşarak potanın dibinden atılan şuttur.', focus: { '1': 'Sayı! Pas verince kat etmeyi unutma.' } },
 ]);
 
 // 05 Perdele-dön
@@ -37,7 +37,7 @@ build('05-perdele-don', { id: 'perdele-don', title: 'Perdele-dön', category: 's
 ]);
 
 // 06 Topsuz perde
-build('06-topsuz-perde', { id: 'topsuz-perde', title: 'Topsuz perde ve kesme', category: 'set', court: 'half', difficulty: 2, summary: 'Pas veren, topsuz arkadaşına perde yapar; arkadaşı topa doğru keser.', defense: 'auto' }, [
+build('06-topsuz-perde', { id: 'topsuz-perde', title: 'Topsuz perde ve kat', category: 'set', court: 'half', difficulty: 2, summary: 'Pas veren, topsuz arkadaşına perde yapar; arkadaşı topa doğru kat eder.', defense: 'auto' }, [
   { o: BASE, ball: 'O1', text: 'Top 1\'de, herkes yerinde.' },
   { o: { O1: p(7.5, 9), O3: p(2.1, 6.4) }, ball: 'O3', arrows: [pass('O1', 'O3')], text: '1, sol kanattaki 3\'e pas verir.' },
   {
@@ -47,15 +47,15 @@ build('06-topsuz-perde', { id: 'topsuz-perde', title: 'Topsuz perde ve kesme', c
   },
   {
     o: { O2: p(5.4, 3.4) }, d: { D2: p(8.1, 4.8), D1: p(9.4, 6.6) }, auto: false, ball: 'O3', arrows: [cut('O2', 1, [p(9.9, 5.4)])],
-    text: '2 perdenin yanından geçip topa doğru keser. Savunmacısı perdeye takılır.',
-    focus: { '2': 'Perdeye sürtünerek topa doğru kes!', '1': 'Kıpırdama, perde sağlam olsun.' },
+    text: '2 perdenin yanından geçip topa doğru kat eder. Savunmacısı perdeye takılır.',
+    focus: { '2': 'Perdeye sürtünerek topa doğru kat et!', '1': 'Kıpırdama, perde sağlam olsun.' },
   },
-  { auto: false, ball: 'O2', arrows: [pass('O3', 'O2')], text: '3, kesen 2\'ye pas verir.', focus: { '3': 'Kesen 2\'ye pas ver.' } },
+  { auto: false, ball: 'O2', arrows: [pass('O3', 'O2')], text: '3, kat eden 2\'ye pas verir.', focus: { '3': 'Kat eden 2\'ye pas ver.' } },
   { auto: false, ball: RIM, text: '2 potanın dibinden atar, sayı! Topsuz perde, arkadaşını boşa çıkarır.' },
 ]);
 
 // 07 Arka kapı
-build('07-arka-kapi', { id: 'arka-kapi', title: 'Arka kapı kesmesi', category: 'set', court: 'half', difficulty: 2, summary: 'Savunma pası kapatınca arkasından potaya koş.', defense: 'auto' }, [
+build('07-arka-kapi', { id: 'arka-kapi', title: 'Arka kapı kat', category: 'set', court: 'half', difficulty: 2, summary: 'Savunma pası kapatınca arkasından potaya koş.', defense: 'auto' }, [
   { o: BASE, ball: 'O1', text: 'Top 1\'de, 2 sağ kanatta.' },
   {
     o: { O2: p(12.4, 8.0), O5: p(4.7, 2.4) }, d: { D2: p(11.6, 8.5) }, ball: 'O1', arrows: [cut('O2'), cut('O5')],
@@ -64,10 +64,10 @@ build('07-arka-kapi', { id: 'arka-kapi', title: 'Arka kapı kesmesi', category: 
   },
   {
     o: { O2: p(9.0, 2.4) }, d: { D2: p(10.8, 5.2) }, auto: false, ball: 'O1', arrows: [cut('O2', 1, [p(11.8, 5.6)])],
-    text: '2 savunmacısının arkasından hızla potaya keser. Buna arka kapı kesmesi denir.',
-    focus: { '2': 'Şimdi arkasından potaya kes, elini göster!' },
+    text: '2 savunmacısının arkasından hızla potaya kat eder. Buna arka kapı kat denir.',
+    focus: { '2': 'Şimdi arkasından potaya kat et, elini göster!' },
   },
-  { auto: false, d: { D2: p(10.0, 3.6) }, ball: 'O2', arrows: [pass('O1', 'O2')], text: '1, potaya kesen 2\'ye pas verir.', focus: { '1': 'Kesen 2\'ye yerden sektirerek pas ver.', '2': 'Topu al, potaya git.' } },
+  { auto: false, d: { D2: p(10.0, 3.6) }, ball: 'O2', arrows: [pass('O1', 'O2')], text: '1, potaya kat eden 2\'ye pas verir.', focus: { '1': 'Kat eden 2\'ye yerden sektirerek pas ver.', '2': 'Topu al, potaya git.' } },
   { auto: false, ball: RIM, text: '2 turnikeyle sayı yapar! Savunma pası kapatınca arkasına koş.' },
 ]);
 
@@ -87,12 +87,12 @@ build('08-dip-cizgi-kutu', { id: 'dip-cizgi-kutu', title: 'Dip çizgiden: Kutu',
   },
   {
     o: { O3: p(7.9, 2.6) }, d: { D3: p(5.9, 4.8) }, ball: 'O1', arrows: [cut('O3', 1, [p(7.3, 4.9)])],
-    text: '3 perdenin yanından potanın önüne keser. Savunmacısı perdeye takılır.',
-    focus: { '3': 'Perde gelince potanın önüne kes!' },
+    text: '3 perdenin yanından potanın önüne kat eder. Savunmacısı perdeye takılır.',
+    focus: { '3': 'Perde gelince potanın önüne kat et!' },
   },
   {
     o: { O1: p(12.5, 1.4) }, ball: 'O3', arrows: [pass('O1', 'O3', 1), cut('O1', 2)],
-    text: '1, potaya kesen 3\'e pas verir. 3 kapalıysa köşedeki 2 güvenli seçenektir.',
+    text: '1, potaya kat eden 3\'e pas verir. 3 kapalıysa köşedeki 2 güvenli seçenektir.',
     focus: { '1': 'Pası ver, hemen sahaya gir.' },
   },
   { ball: RIM, text: '3 potanın dibinden atar, sayı! Herkes yerini bilince kutu çok kolay.' },
@@ -145,8 +145,8 @@ build('10-uc-koridor', { id: 'uc-koridor', title: 'Hızlı hücum: üç koridor'
     o: { O1: p(7.5, 7.2), O2: p(11.4, 3.6), O3: p(3.6, 3.6), O5: p(7.3, 11.2), O4: p(8.8, 14.6) },
     d: { D1: p(7.5, 4.6), D2: p(11.8, 10.6), D3: p(3.6, 10.4), D4: p(6.6, 14.2), D5: p(8.6, 15.8) }, ball: 'O1',
     arrows: [dribble('O1'), cut('O2', 1, [p(13.0, 6.4)]), cut('O3', 1, [p(2.0, 6.4)]), cut('O5'), cut('O4')],
-    text: 'Kanatlar çapraz koşup potaya keser. 1 serbest atış çizgisinde durur ve bakar.',
-    focus: { '1': 'Serbest atış çizgisinde dur, kim boş bak.', '2': 'Potaya kes, elini göster.', '3': 'Potaya kes, elini göster.' },
+    text: 'Kanatlar çapraz koşup potaya kat eder. 1 serbest atış çizgisinde durur ve bakar.',
+    focus: { '1': 'Serbest atış çizgisinde dur, kim boş bak.', '2': 'Potaya kat et, elini göster.', '3': 'Potaya kat et, elini göster.' },
   },
   {
     d: { D1: p(7.5, 6.0) }, ball: 'O3', arrows: [pass('O1', 'O3')],

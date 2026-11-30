@@ -5,7 +5,7 @@ import { ANIM } from '../anim/timeline';
 import { BASE_FORMATION, SPOTS } from './spots';
 
 /**
- * "Canlı izle" akışları: hücum kendi kendine oynar (pas, sürüş, kesme), savunma her an kural
+ * "Canlı izle" akışları: hücum kendi kendine oynar (pas, sürüş, kat), savunma her an kural
  * motoruyla yerleşir. Her kare: bu karenin SONUNDA hücumcuların yeri ve top kimde; süre (sn).
  */
 export type FlowFrame = { o?: Partial<Record<OffenseId, Point>>; ball: OffenseId; dur: number };

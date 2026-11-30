@@ -34,8 +34,8 @@ build('20-top-getirme', { id: 'top-getirme', title: 'Topu sahaya getirme', categ
   },
 ]);
 
-// 21 Kanada giriş pası (V kesmesi)
-build('21-kanada-giris', { id: 'kanada-giris', title: 'Kanada giriş pası: V kesmesi', category: 'set', court: 'half', difficulty: 1, summary: 'Savunmacın pas yolundaysa önce içeri, sonra hızla dışarı: topu al!', defense: 'auto' }, [
+// 21 Kanada giriş pası (V kat)
+build('21-kanada-giris', { id: 'kanada-giris', title: 'Kanada giriş pası: V kat', category: 'set', court: 'half', difficulty: 1, summary: 'Savunmacın pas yolundaysa önce içeri, sonra hızla dışarı: topu al!', defense: 'auto' }, [
   { o: BASE, d: { D2: p(11.9, 7.2) }, ball: 'O1', text: 'Top 1\'de. 2\'nin savunmacısı pas yolunu kapatıyor, 1 pas veremiyor.', focus: { '2': 'Savunmacın pas yolunda. Onu kandıracağız!' } },
   {
     o: { O2: p(11.4, 4.2) }, d: { D2: p(10.9, 5.2) }, ball: 'O1', arrows: [cut('O2')],
@@ -44,7 +44,7 @@ build('21-kanada-giris', { id: 'kanada-giris', title: 'Kanada giriş pası: V ke
   },
   {
     o: { O2: p(13.0, 7.2) }, d: { D2: p(11.9, 5.8) }, auto: false, ball: 'O2', arrows: [cut('O2', 1), pass('O1', 'O2', 2)],
-    text: 'Sonra hızla dışarı fırlar ve topu ister. Yolu V harfine benzediği için buna V kesmesi denir.',
+    text: 'Sonra hızla dışarı fırlar ve topu ister. Yolu V harfine benzediği için buna V kat denir.',
     focus: { '2': 'Hızla dışarı fırla, elini göster!', '1': 'Dışarı fırlayan 2\'ye ver.' },
   },
   {
@@ -190,11 +190,11 @@ build('27-uce-iki', { id: 'uce-iki', title: 'Hızlı hücum: 3\'e 2', category: 
     o: { O3: p(4.9, 2.8) }, d: { D2: p(11.4, 4.8), D1: p(7.4, 4.0) }, ball: 'O2',
     arrows: [pass('O1', 'O2', 1), cut('D2', 2), cut('D1', 2), cut('O3', 2)],
     text: '1 sağ kanada verir. Arkadaki savunmacı 2\'ye çıkar, öndeki potaya geri koşar.',
-    focus: { '2': 'Topu aldın, iki savunmacıyı da gör.', '3': 'Potaya doğru kes!' },
+    focus: { '2': 'Topu aldın, iki savunmacıyı da gör.', '3': 'Potaya doğru kat et!' },
   },
   {
     ball: 'O3', arrows: [pass('O2', 'O3')],
-    text: '2 topu karşıdan kesen 3\'e verir. İki savunmacı üç kişiye yetişemez!',
+    text: '2 topu karşıdan kat eden 3\'e verir. İki savunmacı üç kişiye yetişemez!',
     focus: { '3': 'Topu yakala, hemen at.' },
   },
   { ball: RIM, text: '3 turnike atar. Sayı üstünlüğünde acele yok: pas, pas, sayı!' },

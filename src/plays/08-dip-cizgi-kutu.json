@@ -176,9 +176,9 @@
           "order": 1
         }
       ],
-      "text": "3 perdenin yanından potanın önüne keser. Savunmacısı perdeye takılır.",
+      "text": "3 perdenin yanından potanın önüne kat eder. Savunmacısı perdeye takılır.",
       "focusNote": {
-        "3": "Perde gelince potanın önüne kes!"
+        "3": "Perde gelince potanın önüne kat et!"
       }
     },
     {
@@ -238,7 +238,7 @@
           "order": 2
         }
       ],
-      "text": "1, potaya kesen 3'e pas verir. 3 kapalıysa köşedeki 2 güvenli seçenektir.",
+      "text": "1, potaya kat eden 3'e pas verir. 3 kapalıysa köşedeki 2 güvenli seçenektir.",
       "focusNote": {
         "1": "Pası ver, hemen sahaya gir."
       }
