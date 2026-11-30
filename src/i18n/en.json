@@ -634,7 +634,9 @@
       "aria": "TODO",
       "how": "TODO",
       "made": "TODO",
-      "miss": "TODO"
+      "miss": "TODO",
+      "howBehind": "TODO",
+      "ariaBehind": "TODO"
     },
     "ladder": {
       "title": "TODO",
@@ -657,7 +659,17 @@
       "rules": "TODO",
       "rackN": "TODO",
       "money": "TODO",
-      "result": "TODO"
+      "result": "TODO",
+      "spots": {
+        "solKose": "TODO",
+        "tepe": "TODO",
+        "sagKose": "TODO"
+      },
+      "view": {
+        "yan": "TODO",
+        "karsi": "TODO"
+      },
+      "mapAria": "TODO"
     },
     "dunk": {
       "title": "TODO",

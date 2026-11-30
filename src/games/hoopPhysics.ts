@@ -402,6 +402,21 @@ export const THREE_POINT_LEVEL: Level = {
 };
 
 /**
+ * Köşe üçlüğü (FIBA: 6,6 m). Köşeden pano atış çizgisine paraleldir, panoya çarptırarak
+ * şut olmaz: board kapalı.
+ */
+export const CORNER_THREE_LEVEL: Level = {
+  id: 101,
+  name: "kose",
+  w: 9.4,
+  h: 5,
+  launch: { x: 1, y: 1.6 },
+  rim: { x: 1 + 6.6 - RIM_GAP / 2, y: 3.05 },
+  board: false,
+  walls: [],
+};
+
+/**
  * Atış yolu önizlemesi (Free Throw Fun'daki sarı yay fikri): topun ilk temasa
  * ya da maxT saniyeye kadar izleyeceği noktalar.
  */

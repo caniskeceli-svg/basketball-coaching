@@ -350,3 +350,9 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .legend-mini { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; gap: 14px; font-size: 0.85rem; font-weight: 700; }
 .legend-mini li { display: flex; align-items: center; gap: 6px; }
 .legend-mini i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid; display: inline-block; }
+
+/* Üçlük Yarışması: saha haritası */
+.rack-row { display: flex; gap: 10px; align-items: center; }
+.rack-map { width: 128px; height: auto; flex-shrink: 0; border-radius: 8px; }
+.racks-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.money-note { color: #2563eb; font-weight: 800; }

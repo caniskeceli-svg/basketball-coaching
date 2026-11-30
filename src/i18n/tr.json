@@ -634,7 +634,9 @@
       "aria": "Şut sahası: parmağını geri çek ve bırak",
       "how": "Parmağını ekrana koy, geri çek ve bırak. Ne kadar çok çekersen o kadar güçlü atarsın.",
       "made": "Sayı!",
-      "miss": "Olmadı!"
+      "miss": "Olmadı!",
+      "howBehind": "Parmağını ekrana koy ve aşağı doğru çek, bırak. Ne kadar çok çekersen o kadar güçlü atarsın.",
+      "ariaBehind": "Şut sahası, potaya karşıdan: parmağını aşağı çek ve bırak"
     },
     "ladder": {
       "title": "Şut Merdiveni",
@@ -654,10 +656,20 @@
     "uclukYarisma": {
       "title": "Üçlük Yarışması",
       "desc": "3 sepet, 15 top, 75 saniye. Renkli top 2 sayı!",
-      "rules": "Üç sayı çizgisindesin. Her sepette 5 top var, son top mavi renkli ve 2 sayı. Parmağını geri çekip bırakarak şut at. 75 saniyede kaç sayı yapabilirsin?",
+      "rules": "Üç sepet var: sol köşe, tepe ve sağ köşe. Her sepette 5 top var, son top mavi renkli ve 2 sayı. Köşelerde yandan, tepede potaya karşıdan atarsın. 75 saniyede kaç sayı yapabilirsin?",
       "rackN": "{n}. sepet",
       "money": "Renkli top: 2 sayı!",
-      "result": "{n} sayı topladın!"
+      "result": "{n} sayı topladın!",
+      "spots": {
+        "solKose": "sol köşe",
+        "tepe": "tepe",
+        "sagKose": "sağ köşe"
+      },
+      "view": {
+        "yan": "Yandan atış: köşeden pano yardım etmez, direkt sokmalısın.",
+        "karsi": "Karşıdan atış: potaya tam karşıdan bakıyorsun."
+      },
+      "mapAria": "Saha haritası: sepetlerin yeri"
     },
     "dunk": {
       "title": "Smaç Zamanı",
