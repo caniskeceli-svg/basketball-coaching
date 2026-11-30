@@ -1,0 +1,232 @@
+{
+  "id": "serbest-atis-biz",
+  "title": "Serbest atış: biz atarken",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Kim nerede durur, ne zaman içeri girilir, kaçan top nasıl kapılır?",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 3.5
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 2.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Biz serbest atış atıyoruz. Potaya en yakın yerler rakibin, bizim uzunlar ikinci yerlerde.",
+      "focusNote": {
+        "1": "Sakin ol, dizlerini bük, aynı şekilde at.",
+        "2": "Üç sayı çizgisinin dışında bekle.",
+        "3": "Üç sayı çizgisinin dışında bekle.",
+        "4": "İkinci yerdesin, hazır bekle.",
+        "5": "İkinci yerdesin, hazır bekle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 3.5
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 2.4
+        }
+      },
+      "ball": {
+        "x": 7.6,
+        "y": 2
+      },
+      "arrows": [],
+      "text": "Top atıcının elinden çıkınca herkes içeri girebilir. Ondan önce boyalıya basmak yasak!",
+      "focusNote": {
+        "4": "Top elden çıkana kadar bekle.",
+        "5": "Top elden çıkana kadar bekle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 6.2,
+          "y": 2.9
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 2.9
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 5.6,
+          "y": 2
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 2
+        }
+      },
+      "ball": {
+        "x": 8.4,
+        "y": 2.6
+      },
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": "Bizim uzunlar savunmacının yanından içeri sızar. Atış kaçarsa top onlara düşebilir.",
+      "focusNote": {
+        "4": "Savunmacının yanından içeri sız.",
+        "5": "Savunmacının yanından içeri sız."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 6.2,
+          "y": 2.9
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 2.9
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 5.6,
+          "y": 2
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 2
+        }
+      },
+      "ball": "O5",
+      "arrows": [],
+      "text": "Hücum ribaundu! Kaçan bir serbest atış, bize yeni bir hücum verebilir.",
+      "focusNote": {
+        "5": "Topu kaptın, iki elinle sıkı tut!"
+      }
+    }
+  ]
+}

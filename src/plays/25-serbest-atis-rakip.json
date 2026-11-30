@@ -1,0 +1,244 @@
+{
+  "id": "serbest-atis-rakip",
+  "title": "Serbest atış: rakip atarken",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 1,
+  "summary": "Potaya en yakın yerler bizim: atış kaçarsa önünü kapat, topu kap.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 3.5
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 2.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Rakip serbest atış atıyor. Potaya en yakın yerler bizimdir!",
+      "focusNote": {
+        "1": "Atıcının arkasındasın, atıcıyı sen kapatacaksın.",
+        "4": "En yakın yerdesin: hazır ol.",
+        "5": "En yakın yerdesin: hazır ol."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 3.5
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 3
+        }
+      },
+      "ball": {
+        "x": 7.6,
+        "y": 2
+      },
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": "Top elden çıkınca hemen yanındaki rakibin önüne geç. Biri de atıcının önüne geçip onu kapatır.",
+      "focusNote": {
+        "1": "Atıcının önüne geç, onu da kapat!",
+        "4": "İçeri adım at, rakibini arkanda tut.",
+        "5": "İçeri adım at, rakibini arkanda tut."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 3.5
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 3
+        }
+      },
+      "ball": "D5",
+      "arrows": [],
+      "text": "Atış kaçtı, ribaund bizim! Topu iki elle kap, dirseklerini aç.",
+      "focusNote": {
+        "5": "Kaptın! Sıkı tut, hemen kenara bak."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 12,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 3.5
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D2": {
+          "x": 13,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 3
+        }
+      },
+      "ball": "D2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D2",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "D5",
+          "to": "D2",
+          "order": 2
+        }
+      ],
+      "text": "Hemen kenara açılan arkadaşa ilk pas: hızlı hücum başlıyor!",
+      "focusNote": {
+        "2": "Kenara açıl, pası iste.",
+        "5": "Kenardaki arkadaşına ver."
+      }
+    }
+  ]
+}

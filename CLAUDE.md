@@ -14,7 +14,8 @@ npx vitest run -t "pivot"            # tests whose name matches
 npm run build          # tsc --noEmit && vite build (build = typecheck + bundle)
 npm run i18n:sync      # copy new tr.json keys into en.json as "TODO"
 npm run plays:sheet -- out.html      # render every step of every built-in play to one HTML page (visual check)
-npx vite-node scripts/build-plays.ts # REGENERATES src/plays/04–19 JSON from the helper (overwrites hand edits)
+npx vite-node scripts/build-plays.ts   # REGENERATES src/plays/04–19 JSON (overwrites hand edits)
+npx vite-node scripts/build-plays-2.ts # REGENERATES src/plays/20–28 JSON (learning-path plays)
 ```
 
 There is no linter; `tsc --noEmit` (strict, `noUncheckedIndexedAccess`) is the gate. CI (`.github/workflows/deploy.yml`) runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages on every push to `main`. The user wants work committed and pushed directly to `main` (no branches/PRs). `vite.config.ts` derives `base` from the repo name (`/basketball-coaching/`).
@@ -33,7 +34,9 @@ There is no linter; `tsc --noEmit` (strict, `noUncheckedIndexedAccess`) is the g
 
 **Cross-device sync** (`src/sync/`): Supabase, no accounts. Data lives under a 12-char random "family code"; devices join via `#/aile/<code>`. Only the RPCs `get_family`/`put_family` (optimistic version lock) and backup RPCs are callable; the table is locked by RLS (`supabase/schema.sql`, `supabase/002_backups.sql` — the user runs these manually in the Supabase SQL editor). `merge.ts` merges per record (latest stamp wins, tombstones win over older edits, game scores take max). `.env.production` holds the public URL and publishable key; without them sync is disabled and the app is local-only. Never put the secret/service key in the repo.
 
-**Routing.** Hash router (`src/lib/router.ts`), screens switched in `src/App.tsx`: `izle`, `senaryo[/<görev>|serbest]` (guided tasks in `src/engine/scenarioTasks.ts`), `quiz`, `oyunlar[/id]`, `like[/n]`, `ciz[/taslak]`, `p/<payload>` (shared play), `aile/<code>`, `sozluk`, `ayarlar`. Bottom nav items are in `src/nav.ts`.
+**Routing.** Hash router (`src/lib/router.ts`), screens switched in `src/App.tsx`: `ogren[/<ders>]` (learning path), `izle`, `senaryo[/<görev>|serbest]` (guided tasks in `src/engine/scenarioTasks.ts`), `quiz`, `oyunlar[/id]`, `like[/n]`, `ciz[/taslak]`, `p/<payload>` (shared play), `aile/<code>`, `sozluk`, `ayarlar`. Bottom nav items are in `src/nav.ts`.
+
+**Learning path** (`src/learn/`): `path.json` (validated by `learn/schema.ts`) = 5 units → 17 lessons. Each lesson: watch a play → "Neden?" rule card → practice (embedded `GuidedRun` from `screens/Scenario.tsx`, or "drag to the right spot" questions built by `placeCandidates` from given play steps) → multiple-choice decisions that snapshot a play step (`DecisionCard`). Completion is stored in `AppData.progress[profileId][lessonId]` (merged with max on sync). `learn/path.test.ts` checks every referenced play/step/player and that practice steps actually yield questions.
 
 **Share links** (`src/share/link.ts`): play → compact JSON (decimeter ints, per-step position diffs) → lz-string in the URL hash, re-validated by zod on decode. The child's name is redacted from play texts before sharing; tests check link length and that no non-schema data leaks.
 

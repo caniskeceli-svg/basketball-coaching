@@ -16,7 +16,8 @@
     "quiz": "Quiz",
     "draw": "Çiz",
     "glossary": "Sözlük",
-    "games": "Oyunlar"
+    "games": "Oyunlar",
+    "learn": "Öğren"
   },
   "home": {
     "hello": "Merhaba!",
@@ -29,7 +30,8 @@
       "quiz": "Nerede durmalısın? Oyuncunu doğru yere sürükle.",
       "ciz": "Kendi oyununu çiz, kaydet ve paylaş.",
       "sozluk": "Basketbol kelimelerinin anlamı.",
-      "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır."
+      "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır.",
+      "ogren": "Adım adım öğrenme yolu: izle, nedenini anla, dene, karar ver."
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -767,5 +769,25 @@
   },
   "positionSwitch": {
     "label": "Sen kaçsın?"
+  },
+  "learn": {
+    "title": "Öğrenme yolu",
+    "lead": "Her derste: oyunu izle, nedenini öğren, kendin dene, sonra \"Sen olsan ne yapardın?\" sorusunu cevapla.",
+    "progress": "{n} / {total} ders tamam",
+    "part": {
+      "watch": "İzle",
+      "why": "Neden?",
+      "practice": "Kendin dene",
+      "decide": "Karar"
+    },
+    "continue": "Devam",
+    "placePrompt": "Sen {n} numarasın: kendini doğru yere sürükle.",
+    "whatWouldYouDo": "Sen olsan ne yapardın?",
+    "decisionAria": "Durumun görüntüsü",
+    "thinkAgain": "Bir daha düşün!",
+    "gotIt": "Şimdi buldun!",
+    "lessonDone": "Ders tamam!",
+    "nextLesson": "Sıradaki: {title}",
+    "backToPath": "Öğrenme yoluna dön"
   }
 }

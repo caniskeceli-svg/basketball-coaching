@@ -1,0 +1,229 @@
+{
+  "id": "kanada-giris",
+  "title": "Kanada giriş pası: V kesmesi",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Savunmacın pas yolundaysa önce içeri, sonra hızla dışarı: topu al!",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.2
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de. 2'nin savunmacısı pas yolunu kapatıyor, 1 pas veremiyor.",
+      "focusNote": {
+        "2": "Savunmacın pas yolunda. Onu kandıracağız!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 11.4,
+          "y": 4.2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 10.9,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": "2 önce potaya doğru iki üç adım atar. Savunmacısı da onunla içeri gelir.",
+      "focusNote": {
+        "2": "Önce içeri yürü, savunmacını da götür."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 13,
+          "y": 7.2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": "Sonra hızla dışarı fırlar ve topu ister. Yolu V harfine benzediği için buna V kesmesi denir.",
+      "focusNote": {
+        "1": "Dışarı fırlayan 2'ye ver.",
+        "2": "Hızla dışarı fırla, elini göster!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 13,
+          "y": 7.2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 6.5
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 7,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "2 topu alınca hemen potaya döner. Şimdi şut, sürüş ya da pas: hepsi mümkün!",
+      "focusNote": {
+        "2": "Topu alınca önce potaya bak."
+      }
+    }
+  ]
+}

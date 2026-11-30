@@ -16,7 +16,8 @@
     "quiz": "TODO",
     "draw": "TODO",
     "glossary": "TODO",
-    "games": "TODO"
+    "games": "TODO",
+    "learn": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -29,7 +30,8 @@
       "quiz": "TODO",
       "ciz": "TODO",
       "sozluk": "TODO",
-      "oyunlar": "TODO"
+      "oyunlar": "TODO",
+      "ogren": "TODO"
     },
     "rotatePosition": "TODO"
   },
@@ -767,5 +769,25 @@
   },
   "positionSwitch": {
     "label": "TODO"
+  },
+  "learn": {
+    "title": "TODO",
+    "lead": "TODO",
+    "progress": "TODO",
+    "part": {
+      "watch": "TODO",
+      "why": "TODO",
+      "practice": "TODO",
+      "decide": "TODO"
+    },
+    "continue": "TODO",
+    "placePrompt": "TODO",
+    "whatWouldYouDo": "TODO",
+    "decisionAria": "TODO",
+    "thinkAgain": "TODO",
+    "gotIt": "TODO",
+    "lessonDone": "TODO",
+    "nextLesson": "TODO",
+    "backToPath": "TODO"
   }
 }

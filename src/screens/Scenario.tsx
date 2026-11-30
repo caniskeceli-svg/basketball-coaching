@@ -60,7 +60,8 @@ export function Scenario({ sub }: { sub?: string }) {
   );
 }
 
-function GuidedRun({ sc }: { sc: GuidedScenario }) {
+/** embedded: öğrenme yolunun içinde (başlıksız); onDone verilirse bitince "Devam" düğmesi çıkar. */
+export function GuidedRun({ sc, embedded, onDone }: { sc: GuidedScenario; embedded?: boolean; onDone?: () => void }) {
   const [offense, setOffense] = useState<Record<OffenseId, Point>>({ ...sc.formation });
   const [ball, setBall] = useState<OffenseId>(sc.ball);
   const [idx, setIdx] = useState(0);
@@ -83,13 +84,15 @@ function GuidedRun({ sc }: { sc: GuidedScenario }) {
       : t('scenario.task.move', { n: task.who.slice(1), where: tDyn(`scenario.where.${task.where}`) });
 
   return (
-    <div className="page page-player">
+    <div className={embedded ? undefined : 'page page-player'}>
+      {!embedded && (
       <div className="title-row">
         <a className="icon-btn" href={href('senaryo')} aria-label={t('common.back')}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
         </a>
         <h1>{tDyn(`scenario.guided.${sc.key}.title`)}</h1>
       </div>
+      )}
       <div className="player">
         <div className="step-text">
           {!finished && <span className="step-num">{t('scenario.taskN', { n: idx + 1, total: sc.tasks.length })}</span>}
@@ -131,7 +134,11 @@ function GuidedRun({ sc }: { sc: GuidedScenario }) {
             <b>{t('scenario.allDone')}</b>
             <p>{t('scenario.allDoneText')}</p>
             <div className="btn-row">
-              <a className="btn btn-primary" href={href('senaryo')}>{t('scenario.backToList')}</a>
+              {onDone ? (
+                <button className="btn btn-primary" onClick={onDone}>{t('scenario.next')}</button>
+              ) : (
+                <a className="btn btn-primary" href={href('senaryo')}>{t('scenario.backToList')}</a>
+              )}
               <button className="btn" onClick={() => { setOffense({ ...sc.formation }); setBall(sc.ball); setIdx(0); setSolved(false); }}>{t('scenario.again')}</button>
             </div>
           </div>

@@ -22,6 +22,7 @@ type Ctx = {
   deleteProfile: (id: string) => void;
   updateSettings: (s: Partial<Settings>) => void;
   recordGame: (game: GameId, score: number) => void;
+  markLesson: (lessonId: string) => void;
   /** Açılışta veri onarıldıysa: 'restored' | 'dropped' | 'lost' */
   problems: string[];
   writeFailed: boolean;
@@ -83,6 +84,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           const cur = store.activeProfile(d);
           return cur ? store.upsertProfile(d, { ...cur, ...s }) : d;
         }),
+      markLesson: (lessonId) => mutate((d) => (d.activeId ? store.markLesson(d, d.activeId, lessonId) : d)),
       recordGame: (game, score) =>
         mutate((d) => (d.activeId ? store.recordGame(d, d.activeId, game, score) : d)),
       problems: initial.problems,

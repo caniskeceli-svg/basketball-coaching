@@ -58,7 +58,7 @@ export function Quiz() {
   const current = pos ?? q.start;
   const players: PlayerPositions = { ...q.players, [q.playerId]: current };
   // Her soruda çocuk o sorunun oyuncusudur.
-  const hl = highlightFor({ position: q.position }, q.kind);
+  const hl = highlightFor({ position: q.position }, q.kind === 'defense' ? 'defense' : q.team);
   const check = () => {
     const ok = isCorrect(q, current);
     setAnswered(ok);

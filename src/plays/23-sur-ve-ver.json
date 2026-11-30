@@ -1,0 +1,237 @@
+{
+  "id": "sur-ve-ver",
+  "title": "Sür ve boştakine ver",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Potaya sür; biri seni durdurmaya gelirse, onun adamı boş kalmıştır.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top tepede, 1'de. Herkes yerinde ve aralarda boşluk var."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 4.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 6.9,
+          "y": 4
+        },
+        "D4": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 7.6,
+              "y": 7
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": "1 potaya sürer. 3'ün savunmacısı onu durdurmak için önüne çıkar.",
+      "focusNote": {
+        "1": "Potaya sür, önüne kim çıkıyor bak.",
+        "3": "Yerinde kal, elini göster!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 4.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D3",
+          "order": 2
+        }
+      ],
+      "text": "3 boş kaldı! 1 topu ona verir, savunmacı geri koşar ama geç kalır.",
+      "focusNote": {
+        "1": "Seni durduranın adamı boştur: ona ver!",
+        "3": "Topu al, şuta hazırsın."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 4.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "3 boş şut atar. Kural: savunmacın seni bırakıp yardıma giderse sen boş kalırsın.",
+      "focusNote": {
+        "3": "Boştaysan atmaktan korkma!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "top-cikarma",
+  "title": "Sayı yedikten sonra top çıkarma",
+  "category": "cizgi-disi",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Top dip çizginin dışından, potanın sağından oyuna girer; 1 topun tarafına gelir.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 8.8,
+          "y": 23.4
+        },
+        "O2": {
+          "x": 12,
+          "y": 21.6
+        },
+        "O3": {
+          "x": 3,
+          "y": 21.6
+        },
+        "O4": {
+          "x": 5,
+          "y": 24.4
+        },
+        "O5": {
+          "x": 7,
+          "y": 26.2
+        },
+        "D1": {
+          "x": 8,
+          "y": 15
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 13
+        },
+        "D4": {
+          "x": 6,
+          "y": 12
+        },
+        "D5": {
+          "x": 9,
+          "y": 11
+        }
+      },
+      "ball": {
+        "x": 7.7,
+        "y": 27.3
+      },
+      "arrows": [],
+      "text": "Rakip sayı attı, top bizim. Topu dip çizginin dışından oyuna sokacağız.",
+      "focusNote": {
+        "1": "Topa doğru gelmeye hazır ol.",
+        "5": "Topu sen alacaksın."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.2,
+          "y": 25
+        },
+        "O2": {
+          "x": 12,
+          "y": 21.6
+        },
+        "O3": {
+          "x": 3,
+          "y": 21.6
+        },
+        "O4": {
+          "x": 5,
+          "y": 24.4
+        },
+        "O5": {
+          "x": 9.4,
+          "y": 28.5
+        },
+        "D1": {
+          "x": 8,
+          "y": 15
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 13
+        },
+        "D4": {
+          "x": 6,
+          "y": 12
+        },
+        "D5": {
+          "x": 9,
+          "y": 11
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5",
+          "via": [
+            {
+              "x": 8.2,
+              "y": 27
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 1
+        }
+      ],
+      "text": "5 topu alır, dip çizginin dışına, potanın sağına geçer. 1 de topun tarafına, sağa gelir.",
+      "focusNote": {
+        "1": "Topun tarafına gel, elini göster.",
+        "5": "Topla dışarı çık, potanın sağına geç."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.2,
+          "y": 25
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 15
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 15
+        },
+        "O4": {
+          "x": 5,
+          "y": 17
+        },
+        "O5": {
+          "x": 9.4,
+          "y": 28.5
+        },
+        "D1": {
+          "x": 8,
+          "y": 15
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 13
+        },
+        "D4": {
+          "x": 6,
+          "y": 12
+        },
+        "D5": {
+          "x": 9,
+          "y": 11
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O1",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O4",
+          "order": 1
+        }
+      ],
+      "text": "5, panonun yanından 1'e pas verir. Kanatlar hemen önden koşar.",
+      "focusNote": {
+        "1": "Pası yakala, hemen öne dön.",
+        "5": "Panonun arkasından değil, yanından ver."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 18
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 15
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 15
+        },
+        "O4": {
+          "x": 5,
+          "y": 17
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 24.4
+        },
+        "D1": {
+          "x": 8,
+          "y": 15
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 13
+        },
+        "D4": {
+          "x": 6,
+          "y": 12
+        },
+        "D5": {
+          "x": 9,
+          "y": 11
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5",
+          "order": 1
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "order": 1
+        }
+      ],
+      "text": "5 içeri girip arkadan gelir, 1 topu sağdan getirir. Hep sağdan çıkarınca herkes topun nereden geleceğini bilir.",
+      "focusNote": {
+        "1": "Sağ taraftan, başın yukarıda sür.",
+        "5": "Arkadan gel, top geri gelirse sen al."
+      }
+    }
+  ]
+}

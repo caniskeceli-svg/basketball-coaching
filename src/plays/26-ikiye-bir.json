@@ -1,0 +1,252 @@
+{
+  "id": "ikiye-bir",
+  "title": "Hızlı hücum: 2'ye 1",
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "İki hücumcu, bir savunmacı: savunmacı gelmezse turnike, gelirse pas.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 8.6,
+          "y": 14
+        },
+        "O2": {
+          "x": 12,
+          "y": 14.4
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 6,
+          "y": 24
+        },
+        "O5": {
+          "x": 9,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 5.2
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 19
+        },
+        "D3": {
+          "x": 4,
+          "y": 20.5
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 22.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 23.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "2'ye 1: iki hücumcu, bir savunmacı. Sayı üstünlüğü bizde!",
+      "focusNote": {
+        "1": "Topu sen sürüyorsun, savunmacıya bak.",
+        "2": "Geniş koş, 1 ile arana mesafe koy."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 6.8
+        },
+        "O2": {
+          "x": 10.6,
+          "y": 3.2
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 6,
+          "y": 24
+        },
+        "O5": {
+          "x": 9,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.9,
+          "y": 5.4
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 4,
+          "y": 14.5
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16.5
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 17.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 12.6,
+              "y": 7
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": "1 doğrudan savunmacının üstüne sürer, 2 potaya koşar. Savunmacı 1'i durdurmaya gelir.",
+      "focusNote": {
+        "1": "Savunmacıyı kendine çek!",
+        "2": "Potaya koş, elini göster."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 6.8
+        },
+        "O2": {
+          "x": 10.6,
+          "y": 3.2
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 6,
+          "y": 24
+        },
+        "O5": {
+          "x": 9,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.9,
+          "y": 5.4
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 4,
+          "y": 14.5
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16.5
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 17.5
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": "Savunmacı 1'e geldi, 2 boş kaldı! 1 pası verir.",
+      "focusNote": {
+        "1": "Savunmacı sana geldi: boştakine ver.",
+        "2": "Topu yakala, potaya git."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 6.8
+        },
+        "O2": {
+          "x": 10.6,
+          "y": 3.2
+        },
+        "O3": {
+          "x": 3,
+          "y": 22
+        },
+        "O4": {
+          "x": 6,
+          "y": 24
+        },
+        "O5": {
+          "x": 9,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.9,
+          "y": 5.4
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 13
+        },
+        "D3": {
+          "x": 4,
+          "y": 14.5
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16.5
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 17.5
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "2 turnike atar. 2'ye 1'de savunmacıya bak: gelmezse sen at, gelirse pas ver."
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 
 8 yaşındaki çocuklar için kuşbakışı basketbol taktik uygulaması. Çocuk; sahadaki yerini, set oyunlarını, adam adama savunmayı, presi ve geri dönüşü telefonda ya da tablette adım adım izleyerek öğrenir.
 
-- **İzle:** 19 hazır oyun, kategoriye göre gruplu. İleri/geri, oynat/duraklat, 0,5x/1x hız, adım açıklaması ve sana özel not.
+- **Öğren:** 5 ünite, 17 derslik öğrenme yolu (Hücumun mantığı, Serbest atış, Hızlı hücum, Top çıkarma, Savunmanın mantığı). Her ders: izle → "Neden?" kuralı → kendin dene → "Sen olsan ne yapardın?" karar soruları.
+- **İzle:** 28 hazır oyun, kategoriye göre gruplu. İleri/geri, oynat/duraklat, 0,5x/1x hız, adım açıklaması ve sana özel not.
 - **Top kimde?:** Topu bir hücumcuya ver, hücumcuları sürükle. Adam adama savunma kural motoruyla canlı yerleşir, her savunmacının yanında nedeni yazar.
 - **Quiz:** "Nerede durmalısın?" Oyuncunu doğru yere sürükle, "Kontrol et"e bas. Puan ya da rozet yok, sadece anlık geri bildirim ve oturum özeti var.
 - **Çiz:** Kendi oyununu çiz, cihazına kaydet, linkle (WhatsApp) paylaş.
@@ -159,3 +160,7 @@ Belirsiz noktalarda seçilen yollar:
   `anon` anahtarı gizli değildir (tarayıcıya zaten gider). Bu iki değer yoksa eşitleme kendiliğinden kapalıdır.
 - **Pozisyon: "Her pozisyon" varsayılan.** Küçük yaşta pozisyonlar oturmadığı için çocuk tek role kilitlenmesin diye, yeni profillerde varsayılan "Her pozisyon"dur ("Bilmiyorum" seçeneğinin yerine geçti; artık vurgusuz mod yok). Bu modda İzle ve Top kimde? her yeni oyunda çocuğu sırayla başka pozisyona koyar; Quiz bütün pozisyonlardan sorar ve her soruda çocuk o sorunun oyuncusudur. İzle ve Top kimde?'de "Sen kaçsın?" seçicisiyle pozisyon her an değiştirilebilir. Sabit pozisyon seçeneği duruyor.
 - **Top kimde? görevleri:** Serbest oyun alanının yanında 5 rehberli görev var (`src/engine/scenarioTasks.ts`). Her görevde çocuk belirli bir savunmacıdır; "topu 3'e ver", "2'yi köşeye sürükle" gibi adımları yapınca savunmacısının kural motoruna göre nereye gittiği ve nedeni gösterilir. Testler her görevin öğretmek istediği rolleri (yakın dur, pası kapat, yardım, pivotun arkası/yanı) gerçekten gösterdiğini doğrular.
+- **Öğrenme yolu:** Kullanıcıyla konuşulan sırayla kuruldu: önce karar soruları ve hücumun temel akışı, sonra serbest atış, hızlı hücum ve top çıkarma; en sona mevcut savunma oyunları. Dersler `src/learn/path.json` içinde veridir. Ders ilerlemesi profil başına `progress` alanında tutulur ve eşitlemede büyük olan (en son tamamlanma) kalır.
+- **Top çıkarma kuralı:** Sayı yedikten sonra top dip çizginin dışından, potanın sağ tarafından (oyuna sokanın sağı) oyuna girer; 1 numara topun tarafına gelir. Hep aynı taraf olunca herkes topun nereden geleceğini bilir.
+- **Serbest atış dizilişi (FIBA):** Ribaund yerlerinde en fazla 3 savunmacı ve 2 hücumcu durur, potaya en yakın yerler savunmanındır; top atıcının elinden çıkınca içeri girilebilir.
+- **Alt menü:** Öğren, İzle, Top kimde?, Quiz, Oyunlar. Çiz ve Sözlük ana sayfada.

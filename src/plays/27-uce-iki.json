@@ -1,0 +1,318 @@
+{
+  "id": "uce-iki",
+  "title": "Hızlı hücum: 3'e 2",
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": "Üç hücumcu, iki savunmacı: topu boş adama bulana kadar paslaş.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 14.2
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 14.6
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 14.6
+        },
+        "O4": {
+          "x": 6,
+          "y": 23
+        },
+        "O5": {
+          "x": 9,
+          "y": 24
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 3.4
+        },
+        "D3": {
+          "x": 4,
+          "y": 19.5
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 21.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 22
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "3'e 2: üç hücumcu, iki savunmacı. Doğru paslaşırsak bir kişi hep boş kalır!",
+      "focusNote": {
+        "1": "Ortadan sür, iki savunmacıya da bak.",
+        "2": "Sağ kenardan geniş koş.",
+        "3": "Sol kenardan geniş koş."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 6,
+          "y": 23
+        },
+        "O5": {
+          "x": 9,
+          "y": 24
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.9
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 3.4
+        },
+        "D3": {
+          "x": 4,
+          "y": 14
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 16.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": "1 ortadan gelir, kanatlar geniş açılır. Öndeki savunmacı topu durdurmaya çıkar."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.9,
+          "y": 2.8
+        },
+        "O4": {
+          "x": 6,
+          "y": 23
+        },
+        "O5": {
+          "x": 9,
+          "y": 24
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 4,
+          "y": 14
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 16.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "D2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "D1",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 2
+        }
+      ],
+      "text": "1 sağ kanada verir. Arkadaki savunmacı 2'ye çıkar, öndeki potaya geri koşar.",
+      "focusNote": {
+        "2": "Topu aldın, iki savunmacıyı da gör.",
+        "3": "Potaya doğru kes!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.9,
+          "y": 2.8
+        },
+        "O4": {
+          "x": 6,
+          "y": 23
+        },
+        "O5": {
+          "x": 9,
+          "y": 24
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 4,
+          "y": 14
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 16.6
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O3"
+        }
+      ],
+      "text": "2 topu karşıdan kesen 3'e verir. İki savunmacı üç kişiye yetişemez!",
+      "focusNote": {
+        "3": "Topu yakala, hemen at."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.9,
+          "y": 2.8
+        },
+        "O4": {
+          "x": 6,
+          "y": 23
+        },
+        "O5": {
+          "x": 9,
+          "y": 24
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 4,
+          "y": 14
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 16
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 16.6
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "3 turnike atar. Sayı üstünlüğünde acele yok: pas, pas, sayı!"
+    }
+  ]
+}

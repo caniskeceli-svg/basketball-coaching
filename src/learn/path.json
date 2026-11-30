@@ -1,0 +1,883 @@
+[
+  {
+    "id": "hucum",
+    "title": "1. Hücumun mantığı",
+    "lessons": [
+      {
+        "id": "bosluk",
+        "title": "Boşluk: topa yığılma",
+        "play": "bosluk",
+        "why": "Arkadaşından uzak durursan bir savunmacı iki kişiyi birden tutamaz. Pas yolları açılır, potaya giden yol da.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            3
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "bosluk",
+            "step": 1,
+            "you": "O3",
+            "question": "Herkes topa koştu. Sen 3'sün, ne yaparsın?",
+            "options": [
+              {
+                "text": "Topa daha da yaklaşırım"
+              },
+              {
+                "text": "Sol kanattaki yerime dönerim",
+                "correct": true
+              },
+              {
+                "text": "Olduğum yerde beklerim"
+              }
+            ],
+            "why": "Arkadaşından uzaklaşınca pas yolu açılır, savunmacın da seni tek başına tutmak zorunda kalır."
+          },
+          {
+            "play": "bosluk",
+            "step": 3,
+            "you": "O1",
+            "question": "Top sende, herkes yayıldı. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Pas yolu açık bir arkadaşıma veririm",
+                "correct": true
+              },
+              {
+                "text": "Herkesin arasına sürerim"
+              },
+              {
+                "text": "Topu tutup beklerim"
+              }
+            ],
+            "why": "Boşluk varken pas vermek kolaydır. Topu tutup beklersen savunma yerini alır."
+          }
+        ]
+      },
+      {
+        "id": "top-getirme",
+        "title": "Topu sahaya getirme",
+        "play": "top-getirme",
+        "why": "Top hep sağ taraftan, kenara yapışmadan gelir. Böylece herkes topun nereden geleceğini bilir ve önden koşup yerini alır.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "top-getirme",
+            "step": 0,
+            "you": "O1",
+            "question": "Top sende, kendi sahandasın. Nereden getirirsin?",
+            "options": [
+              {
+                "text": "Sağ taraftan, kenara yapışmadan",
+                "correct": true
+              },
+              {
+                "text": "Tam ortadan, savunmanın içinden"
+              },
+              {
+                "text": "Kenar çizgisine yapışarak"
+              }
+            ],
+            "why": "Kenara yapışırsan savunma seni köşeye sıkıştırır. Hep aynı taraftan gelince arkadaşların nereye koşacağını bilir."
+          },
+          {
+            "play": "top-getirme",
+            "step": 0,
+            "you": "O2",
+            "question": "1 topu getirecek. Sen 2'sin, ne yaparsın?",
+            "options": [
+              {
+                "text": "Önden koşup sağ kanattaki yerimi alırım",
+                "correct": true
+              },
+              {
+                "text": "Topu almak için 1'e koşarım"
+              },
+              {
+                "text": "Geride beklerim"
+              }
+            ],
+            "why": "Önden koşarsan hücum hızlı başlar. Topa koşarsan 1'in yolunu kapatırsın."
+          }
+        ]
+      },
+      {
+        "id": "kanada-giris",
+        "title": "Kanada giriş pası: V kesmesi",
+        "play": "kanada-giris",
+        "why": "Savunmacın pas yolundaysa ona doğru değil, önce içeri sonra hızla dışarı koş. Savunmacı seninle içeri gelince dışarısı boşalır.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "kanada-giris",
+            "step": 0,
+            "you": "O2",
+            "question": "Savunmacın pas yolunda. Topu nasıl alırsın?",
+            "options": [
+              {
+                "text": "Önce içeri, sonra hızla dışarı: V kesmesi",
+                "correct": true
+              },
+              {
+                "text": "Olduğum yerde el sallarım"
+              },
+              {
+                "text": "Topa doğru koşarım"
+              }
+            ],
+            "why": "Savunmacını içeri götürüp hızla dışarı çıkınca arada boşluk açılır."
+          },
+          {
+            "play": "arka-kapi",
+            "step": 1,
+            "you": "O2",
+            "question": "Savunmacın pas yolunu iyice kapattı, neredeyse önüne geçti. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Arkasından potaya keserim",
+                "correct": true
+              },
+              {
+                "text": "Yine topa doğru koşarım"
+              },
+              {
+                "text": "Topu istemekten vazgeçerim"
+              }
+            ],
+            "why": "Savunmacı öne geçtiyse arkası boştur: buna arka kapı kesmesi denir."
+          }
+        ]
+      },
+      {
+        "id": "ters-taraf",
+        "title": "Topu ters tarafa çevir",
+        "play": "ters-taraf",
+        "why": "Savunma topun olduğu tarafa kayar. Topu hızla öbür tarafa geçirirsen savunma koşmak zorunda kalır ve biri boş kalır.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            3
+          ],
+          "count": 1
+        },
+        "decisions": [
+          {
+            "play": "ters-taraf",
+            "step": 1,
+            "you": "O1",
+            "question": "Savunmanın çoğu sağ tarafta. Top tepede, sende. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Topu hemen sol kanattaki 3'e veririm",
+                "correct": true
+              },
+              {
+                "text": "Topu sağdaki 2'ye geri veririm"
+              },
+              {
+                "text": "Sağ tarafa sürerim"
+              }
+            ],
+            "why": "Savunmanın az olduğu tarafa pas verirsen orada boş bir arkadaşın olur."
+          },
+          {
+            "play": "ters-taraf",
+            "step": 2,
+            "you": "O3",
+            "question": "Top sana geldi, savunmacın daha koşarak geliyor. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Hemen şut atar ya da potaya sürerim",
+                "correct": true
+              },
+              {
+                "text": "Topu tutup savunmacımı beklerim"
+              },
+              {
+                "text": "Topu hemen geri veririm"
+              }
+            ],
+            "why": "Savunmacın yetişmeden karar ver. Beklersen boşluk kapanır."
+          }
+        ]
+      },
+      {
+        "id": "sur-ve-ver",
+        "title": "Sür ve boştakine ver",
+        "play": "sur-ve-ver",
+        "why": "Potaya sürdüğünde biri seni durdurmaya gelirse onun adamı boş kalmıştır. Topu ona ver.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1
+          ],
+          "count": 1
+        },
+        "decisions": [
+          {
+            "play": "sur-ve-ver",
+            "step": 1,
+            "you": "O1",
+            "question": "Sürerken 3'ün savunmacısı önüne çıktı. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Boş kalan 3'e pas veririm",
+                "correct": true
+              },
+              {
+                "text": "İki kişinin arasından yine atarım"
+              },
+              {
+                "text": "Durup topu tutarım"
+              }
+            ],
+            "why": "Seni durdurmaya gelen savunmacı kendi adamını bıraktı. O adam şimdi boş."
+          },
+          {
+            "play": "sur-ve-ver",
+            "step": 0,
+            "you": "O3",
+            "question": "1 potaya sürecek. Sen 3'sün, ne yaparsın?",
+            "options": [
+              {
+                "text": "Yerimde kalıp elimi gösteririm",
+                "correct": true
+              },
+              {
+                "text": "Ben de potaya koşarım"
+              },
+              {
+                "text": "1'e yaklaşırım"
+              }
+            ],
+            "why": "Yerinde kalırsan, savunmacın yardıma gittiğinde boş kalırsın. Potaya koşarsan 1'in yolunu kapatırsın."
+          }
+        ]
+      },
+      {
+        "id": "pas-ver-doldur",
+        "title": "Pas ver, kes, boşluğu doldur",
+        "play": "pas-ver-bosluk-doldur",
+        "why": "Pas veren durmaz, potaya keser. Boş kalan yeri de bir arkadaşı doldurur, böylece boşluk hep korunur.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            2,
+            3
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "pas-ver-bosluk-doldur",
+            "step": 1,
+            "you": "O1",
+            "question": "Topu 2'ye verdin. Şimdi ne yaparsın?",
+            "options": [
+              {
+                "text": "Potaya keserim",
+                "correct": true
+              },
+              {
+                "text": "Olduğum yerde dururum"
+              },
+              {
+                "text": "2'ye doğru koşarım"
+              }
+            ],
+            "why": "Pas verip durursan savunmacın rahatlar. Kesersen ya topu geri alırsın ya da arkadaşına yer açarsın."
+          },
+          {
+            "play": "pas-ver-bosluk-doldur",
+            "step": 2,
+            "you": "O3",
+            "question": "1 potaya kesti, tepe boş kaldı. Sen 3'sün, ne yaparsın?",
+            "options": [
+              {
+                "text": "Tepeye geçip boş yeri doldururum",
+                "correct": true
+              },
+              {
+                "text": "Ben de potaya keserim"
+              },
+              {
+                "text": "Kanatta beklerim"
+              }
+            ],
+            "why": "Boş kalan yeri doldurunca boşluk korunur ve topu geri verecek biri olur."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "serbest",
+    "title": "2. Serbest atış",
+    "lessons": [
+      {
+        "id": "serbest-atis-biz",
+        "title": "Serbest atış: biz atarken",
+        "play": "serbest-atis-biz",
+        "why": "Potaya en yakın yerler rakibindir, bizim uzunlar ikinci yerlerde durur. Top atıcının elinden çıkınca herkes içeri girebilir.",
+        "decisions": [
+          {
+            "play": "serbest-atis-biz",
+            "step": 0,
+            "you": "O4",
+            "question": "Serbest atışı biz atıyoruz. Sen uzunsun, nerede durursun?",
+            "options": [
+              {
+                "text": "Boyalının yanında ikinci yerde",
+                "correct": true
+              },
+              {
+                "text": "Potanın dibinde, birinci yerde"
+              },
+              {
+                "text": "Atıcının hemen yanında"
+              }
+            ],
+            "why": "Birinci yerler her zaman rakibindir. Biz ikinci yerlerde durur, top kaçarsa içeri sızarız."
+          },
+          {
+            "play": "serbest-atis-biz",
+            "step": 0,
+            "you": "O5",
+            "question": "Ne zaman boyalının içine girebilirsin?",
+            "options": [
+              {
+                "text": "Top atıcının elinden çıkınca",
+                "correct": true
+              },
+              {
+                "text": "Top çembere değince"
+              },
+              {
+                "text": "Hakem düdük çalınca"
+              }
+            ],
+            "why": "Top elden çıkmadan boyalıya basarsan hakem atışı iptal edebilir ya da topu rakibe verir."
+          }
+        ]
+      },
+      {
+        "id": "serbest-atis-rakip",
+        "title": "Serbest atış: rakip atarken",
+        "play": "serbest-atis-rakip",
+        "why": "Rakip atarken potaya en yakın yerler bizimdir. Atış kaçarsa yanındaki rakibin önüne geç; biri de atıcıyı kapatır.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1
+          ],
+          "count": 1
+        },
+        "decisions": [
+          {
+            "play": "serbest-atis-rakip",
+            "step": 0,
+            "you": "D5",
+            "question": "Rakip atış yapacak. Sen birinci yerdesin, top elden çıkınca ne yaparsın?",
+            "options": [
+              {
+                "text": "Yanımdaki rakibin önüne geçip onu kapatırım",
+                "correct": true
+              },
+              {
+                "text": "Topa bakıp beklerim"
+              },
+              {
+                "text": "Hemen hücuma koşarım"
+              }
+            ],
+            "why": "Rakibini arkanda tutarsan kaçan top sana düşer."
+          },
+          {
+            "play": "serbest-atis-rakip",
+            "step": 0,
+            "you": "D1",
+            "question": "Sen atıcının arkasındasın. Atış kaçarsa ne yaparsın?",
+            "options": [
+              {
+                "text": "Atıcının önüne geçip onu da kapatırım",
+                "correct": true
+              },
+              {
+                "text": "Ben de ribaunda koşarım"
+              },
+              {
+                "text": "Yerimde beklerim"
+              }
+            ],
+            "why": "Atıcı çoğu zaman kendi atışının ribaunduna koşar. Onu da kapatmak gerekir."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hizli",
+    "title": "3. Hızlı hücum",
+    "lessons": [
+      {
+        "id": "uc-koridor",
+        "title": "Üç koridor",
+        "play": "uc-koridor",
+        "why": "Ribaunddan sonra ilk pas kenara gider, top ortadan gelir, kanatlar kenarlardan koşar. Üç kişi üç ayrı yoldan gidince savunma hepsine yetişemez.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "uc-koridor",
+            "step": 0,
+            "you": "O1",
+            "question": "5 ribaundu aldı. Sen 1'sin, ne yaparsın?",
+            "options": [
+              {
+                "text": "Kenara açılıp ilk pası isterim",
+                "correct": true
+              },
+              {
+                "text": "Hemen potaya koşarım"
+              },
+              {
+                "text": "5'in yanına gidip topu elinden alırım"
+              }
+            ],
+            "why": "Kenara açılınca 5 sana kolayca pas verir ve hızlı hücum başlar."
+          },
+          {
+            "play": "uc-koridor",
+            "step": 1,
+            "you": "O2",
+            "question": "Top ortadan gelecek. Sen kanatsın, nasıl koşarsın?",
+            "options": [
+              {
+                "text": "Kenardan, geniş koşarım",
+                "correct": true
+              },
+              {
+                "text": "Topun hemen yanında koşarım"
+              },
+              {
+                "text": "Geride beklerim"
+              }
+            ],
+            "why": "Geniş koşarsan bir savunmacı ikinizi birden tutamaz."
+          }
+        ]
+      },
+      {
+        "id": "ikiye-bir",
+        "title": "2'ye 1",
+        "play": "ikiye-bir",
+        "why": "İki hücumcuya bir savunmacı varsa topu süren savunmacıya bakar. Savunmacı gelmezse turnike, gelirse pas.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1
+          ],
+          "count": 1
+        },
+        "decisions": [
+          {
+            "play": "ikiye-bir",
+            "step": 1,
+            "you": "O1",
+            "question": "Savunmacı sana geldi. Ne yaparsın?",
+            "options": [
+              {
+                "text": "2'ye pas veririm",
+                "correct": true
+              },
+              {
+                "text": "Yine de turnikeye giderim"
+              },
+              {
+                "text": "Durup beklerim"
+              }
+            ],
+            "why": "Savunmacı sana gelince arkadaşın boş kalır. Boştakine ver."
+          },
+          {
+            "play": "ikiye-bir",
+            "step": 0,
+            "you": "O1",
+            "question": "Savunmacı 2'nin yanında kalırsa, sana hiç gelmezse ne yaparsın?",
+            "options": [
+              {
+                "text": "Potaya kadar sürüp turnike atarım",
+                "correct": true
+              },
+              {
+                "text": "Yine de 2'ye pas veririm"
+              },
+              {
+                "text": "Üç sayı atarım"
+              }
+            ],
+            "why": "Kimse seni durdurmuyorsa en kolay sayı turnikedir."
+          }
+        ]
+      },
+      {
+        "id": "uce-iki",
+        "title": "3'e 2",
+        "play": "uce-iki",
+        "why": "Üç hücumcuya iki savunmacı varsa biri hep boştur. Acele etme, topu boş adama bulana kadar paslaş.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "uce-iki",
+            "step": 2,
+            "you": "O2",
+            "question": "Arkadaki savunmacı sana çıktı. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Karşıdan kesen 3'e veririm",
+                "correct": true
+              },
+              {
+                "text": "Hemen şut atarım"
+              },
+              {
+                "text": "Topu tutup beklerim"
+              }
+            ],
+            "why": "Savunmacı sana çıkınca pota altında 3 için yer açıldı."
+          },
+          {
+            "play": "uce-iki",
+            "step": 0,
+            "you": "O3",
+            "question": "3'e 2 hücumdasın, sen sol kanatsın. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Geniş koşup sonra potaya keserim",
+                "correct": true
+              },
+              {
+                "text": "1'in yanında koşarım"
+              },
+              {
+                "text": "Geride kalırım"
+              }
+            ],
+            "why": "Geniş koşup potaya kesersen iki savunmacı üç kişiye yetişemez."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cikarma",
+    "title": "4. Top çıkarma",
+    "lessons": [
+      {
+        "id": "top-cikarma",
+        "title": "Sayı yedikten sonra top çıkarma",
+        "play": "top-cikarma",
+        "why": "Sayı yedikten sonra top dip çizginin dışından, potanın sağından oyuna girer. 1 topun tarafına gelir, kanatlar önden koşar.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "top-cikarma",
+            "step": 0,
+            "you": "O5",
+            "question": "Rakip sayı attı, top potanın altında. Sen 5'sin, ne yaparsın?",
+            "options": [
+              {
+                "text": "Topu alıp dip çizginin dışına, potanın sağına geçerim",
+                "correct": true
+              },
+              {
+                "text": "Topu içeriden hemen atarım"
+              },
+              {
+                "text": "Rakibin topu getirmesini beklerim"
+              }
+            ],
+            "why": "Sayıdan sonra top mutlaka dip çizginin dışından oyuna sokulur."
+          },
+          {
+            "play": "top-cikarma",
+            "step": 0,
+            "you": "O1",
+            "question": "5 topu sokacak. Sen 1'sin, ne yaparsın?",
+            "options": [
+              {
+                "text": "Topun tarafına, sağa gelip pası isterim",
+                "correct": true
+              },
+              {
+                "text": "Hemen ileri koşarım"
+              },
+              {
+                "text": "Potanın altına girerim"
+              }
+            ],
+            "why": "Topun tarafına gelirsen pas kısa ve güvenli olur."
+          },
+          {
+            "play": "top-cikarma",
+            "step": 1,
+            "you": "O5",
+            "question": "Topu 1'e nasıl verirsin?",
+            "options": [
+              {
+                "text": "Panonun yanından, kısa bir pasla",
+                "correct": true
+              },
+              {
+                "text": "Panonun arkasından"
+              },
+              {
+                "text": "Sahanın öbür ucuna uzun pasla"
+              }
+            ],
+            "why": "Panonun arkasından verilen pas panoya çarpabilir. Uzun pas da kolayca kapılır."
+          }
+        ]
+      },
+      {
+        "id": "pres-kirma",
+        "title": "Pres kırma: ortaya gel",
+        "play": "pres-kirma",
+        "why": "Rakip pres yapınca topa doğru gel, kapalıysan uzaklaşıp yeniden gel. Herkes kapalıysa biri sahanın ortasına gelir.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "pres-kirma",
+            "step": 1,
+            "you": "O5",
+            "question": "1 ve 2 kapalı, top sokulamıyor. Sen 5'sin, ne yaparsın?",
+            "options": [
+              {
+                "text": "Sahanın ortasına gelip pas isterim",
+                "correct": true
+              },
+              {
+                "text": "Rakip potaya koşarım"
+              },
+              {
+                "text": "Olduğum yerde beklerim"
+              }
+            ],
+            "why": "Pres yapan takımın ortası çoğu zaman boştur. Top ortaya gelince bütün saha açılır."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "savunma",
+    "title": "5. Savunmanın mantığı",
+    "lessons": [
+      {
+        "id": "temel-durus",
+        "title": "Temel duruş: top, adam, pota",
+        "play": "temel-durus",
+        "why": "Savunmada her zaman adamınla potanın arasında durursun. Kural: önce pota, sonra adam.",
+        "practice": {
+          "kind": "guided",
+          "id": "topa-sahip"
+        },
+        "decisions": [
+          {
+            "play": "temel-durus",
+            "step": 0,
+            "you": "D1",
+            "question": "Savunmacılar adamlarının arkasında kaldı. Sen nerede durmalısın?",
+            "options": [
+              {
+                "text": "Adamımla potanın arasında",
+                "correct": true
+              },
+              {
+                "text": "Adamımın arkasında"
+              },
+              {
+                "text": "Topun yanında"
+              }
+            ],
+            "why": "Adamınla potanın arasında durursan potaya giden yolu kapatırsın."
+          }
+        ]
+      },
+      {
+        "id": "top-yardim-tarafi",
+        "title": "Top tarafı ve yardım tarafı",
+        "play": "top-tarafi-yardim-tarafi",
+        "why": "Adamın topun tarafındaysa pas yolunu kapatırsın. Öbür taraftaysa ortaya kayar, hem topu hem adamını görürsün.",
+        "practice": {
+          "kind": "guided",
+          "id": "taraf-degistir"
+        },
+        "decisions": [
+          {
+            "play": "top-tarafi-yardim-tarafi",
+            "step": 1,
+            "you": "D2",
+            "question": "Top solda, senin adamın sağ kanatta. Nerede durursun?",
+            "options": [
+              {
+                "text": "Ortaya kayıp hem topu hem adamımı görürüm",
+                "correct": true
+              },
+              {
+                "text": "Adamıma yapışırım"
+              },
+              {
+                "text": "Topa koşarım"
+              }
+            ],
+            "why": "Adamın toptan uzakta. Ortada durursan arkadaşına da yardım edebilirsin."
+          },
+          {
+            "play": "top-tarafi-yardim-tarafi",
+            "step": 1,
+            "you": "D4",
+            "question": "Top solda, senin adamın da sol köşede. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Adamımla top arasındaki pas yolunu kapatırım",
+                "correct": true
+              },
+              {
+                "text": "Ortaya kayarım"
+              },
+              {
+                "text": "Topa koşarım"
+              }
+            ],
+            "why": "Adamın bir pas uzaktaysa pas yolunu kapatırsın."
+          }
+        ]
+      },
+      {
+        "id": "yardim-ve-don",
+        "title": "Yardım et ve adamına dön",
+        "play": "yardim-ve-don",
+        "why": "Arkadaşın geçilirse topun önüne çıkarsın. Top senin adamına giderse hızla ona dönersin.",
+        "practice": {
+          "kind": "place",
+          "steps": [
+            1,
+            2
+          ],
+          "count": 2
+        },
+        "decisions": [
+          {
+            "play": "yardim-ve-don",
+            "step": 0,
+            "you": "D3",
+            "question": "2 potaya sürmek üzere. Sen yardım tarafındasın; 2 adamını geçerse ne yaparsın?",
+            "options": [
+              {
+                "text": "Topun önüne çıkarım",
+                "correct": true
+              },
+              {
+                "text": "Adamımın yanında kalırım"
+              },
+              {
+                "text": "Hiçbir şey yapmam"
+              }
+            ],
+            "why": "Arkadaşın geçildiğinde pota açık kalır. Yardım edersen sayıyı engellersin."
+          },
+          {
+            "play": "yardim-ve-don",
+            "step": 2,
+            "you": "D3",
+            "question": "Top senin adamına gitti. Ne yaparsın?",
+            "options": [
+              {
+                "text": "Hızla adamıma dönüp kollarımı kaldırırım",
+                "correct": true
+              },
+              {
+                "text": "Potanın altında kalırım"
+              },
+              {
+                "text": "Topa bakıp beklerim"
+              }
+            ],
+            "why": "Yardımdan sonra hemen adamına dönersin. Son adımlarda yavaşla ki seni geçemesin."
+          }
+        ]
+      },
+      {
+        "id": "ribaund-kapatma",
+        "title": "Ribaund kapatma",
+        "play": "ribaund-kapatma",
+        "why": "Şut atılınca önce adamını bul, sırtını ona yasla ve önünü kapat. Top ondan sonra senindir.",
+        "decisions": [
+          {
+            "play": "ribaund-kapatma",
+            "step": 1,
+            "you": "D2",
+            "question": "Şut atıldı! İlk ne yaparsın?",
+            "options": [
+              {
+                "text": "Adamımı bulup önünü kapatırım",
+                "correct": true
+              },
+              {
+                "text": "Topa bakıp potaya koşarım"
+              },
+              {
+                "text": "Hücuma koşarım"
+              }
+            ],
+            "why": "Adamını kapatmazsan o senden önce topa uzanır."
+          }
+        ]
+      }
+    ]
+  }
+]

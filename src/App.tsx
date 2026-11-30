@@ -13,6 +13,7 @@ import { SharedPlay } from './screens/SharedPlay';
 import { Glossary } from './screens/Glossary';
 import { GameScreen, GamesList } from './screens/Games';
 import { LikeChapter, LikeMap } from './screens/LikeStory';
+import { LearnPath, LessonView } from './screens/Learn';
 import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
@@ -29,6 +30,8 @@ function screenFor(route: string[]): ReactNode {
   switch (a) {
     case undefined:
       return <Home />;
+    case 'ogren':
+      return b ? <LessonView key={b} id={b} /> : <LearnPath />;
     case 'izle':
       return b ? <WatchPlay id={b} /> : <WatchList />;
     case 'senaryo':

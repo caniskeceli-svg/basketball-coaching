@@ -206,3 +206,15 @@ describe('iki cihaz arası eşitleme', () => {
     expect(synced.profiles.map((p) => p.name)).toEqual(['Ayaz']);
   });
 });
+
+describe('öğrenme ilerlemesi', () => {
+  it('cihazlar arası birleşir, geri gitmez, silinen profilinki gider', () => {
+    const p = prof('Ayaz');
+    const a = store.markLesson(store.upsertProfile(store.emptyData(), p, true, 1), p.id, 'bosluk', 10);
+    const b = store.markLesson(store.markLesson(structuredClone(a), p.id, 'v-kesme', 20), p.id, 'bosluk', 5);
+    const m = mergeData(a, toRemote(b));
+    expect(m.progress[p.id]).toEqual({ bosluk: 10, 'v-kesme': 20 });
+    expect(store.removeProfile(m, p.id).progress[p.id]).toBeUndefined();
+    expect(store.salvage(JSON.parse(JSON.stringify({ ...m, version: 2 })))!.data.progress[p.id]!['v-kesme']).toBe(20);
+  });
+});

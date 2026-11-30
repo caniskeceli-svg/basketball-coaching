@@ -2,12 +2,13 @@ import type { AppData, GameId, GameStats } from '../state/store';
 import { playKey, profileKey } from '../state/store';
 
 /** Sunucuda tutulan aile verisi: cihaza özel olan (etkin profil) hariç her şey. */
-export type RemoteData = Pick<AppData, 'profiles' | 'myPlays' | 'games' | 'stamps' | 'deleted'>;
+export type RemoteData = Pick<AppData, 'profiles' | 'myPlays' | 'games' | 'stamps' | 'deleted'> & Partial<Pick<AppData, 'progress'>>;
 
 export const toRemote = (d: AppData): RemoteData => ({
   profiles: d.profiles,
   myPlays: d.myPlays,
   games: d.games,
+  progress: d.progress,
   stamps: d.stamps,
   deleted: d.deleted,
 });
@@ -66,7 +67,16 @@ export function mergeData(local: AppData, remote: RemoteData): AppData {
   for (const k of Object.keys(stamps)) if (deleted[k] !== undefined) delete stamps[k];
 
   const activeId = local.activeId && profiles.some((p) => p.id === local.activeId) ? local.activeId : profiles[0]?.id ?? null;
-  return { ...local, profiles, myPlays, games, stamps, deleted, activeId };
+  // Öğrenme ilerlemesi: ders başına en son tamamlanma zamanı (asla geri gitmez).
+  const progress: AppData['progress'] = {};
+  for (const pid of new Set([...Object.keys(local.progress ?? {}), ...Object.keys(remote.progress ?? {})])) {
+    if (!profiles.some((p) => p.id === pid)) continue;
+    const m: Record<string, number> = { ...local.progress?.[pid] };
+    for (const [k, v] of Object.entries(remote.progress?.[pid] ?? {})) m[k] = Math.max(m[k] ?? 0, v);
+    progress[pid] = m;
+  }
+
+  return { ...local, profiles, myPlays, games, progress, stamps, deleted, activeId };
 }
 
 /** İki uzak veri aynı mı (gereksiz yazmayı önlemek için). */

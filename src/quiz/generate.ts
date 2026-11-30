@@ -36,6 +36,8 @@ export type Question =
       ball: Step['ball'];
       start: Point;
       target: Point;
+      /** Oyunun kimin gözünden olduğu: savunma oyunlarında taşınan oyuncu bir savunmacıdır. */
+      team: 'offense' | 'defense';
       playId: string;
       playTitle: LocalizedText;
       stepText: LocalizedText;
@@ -124,15 +126,32 @@ export function offenseCandidates(plays: Play[]): OffenseCandidate[] {
   return out;
 }
 
+/** Bir oyunun, kendi takımının oyuncuları için "doğru yere sürükle" soruları (hücum ya da savunma). */
+export function placeCandidates(play: Play): OffenseCandidate[] {
+  const out: OffenseCandidate[] = [];
+  play.steps.forEach((s, i) => {
+    if (i === 0) return;
+    const prev = play.steps[i - 1]!;
+    for (const n of POSITIONS) {
+      const id = play.team === 'defense' ? defenseIdOf(n) : offenseIdOf(n);
+      const a = prev.players[id];
+      const b = s.players[id];
+      if (a && b && dist(a, b) >= MIN_START_DIST) out.push({ play, stepIndex: i, position: n });
+    }
+  });
+  return out;
+}
+
 export function makeOffenseQuestion(c: OffenseCandidate): Question {
   const step = c.play.steps[c.stepIndex]!;
   const prev = c.play.steps[c.stepIndex - 1]!;
-  const playerId = offenseIdOf(c.position);
-  const start = prev.players[playerId];
-  const target = step.players[playerId];
+  const playerId = c.play.team === 'defense' ? defenseIdOf(c.position) : offenseIdOf(c.position);
+  const start = prev.players[playerId]!;
+  const target = step.players[playerId]!;
   const players: PlayerPositions = { ...(step.players as PlayerPositions), [playerId]: start };
   return {
     kind: 'offense',
+    team: c.play.team,
     court: c.play.court,
     playerId,
     position: c.position,

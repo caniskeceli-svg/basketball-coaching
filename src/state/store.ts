@@ -47,6 +47,8 @@ export type AppData = {
   activeId: string | null;
   myPlays: Play[];
   games: Record<string, Partial<Record<GameId, GameStats>>>;
+  /** Öğrenme yolu: profil → ders id → tamamlanma zamanı (ms). Birleştirmede büyüğü kalır. */
+  progress: Record<string, Record<string, number>>;
   /** Eşitleme için: "profile:<id>" / "play:<id>" → son değişiklik zamanı (ms). */
   stamps: Record<string, number>;
   /** Silinenlerin izi (aynı anahtarlar → silinme zamanı), başka cihazda geri gelmesinler. */
@@ -57,7 +59,7 @@ export type AppData = {
 export const profileKey = (id: string) => 'profile:' + id;
 export const playKey = (id: string) => 'play:' + id;
 
-export const emptyData = (): AppData => ({ version: 2, profiles: [], activeId: null, myPlays: [], games: {}, stamps: {}, deleted: {}, updatedAt: 0 });
+export const emptyData = (): AppData => ({ version: 2, profiles: [], activeId: null, myPlays: [], games: {}, progress: {}, stamps: {}, deleted: {}, updatedAt: 0 });
 
 // ---------------------------------------------------------------------------
 // Düşük seviye depolama (hata yutmaz, sonucu bildirir)
@@ -126,7 +128,20 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
   const numMap = (v: unknown): Record<string, number> =>
     v && typeof v === 'object' ? Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([, n]) => typeof n === 'number' && Number.isFinite(n))) as Record<string, number> : {};
   return {
-    data: { version: 2, profiles, activeId, myPlays, games, stamps: numMap(o.stamps), deleted: numMap(o.deleted), updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : 0 },
+    data: {
+      version: 2,
+      profiles,
+      activeId,
+      myPlays,
+      games,
+      progress:
+        o.progress && typeof o.progress === 'object'
+          ? Object.fromEntries(Object.entries(o.progress as Record<string, unknown>).map(([pid, m]) => [pid, numMap(m)]))
+          : {},
+      stamps: numMap(o.stamps),
+      deleted: numMap(o.deleted),
+      updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : 0,
+    },
     dropped,
   };
 }
@@ -390,7 +405,9 @@ export function removeProfile(d: AppData, id: string, now = Date.now()): AppData
   const profiles = d.profiles.filter((p) => p.id !== id);
   const games = { ...d.games };
   delete games[id];
-  return { ...d, profiles, games, activeId: d.activeId === id ? profiles[0]?.id ?? null : d.activeId, ...tombstone(d, profileKey(id), now) };
+  const progress = { ...d.progress };
+  delete progress[id];
+  return { ...d, profiles, games, progress, activeId: d.activeId === id ? profiles[0]?.id ?? null : d.activeId, ...tombstone(d, profileKey(id), now) };
 }
 
 export function upsertPlay(d: AppData, play: Play, now = Date.now()): AppData {
@@ -413,6 +430,11 @@ export function touchAll(d: AppData, now = Date.now()): AppData {
   return { ...d, stamps };
 }
 
+/** Öğrenme yolunda bir dersi tamamlandı olarak işaretler. */
+export function markLesson(d: AppData, profileId: string, lessonId: string, now = Date.now()): AppData {
+  return { ...d, progress: { ...d.progress, [profileId]: { ...d.progress[profileId], [lessonId]: now } } };
+}
+
 /** Oyun sonucu: en iyi skor ve oynama sayısı (higherIsBetter varsayılan). */
 export function recordGame(d: AppData, profileId: string, game: GameId, score: number, now = Date.now()): AppData {
   const prev = d.games[profileId]?.[game];
@@ -433,6 +455,7 @@ export function exportBackup(d: AppData, now = Date.now()): string {
     profiles: d.profiles.map(({ name: _n, jersey: _j, ...rest }) => rest),
     myPlays: d.myPlays,
     games: d.games,
+    progress: d.progress,
   });
 }
 
@@ -445,7 +468,13 @@ export function importBackup(d: AppData, json: string, placeholderName: (i: numb
     return null;
   }
   if (o.format !== BACKUP_FORMAT) return null;
-  let next = { ...d, profiles: [...d.profiles], myPlays: [...d.myPlays], games: { ...d.games } };
+  let next = { ...d, profiles: [...d.profiles], myPlays: [...d.myPlays], games: { ...d.games }, progress: { ...d.progress } };
+  const inProgress = salvage({ version: 2, progress: o.progress })?.data.progress ?? {};
+  for (const [pid, m] of Object.entries(inProgress)) {
+    const cur = { ...next.progress[pid] };
+    for (const [k, v] of Object.entries(m)) cur[k] = Math.max(cur[k] ?? 0, v);
+    next.progress[pid] = cur;
+  }
   let n = 0;
   for (const raw of Array.isArray(o.profiles) ? o.profiles : []) {
     const existing = next.profiles.find((p) => p.id === (raw as { id?: string }).id);
