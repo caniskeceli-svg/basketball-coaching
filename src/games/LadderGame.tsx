@@ -9,7 +9,9 @@ const BALLS = 3;
 const previewFor = (i: number) => (i < 2 ? 0.9 : i < 4 ? 0.3 : 0.15);
 
 /** Şut Merdiveni: her seviyede pota uzaklaşır ya da önüne engel gelir. 3 top hakkın var. */
-export function LadderGame({ onFinish }: GameProps) {
+/** fullPreview: "Keskin Göz" gücü, atış yolu hep tam görünür. goal: kaç seviye geçilince biter. */
+export function LadderGame({ onFinish, fullPreview, goal }: GameProps & { fullPreview?: boolean; goal?: number }) {
+  const target = Math.min(goal ?? LEVELS.length, LEVELS.length);
   const [lv, setLv] = useState(0);
   const [balls, setBalls] = useState(BALLS);
   const done = useRef(false);
@@ -18,9 +20,9 @@ export function LadderGame({ onFinish }: GameProps) {
   const onShotEnd = (made: boolean) => {
     if (done.current) return;
     if (made) {
-      if (lv + 1 >= LEVELS.length) {
+      if (lv + 1 >= target) {
         done.current = true;
-        return onFinish(LEVELS.length);
+        return onFinish(lv + 1);
       }
       setLv(lv + 1);
     } else {
@@ -40,7 +42,7 @@ export function LadderGame({ onFinish }: GameProps) {
         <b aria-label={t('games.lives', { n: balls })}>{'●'.repeat(balls)}{'○'.repeat(BALLS - balls)}</b>
       </div>
       <p className="game-msg">{tDyn(`games.ladder.names.${level.name}`)}</p>
-      <DragShootCourt key={lv} level={level} preview={previewFor(lv)} onShotEnd={onShotEnd} />
+      <DragShootCourt key={lv} level={level} preview={fullPreview ? 0.9 : previewFor(lv)} onShotEnd={onShotEnd} />
     </div>
   );
 }

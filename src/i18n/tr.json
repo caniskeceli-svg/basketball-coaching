@@ -624,6 +624,14 @@
       "good": "Smaç!",
       "perfect": "Mükemmel smaç!",
       "result": "{n} puan topladın!"
+    },
+    "thunder": {
+      "title": "Funderstruck",
+      "desc": "Yıldırım çarpınca top elektriklenir: şutların 3 sayı!",
+      "rules": "Fırtına var! Nevin Burant'ın imzalı topuna arada bir yıldırım çarpıyor. Top sarı yanıp elektriklenince hemen şut at: o sırada her sayı 3 puan ve topun yolu görünür. Normal şutlar 1 puan. 60 saniyen var.",
+      "charged": "Top elektrikli! Hemen at: 3 puan!",
+      "wait": "Yıldırımı bekle… ya da normal at: 1 puan.",
+      "result": "{n} puan topladın!"
     }
   },
   "sync": {
@@ -659,5 +667,56 @@
     "serverBackups": "Sunucudaki yedekler",
     "serverBackupsInfo": "Sunucu her gün ailenizin o günkü hâlini saklar (son 30 gün). Bir yedeğe dönünce bütün cihazlar o hâle döner.",
     "serverRestoreConfirm": "Bütün cihazlarda oyuncular ve çizilen oyunlar bu günün hâline dönsün mü? Şu anki hâl de bu cihazda güvenlik yedeği olarak saklanır."
+  },
+  "like": {
+    "title": "Like {name}",
+    "titleNoName": "Sihirli Ayakkabılar",
+    "cardDesc": "Sihirli ayakkabıların hikâyesi · {done}/{total} bölüm",
+    "intro": "Antrenmandan sonra {name}, soyunma odasındaki eski bir dolapta ışıl ışıl parlayan bir çift ayakkabı buldu. Ayakkabılarda tek bir şey yazıyordu: \"Like Nevin Burant\". Her bölümde ayakkabıların yeni bir gücü açılıyor!",
+    "locked": "Önceki bölümü bitirince açılır.",
+    "replay": "Tekrar",
+    "chapterN": "Bölüm {n}",
+    "goal": "Hedef:",
+    "powerUnlocked": "Yeni güç açıldı!",
+    "next": "Sonraki bölüm",
+    "map": "Bölümlere dön",
+    "almost": "Az kaldı!",
+    "score": "{n} yaptın, hedef {goal}. Bir daha dene!",
+    "champion": "ŞAMPİYON!",
+    "buzzer": "Son saniye! Kalan hak: {n}",
+    "tied": "Skor berabere",
+    "ending": "Sayı! {name} takımını şampiyon yaptı. Ama asıl sır şu: ayakkabılar sadece cesaret verdi, şutları atan hep sendin!",
+    "ch": {
+      "keskinGoz": {
+        "title": "Keskin Göz",
+        "story": "İlk antrenman. Ayakkabıları giyince {name} topun gideceği yolu sarı bir çizgi gibi görmeye başladı!",
+        "goal": "Şut Merdiveni'nde 3 seviye geç.",
+        "power": "Keskin Göz: topun yolunu görüyorsun."
+      },
+      "simsekHiz": {
+        "title": "Şimşek Hız",
+        "story": "Ayakkabılar ısındı. {name} sahada rüzgâr gibi koşuyor, savunmacılar yetişemiyor!",
+        "goal": "Slalomda savunmacılara değmeden 3 kez potaya ulaş.",
+        "power": "Şimşek Hız: rüzgâr gibi koşuyorsun."
+      },
+      "ucanSmac": {
+        "title": "Uçan Smaç",
+        "story": "Koç gözlerine inanamıyor: {name} neredeyse bulutlara kadar zıplıyor!",
+        "goal": "Smaç Zamanı'nda 10 puan topla.",
+        "power": "Uçan Smaç: kuş gibi zıplıyorsun."
+      },
+      "uclukYagmuru": {
+        "title": "Üçlük Yağmuru",
+        "story": "Takım {name} için tezahürat yapıyor. Şimdi uzaktan atma zamanı!",
+        "goal": "Üçlük Yarışması'nda 8 sayı topla.",
+        "power": "Üçlük Yağmuru: uzaktan da sokuyorsun."
+      },
+      "buyukMac": {
+        "title": "Büyük Maç",
+        "story": "Final maçı! Skor berabere, son saniyeler. Top {name} elinde. Bütün salon nefesini tuttu…",
+        "goal": "Üç sayı çizgisinden son saniye şutunu sok (3 hak).",
+        "power": "Şampiyonluk!"
+      }
+    }
   }
 }

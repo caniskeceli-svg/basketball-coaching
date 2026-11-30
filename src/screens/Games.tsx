@@ -3,6 +3,9 @@ import { GAMES } from '../games/registry';
 import { useAppState } from '../state/AppState';
 import { href } from '../lib/router';
 import { t, tDyn } from '../i18n';
+import { MagicShoes, likeTitle } from './LikeStory';
+import { CHAPTERS } from '../games/likeStory';
+import { TEAM_COLORS } from '../state/theme';
 
 export function GamesList() {
   const { data, profile } = useAppState();
@@ -11,6 +14,13 @@ export function GamesList() {
     <div className="page">
       <h1>{t('games.title')}</h1>
       <p className="lead">{t('games.lead')}</p>
+      <a className="like-card" href={href('like')}>
+        <MagicShoes size={84} color={TEAM_COLORS[profile?.teamColor ?? 'red'].main} />
+        <span>
+          <b>{likeTitle(profile?.name)}</b>
+          <small>{t('like.cardDesc', { done: Math.min(stats.like?.best ?? 0, CHAPTERS.length), total: CHAPTERS.length })}</small>
+        </span>
+      </a>
       <div className="play-list">
         {GAMES.map((g) => (
           <a key={g.id} className="play-card" href={href('oyunlar', g.id)}>

@@ -624,6 +624,14 @@
       "good": "TODO",
       "perfect": "TODO",
       "result": "TODO"
+    },
+    "thunder": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "charged": "TODO",
+      "wait": "TODO",
+      "result": "TODO"
     }
   },
   "sync": {
@@ -659,5 +667,56 @@
     "serverBackups": "TODO",
     "serverBackupsInfo": "TODO",
     "serverRestoreConfirm": "TODO"
+  },
+  "like": {
+    "title": "TODO",
+    "titleNoName": "TODO",
+    "cardDesc": "TODO",
+    "intro": "TODO",
+    "locked": "TODO",
+    "replay": "TODO",
+    "chapterN": "TODO",
+    "goal": "TODO",
+    "powerUnlocked": "TODO",
+    "next": "TODO",
+    "map": "TODO",
+    "almost": "TODO",
+    "score": "TODO",
+    "champion": "TODO",
+    "buzzer": "TODO",
+    "tied": "TODO",
+    "ending": "TODO",
+    "ch": {
+      "keskinGoz": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "simsekHiz": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "ucanSmac": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "uclukYagmuru": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      },
+      "buyukMac": {
+        "title": "TODO",
+        "story": "TODO",
+        "goal": "TODO",
+        "power": "TODO"
+      }
+    }
   }
 }

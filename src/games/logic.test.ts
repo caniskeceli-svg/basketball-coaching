@@ -142,3 +142,29 @@ describe('Üçlük Yarışması', () => {
     expect(ballPoints(0)).toBe(1);
   });
 });
+
+import { CHARGE_TIME, isCharged, strikeTimes, thunderPoints } from './ThunderGame';
+import { CHAPTERS, chapterPassed } from './likeStory';
+
+describe('Funderstruck', () => {
+  it('yıldırımlar düzenli aralıklarla gelir, elektrik birkaç saniye sürer', () => {
+    const s = strikeTimes(5, 60);
+    expect(s[0]).toBe(3);
+    expect(s.length).toBeGreaterThanOrEqual(6);
+    for (let i = 1; i < s.length; i++) expect(s[i]! - s[i - 1]!).toBeGreaterThanOrEqual(6);
+    expect(isCharged(s, s[1]! + 1)).toBe(true);
+    expect(isCharged(s, s[1]! + CHARGE_TIME + 0.1)).toBe(s.some((x) => s[1]! + CHARGE_TIME + 0.1 >= x && s[1]! + CHARGE_TIME + 0.1 < x + CHARGE_TIME));
+    expect(thunderPoints(true, true)).toBe(3);
+    expect(thunderPoints(true, false)).toBe(1);
+    expect(thunderPoints(false, true)).toBe(0);
+  });
+});
+
+describe('Like hikâyesi', () => {
+  it('5 bölüm, hedefler tutarlı', () => {
+    expect(CHAPTERS.map((c) => c.key)).toEqual(['keskinGoz', 'simsekHiz', 'ucanSmac', 'uclukYagmuru', 'buyukMac']);
+    expect(chapterPassed(0, 3)).toBe(true);
+    expect(chapterPassed(0, 2)).toBe(false);
+    expect(chapterPassed(4, 1)).toBe(true);
+  });
+});

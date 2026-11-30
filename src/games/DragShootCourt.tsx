@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent as RPointerEvent } from 'react';
+import { useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { useRafLoop } from '../lib/useRaf';
 import { useAppState } from '../state/AppState';
 import { TEAM_COLORS } from '../state/theme';
@@ -34,13 +34,21 @@ export function DragShootCourt({
   preview,
   disabled,
   onShotEnd,
+  onShotStart,
   ballColor,
+  sky = 'day',
+  overlay,
 }: {
   level: Level;
   preview: number;
   disabled?: boolean;
   onShotEnd: (made: boolean) => void;
+  /** Şut bırakıldığı an (ör. o anki güç durumunu kaydetmek için). */
+  onShotStart?: () => void;
   ballColor?: string;
+  sky?: 'day' | 'storm';
+  /** Sahnenin üstüne çizilecek ek SVG (metre; y aşağı doğru, 0 = tavan). */
+  overlay?: ReactNode;
 }) {
   const { profile } = useAppState();
   const jersey = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
@@ -95,6 +103,7 @@ export function DragShootCourt({
     drag.current = null;
     if (!aim || disabled) return setAim(null);
     reported.current = false;
+    onShotStart?.();
     setShot(createShot(level, aim.power, aim.angle));
     setAim(null);
   };
@@ -120,8 +129,8 @@ export function DragShootCourt({
       >
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#bfe3f5" />
-            <stop offset="1" stopColor="#e0f2fe" />
+            <stop offset="0" stopColor={sky === 'storm' ? '#334155' : '#bfe3f5'} />
+            <stop offset="1" stopColor={sky === 'storm' ? '#64748b' : '#e0f2fe'} />
           </linearGradient>
         </defs>
         <rect x={-0.2} y={0} width={W} height={H} fill="url(#sky)" />
@@ -167,6 +176,7 @@ export function DragShootCourt({
             <rect x={0} y={0.25} width={2 * pullLen} height={0.16} rx={0.08} fill={pullLen > 0.85 ? '#ef4444' : '#22c55e'} />
           </g>
         )}
+        {overlay}
         <circle cx={sx(ball.x)} cy={sy(ball.y)} r={BALL_R * 1.25} fill={ballColor ?? '#f97316'} stroke="#7c2d12" strokeWidth={0.03} />
         {flash && (
           <text x={W / 2 - 0.2} y={0.9} textAnchor="middle" fontSize={0.6} fontWeight={900} fill={flash === 'made' ? '#16a34a' : '#dc2626'}>

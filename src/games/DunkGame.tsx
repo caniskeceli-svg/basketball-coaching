@@ -10,6 +10,8 @@ const PX = 50;
 const GROUND = 205;
 const START_X = 0.6;
 export const ZONE = { from: 3.6, to: 4.4 }; // zıplama bölgesi
+/** "Uçan Smaç" gücü: daha geniş bölge, daha yüksek zıplama, daha geniş smaç anı. */
+export const BOOST_ZONE = { from: 3.3, to: 4.7 };
 const RIM_X = 5.9;
 const RIM_H = 2.6;
 const JUMP_T = 0.95; // havada kalma (sn)
@@ -18,16 +20,17 @@ const HAND_STAND = 1.75;
 export const ATTEMPTS = 8;
 
 /** Zıplama bölgesine göre: bölge dışı = kaçtı, orta %30 = mükemmel. */
-export function judgeJump(x: number): 'early' | 'late' | 'ok' | 'perfect' {
-  if (x < ZONE.from) return 'early';
-  if (x > ZONE.to) return 'late';
-  const mid = (ZONE.from + ZONE.to) / 2;
-  return Math.abs(x - mid) <= (ZONE.to - ZONE.from) * 0.15 ? 'perfect' : 'ok';
+export function judgeJump(x: number, zone = ZONE): 'early' | 'late' | 'ok' | 'perfect' {
+  if (x < zone.from) return 'early';
+  if (x > zone.to) return 'late';
+  const mid = (zone.from + zone.to) / 2;
+  return Math.abs(x - mid) <= (zone.to - zone.from) * 0.15 ? 'perfect' : 'ok';
 }
 
 /** Havadaki zamanın oranına (0..1) göre smaç: tepe noktası civarı. */
-export function judgeDunk(f: number): 'miss' | 'ok' | 'perfect' {
-  if (f < 0.32 || f > 0.68) return 'miss';
+export function judgeDunk(f: number, boost = false): 'miss' | 'ok' | 'perfect' {
+  const w = boost ? 0.24 : 0.18;
+  if (f < 0.5 - w || f > 0.5 + w) return 'miss';
   return Math.abs(f - 0.5) <= 0.07 ? 'perfect' : 'ok';
 }
 
@@ -37,7 +40,9 @@ export const dunkPoints = (jump: ReturnType<typeof judgeJump>, dunk: ReturnType<
 type Phase = { kind: 'run'; t: number } | { kind: 'air'; t: number; x: number; jump: 'ok' | 'perfect' } | { kind: 'result'; t: number; text: string; pts: number; x: number; y: number };
 
 /** Smaç Zamanı: yeşil bölgede dokun ve zıpla, en tepede yeniden dokun ve smaç yap! */
-export function DunkGame({ onFinish }: GameProps) {
+export function DunkGame({ onFinish, boost = false }: GameProps & { boost?: boolean }) {
+  const zone = boost ? BOOST_ZONE : ZONE;
+  const jumpH = boost ? 1.7 : JUMP_H;
   const { profile } = useAppState();
   const color = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
   const [attempt, setAttempt] = useState(0);
@@ -79,14 +84,14 @@ export function DunkGame({ onFinish }: GameProps) {
     if (done.current) return;
     if (phase.kind === 'run') {
       const x = START_X + runSpeed * phase.t;
-      const j = judgeJump(x);
+      const j = judgeJump(x, zone);
       if (j === 'early' || j === 'late') setPhase({ kind: 'result', t: 0, text: t(j === 'early' ? 'games.dunk.early' : 'games.dunk.late'), pts: 0, x, y: 0 });
       else setPhase({ kind: 'air', t: 0, x, jump: j });
     } else if (phase.kind === 'air') {
       const f = phase.t / JUMP_T;
-      const d = judgeDunk(f);
+      const d = judgeDunk(f, boost);
       const pts = dunkPoints(phase.jump, d);
-      const y = 4 * JUMP_H * f * (1 - f);
+      const y = 4 * jumpH * f * (1 - f);
       const text = d === 'miss' ? t('games.dunk.noDunk') : pts >= 3 ? t('games.dunk.perfect') : t('games.dunk.good');
       setPhase({ kind: 'result', t: 0, text, pts, x: phase.x, y });
     }
@@ -99,7 +104,7 @@ export function DunkGame({ onFinish }: GameProps) {
   else if (phase.kind === 'air') {
     const f = phase.t / JUMP_T;
     px = phase.x + (RIM_X - 0.35 - phase.x) * f; // havada potaya doğru süzülür
-    py = 4 * JUMP_H * f * (1 - f);
+    py = 4 * jumpH * f * (1 - f);
   } else {
     px = phase.x;
     py = Math.max(0, phase.y - phase.t * 2);
@@ -118,8 +123,9 @@ export function DunkGame({ onFinish }: GameProps) {
       <svg viewBox="0 0 360 240" className="game-svg" role="img" aria-label={t('games.dunk.title')} onPointerDown={tap}>
         <rect width="360" height="240" fill="#bfe3f5" />
         <rect y={GROUND} width="360" height={240 - GROUND} fill="#e9b97a" />
-        <rect x={X(ZONE.from)} y={GROUND} width={(ZONE.to - ZONE.from) * PX} height={8} fill="#22c55e" />
-        <rect x={X((ZONE.from + ZONE.to) / 2) - (ZONE.to - ZONE.from) * PX * 0.15} y={GROUND} width={(ZONE.to - ZONE.from) * PX * 0.3} height={8} fill="#15803d" />
+        <rect x={X(zone.from)} y={GROUND} width={(zone.to - zone.from) * PX} height={8} fill="#22c55e" />
+        <rect x={X((zone.from + zone.to) / 2) - (zone.to - zone.from) * PX * 0.15} y={GROUND} width={(zone.to - zone.from) * PX * 0.3} height={8} fill="#15803d" />
+        {boost && <rect x={X(px) - 14} y={GROUND - 4} width={28} height={6} rx={3} fill="#facc15" opacity={0.8} />}
         {/* pota */}
         <rect x={X(RIM_X + 0.75)} y={Y(RIM_H + 0.9)} width={6} height={RIM_H * PX + 0.9 * PX} fill="#64748b" />
         <rect x={X(RIM_X + 0.6)} y={Y(RIM_H + 0.9)} width={7} height={0.9 * PX} fill="#fff" stroke="#334155" />

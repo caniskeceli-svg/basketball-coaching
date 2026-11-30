@@ -12,6 +12,7 @@ import { EditorRoute } from './screens/EditorHome';
 import { SharedPlay } from './screens/SharedPlay';
 import { Glossary } from './screens/Glossary';
 import { GameScreen, GamesList } from './screens/Games';
+import { LikeChapter, LikeMap } from './screens/LikeStory';
 import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
@@ -40,6 +41,8 @@ function screenFor(route: string[]): ReactNode {
       return b ? <SharedPlay payload={b} /> : <Home />;
     case 'oyunlar':
       return b ? <GameScreen key={b} id={b} /> : <GamesList />;
+    case 'like':
+      return b ? <LikeChapter key={b} index={Number(b) - 1} /> : <LikeMap />;
     case 'sozluk':
       return <Glossary />;
     case 'ayarlar':

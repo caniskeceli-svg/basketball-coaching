@@ -12,7 +12,8 @@ const DURATION = 45;
 const SPEED = 6.5; // m/sn
 
 /** Top Sürme Slalomu: oyuncunu sürükle, savunmacılara değmeden potaya ulaş. */
-export function SlalomGame({ onFinish }: GameProps) {
+/** speed: "Şimşek Hız" gücüyle artar. */
+export function SlalomGame({ onFinish, speed = SPEED, duration = DURATION }: GameProps & { speed?: number; duration?: number }) {
   const [time, setTime] = useState(0);
   const [me, setMe] = useState<Point>(SLALOM_START);
   const [target, setTarget] = useState<Point>(SLALOM_START);
@@ -22,14 +23,14 @@ export function SlalomGame({ onFinish }: GameProps) {
 
   useRafLoop(!done.current, (dt) => {
     const nt = time + dt;
-    if (nt >= DURATION) {
+    if (nt >= duration) {
       done.current = true;
-      setTime(DURATION);
+      setTime(duration);
       onFinish(runs);
       return;
     }
     setTime(nt);
-    const next = moveToward(me, target, SPEED * dt);
+    const next = moveToward(me, target, speed * dt);
     const hit = SLALOM_LANES.some((_, i) => dist(slalomDefender(i, nt, runs), next) < SLALOM_HIT);
     if (hit) {
       setMe(SLALOM_START);
@@ -54,7 +55,7 @@ export function SlalomGame({ onFinish }: GameProps) {
   return (
     <div className="game">
       <div className="game-hud">
-        <span>{t('games.timeLeft', { n: Math.ceil(DURATION - time) })}</span>
+        <span>{t('games.timeLeft', { n: Math.ceil(duration - time) })}</span>
         <b>{t('games.slalom.runs', { n: runs })}</b>
       </div>
       <div className="court-wrap">

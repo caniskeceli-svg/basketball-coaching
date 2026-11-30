@@ -13,7 +13,7 @@ const DURATION = 75;
 export const ballPoints = (ballIndex: number) => (ballIndex === BALLS_PER_RACK - 1 ? 2 : 1);
 
 /** Üçlük Yarışması: üç sepet, her sepette 5 top. Son top renkli ve 2 sayı. 75 saniye. */
-export function ThreePointGame({ onFinish }: GameProps) {
+export function ThreePointGame({ onFinish, preview = 0.25 }: GameProps & { preview?: number }) {
   const [shot, setShot] = useState(0); // 0..14
   const [score, setScore] = useState(0);
   const [results, setResults] = useState<(boolean | null)[]>(() => Array(RACKS * BALLS_PER_RACK).fill(null));
@@ -65,7 +65,7 @@ export function ThreePointGame({ onFinish }: GameProps) {
         ))}
       </div>
       <p className="game-msg">{money ? t('games.uclukYarisma.money') : t('games.uclukYarisma.rackN', { n: rack + 1 })}</p>
-      <DragShootCourt key={shot} level={THREE_POINT_LEVEL} preview={0.25} onShotEnd={onShotEnd} ballColor={money ? '#2563eb' : undefined} />
+      <DragShootCourt key={shot} level={THREE_POINT_LEVEL} preview={preview} onShotEnd={onShotEnd} ballColor={money ? '#2563eb' : undefined} />
     </div>
   );
 }

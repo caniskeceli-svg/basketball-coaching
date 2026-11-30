@@ -289,3 +289,25 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .rack-ball.in { background: #16a34a; }
 .rack-ball.out { background: #9ca3af; }
 .rack-ball.now { outline: 2px solid var(--text); }
+
+/* Yıldırım Atış */
+.thunder.flash .drag-svg { filter: brightness(1.8); }
+
+/* Like hikâyesi */
+.like-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 12px; border-radius: var(--radius); text-decoration: none; background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: #fff; box-shadow: 0 4px 14px rgba(76, 29, 149, 0.35); }
+.like-card span { display: flex; flex-direction: column; }
+.like-card b { font-size: 1.3rem; }
+.like-card small { opacity: 0.85; }
+.like-hero { text-align: center; background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: #fff; border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.like-hero h1 { margin: 4px 0; font-size: 1.8rem; }
+.magic-shoes { filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.7)); }
+.chapter-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.chapter { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); }
+.chapter.done { border-color: #86efac; }
+.chapter.locked { opacity: 0.5; }
+.chapter-num { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; background: #4c1d95; color: #fde047; flex-shrink: 0; }
+.chapter-main { flex: 1; display: flex; flex-direction: column; }
+.chapter-main small { color: var(--muted); }
+.story-text { font-size: 1.15rem; font-weight: 700; }
+.like-ending { font-size: 1.1rem; font-weight: 800; text-align: center; margin-top: 14px; }
+.buzzer { color: var(--bad); font-weight: 900; }
