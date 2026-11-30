@@ -313,6 +313,8 @@ export function wipeEverything(): void {
  * Yeni bir toplu sıfırlama gerekmedikçe bu değer DEĞİŞTİRİLMEZ.
  */
 export const RESET_EPOCH = '2026-11-30';
+/** Bu andan SONRA oluşturulan profiller sıfırlamadan etkilenmez (eski sürümde oluşturulmuş olsalar da). */
+export const RESET_AT = Date.parse('2026-11-30T09:06:00Z');
 const EPOCH_KEY = 'epoch';
 
 export function applyResetEpoch(): boolean {
@@ -321,6 +323,21 @@ export function applyResetEpoch(): boolean {
   if (getRaw(EPOCH_KEY) === RESET_EPOCH) return false;
   let hadData = false;
   for (let i = 0; i < s.length; i++) if (s.key(i)?.startsWith(PREFIX)) hadData = true;
+  const cur = getRaw(DATA_KEY);
+  let parsed: unknown = null;
+  try {
+    parsed = cur ? JSON.parse(cur) : null;
+  } catch {
+    parsed = null;
+  }
+  const fresh = salvage(parsed)?.data;
+  if (fresh && fresh.profiles.some((p) => p.createdAt >= RESET_AT)) {
+    // Sıfırlamadan sonra oluşturulmuş profil var: onu koru, sadece eskileri sil.
+    const old = fresh.profiles.filter((p) => p.createdAt < RESET_AT).map((p) => p.id);
+    if (old.length) update((d) => old.reduce((acc, id) => removeProfile(acc, id), d));
+    setRaw(EPOCH_KEY, RESET_EPOCH);
+    return old.length > 0;
+  }
   if (hadData) wipeEverything();
   setRaw(EPOCH_KEY, RESET_EPOCH);
   return hadData;

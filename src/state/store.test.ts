@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  applyResetEpoch, RESET_EPOCH,
+  applyResetEpoch, RESET_AT, RESET_EPOCH,
   DATA_KEY, PREFIX, exportBackup, importBackup, listBackups, listCorrupt, load, migrateV1, newId, recordGame,
   removeProfile, restoreBackup, safetySnapshot, update, upsertProfile, wipeEverything, type Profile,
 } from './store';
@@ -152,7 +152,7 @@ describe('veri deposu', () => {
 
   it('toplu sıfırlama her cihazda bir kez çalışır', () => {
     mem.setItem('baska-uygulama', 'x');
-    update((d) => upsertProfile(d, prof()));
+    update((d) => upsertProfile(d, prof({ createdAt: RESET_AT - 1000 })));
     mem.setItem(PREFIX + 'sync.v1', '{"code":"ABCDEFGHJKLM"}');
     expect(applyResetEpoch()).toBe(true);
     expect(load().source).toBe('empty');
@@ -163,5 +163,13 @@ describe('veri deposu', () => {
     update((d) => upsertProfile(d, prof({ name: 'Yeni' })));
     expect(applyResetEpoch()).toBe(false);
     expect(load().data.profiles[0]!.name).toBe('Yeni');
+  });
+
+  it('sıfırlamadan sonra (eski sürümde bile) oluşturulan profil korunur, eskiler silinir', () => {
+    update((d) => upsertProfile(upsertProfile(d, prof({ name: 'Eski', createdAt: RESET_AT - 5000 })), prof({ name: 'Can', createdAt: RESET_AT + 5000 })));
+    mem.setItem(PREFIX + 'sync.v1', '{"code":"ABCDEFGHJKLM"}');
+    applyResetEpoch();
+    expect(load().data.profiles.map((p) => p.name)).toEqual(['Can']);
+    expect(mem.getItem(PREFIX + 'sync.v1')).not.toBeNull();
   });
 });
