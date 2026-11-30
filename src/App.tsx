@@ -26,7 +26,7 @@ import { NAV } from './nav';
 import { t } from './i18n';
 
 function screenFor(route: string[]): ReactNode {
-  const [a, b] = route;
+  const [a, b, c] = route;
   switch (a) {
     case undefined:
       return <Home />;
@@ -35,7 +35,7 @@ function screenFor(route: string[]): ReactNode {
     case 'izle':
       return b ? <WatchPlay id={b} /> : <WatchList />;
     case 'senaryo':
-      return <Scenario sub={b} />;
+      return <Scenario sub={b} sub2={c} />;
     case 'quiz':
       return <Quiz />;
     case 'ciz':

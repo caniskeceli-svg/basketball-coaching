@@ -341,3 +341,12 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .video-play::after { content: ''; position: absolute; left: 17px; top: 9px; border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
 .video-main { display: flex; flex-direction: column; min-width: 0; }
 .video-main small { color: var(--muted); }
+
+/* Canlı izle */
+.live-card { flex-wrap: wrap; }
+.live-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.live-progress { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.live-progress i { display: block; height: 100%; background: var(--primary); }
+.legend-mini { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; gap: 14px; font-size: 0.85rem; font-weight: 700; }
+.legend-mini li { display: flex; align-items: center; gap: 6px; }
+.legend-mini i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid; display: inline-block; }

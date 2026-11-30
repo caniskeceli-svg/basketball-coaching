@@ -14,6 +14,7 @@ import { t, tDyn } from '../i18n';
 import { GUIDED, taskDone, type GuidedScenario } from '../engine/scenarioTasks';
 import { href } from '../lib/router';
 import { defenseIdOf } from '../plays/schema';
+import { LiveList, LiveRun } from './Live';
 
 export const roleShort = (r: DefenderRole) => tDyn(`engine.short.${r}`);
 export const roleLong = (r: DefenderRole) => tDyn(`engine.long.${r}`);
@@ -32,8 +33,9 @@ function useDefenseScene(offense: Record<OffenseId, Point>, ball: OffenseId) {
 }
 
 /** #/senaryo: görev listesi · #/senaryo/<görev> · #/senaryo/serbest */
-export function Scenario({ sub }: { sub?: string }) {
+export function Scenario({ sub, sub2 }: { sub?: string; sub2?: string }) {
   if (sub === 'serbest') return <FreeScenario />;
+  if ((sub === 'canli' || sub === 'savun') && sub2) return <LiveRun key={sub + sub2} flowId={sub2} mode={sub === 'canli' ? 'izle' : 'savun'} />;
   const g = GUIDED.find((x) => x.id === sub);
   if (g) return <GuidedRun key={g.id} sc={g} />;
   return (
@@ -49,6 +51,10 @@ export function Scenario({ sub }: { sub?: string }) {
             </div>
           </a>
         ))}
+      </div>
+      <LiveList />
+      <h2 className="cat-title">{t('scenario.freeTitle')}</h2>
+      <div className="play-list">
         <a className="play-card free-card" href={href('senaryo', 'serbest')}>
           <div className="play-card-main">
             <b>{t('scenario.freeTitle')}</b>

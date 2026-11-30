@@ -179,7 +179,8 @@
         "title": "Adamın kesiyor!",
         "intro": "Sen sol kanattaki 3'ü tutuyorsun, top sağ kanatta. Adamın potaya koşarsa ne yaparsın?"
       }
-    }
+    },
+    "guidedTitle": "Görevler"
   },
   "engine": {
     "short": {
@@ -793,5 +794,51 @@
     "videosHint": "YouTube'da açılır. Videoları bir büyüğünle birlikte izle.",
     "langTr": "Türkçe",
     "langEn": "İngilizce"
+  },
+  "live": {
+    "title": "Canlı izle",
+    "lead": "Hücum kendi kendine oynar, savunma her an yerini değiştirir. Önce izle, sonra \"Sen savun\" ile kendin dene!",
+    "best": "En iyi savunman: %{n}",
+    "watch": "İzle",
+    "defend": "Sen savun",
+    "defendNow": "Şimdi sen savun",
+    "watchIntro": "Sen {n} numarayı tutan savunmacısın (parlayan halka). Başla'ya bas: hücum oynarken senin savunmacın nereye gidiyor, izle.",
+    "defendIntro": "Sen {n} numarayı tutan savunmacısın. Hücum oynarken savunmacını parmağınla doğru yere sürükle. Halka yeşilse doğru yerdesin!",
+    "defendHow": "Savunmacını sürükle: yeşil doğru, sarı yakın, kırmızı uzak.",
+    "hint": "İpucu",
+    "courtAria": "Canlı saha: hücum oynuyor, savunma yerleşiyor",
+    "and": " ve ",
+    "ev": {
+      "start": "Hücum başlıyor, top {n} numarada.",
+      "pass": "{from}, {to} numaraya pas verdi.",
+      "drive": "{n} numara potaya sürüyor!",
+      "move": "{n} numara yer değiştiriyor."
+    },
+    "score": "Doğru yerde olma oranın: %{n}",
+    "great": "Süper savunma!",
+    "good": "İyi gidiyor, bir daha dene!",
+    "tryAgain": "Önce İzle'ye bak, sonra tekrar dene.",
+    "done": "Akış bitti.",
+    "ringGood": "Doğru yer",
+    "ringOk": "Yakın",
+    "ringBad": "Uzak",
+    "flows": {
+      "tersCevir": {
+        "title": "Top ters tarafa gidiyor",
+        "desc": "Top sağdan sola, sonra köşeye. Savunma topla birlikte kayar."
+      },
+      "kanatSurus": {
+        "title": "Kanattan potaya sürüş",
+        "desc": "Biri potaya sürünce yardıma kim çıkar, sonra nasıl döner?"
+      },
+      "pasKes": {
+        "title": "Pas ver ve kes",
+        "desc": "Pas veren potaya keser, adamını takip etmen gerekir."
+      },
+      "pivotaPas": {
+        "title": "Pivota pas",
+        "desc": "Top pivota gidince savunma içeri çöker, dışarı çıkınca geri açılır."
+      }
+    }
   }
 }

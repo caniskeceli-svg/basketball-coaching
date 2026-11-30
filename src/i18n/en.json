@@ -179,7 +179,8 @@
         "title": "TODO",
         "intro": "TODO"
       }
-    }
+    },
+    "guidedTitle": "TODO"
   },
   "engine": {
     "short": {
@@ -793,5 +794,51 @@
     "videosHint": "TODO",
     "langTr": "TODO",
     "langEn": "TODO"
+  },
+  "live": {
+    "title": "TODO",
+    "lead": "TODO",
+    "best": "TODO",
+    "watch": "TODO",
+    "defend": "TODO",
+    "defendNow": "TODO",
+    "watchIntro": "TODO",
+    "defendIntro": "TODO",
+    "defendHow": "TODO",
+    "hint": "TODO",
+    "courtAria": "TODO",
+    "and": "TODO",
+    "ev": {
+      "start": "TODO",
+      "pass": "TODO",
+      "drive": "TODO",
+      "move": "TODO"
+    },
+    "score": "TODO",
+    "great": "TODO",
+    "good": "TODO",
+    "tryAgain": "TODO",
+    "done": "TODO",
+    "ringGood": "TODO",
+    "ringOk": "TODO",
+    "ringBad": "TODO",
+    "flows": {
+      "tersCevir": {
+        "title": "TODO",
+        "desc": "TODO"
+      },
+      "kanatSurus": {
+        "title": "TODO",
+        "desc": "TODO"
+      },
+      "pasKes": {
+        "title": "TODO",
+        "desc": "TODO"
+      },
+      "pivotaPas": {
+        "title": "TODO",
+        "desc": "TODO"
+      }
+    }
   }
 }

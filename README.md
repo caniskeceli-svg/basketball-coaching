@@ -4,7 +4,7 @@
 
 - **Öğren:** 5 ünite, 17 derslik öğrenme yolu (Hücumun mantığı, Serbest atış, Hızlı hücum, Top çıkarma, Savunmanın mantığı). Her ders: izle → "Neden?" kuralı → kendin dene → "Sen olsan ne yapardın?" karar soruları.
 - **İzle:** 28 hazır oyun, kategoriye göre gruplu. İleri/geri, oynat/duraklat, 0,5x/1x hız, adım açıklaması ve sana özel not.
-- **Top kimde?:** Topu bir hücumcuya ver, hücumcuları sürükle. Adam adama savunma kural motoruyla canlı yerleşir, her savunmacının yanında nedeni yazar.
+- **Top kimde?:** 5 rehberli görev, **Canlı izle** (hücum kendi kendine oynar, savunma her an kurala göre kayar) ve **Sen savun** (hücum oynarken kendi savunmacını sürüklersin, uygulama doğru yerde durduğun süreyi puanlar). Serbest modda topu bir hücumcuya ver, hücumcuları sürükle. Adam adama savunma kural motoruyla canlı yerleşir, her savunmacının yanında nedeni yazar.
 - **Quiz:** "Nerede durmalısın?" Oyuncunu doğru yere sürükle, "Kontrol et"e bas. Puan ya da rozet yok, sadece anlık geri bildirim ve oturum özeti var.
 - **Çiz:** Kendi oyununu çiz, cihazına kaydet, linkle (WhatsApp) paylaş.
 - **Like {ad}:** Sihirli ayakkabılar hikâyesi. 5 bölüm, her bölüm bir güç açar (Keskin Göz, Şimşek Hız, Uçan Smaç, Üçlük Yağmuru) ve son bölüm Büyük Maç'ta son saniye şutu. Adı etkin profilin adından gelir (koda isim gömülmez).
@@ -165,3 +165,4 @@ Belirsiz noktalarda seçilen yollar:
 - **Serbest atış dizilişi (FIBA):** Ribaund yerlerinde en fazla 3 savunmacı ve 2 hücumcu durur, potaya en yakın yerler savunmanındır; top atıcının elinden çıkınca içeri girilebilir.
 - **Alt menü:** Öğren, İzle, Top kimde?, Quiz, Oyunlar. Çiz ve Sözlük ana sayfada.
 - **YouTube videoları:** Derslerin "Neden?" adımında "Videoda izle" linkleri var. Videolar uygulamaya gömülmez, dokununca YouTube'da açılır; böylece uygulamaya reklam ve takip kodu girmez. Her video YouTube oEmbed ile var olduğu doğrulanarak eklendi; içerikleri izlenmeden seçildi (başlık ve kanala göre), aile beğenmezse `src/learn/path.json`'dan çıkarılır. Çoğu İngilizcedir; çocuğa uygun Türkçe kaynak çok az bulundu.
+- **Canlı izle / Sen savun:** 4 hazır hücum akışı (top ters tarafa, kanattan sürüş, pas ver ve kes, pivota pas). Savunma her karede kural motoruyla hesaplanır ve yarım adım geriden takip eder. "Sen savun"da puan, doğru yerde (1,3 m) geçen sürenin oranıdır; top el değiştirince 0,9 sn tepki süresi tanınır. "Her pozisyon" modunda varsayılan savunmacı o akışta en çok yer değiştiren pozisyondur; kıpırdamadan durmanın yarım puanın altında kaldığı testle doğrulanır.
