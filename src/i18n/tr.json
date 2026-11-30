@@ -133,7 +133,51 @@
     "reset": "Başa dön",
     "hideLabels": "Etiketleri gizle",
     "showLabels": "Etiketleri göster",
-    "you": "Sen:"
+    "you": "Sen:",
+    "listLead": "Görevleri sırayla yap: hücumu sen oynatırsın, savunmacın nereye gidiyor, neden, görürsün.",
+    "freeTitle": "Serbest oyna",
+    "freeDesc": "İstediğin oyuncuya topu ver, istediğin yere sürükle. Savunma kendini yerleştirir.",
+    "taskN": "Görev {n} / {total}",
+    "task": {
+      "ball": "Topu {n} numaraya ver: ona dokun.",
+      "move": "{n} numarayı {where} sürükle (yeşil daire)."
+    },
+    "where": {
+      "solKanat": "sol kanada",
+      "sagKanat": "sağ kanada",
+      "sagKose": "sağ köşeye",
+      "potaDibi": "potanın dibine",
+      "tepe": "tepeye"
+    },
+    "youNumber": "Sen ({n}):",
+    "next": "Devam",
+    "finish": "Bitir",
+    "again": "Tekrar",
+    "backToList": "Görevlere dön",
+    "allDone": "Görev tamam!",
+    "allDoneText": "Savunmacının nasıl yer değiştirdiğini gördün. Sıradaki göreve geç!",
+    "guided": {
+      "topaSahip": {
+        "title": "Topu tutanı savun",
+        "intro": "Sen 1 numarayı tutan savunmacısın (parlayan halka). Topu tutan adama nasıl yakın durulur, görelim."
+      },
+      "tarafDegistir": {
+        "title": "Top tarafı mı, yardım tarafı mı?",
+        "intro": "Sen sağ kanattaki 2'yi tutuyorsun. Top taraf değiştirdikçe sen de yer değiştirirsin."
+      },
+      "kosedekiAdam": {
+        "title": "Köşedeki adam",
+        "intro": "Sen sol köşedeki 4'ü tutuyorsun. Köşedeki adam bazen uzakta, bazen bir pas uzaktadır."
+      },
+      "pivotuSavun": {
+        "title": "Pivotu savun",
+        "intro": "Sen pota dibindeki 5'i tutuyorsun. Top nerede olursa olsun pivotu yalnız bırakma."
+      },
+      "kesenAdam": {
+        "title": "Adamın kesiyor!",
+        "intro": "Sen sol kanattaki 3'ü tutuyorsun, top sağ kanatta. Adamın potaya koşarsa ne yaparsın?"
+      }
+    }
   },
   "engine": {
     "short": {

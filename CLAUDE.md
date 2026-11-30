@@ -33,7 +33,7 @@ There is no linter; `tsc --noEmit` (strict, `noUncheckedIndexedAccess`) is the g
 
 **Cross-device sync** (`src/sync/`): Supabase, no accounts. Data lives under a 12-char random "family code"; devices join via `#/aile/<code>`. Only the RPCs `get_family`/`put_family` (optimistic version lock) and backup RPCs are callable; the table is locked by RLS (`supabase/schema.sql`, `supabase/002_backups.sql` — the user runs these manually in the Supabase SQL editor). `merge.ts` merges per record (latest stamp wins, tombstones win over older edits, game scores take max). `.env.production` holds the public URL and publishable key; without them sync is disabled and the app is local-only. Never put the secret/service key in the repo.
 
-**Routing.** Hash router (`src/lib/router.ts`), screens switched in `src/App.tsx`: `izle`, `senaryo`, `quiz`, `oyunlar[/id]`, `like[/n]`, `ciz[/taslak]`, `p/<payload>` (shared play), `aile/<code>`, `sozluk`, `ayarlar`. Bottom nav items are in `src/nav.ts`.
+**Routing.** Hash router (`src/lib/router.ts`), screens switched in `src/App.tsx`: `izle`, `senaryo[/<görev>|serbest]` (guided tasks in `src/engine/scenarioTasks.ts`), `quiz`, `oyunlar[/id]`, `like[/n]`, `ciz[/taslak]`, `p/<payload>` (shared play), `aile/<code>`, `sozluk`, `ayarlar`. Bottom nav items are in `src/nav.ts`.
 
 **Share links** (`src/share/link.ts`): play → compact JSON (decimeter ints, per-step position diffs) → lz-string in the URL hash, re-validated by zod on decode. The child's name is redacted from play texts before sharing; tests check link length and that no non-schema data leaks.
 

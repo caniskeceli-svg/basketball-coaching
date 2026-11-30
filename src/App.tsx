@@ -32,7 +32,7 @@ function screenFor(route: string[]): ReactNode {
     case 'izle':
       return b ? <WatchPlay id={b} /> : <WatchList />;
     case 'senaryo':
-      return <Scenario />;
+      return <Scenario sub={b} />;
     case 'quiz':
       return <Quiz />;
     case 'ciz':

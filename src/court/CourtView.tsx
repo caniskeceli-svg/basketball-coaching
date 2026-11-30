@@ -214,18 +214,23 @@ export function CourtView(props: CourtViewProps) {
         order.map((id) => {
           const l = labels[id];
           const p = players[id];
-          if (!l || !p) return null;
+          if (!l || !p || id === highlightId) return null;
           return <Pill key={'l' + id} x={p.x} y={p.y + r + fs * 1.0} text={l} bg={id === highlightId ? pal.highlight : '#111827'} fg={id === highlightId ? '#111827' : '#ffffff'} fs={fs * 0.8} box={vb} />;
         })}
-      {hp && (
-        <g pointerEvents="none">
-          <Pill x={hp.x} y={hp.y - r * 1.75 - fs * 0.9} text={name ? `${name} · ${t('player.youAreHere')}` : t('player.youAreHere')} bg={pal.highlight} fg="#111827" fs={fs} box={vb} />
-        </g>
-      )}
+
       {order.map((id) => (
         <PlayerGlyph key={id} id={id} p={players[id]!} r={r} pal={pal} highlighted={id === highlightId} />
       ))}
       {ball && <Ball p={ball} pal={pal} />}
+      {/* Vurgulu oyuncunun etiketleri en üstte: başka oyuncuların altında kalmasın. */}
+      {hp && (
+        <g pointerEvents="none">
+          {labels?.[highlightId!] && (
+            <Pill x={hp.x} y={hp.y + r * 1.75 + fs * 0.7} text={labels[highlightId!]!} bg={pal.highlight} fg="#111827" fs={fs * 0.8} box={vb} />
+          )}
+          <Pill x={hp.x} y={hp.y - r * 1.75 - fs * 0.9} text={name ? `${name} · ${t('player.youAreHere')}` : t('player.youAreHere')} bg={pal.highlight} fg="#111827" fs={fs} box={vb} />
+        </g>
+      )}
       {props.overlay}
     </svg>
   );

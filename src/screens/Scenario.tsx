@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CourtView } from '../court/CourtView';
 import { placeManToMan } from '../engine/manToMan';
 import { BASE_FORMATION } from '../engine/spots';
@@ -11,17 +11,16 @@ import { useEffectivePosition } from '../state/position';
 import { PositionSwitcher } from '../components/PositionSwitcher';
 import type { Point } from '../lib/geom';
 import { t, tDyn } from '../i18n';
+import { GUIDED, taskDone, type GuidedScenario } from '../engine/scenarioTasks';
+import { href } from '../lib/router';
+import { defenseIdOf } from '../plays/schema';
 
 export const roleShort = (r: DefenderRole) => tDyn(`engine.short.${r}`);
 export const roleLong = (r: DefenderRole) => tDyn(`engine.long.${r}`);
 
-export function Scenario() {
-  const { profile } = useAppState();
-  const [offense, setOffense] = useState<Record<OffenseId, Point>>({ ...BASE_FORMATION });
-  const [ball, setBall] = useState<OffenseId>('O1');
-  const [showLabels, setShowLabels] = useState(true);
+/** Hücumun durumundan savunmanın yerleşimi; savunmacılar yumuşakça kayar. */
+function useDefenseScene(offense: Record<OffenseId, Point>, ball: OffenseId) {
   const placement = useMemo(() => placeManToMan({ offense, ball }), [offense, ball]);
-
   const targets: PlayerPositions = { ...offense };
   for (const id of DEFENSE_IDS) targets[id] = placement[id].pos;
   const ballHolder = offense[ball];
@@ -29,6 +28,125 @@ export function Scenario() {
   // Sürüklenen hücumcu parmağın altında kalsın, gecikmesin.
   const shown: PlayerPositions = {};
   for (const id of [...OFFENSE_IDS, ...DEFENSE_IDS]) shown[id] = isOffense(id) ? offense[id] : smoothed[id];
+  return { placement, shown, ballPos: smoothed.ball };
+}
+
+/** #/senaryo: görev listesi · #/senaryo/<görev> · #/senaryo/serbest */
+export function Scenario({ sub }: { sub?: string }) {
+  if (sub === 'serbest') return <FreeScenario />;
+  const g = GUIDED.find((x) => x.id === sub);
+  if (g) return <GuidedRun key={g.id} sc={g} />;
+  return (
+    <div className="page">
+      <h1>{t('scenario.title')}</h1>
+      <p className="lead">{t('scenario.listLead')}</p>
+      <div className="play-list">
+        {GUIDED.map((g, i) => (
+          <a key={g.id} className="play-card" href={href('senaryo', g.id)}>
+            <div className="play-card-main">
+              <b>{i + 1}. {tDyn(`scenario.guided.${g.key}.title`)}</b>
+              <span>{tDyn(`scenario.guided.${g.key}.intro`)}</span>
+            </div>
+          </a>
+        ))}
+        <a className="play-card free-card" href={href('senaryo', 'serbest')}>
+          <div className="play-card-main">
+            <b>{t('scenario.freeTitle')}</b>
+            <span>{t('scenario.freeDesc')}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function GuidedRun({ sc }: { sc: GuidedScenario }) {
+  const [offense, setOffense] = useState<Record<OffenseId, Point>>({ ...sc.formation });
+  const [ball, setBall] = useState<OffenseId>(sc.ball);
+  const [idx, setIdx] = useState(0);
+  const [solved, setSolved] = useState(false);
+  const { placement, shown, ballPos } = useDefenseScene(offense, ball);
+  const me = defenseIdOf(sc.you);
+  const task = sc.tasks[idx];
+  const finished = idx >= sc.tasks.length;
+
+  useEffect(() => {
+    if (task && !solved && taskDone(task, { offense, ball })) setSolved(true);
+  }, [offense, ball, task, solved]);
+
+  const move = (id: PlayerId, p: Point) => isOffense(id) && setOffense((o) => ({ ...o, [id]: p }));
+  const labels: Partial<Record<PlayerId, string>> = { [me]: roleShort(placement[me].role) };
+  const instruction = !task
+    ? ''
+    : task.kind === 'ball'
+      ? t('scenario.task.ball', { n: task.to.slice(1) })
+      : t('scenario.task.move', { n: task.who.slice(1), where: tDyn(`scenario.where.${task.where}`) });
+
+  return (
+    <div className="page page-player">
+      <div className="title-row">
+        <a className="icon-btn" href={href('senaryo')} aria-label={t('common.back')}>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+        </a>
+        <h1>{tDyn(`scenario.guided.${sc.key}.title`)}</h1>
+      </div>
+      <div className="player">
+        <div className="step-text">
+          {!finished && <span className="step-num">{t('scenario.taskN', { n: idx + 1, total: sc.tasks.length })}</span>}
+          <p>{idx === 0 && !solved ? tDyn(`scenario.guided.${sc.key}.intro`) + ' ' : ''}{!finished && !solved ? <b>{instruction}</b> : null}</p>
+        </div>
+        <div className="court-wrap">
+          <CourtView
+            court="half"
+            players={shown}
+            ball={ballPos}
+            highlightId={me}
+            labels={labels}
+            interactiveIds={OFFENSE_IDS}
+            onPlayerTap={(id) => isOffense(id) && setBall(id)}
+            onDragMove={move}
+            onDragEnd={move}
+            underlay={
+              task && task.kind === 'move' && !solved ? (
+                <g pointerEvents="none">
+                  <circle cx={task.target.x} cy={task.target.y} r={1.1} fill="#16a34a" opacity={0.18} />
+                  <circle cx={task.target.x} cy={task.target.y} r={1.1} fill="none" stroke="#16a34a" strokeWidth={0.1} strokeDasharray="0.3 0.2" />
+                </g>
+              ) : null
+            }
+            ariaLabel={t('scenario.courtAria')}
+          />
+        </div>
+          {solved && task && (
+          <div className="feedback ok" role="status">
+            <b>{t('quiz.correct')}</b>
+            <p><b>{t('scenario.youNumber', { n: sc.you })}</b> {roleLong(placement[me].role)}</p>
+            <button className="btn btn-primary btn-big" onClick={() => { setIdx(idx + 1); setSolved(false); }}>
+              {idx + 1 < sc.tasks.length ? t('scenario.next') : t('scenario.finish')}
+            </button>
+          </div>
+        )}
+        {finished && (
+          <div className="feedback ok" role="status">
+            <b>{t('scenario.allDone')}</b>
+            <p>{t('scenario.allDoneText')}</p>
+            <div className="btn-row">
+              <a className="btn btn-primary" href={href('senaryo')}>{t('scenario.backToList')}</a>
+              <button className="btn" onClick={() => { setOffense({ ...sc.formation }); setBall(sc.ball); setIdx(0); setSolved(false); }}>{t('scenario.again')}</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FreeScenario() {
+  const { profile } = useAppState();
+  const [offense, setOffense] = useState<Record<OffenseId, Point>>({ ...BASE_FORMATION });
+  const [ball, setBall] = useState<OffenseId>('O1');
+  const [showLabels, setShowLabels] = useState(true);
+  const { placement, shown, ballPos } = useDefenseScene(offense, ball);
 
   const [myPos, setMyPos] = useEffectivePosition(profile?.position ?? null, 'senaryo');
   const hl = highlightFor({ position: myPos }, 'defense');
@@ -42,14 +160,19 @@ export function Scenario() {
 
   return (
     <div className="page page-player">
-      <h1>{t('scenario.title')}</h1>
+      <div className="title-row">
+        <a className="icon-btn" href={href('senaryo')} aria-label={t('common.back')}>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+        </a>
+        <h1>{t('scenario.freeTitle')}</h1>
+      </div>
       <p className="hint">{t('scenario.help')}</p>
       <div className="player">
         <div className="court-wrap">
           <CourtView
             court="half"
             players={shown}
-            ball={smoothed.ball}
+            ball={ballPos}
             highlightId={hl}
             labels={labels}
             interactiveIds={OFFENSE_IDS}

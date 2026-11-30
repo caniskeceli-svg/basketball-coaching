@@ -133,7 +133,51 @@
     "reset": "TODO",
     "hideLabels": "TODO",
     "showLabels": "TODO",
-    "you": "TODO"
+    "you": "TODO",
+    "listLead": "TODO",
+    "freeTitle": "TODO",
+    "freeDesc": "TODO",
+    "taskN": "TODO",
+    "task": {
+      "ball": "TODO",
+      "move": "TODO"
+    },
+    "where": {
+      "solKanat": "TODO",
+      "sagKanat": "TODO",
+      "sagKose": "TODO",
+      "potaDibi": "TODO",
+      "tepe": "TODO"
+    },
+    "youNumber": "TODO",
+    "next": "TODO",
+    "finish": "TODO",
+    "again": "TODO",
+    "backToList": "TODO",
+    "allDone": "TODO",
+    "allDoneText": "TODO",
+    "guided": {
+      "topaSahip": {
+        "title": "TODO",
+        "intro": "TODO"
+      },
+      "tarafDegistir": {
+        "title": "TODO",
+        "intro": "TODO"
+      },
+      "kosedekiAdam": {
+        "title": "TODO",
+        "intro": "TODO"
+      },
+      "pivotuSavun": {
+        "title": "TODO",
+        "intro": "TODO"
+      },
+      "kesenAdam": {
+        "title": "TODO",
+        "intro": "TODO"
+      }
+    }
   },
   "engine": {
     "short": {
