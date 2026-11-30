@@ -47,10 +47,17 @@ export type AppData = {
   activeId: string | null;
   myPlays: Play[];
   games: Record<string, Partial<Record<GameId, GameStats>>>;
+  /** Eşitleme için: "profile:<id>" / "play:<id>" → son değişiklik zamanı (ms). */
+  stamps: Record<string, number>;
+  /** Silinenlerin izi (aynı anahtarlar → silinme zamanı), başka cihazda geri gelmesinler. */
+  deleted: Record<string, number>;
   updatedAt: number;
 };
 
-export const emptyData = (): AppData => ({ version: 2, profiles: [], activeId: null, myPlays: [], games: {}, updatedAt: 0 });
+export const profileKey = (id: string) => 'profile:' + id;
+export const playKey = (id: string) => 'play:' + id;
+
+export const emptyData = (): AppData => ({ version: 2, profiles: [], activeId: null, myPlays: [], games: {}, stamps: {}, deleted: {}, updatedAt: 0 });
 
 // ---------------------------------------------------------------------------
 // Düşük seviye depolama (hata yutmaz, sonucu bildirir)
@@ -116,7 +123,12 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
     }
   }
   const activeId = typeof o.activeId === 'string' && profiles.some((p) => p.id === o.activeId) ? o.activeId : profiles[0]?.id ?? null;
-  return { data: { version: 2, profiles, activeId, myPlays, games, updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : 0 }, dropped };
+  const numMap = (v: unknown): Record<string, number> =>
+    v && typeof v === 'object' ? Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([, n]) => typeof n === 'number' && Number.isFinite(n))) as Record<string, number> : {};
+  return {
+    data: { version: 2, profiles, activeId, myPlays, games, stamps: numMap(o.stamps), deleted: numMap(o.deleted), updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : 0 },
+    dropped,
+  };
 }
 
 export const newId = (prefix = 'p') => prefix + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
@@ -278,7 +290,7 @@ export function restoreBackup(key: BackupInfo['key']): boolean {
   const b = parseBackup(key === 'today' ? BACKUP_TODAY : key === 'prev' ? BACKUP_PREV : BACKUP_SAFETY);
   if (!b) return false;
   safetySnapshot('before-restore');
-  update(() => b.data);
+  update((cur) => touchAll({ ...b.data, activeId: cur.activeId && b.data.profiles.some((p) => p.id === cur.activeId) ? cur.activeId : b.data.activeId }));
   return true;
 }
 
@@ -300,19 +312,50 @@ export function wipeEverything(): void {
 
 export const activeProfile = (d: AppData): Profile | null => d.profiles.find((p) => p.id === d.activeId) ?? null;
 
-export function upsertProfile(d: AppData, p: Profile, makeActive = true): AppData {
+const stamp = (d: AppData, key: string, now: number): Pick<AppData, 'stamps' | 'deleted'> => {
+  const deleted = { ...d.deleted };
+  delete deleted[key];
+  return { stamps: { ...d.stamps, [key]: now }, deleted };
+};
+const tombstone = (d: AppData, key: string, now: number): Pick<AppData, 'stamps' | 'deleted'> => {
+  const stamps = { ...d.stamps };
+  delete stamps[key];
+  return { stamps, deleted: { ...d.deleted, [key]: now } };
+};
+
+export function upsertProfile(d: AppData, p: Profile, makeActive = true, now = Date.now()): AppData {
   const i = d.profiles.findIndex((x) => x.id === p.id);
   const profiles = [...d.profiles];
   if (i >= 0) profiles[i] = p;
   else profiles.push(p);
-  return { ...d, profiles, activeId: makeActive ? p.id : d.activeId };
+  return { ...d, profiles, activeId: makeActive ? p.id : d.activeId, ...stamp(d, profileKey(p.id), now) };
 }
 
-export function removeProfile(d: AppData, id: string): AppData {
+export function removeProfile(d: AppData, id: string, now = Date.now()): AppData {
   const profiles = d.profiles.filter((p) => p.id !== id);
   const games = { ...d.games };
   delete games[id];
-  return { ...d, profiles, games, activeId: d.activeId === id ? profiles[0]?.id ?? null : d.activeId };
+  return { ...d, profiles, games, activeId: d.activeId === id ? profiles[0]?.id ?? null : d.activeId, ...tombstone(d, profileKey(id), now) };
+}
+
+export function upsertPlay(d: AppData, play: Play, now = Date.now()): AppData {
+  const i = d.myPlays.findIndex((p) => p.id === play.id);
+  const myPlays = [...d.myPlays];
+  if (i >= 0) myPlays[i] = play;
+  else myPlays.unshift(play);
+  return { ...d, myPlays, ...stamp(d, playKey(play.id), now) };
+}
+
+export function removePlay(d: AppData, id: string, now = Date.now()): AppData {
+  return { ...d, myPlays: d.myPlays.filter((p) => p.id !== id), ...tombstone(d, playKey(id), now) };
+}
+
+/** Bütün kayıtları "şimdi değişti" olarak işaretler (yedekten dönünce eşitlemede bu hâl kazansın). */
+export function touchAll(d: AppData, now = Date.now()): AppData {
+  const stamps = { ...d.stamps };
+  for (const p of d.profiles) stamps[profileKey(p.id)] = now;
+  for (const p of d.myPlays) stamps[playKey(p.id)] = now;
+  return { ...d, stamps };
 }
 
 /** Oyun sonucu: en iyi skor ve oynama sayısı (higherIsBetter varsayılan). */
@@ -356,10 +399,7 @@ export function importBackup(d: AppData, json: string, placeholderName: (i: numb
   }
   for (const raw of Array.isArray(o.myPlays) ? o.myPlays : []) {
     const r = playSchema.safeParse(raw);
-    if (!r.success) continue;
-    const i = next.myPlays.findIndex((p) => p.id === r.data.id);
-    if (i >= 0) next.myPlays[i] = r.data;
-    else next.myPlays.push(r.data);
+    if (r.success) next = upsertPlay(next, r.data);
   }
   const sal = salvage({ version: 2, profiles: [], games: o.games });
   for (const [pid, g] of Object.entries(sal?.data.games ?? {})) {

@@ -16,6 +16,8 @@ import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
 import { Modal } from './components/Modal';
+import { FamilyJoin } from './screens/FamilyJoin';
+import { useSyncEngine } from './sync/useSync';
 import { Legend } from './components/Legend';
 import { Icon } from './components/Icon';
 import { NAV } from './nav';
@@ -75,6 +77,9 @@ export function App() {
     document.documentElement.dataset.theme = settings.theme;
     document.title = t('app.name');
   }, [settings.theme]);
+  useSyncEngine(profiles.length > 0);
+  // Aile linki: profil olmasa da (yeni cihaz) önce bunu göster.
+  if (route[0] === 'aile' && route[1]) return <FamilyJoin code={route[1]} onJoined={() => { markPicked(); setNeedPick(false); }} />;
   if (!profile) return <Onboarding />;
   // Paylaşım linkiyle gelindiyse soru sormadan aç.
   if (needPick && profiles.length > 1 && route[0] !== 'p') {

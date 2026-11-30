@@ -272,3 +272,9 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .choice.wrong { background: #fee2e2; border-color: #ef4444; }
 .choice:disabled { opacity: 1; }
 .choice:disabled:not(.right):not(.wrong) { opacity: 0.5; }
+
+/* Eşitleme */
+.sync-status { font-weight: 800; }
+.sync-ok { color: var(--good); }
+.sync-error, .sync-offline { color: #b45309; }
+.family-code { font-family: ui-monospace, monospace; font-size: 1.15rem; letter-spacing: 0.05em; }

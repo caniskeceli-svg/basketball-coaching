@@ -581,5 +581,34 @@
         }
       }
     }
+  },
+  "sync": {
+    "title": "Cihazlar arası eşitleme",
+    "info": "Oyuncular, skorlar ve çizilen oyunlar internet üzerinden bütün cihazlarınızda aynı kalır. İnternet yokken de çalışır, bağlanınca eşitlenir.",
+    "status": {
+      "off": "Eşitleme kapalı",
+      "syncing": "Eşitleniyor…",
+      "ok": "Eşitlendi",
+      "offline": "İnternet yok, bağlanınca eşitlenecek",
+      "error": "Sunucuya ulaşılamadı, tekrar denenecek"
+    },
+    "codeLabel": "Aile kodu:",
+    "linkHint": "Başka bir cihazda (bilgisayar, tablet) bu linki bir kez aç: aynı oyuncular orada da görünür.",
+    "shareLink": "Aile linkini gönder",
+    "shareText": "Basket Taktik aile linki: bu cihazı bağlamak için aç.",
+    "now": "Şimdi eşitle",
+    "secretHint": "Bu linki sadece ailenle paylaş: linki bilen herkes oyuncuları görebilir ve değiştirebilir.",
+    "leave": "Bu cihazı aileden çıkar",
+    "leaveConfirm": "Bu cihaz artık eşitlenmeyecek. Buradaki ve sunucudaki veriler silinmez. Devam edilsin mi?",
+    "start": "Eşitlemeyi başlat",
+    "joinTitle": "Aileye katıl",
+    "joinText": "Bu cihaz {code} koduyla aileye bağlanacak. Bu cihazdaki oyuncular silinmez, ailenin oyuncularıyla birleşir.",
+    "joinButton": "Bağla",
+    "joining": "Bağlanıyor…",
+    "joinFail": "Bağlanamadı. İnternet bağlantını kontrol edip tekrar dene.",
+    "badCode": "Bu aile kodu geçersiz ya da eşitleme bu sürümde kapalı.",
+    "haveFamily": "Başka bir cihazda oyuncularım var",
+    "enterCode": "Aile kodu (Ayarlar'da yazar)",
+    "codePlaceholder": "ABCD-EFGH-JKLM"
   }
 }

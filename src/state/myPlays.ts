@@ -6,18 +6,12 @@ import * as store from './store';
 export const loadMyPlays = (): Play[] => store.load().data.myPlays;
 
 export function saveMyPlay(play: Play): void {
-  store.update((d) => {
-    const i = d.myPlays.findIndex((p) => p.id === play.id);
-    const myPlays = [...d.myPlays];
-    if (i >= 0) myPlays[i] = play;
-    else myPlays.unshift(play);
-    return { ...d, myPlays };
-  });
+  store.update((d) => store.upsertPlay(d, play));
 }
 
 export function deleteMyPlay(id: string): void {
   store.safetySnapshot('delete-play');
-  store.update((d) => ({ ...d, myPlays: d.myPlays.filter((p) => p.id !== id) }));
+  store.update((d) => store.removePlay(d, id));
 }
 
 export function newPlayId(): string {

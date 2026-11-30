@@ -10,7 +10,7 @@
 - **Birden fazla oyuncu:** Açılışta "Kim oynuyor?" diye sorulur. Pozisyon, tema ve skorlar oyuncuya özeldir.
 - **Sözlük**, **Lejant**, iki görünüm (**Çocuk modu**, **Koç modu**), ana ekrana eklenebilir ve çevrimdışı çalışır (PWA).
 
-Hesap, sunucu, reklam, analytics ya da takip kodu **yok**. Bütün bilgiler cihazda (`localStorage`) durur. Çocuğun adı, numarası ve pozisyonu hiçbir zaman paylaşım linkine girmez.
+Reklam, analytics ya da takip kodu **yok**, hesap ve şifre de yok. Veriler önce cihazda (`localStorage`) durur; eşitleme açıksa bir **aile kodu** altında Supabase'e de yazılır ve ailenin bütün cihazlarında aynı görünür. Çocuğun adı hiçbir zaman oyun paylaşım linkine girmez.
 
 Lisans: [MIT](LICENSE)
 
@@ -140,3 +140,18 @@ Belirsiz noktalarda seçilen yollar:
 - Yedek dosyası (JSON) indirilip başka cihaza yüklenebilir. Gizlilik kuralı gereği dosyaya **isim ve forma numarası yazılmaz**; aynı cihaza geri yüklenince isimler korunur, yeni cihazda "Oyuncu 1" gibi yer tutucu ad verilir.
 - Mini oyun skorları "en iyi skor" olarak tutulur. Quiz'de puan yoktur (ilk şartnameye uygun).
 - Alt menü 5 öğe: İzle, Top kimde?, Quiz, Oyunlar, Çiz. Sözlük ana sayfada.
+
+### Cihazlar arası eşitleme (Supabase)
+
+- **Neden:** Baba ve Ayaz'ın profilleri, skorları ve çizdikleri oyunlar telefon, tablet ve bilgisayarda aynı görünsün diye. İlk şartnamedeki "backend yok" kararı bu isteğe göre değişti.
+- **Hesap/şifre yok:** Veri, ilk cihazın ürettiği 12 karakterlik bir **aile kodu** altında durur (ör. `NKKM-HTXE-BTNG`). Başka bir cihazda aile linkini (`#/aile/<kod>`) bir kez açmak yeterli. Kodu bilen herkes veriyi görebilir ve değiştirebilir; bu yüzden link sadece aileyle paylaşılır. İleride gerekirse gerçek hesaplara geçilebilir.
+- **Neden kod var:** Site herkese açık. Kod olmasaydı siteyi açan herkes çocuğun adını görür ve profilini silebilirdi.
+- **Sunucu tarafı:** `supabase/schema.sql`. Tabloya doğrudan erişim kapalıdır; uygulama sadece `get_family` ve `put_family` fonksiyonlarını çağırabilir, yani kodu bilmeyen veri listeleyemez. Yazmada iyimser kilit (sürüm numarası) vardır.
+- **Birleştirme kuralları (`src/sync/merge.ts`):** Profil ve çizilen oyunlarda en son değişen kazanır. Silinenler iz bırakır, başka cihazdan geri gelmez. Skorlarda en iyi skor korunur. Hangi oyuncunun seçili olduğu cihaza özeldir. Bir cihaz aileye katılınca oradaki veriler silinmez, aileninkiyle birleşir.
+- **Ne zaman eşitlenir:** Açılışta, her değişiklikten ~1 sn sonra, uygulamaya geri dönülünce, internet gelince ve açıkken 20 sn'de bir. İnternet yokken uygulama aynen çalışır.
+- **Kurulum:** Supabase'de proje aç, `supabase/schema.sql`'i SQL Editor'de çalıştır, Project URL ve `anon` anahtarını `.env.production` dosyasına yaz:
+  ```
+  VITE_SUPABASE_URL=https://xxxx.supabase.co
+  VITE_SUPABASE_ANON_KEY=eyJ...
+  ```
+  `anon` anahtarı gizli değildir (tarayıcıya zaten gider). Bu iki değer yoksa eşitleme kendiliğinden kapalıdır.

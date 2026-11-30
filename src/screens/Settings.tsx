@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ProfileForm } from '../components/ProfileForm';
 import { ConfirmTyped } from '../components/ConfirmTyped';
 import { Avatar } from '../components/Avatar';
+import { SyncCard } from '../components/SyncCard';
 import { useAppState } from '../state/AppState';
 import * as store from '../state/store';
 import { t } from '../i18n';
@@ -52,6 +53,7 @@ export function Settings() {
       <h1>{t('settings.title')}</h1>
       {writeFailed && <p className="banner banner-warn">{t('data.writeFailed')}</p>}
       {msg && <p className="toast" role="status">{msg}</p>}
+      <SyncCard />
 
       {profile && (
         <section className="card">

@@ -1,6 +1,7 @@
 import { ProfileForm } from '../components/ProfileForm';
 import { useAppState } from '../state/AppState';
 import { t } from '../i18n';
+import { JoinByCode } from './FamilyJoin';
 
 export function Onboarding() {
   const { addProfile, problems } = useAppState();
@@ -15,6 +16,7 @@ export function Onboarding() {
         <p>{t('onboarding.welcome')}</p>
       </div>
       {problems.includes('lost') && <p className="banner banner-warn">{t('data.lost')}</p>}
+      <JoinByCode />
       <ProfileForm initial={null} submitLabel={t('onboarding.start')} onSubmit={addProfile} />
     </div>
   );

@@ -581,5 +581,34 @@
         }
       }
     }
+  },
+  "sync": {
+    "title": "TODO",
+    "info": "TODO",
+    "status": {
+      "off": "TODO",
+      "syncing": "TODO",
+      "ok": "TODO",
+      "offline": "TODO",
+      "error": "TODO"
+    },
+    "codeLabel": "TODO",
+    "linkHint": "TODO",
+    "shareLink": "TODO",
+    "shareText": "TODO",
+    "now": "TODO",
+    "secretHint": "TODO",
+    "leave": "TODO",
+    "leaveConfirm": "TODO",
+    "start": "TODO",
+    "joinTitle": "TODO",
+    "joinText": "TODO",
+    "joinButton": "TODO",
+    "joining": "TODO",
+    "joinFail": "TODO",
+    "badCode": "TODO",
+    "haveFamily": "TODO",
+    "enterCode": "TODO",
+    "codePlaceholder": "TODO"
   }
 }
