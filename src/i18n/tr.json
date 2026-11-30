@@ -650,7 +650,10 @@
       "power": "Güç",
       "sideView": "Yandan bakış",
       "short": "Kısa kaldı! Bir dahakine biraz daha çok çek.",
-      "long": "Uzun gitti! Bir dahakine biraz daha az çek."
+      "long": "Uzun gitti! Bir dahakine biraz daha az çek.",
+      "howMeter": "Parmağını ekrana bas ve basılı tut: çubuk dolup boşalır. Ok yeşil bölgedeyken parmağını kaldır!",
+      "shortMeter": "Kısa kaldı! Biraz daha geç bırak (çubuk daha dolu olsun).",
+      "longMeter": "Uzun gitti! Biraz daha erken bırak."
     },
     "ladder": {
       "title": "Şut Merdiveni",
@@ -669,19 +672,21 @@
     },
     "uclukYarisma": {
       "title": "Üçlük Yarışması",
-      "desc": "3 sepet, 15 top, 75 saniye. Renkli top 2 sayı!",
-      "rules": "Üç sepet var: sol köşe, tepe ve sağ köşe. Her sepette 5 top var, son top mavi renkli ve 2 sayı. Köşelerde yandan, tepede potaya karşıdan atarsın. 75 saniyede kaç sayı yapabilirsin?",
+      "desc": "5 sepet, 25 top, 70 saniye. Renkli top 2 sayı!",
+      "rules": "Beş sepet var: sol köşe, sol kanat, tepe, sağ kanat, sağ köşe. Her sepette 5 top, son top mavi ve 2 sayı. Ekrana basılı tut, sağdaki çubuk dolup boşalır; ok yeşil bölgedeyken bırak, top girsin! 70 saniyede kaç sayı yapabilirsin?",
       "rackN": "{n}. sepet",
       "money": "Renkli top: 2 sayı!",
       "result": "{n} sayı topladın!",
       "spots": {
         "solKose": "sol köşe",
+        "solKanat": "sol kanat",
         "tepe": "tepe",
+        "sagKanat": "sağ kanat",
         "sagKose": "sağ köşe"
       },
       "view": {
-        "yan": "Yandan atış: köşeden pano yardım etmez, direkt sokmalısın.",
-        "karsi": "Karşıdan atış: potaya tam karşıdan bakıyorsun."
+        "kose": "Köşeden pano yardım etmez: topu direkt çembere at.",
+        "kanat": "Kanattan da tepeden de pano yardım edebilir."
       },
       "mapAria": "Saha haritası: sepetlerin yeri"
     },

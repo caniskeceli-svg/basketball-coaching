@@ -57,7 +57,7 @@ export const CHAPTERS: Chapter[] = [
   { key: 'keskinGoz', goal: 3, render: (p) => <LadderGame {...p} fullPreview goal={3} /> },
   { key: 'simsekHiz', goal: 3, render: (p) => <SlalomGame {...p} speed={10} /> },
   { key: 'ucanSmac', goal: 10, render: (p) => <DunkGame {...p} boost /> },
-  { key: 'uclukYagmuru', goal: 8, render: (p) => <ThreePointGame {...p} preview={0.9} /> },
+  { key: 'uclukYagmuru', goal: 8, render: (p) => <ThreePointGame {...p} /> },
   { key: 'buyukMac', goal: 1, render: (p) => <BuzzerBeater {...p} /> },
 ];
 

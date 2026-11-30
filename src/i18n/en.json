@@ -650,7 +650,10 @@
       "power": "TODO",
       "sideView": "TODO",
       "short": "TODO",
-      "long": "TODO"
+      "long": "TODO",
+      "howMeter": "TODO",
+      "shortMeter": "TODO",
+      "longMeter": "TODO"
     },
     "ladder": {
       "title": "TODO",
@@ -676,12 +679,14 @@
       "result": "TODO",
       "spots": {
         "solKose": "TODO",
+        "solKanat": "TODO",
         "tepe": "TODO",
+        "sagKanat": "TODO",
         "sagKose": "TODO"
       },
       "view": {
-        "yan": "TODO",
-        "karsi": "TODO"
+        "kose": "TODO",
+        "kanat": "TODO"
       },
       "mapAria": "TODO"
     },

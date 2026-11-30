@@ -63,3 +63,23 @@ describe('karşıdan atış güç çubuğu', () => {
     expect(simulateShot(THREE_POINT_LEVEL, power(Math.min(1, s.hi + 0.05)), BEHIND_ANGLE).made).toBe(false);
   });
 });
+
+import { METER, meterPower, meterShownZone, meterValue } from './DragShootCourt';
+describe('Üçlük Yarışması: basılı tut, yeşilde bırak', () => {
+  it('çubuk 0→1→0 gider gelir', () => {
+    expect(meterValue(0)).toBe(0);
+    expect(meterValue(METER.period / 2)).toBeCloseTo(1);
+    expect(meterValue(METER.period / 4)).toBeCloseTo(0.5);
+  });
+  for (const [name, level] of [['kanat/tepe', THREE_POINT_LEVEL], ['köşe', CORNER_THREE_LEVEL]] as const) {
+    it(`${name}: yeşil bölgenin her yerinden atış girer, bölge yeterince geniş, dışı girmez`, () => {
+      const z = meterShownZone(level)!;
+      expect(z.hi - z.lo).toBeGreaterThan(0.15);
+      expect(z.lo).toBeGreaterThan(0.2);
+      expect(z.hi).toBeLessThan(0.85);
+      for (let v = z.lo; v <= z.hi; v += 0.005) expect(simulateShot(level, meterPower(level, v), METER.angle).made, `v=${v}`).toBe(true);
+      expect(simulateShot(level, meterPower(level, z.lo - 0.08), METER.angle).made).toBe(false);
+      expect(simulateShot(level, meterPower(level, z.hi + 0.08), METER.angle).made).toBe(false);
+    });
+  }
+});

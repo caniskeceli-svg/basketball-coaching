@@ -8,16 +8,18 @@ import { DragShootCourt } from './DragShootCourt';
 import { CORNER_THREE_LEVEL, THREE_POINT_LEVEL, type Level } from './hoopPhysics';
 import type { GameProps } from './types';
 
-export const RACKS = 3;
+export const RACKS = 5;
 export const BALLS_PER_RACK = 5;
-const DURATION = 75;
+const DURATION = 70;
 
-/** Sepetler: sol köşe (yandan), tepe (karşıdan), sağ köşe (yandan, sahne aynalı). */
-export type Rack = { key: 'solKose' | 'tepe' | 'sagKose'; spot: { x: number; y: number }; level: Level; view: 'side' | 'behind'; mirror: boolean };
+/** Beş sepet (yarışmadaki gibi): köşeler 6,6 m (pano yüzüyle), kanatlar ve tepe 6,75 m. Sağ taraf aynalı. */
+export type Rack = { key: 'solKose' | 'solKanat' | 'tepe' | 'sagKanat' | 'sagKose'; spot: { x: number; y: number }; level: Level; corner: boolean; mirror: boolean };
 export const RACK_SPOTS: Rack[] = [
-  { key: 'solKose', spot: { x: 0.55, y: 1.3 }, level: CORNER_THREE_LEVEL, view: 'side', mirror: false },
-  { key: 'tepe', spot: { x: 7.5, y: 8.55 }, level: THREE_POINT_LEVEL, view: 'behind', mirror: false },
-  { key: 'sagKose', spot: { x: 14.45, y: 1.3 }, level: CORNER_THREE_LEVEL, view: 'side', mirror: true },
+  { key: 'solKose', spot: { x: 0.55, y: 1.3 }, level: CORNER_THREE_LEVEL, corner: true, mirror: false },
+  { key: 'solKanat', spot: { x: 2.3, y: 6.6 }, level: THREE_POINT_LEVEL, corner: false, mirror: false },
+  { key: 'tepe', spot: { x: 7.5, y: 8.55 }, level: THREE_POINT_LEVEL, corner: false, mirror: false },
+  { key: 'sagKanat', spot: { x: 12.7, y: 6.6 }, level: THREE_POINT_LEVEL, corner: false, mirror: true },
+  { key: 'sagKose', spot: { x: 14.45, y: 1.3 }, level: CORNER_THREE_LEVEL, corner: true, mirror: true },
 ];
 
 /** Her sepetin son topu "renkli top": 2 sayı. */
@@ -46,8 +48,8 @@ function RackMap({ current, results }: { current: number; results: (boolean | nu
   );
 }
 
-/** Üçlük Yarışması: üç sepet (sol köşe, tepe, sağ köşe), her sepette 5 top. Son top renkli ve 2 sayı. 75 saniye. */
-export function ThreePointGame({ onFinish, preview = 0.25 }: GameProps & { preview?: number }) {
+/** Üçlük Yarışması: beş sepet, her sepette 5 top. Son top renkli ve 2 sayı. Basılı tut, çubuk yeşilde bırak. */
+export function ThreePointGame({ onFinish, sky }: GameProps & { sky?: 'day' | 'storm' | 'space' }) {
   const [shot, setShot] = useState(0); // 0..14
   const [score, setScore] = useState(0);
   const [results, setResults] = useState<(boolean | null)[]>(() => Array(RACKS * BALLS_PER_RACK).fill(null));
@@ -99,10 +101,10 @@ export function ThreePointGame({ onFinish, preview = 0.25 }: GameProps & { previ
               return <i key={b} className={`rack-ball${b === BALLS_PER_RACK - 1 ? ' money' : ''}${res === true ? ' in' : res === false ? ' out' : ''}${i === shot ? ' now' : ''}`} />;
             })}
           </div>
-          <small className={money ? 'money-note' : 'hint'}>{money ? t('games.uclukYarisma.money') : tDyn(`games.uclukYarisma.view.${r.view === 'behind' ? 'karsi' : 'yan'}`)}</small>
+          <small className={money ? 'money-note' : 'hint'}>{money ? t('games.uclukYarisma.money') : tDyn(`games.uclukYarisma.view.${r.corner ? 'kose' : 'kanat'}`)}</small>
         </div>
       </div>
-      <DragShootCourt key={shot} level={r.level} view={r.view} mirror={r.mirror} boardFace={r.view === 'side'} preview={preview} onShotEnd={onShotEnd} ballColor={money ? '#2563eb' : undefined} />
+      <DragShootCourt key={shot} level={r.level} control="meter" mirror={r.mirror} boardFace={r.corner} preview={0} sky={sky} onShotEnd={onShotEnd} ballColor={money ? '#2563eb' : undefined} />
     </div>
   );
 }

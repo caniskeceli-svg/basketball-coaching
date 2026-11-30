@@ -40,6 +40,53 @@ export function aimFromPullBehind(dy: number, heightPx: number): Aim {
 
 export type ShotView = 'side' | 'behind';
 
+/** Çubukla atış (basılı tut, yeşilde bırak): sabit açı, güç aralığı ve salınım süresi. */
+export const METER = { angle: 52, min: 10.5, max: 14, period: 1.8, assist: 0.08 };
+
+/** Çubuk değeri (0–1): basılı tutulan süreye göre 0→1→0 gidip gelir. */
+export const meterValue = (heldSec: number, period = METER.period) => {
+  const ph = (heldSec / period) % 1;
+  return ph < 0.5 ? ph * 2 : 2 - ph * 2;
+};
+
+const genericZoneCache = new Map<string, { lo: number; hi: number } | null>();
+/** Sabit açıyla, [min,max] güç aralığında sokan en geniş kesintisiz bölge (0–1). */
+export function makeZone(level: Level, angle: number, min: number, max: number): { lo: number; hi: number } | null {
+  const key = `${level.id}:${level.rim.x}:${level.board}:${angle}:${min}:${max}`;
+  if (genericZoneCache.has(key)) return genericZoneCache.get(key)!;
+  let best: { lo: number; hi: number } | null = null;
+  let start = -1;
+  const N = 200;
+  for (let i = 0; i <= N + 1; i++) {
+    const made = i <= N && simulateShot(level, min + (i / N) * (max - min), angle).made;
+    if (made && start < 0) start = i;
+    if (!made && start >= 0) {
+      const z = { lo: start / N, hi: (i - 1) / N };
+      if (!best || z.hi - z.lo > best.hi - best.lo) best = z;
+      start = -1;
+    }
+  }
+  genericZoneCache.set(key, best);
+  return best;
+}
+
+/** Gösterilen (yardımlı) yeşil bölge ve oradaki değerin sokan aralığa taşınması. */
+export function meterShownZone(level: Level) {
+  const z = makeZone(level, METER.angle, METER.min, METER.max);
+  return z && { lo: Math.max(0, z.lo - METER.assist), hi: Math.min(1, z.hi + METER.assist) };
+}
+export function meterPower(level: Level, v: number): number {
+  const z = makeZone(level, METER.angle, METER.min, METER.max);
+  const s = meterShownZone(level);
+  let f = v;
+  if (z && s && v >= s.lo && v <= s.hi) {
+    const u = (v - s.lo) / (s.hi - s.lo);
+    const pad = (z.hi - z.lo) * 0.15;
+    f = z.lo + pad + u * (z.hi - z.lo - 2 * pad);
+  }
+  return METER.min + f * (METER.max - METER.min);
+}
+
 const zoneCache = new Map<string, { lo: number; hi: number } | null>();
 /**
  * Karşıdan görünümde sokan çekme aralığı (0–1): güç çubuğundaki yeşil bölge.
@@ -89,7 +136,7 @@ type Props = {
   onShotEnd: (made: boolean) => void;
   onShotStart?: () => void;
   ballColor?: string;
-  sky?: 'day' | 'storm';
+  sky?: 'day' | 'storm' | 'space';
   /** Yan görünümde sahnenin üstüne çizilecek ek SVG (metre; y aşağı, 0 = tavan). */
   overlay?: ReactNode;
   /** 'side': kamera yanda (varsayılan) · 'behind': kamera atıcının arkasında, potaya karşıdan. */
@@ -98,6 +145,8 @@ type Props = {
   mirror?: boolean;
   /** Yan görünümde pano yüzüyle görünür (köşeden atış: pano atış çizgisine paralel). */
   boardFace?: boolean;
+  /** 'drag': sapan gibi geri çek (varsayılan) · 'meter': basılı tut, çubuk yeşildeyken bırak. */
+  control?: 'drag' | 'meter';
 };
 
 /**
@@ -105,7 +154,12 @@ type Props = {
  * bu bileşen sadece nişan, animasyon ve çizim yapar.
  */
 export function DragShootCourt(props: Props) {
-  const { level, disabled, onShotEnd, onShotStart, view = 'side', mirror = false } = props;
+  const { level, disabled, onShotEnd, onShotStart, view = 'side', mirror = false, control = 'drag' } = props;
+  const charge = useRef<{ start: number; id: number } | null>(null);
+  const [meter, setMeter] = useState<number | null>(null);
+  useRafLoop(control === 'meter' && meter !== null, () => {
+    if (charge.current) setMeter(meterValue((performance.now() - charge.current.start) / 1000));
+  });
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
   const [aim, setAim] = useState<Aim | null>(null);
@@ -144,10 +198,17 @@ export function DragShootCourt(props: Props) {
     if (disabled || shot) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
+    if (control === 'meter') {
+      charge.current = { start: performance.now(), id: e.pointerId };
+      setMeter(0);
+      setMissSide(null);
+      return;
+    }
     drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
     setAim(null);
   };
   const move = (e: RPointerEvent<SVGSVGElement>) => {
+    if (control === 'meter') return;
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
@@ -156,6 +217,20 @@ export function DragShootCourt(props: Props) {
     setAim(view === 'behind' ? aimFromPullBehind(dy, box().height) : aimFromPull(mirror ? -dx : dx, dy, box().width));
   };
   const up = (e: RPointerEvent<SVGSVGElement>) => {
+    if (control === 'meter') {
+      const c = charge.current;
+      if (!c || c.id !== e.pointerId) return;
+      charge.current = null;
+      const v = meterValue((performance.now() - c.start) / 1000);
+      setMeter(null);
+      if (disabled) return;
+      lastPull.current = v;
+      reported.current = false;
+      onShotStart?.();
+      setReleased(true);
+      setShot(createShot(level, meterPower(level, v), METER.angle));
+      return;
+    }
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
@@ -181,13 +256,15 @@ export function DragShootCourt(props: Props) {
     view === 'behind' ? (
       <BehindScene {...props} svgRef={svgRef} handlers={handlers} ball={ball} path={path} pull={pull} aiming={!!aim} released={released} flash={flash} aim={aim} lastPull={lastPull.current} flight={shot ? true : false} />
     ) : (
-      <SideScene {...props} svgRef={svgRef} handlers={handlers} ball={ball} path={path} pull={pull} aiming={!!aim} released={released} flash={flash} />
+      <SideScene {...props} svgRef={svgRef} handlers={handlers} ball={ball} path={path} pull={pull} aiming={!!aim} released={released} flash={flash} meter={control === 'meter' ? meter : undefined} lastPull={control === 'meter' ? lastPull.current : undefined} />
     );
   return (
     <div className="drag-court">
       {scene}
       <p className={`hint center${missSide ? ' drag-miss' : ''}`} role="status">
-        {missSide ? t(missSide === 'short' ? 'games.drag.short' : 'games.drag.long') : t(view === 'behind' ? 'games.drag.howBehind' : 'games.drag.how')}
+        {missSide
+          ? t(missSide === 'short' ? (control === 'meter' ? 'games.drag.shortMeter' : 'games.drag.short') : control === 'meter' ? 'games.drag.longMeter' : 'games.drag.long')
+          : t(control === 'meter' ? 'games.drag.howMeter' : view === 'behind' ? 'games.drag.howBehind' : 'games.drag.how')}
       </p>
     </div>
   );
@@ -205,6 +282,8 @@ type SceneProps = Props & {
   aim?: Aim | null;
   lastPull?: number | null;
   flight?: boolean;
+  /** Çubuklu atışta çubuk değeri (basılı değilse null). undefined: çubuk yok. */
+  meter?: number | null;
 };
 
 function useJersey() {
@@ -223,12 +302,12 @@ function BallGlyph({ cx, cy, r, color }: { cx: number; cy: number; r: number; co
   );
 }
 
-function SharedDefs({ sky }: { sky: 'day' | 'storm' }) {
+function SharedDefs({ sky }: { sky: 'day' | 'storm' | 'space' }) {
   return (
     <defs>
       <linearGradient id="gymWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={sky === 'storm' ? '#1e293b' : '#cbd5e1'} />
-        <stop offset="1" stopColor={sky === 'storm' ? '#475569' : '#e2e8f0'} />
+        <stop offset="0" stopColor={sky === 'space' ? '#0b1026' : sky === 'storm' ? '#1e293b' : '#cbd5e1'} />
+        <stop offset="1" stopColor={sky === 'space' ? '#3b1d6e' : sky === 'storm' ? '#475569' : '#e2e8f0'} />
       </linearGradient>
       <linearGradient id="parquet" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#d9a35f" />
@@ -263,7 +342,8 @@ function SideScene(p: SceneProps) {
       <g transform={mirror ? `translate(${W - 0.4} 0) scale(-1 1)` : undefined}>
         {/* Salon: duvar, reklam bandı, parke */}
         <rect x={-0.2} y={0} width={W} height={H + 0.5} fill="url(#gymWall)" />
-        <rect x={-0.2} y={floorY - 0.55} width={W} height={0.18} fill={sky === 'storm' ? '#0f172a' : '#1e3a8a'} opacity={0.85} />
+        {sky === 'space' && <Stars w={W} h={H - 0.6} />}
+        <rect x={-0.2} y={floorY - 0.55} width={W} height={0.18} fill={sky === 'day' ? '#1e3a8a' : '#0f172a'} opacity={0.85} />
         <rect x={-0.2} y={floorY} width={W} height={0.5} fill="url(#parquet)" />
         {Array.from({ length: Math.ceil(W / 0.6) }, (_, i) => (
           <line key={i} x1={-0.2 + i * 0.6} y1={floorY} x2={-0.2 + i * 0.6 - 0.15} y2={floorY + 0.5} stroke="#a8743a" strokeWidth={0.012} />
@@ -326,6 +406,7 @@ function SideScene(p: SceneProps) {
         {p.overlay}
         <BallGlyph cx={p.ball.x} cy={sy(p.ball.y) - (p.released ? 0 : 0.2)} r={BALL_R * 1.3} color={p.ballColor} />
       </g>
+      {p.meter !== undefined && <SideMeter level={level} value={p.meter} last={p.lastPull ?? null} W={W} H={H} />}
       {/* Güç çubuğu ve sonuç yazısı (aynalanmaz) */}
       {p.aiming && (
         <g>
@@ -479,6 +560,37 @@ function SideInset({ level, aim, ball }: { level: Level; aim: Aim | null; ball: 
         <polyline points={path.map((q) => `${sx(q.x).toFixed(1)},${sy(q.y).toFixed(1)}`).join(' ')} fill="none" stroke="#f59e0b" strokeWidth={2} strokeDasharray="3 3" />
       )}
       {ball && <circle cx={sx(ball.x)} cy={sy(ball.y)} r={3.5} fill="#e8701a" stroke="#7c2d12" strokeWidth={1} />}
+    </g>
+  );
+}
+
+/** Yan görünüm: dikey atış çubuğu (sağ kenarda). Yeşil bölgede bırakılan atış girer. */
+function SideMeter({ level, value, last, W, H }: { level: Level; value: number | null; last: number | null; W: number; H: number }) {
+  const zone = meterShownZone(level);
+  const x = W - 0.75;
+  const top = 0.55;
+  const bottom = H - 0.25;
+  const yOf = (f: number) => bottom - f * (bottom - top);
+  const inZone = value !== null && zone && value >= zone.lo && value <= zone.hi;
+  return (
+    <g pointerEvents="none">
+      <rect x={x} y={top} width={0.34} height={bottom - top} rx={0.17} fill="#fff" fillOpacity={0.92} stroke="#0f172a" strokeWidth={0.04} />
+      {zone && <rect x={x + 0.04} y={yOf(zone.hi)} width={0.26} height={(zone.hi - zone.lo) * (bottom - top)} rx={0.06} fill="#22c55e" />}
+      {value !== null && <rect x={x + 0.09} y={yOf(value)} width={0.16} height={Math.max(0.02, bottom - 0.04 - yOf(value))} rx={0.08} fill={inZone ? '#15803d' : '#f97316'} />}
+      {last !== null && value === null && <line x1={x - 0.1} x2={x + 0.44} y1={yOf(last)} y2={yOf(last)} stroke="#475569" strokeWidth={0.05} strokeDasharray="0.08 0.05" />}
+      {value !== null && <path d={`M ${x - 0.26} ${yOf(value) - 0.13} L ${x - 0.04} ${yOf(value)} L ${x - 0.26} ${yOf(value) + 0.13} Z`} fill="#0f172a" stroke="#fff" strokeWidth={0.03} />}
+    </g>
+  );
+}
+
+/** Uzay gökyüzü: sabit yerlerde yıldızlar ve bir gezegen. */
+function Stars({ w, h }: { w: number; h: number }) {
+  const pts = Array.from({ length: 40 }, (_, i) => ({ x: ((i * 37) % 100) / 100 * w - 0.2, y: ((i * 61) % 97) / 97 * h, r: i % 5 === 0 ? 0.035 : 0.018 }));
+  return (
+    <g pointerEvents="none">
+      {pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#fff" opacity={i % 3 === 0 ? 0.9 : 0.55} />)}
+      <circle cx={w * 0.22} cy={h * 0.25} r={0.38} fill="#f59e0b" opacity={0.85} />
+      <ellipse cx={w * 0.22} cy={h * 0.25} rx={0.62} ry={0.12} fill="none" stroke="#fde68a" strokeWidth={0.04} opacity={0.8} />
     </g>
   );
 }
