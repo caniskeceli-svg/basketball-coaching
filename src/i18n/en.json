@@ -552,17 +552,6 @@
       "wrong": "TODO",
       "result": "TODO"
     },
-    "ribaund": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "watch": "TODO",
-      "tapNow": "TODO",
-      "caught": "TODO",
-      "missed": "TODO",
-      "score": "TODO",
-      "result": "TODO"
-    },
     "hakem": {
       "title": "TODO",
       "desc": "TODO",
@@ -715,6 +704,26 @@
       "title": "TODO",
       "desc": "TODO",
       "rules": "TODO"
+    },
+    "dribble": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "left": "TODO",
+      "right": "TODO",
+      "perfect": "TODO",
+      "good": "TODO",
+      "miss": "TODO",
+      "combo": "TODO",
+      "multi": "TODO",
+      "aria": "TODO",
+      "result": "TODO",
+      "moves": {
+        "cross": "TODO",
+        "legs": "TODO",
+        "back": "TODO",
+        "speed": "TODO"
+      }
     }
   },
   "sync": {

@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { dist, makeRng } from '../lib/geom';
-import { BASKET } from '../court/dimensions';
+import { makeRng } from '../lib/geom';
 import {
-  CALLS, REF_SITUATIONS, SLALOM_LANES, distToThreeLine, isLaneOpen, isOppositeSide, makePassRound, makeRefQuiz, moveToward,
-  pointsForShot, powerAt, randomShotSpot, reboundLanding, randomShooter, shotOutcome, slalomDefender, zoneHalfWidth,
+  CALLS, REF_SITUATIONS, SLALOM_LANES, distToThreeLine, isLaneOpen, makePassRound, makeRefQuiz, moveToward,
+  pointsForShot, powerAt, randomShotSpot, shotOutcome, slalomDefender, zoneHalfWidth,
 } from './logic';
 
 describe('Şut Ustası', () => {
@@ -56,22 +55,6 @@ describe('2 mi 3 mü?', () => {
   });
 });
 
-describe('Ribaund Kap', () => {
-  it('çoğu ribaund karşı tarafa düşer ve saha içinde kalır', () => {
-    const rng = makeRng(11);
-    let opposite = 0;
-    const n = 500;
-    for (let i = 0; i < n; i++) {
-      const s = { x: 2.2, y: 6.2 };
-      const l = reboundLanding(s, rng);
-      if (isOppositeSide(s, l)) opposite++;
-      expect(dist(l, BASKET)).toBeLessThan(4.2);
-      expect(l.y).toBeGreaterThan(0.5);
-    }
-    expect(opposite / n).toBeGreaterThan(0.55);
-    expect(randomShooter(rng).y).toBeGreaterThan(0);
-  });
-});
 
 describe('Slalom', () => {
   it('savunmacılar kendi koridorlarında ve sahada kalır', () => {

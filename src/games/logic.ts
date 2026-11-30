@@ -2,7 +2,6 @@ import { add, clamp, dist, distToSegment, lerpPt, scale, sub, unit, type Point }
 import { BASKET, COURT, MIDLINE_X, THREE_STRAIGHT_END_Y } from '../court/dimensions';
 
 type Rng = () => number;
-const pick = <T,>(rng: Rng, a: readonly T[]): T => a[Math.floor(rng() * a.length)]!;
 const shuffle = <T,>(rng: Rng, a: readonly T[]): T[] => {
   const out = [...a];
   for (let i = out.length - 1; i > 0; i--) {
@@ -98,34 +97,6 @@ export function randomShotSpot(rng: Rng): Point {
     if (distToThreeLine(p) >= 0.7) return p;
   }
 }
-
-// ---------------------------------------------------------------------------
-// Ribaund Kap: kaçan şut çoğunlukla karşı tarafa düşer.
-
-export const CATCH_RADIUS = 1.8;
-
-export function reboundLanding(shooter: Point, rng: Rng): Point {
-  const away = unit(sub(BASKET, shooter), { x: 0, y: 1 });
-  const opposite = rng() < 0.7;
-  const d = opposite ? 2.2 + rng() * 1.4 : 1.4 + rng() * 1.0;
-  let dir = opposite ? away : scale(away, -1);
-  // biraz saçılma
-  const ang = (rng() - 0.5) * 0.7;
-  dir = { x: dir.x * Math.cos(ang) - dir.y * Math.sin(ang), y: dir.x * Math.sin(ang) + dir.y * Math.cos(ang) };
-  const p = add(BASKET, scale(dir, d));
-  return { x: clamp(p.x, 0.6, 14.4), y: clamp(p.y, 0.7, 10) };
-}
-
-export function randomShooter(rng: Rng): Point {
-  const spots: Point[] = [
-    { x: 1.0, y: 1.4 }, { x: 14.0, y: 1.4 }, { x: 2.2, y: 6.2 }, { x: 12.8, y: 6.2 }, { x: 7.5, y: 8.8 }, { x: 4.6, y: 8.0 }, { x: 10.4, y: 8.0 },
-  ];
-  const s = pick(rng, spots);
-  return { x: s.x + (rng() - 0.5) * 0.8, y: s.y + (rng() - 0.5) * 0.8 };
-}
-
-/** Karşı taraf mı? (öğretici ipucu için) */
-export const isOppositeSide = (shooter: Point, landing: Point) => Math.sign(shooter.x - MIDLINE_X) !== Math.sign(landing.x - MIDLINE_X);
 
 // ---------------------------------------------------------------------------
 // Slalom: savunmacılar sağa sola gider; çarpmadan potaya ulaş.

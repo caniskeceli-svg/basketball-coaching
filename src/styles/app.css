@@ -520,3 +520,6 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .dunk-svg { touch-action: none; border-radius: var(--radius); width: 100%; height: auto; display: block; }
 .dunk-progress { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; margin: 4px 0 8px; }
 .dunk-progress i { display: block; height: 100%; background: linear-gradient(90deg, #f97316, #facc15); }
+.dribble-svg { width: 100%; height: auto; display: block; border-radius: var(--radius); touch-action: manipulation; max-height: 58vh; }
+.dribble-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.dribble-btns .btn { min-height: 72px; font-size: 1.15rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }

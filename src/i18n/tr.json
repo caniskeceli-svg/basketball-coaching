@@ -552,17 +552,6 @@
       "wrong": "Yanlış! Çizginin dışı 3, içi 2 sayı.",
       "result": "{n} doğru cevap!"
     },
-    "ribaund": {
-      "title": "Ribaund Kap",
-      "desc": "Kaçan şut nereye düşecek? Önce sen kap.",
-      "rules": "Arkadaşın şut atıyor ve kaçıracak. Top potaya gidince düşeceği yere hızla dokun. İpucu: kaçan şutların çoğu karşı tarafa düşer! 10 şut var.",
-      "watch": "Şutu izle…",
-      "tapNow": "Şimdi dokun: top nereye düşecek?",
-      "caught": "Kaptın!",
-      "missed": "Kaçtı! Yeşil halka topun düştüğü yer.",
-      "score": "Kapılan: {n}",
-      "result": "{n} ribaund aldın!"
-    },
     "hakem": {
       "title": "Hakem Ol",
       "desc": "Kuralları bil, doğru kararı ver.",
@@ -715,6 +704,26 @@
       "title": "Sen savun",
       "desc": "Hücum oynarken savunmacını doğru yere sürükle. Savunmana göre puan alırsın!",
       "rules": "Hücum kendi kendine oynar. Sen bir savunmacısın: parmağınla doğru yere sürükle. Doğru yerde geçirdiğin her an puan kazandırır; halka yeşilse doğru yerdesin. Bir akış seç ve \"Sen savun\"a bas."
+    },
+    "dribble": {
+      "title": "Top Sürme Ritmi",
+      "desc": "Sol el, sağ el, crossover, bacak arası! Ritmi tuttur.",
+      "rules": "Toplar yukarıdan iniyor. Top çizgiye gelince o taraftaki eline dokun: soldaki top sol el, sağdaki top sağ el. Tam zamanında basarsan \"Süper!\", biraz erken ya da geç \"İyi!\". Arka arkaya tutturdukça çarpan büyür. Ritim gittikçe hızlanır: 45 saniye!",
+      "left": "Sol el",
+      "right": "Sağ el",
+      "perfect": "Süper!",
+      "good": "İyi!",
+      "miss": "Kaçtı!",
+      "combo": "{n} seri",
+      "multi": "x{n}",
+      "aria": "Top sürme ritmi: toplar çizgiye gelince doğru ele dokun",
+      "result": "{n} puan topladın!",
+      "moves": {
+        "cross": "Crossover!",
+        "legs": "Bacak arası!",
+        "back": "Arkadan!",
+        "speed": "Hızlan!"
+      }
     }
   },
   "sync": {

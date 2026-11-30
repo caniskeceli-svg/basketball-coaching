@@ -5,7 +5,7 @@ import { ShootGame } from './ShootGame';
 import { PassGame } from './PassGame';
 import { SlalomGame } from './SlalomGame';
 import { TwoOrThreeGame } from './TwoOrThreeGame';
-import { ReboundGame } from './ReboundGame';
+import { DribbleGame } from './DribbleGame';
 import { RefereeGame } from './RefereeGame';
 import { LadderGame } from './LadderGame';
 import { ThreePointGame } from './ThreePointGame';
@@ -19,11 +19,11 @@ export const GAMES: GameDef[] = [
   { id: 'sut-merdiveni', key: 'ladder', Component: LadderGame },
   { id: 'ucluk-yarismasi', key: 'uclukYarisma', Component: ThreePointGame },
   { id: 'smac', key: 'dunk', Component: DunkGame },
+  { id: 'top-surme', key: 'dribble', Component: DribbleGame },
   { id: 'funderstruck', key: 'thunder', Component: ThunderGame },
   { id: 'sut-ustasi', key: 'sut', Component: ShootGame },
   { id: 'pas-yolu', key: 'pas', Component: PassGame },
   { id: 'slalom', key: 'slalom', Component: SlalomGame },
   { id: 'iki-mi-uc-mu', key: 'ikiUc', Component: TwoOrThreeGame },
-  { id: 'ribaund-kap', key: 'ribaund', Component: ReboundGame },
   { id: 'hakem-ol', key: 'hakem', Component: RefereeGame },
 ];

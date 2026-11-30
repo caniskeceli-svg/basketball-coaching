@@ -22,7 +22,8 @@ const BACKUP_SAFETY = 'backup.safety';
 const CORRUPT_PREFIX = 'corrupt.';
 export const STORE_EVENT = 'basket-taktik:store';
 
-export const GAME_IDS = ['sut-ustasi', 'pas-yolu', 'slalom', 'iki-mi-uc-mu', 'ribaund-kap', 'hakem-ol', 'sut-merdiveni', 'ucluk-yarismasi', 'smac', 'funderstruck', 'like', 'canli-savun'] as const;
+export const GAME_IDS = ['sut-ustasi', 'pas-yolu', 'slalom', 'iki-mi-uc-mu', 'ribaund-kap', 'hakem-ol', 'sut-merdiveni', 'ucluk-yarismasi', 'smac', 'funderstruck', 'like', 'canli-savun', 'top-surme'] as const;
+// Not: 'ribaund-kap' oyunu kaldırıldı; eski skorlar silinmesin diye kimlik listede kalır.
 export type GameId = (typeof GAME_IDS)[number];
 
 const positionSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.null()]);
