@@ -335,3 +335,9 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .why-card p { font-size: 1.25rem; font-weight: 800; margin: 0; }
 .why-icon { width: 52px; height: 52px; border-radius: 50%; background: #ca8a04; color: #fff; font-size: 2rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
 .decision-court .court { max-height: 40dvh; }
+.video-links { margin-top: 14px; }
+.video-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); text-decoration: none; min-height: 56px; }
+.video-play { width: 44px; height: 32px; border-radius: 8px; background: #dc2626; flex-shrink: 0; position: relative; }
+.video-play::after { content: ''; position: absolute; left: 17px; top: 9px; border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.video-main { display: flex; flex-direction: column; min-width: 0; }
+.video-main small { color: var(--muted); }

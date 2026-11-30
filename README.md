@@ -164,3 +164,4 @@ Belirsiz noktalarda seçilen yollar:
 - **Top çıkarma kuralı:** Sayı yedikten sonra top dip çizginin dışından, potanın sağ tarafından (oyuna sokanın sağı) oyuna girer; 1 numara topun tarafına gelir. Hep aynı taraf olunca herkes topun nereden geleceğini bilir.
 - **Serbest atış dizilişi (FIBA):** Ribaund yerlerinde en fazla 3 savunmacı ve 2 hücumcu durur, potaya en yakın yerler savunmanındır; top atıcının elinden çıkınca içeri girilebilir.
 - **Alt menü:** Öğren, İzle, Top kimde?, Quiz, Oyunlar. Çiz ve Sözlük ana sayfada.
+- **YouTube videoları:** Derslerin "Neden?" adımında "Videoda izle" linkleri var. Videolar uygulamaya gömülmez, dokununca YouTube'da açılır; böylece uygulamaya reklam ve takip kodu girmez. Her video YouTube oEmbed ile var olduğu doğrulanarak eklendi; içerikleri izlenmeden seçildi (başlık ve kanala göre), aile beğenmezse `src/learn/path.json`'dan çıkarılır. Çoğu İngilizcedir; çocuğa uygun Türkçe kaynak çok az bulundu.

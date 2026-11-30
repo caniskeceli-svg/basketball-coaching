@@ -788,6 +788,10 @@
     "gotIt": "TODO",
     "lessonDone": "TODO",
     "nextLesson": "TODO",
-    "backToPath": "TODO"
+    "backToPath": "TODO",
+    "videos": "TODO",
+    "videosHint": "TODO",
+    "langTr": "TODO",
+    "langEn": "TODO"
   }
 }

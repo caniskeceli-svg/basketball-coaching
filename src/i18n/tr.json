@@ -788,6 +788,10 @@
     "gotIt": "Şimdi buldun!",
     "lessonDone": "Ders tamam!",
     "nextLesson": "Sıradaki: {title}",
-    "backToPath": "Öğrenme yoluna dön"
+    "backToPath": "Öğrenme yoluna dön",
+    "videos": "Videoda izle",
+    "videosHint": "YouTube'da açılır. Videoları bir büyüğünle birlikte izle.",
+    "langTr": "Türkçe",
+    "langEn": "İngilizce"
   }
 }

@@ -127,6 +127,7 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
           <button className="btn btn-primary btn-big" onClick={advance}>{t('learn.continue')}</button>
         </div>
       )}
+      {part === 'why' && lesson.videos.length > 0 && <VideoLinks videos={lesson.videos} />}
       {part === 'practice' && guided && <GuidedRun sc={guided} embedded onDone={advance} />}
       {part === 'practice' && !guided && questions[sub] && (
         <PlaceQuestion
@@ -150,5 +151,24 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Ders videoları: YouTube'da açılır (uygulamaya gömülmez). */
+function VideoLinks({ videos }: { videos: Lesson['videos'] }) {
+  return (
+    <section className="video-links">
+      <h2>{t('learn.videos')}</h2>
+      <p className="hint">{t('learn.videosHint')}</p>
+      {videos.map((v) => (
+        <a key={v.id} className="video-card" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">
+          <span className="video-play" aria-hidden="true" />
+          <span className="video-main">
+            <b>{v.title}</b>
+            <small>{v.channel} · {t(v.lang === 'tr' ? 'learn.langTr' : 'learn.langEn')}</small>
+          </span>
+        </a>
+      ))}
+    </section>
   );
 }

@@ -32,6 +32,11 @@ export const lessonSchema = z.object({
   why: localizedTextSchema,
   practice: practiceSchema.optional(),
   decisions: z.array(decisionSchema).min(1).max(3),
+  /** YouTube videoları: uygulamaya gömülmez, dokununca YouTube'da açılır (reklam/takip uygulamaya girmez). */
+  videos: z
+    .array(z.object({ id: z.string().regex(/^[A-Za-z0-9_-]{11}$/), title: z.string(), channel: z.string(), lang: z.enum(['tr', 'en']) }))
+    .max(3)
+    .default([]),
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
