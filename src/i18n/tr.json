@@ -721,7 +721,7 @@
     "title": "Like {name}",
     "titleNoName": "Sihirli Ayakkabılar",
     "cardDesc": "Sihirli ayakkabıların hikâyesi · {done}/{total} bölüm",
-    "intro": "Antrenmandan sonra {name}, soyunma odasındaki eski bir dolapta ışıl ışıl parlayan bir çift ayakkabı buldu. Ayakkabılarda tek bir şey yazıyordu: \"Like Nevin Burant\". Her bölümde ayakkabıların yeni bir gücü açılıyor!",
+    "intro": "Antrenmandan sonra {name}, soyunma odasındaki eski bir dolapta ışıl ışıl parlayan bir çift ayakkabı buldu. Ayakkabılarda tek bir şey yazıyordu: \"Like {name}\". Her bölümde ayakkabıların yeni bir gücü açılıyor!",
     "locked": "Önceki bölümü bitirince açılır.",
     "replay": "Tekrar",
     "chapterN": "Bölüm {n}",
