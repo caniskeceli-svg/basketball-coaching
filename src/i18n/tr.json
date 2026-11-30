@@ -17,7 +17,8 @@
     "draw": "Çiz",
     "glossary": "Sözlük",
     "games": "Oyunlar",
-    "learn": "Öğren"
+    "learn": "Öğren",
+    "positions": "Pozisyonlar"
   },
   "home": {
     "hello": "Merhaba!",
@@ -31,13 +32,16 @@
       "ciz": "Kendi oyununu çiz, kaydet ve paylaş.",
       "sozluk": "Basketbol kelimelerinin anlamı.",
       "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır.",
-      "ogren": "Adım adım öğrenme yolu: izle, nedenini anla, dene, karar ver."
+      "ogren": "Adım adım öğrenme yolu: izle, nedenini anla, dene, karar ver.",
+      "pozisyonlar": "Beş pozisyonu tanı: nerede durur, ne yapar?"
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
   "onboarding": {
     "welcome": "Sahadaki yerini, oyunları ve savunmayı adım adım öğren.",
-    "start": "Başla"
+    "start": "Başla",
+    "next": "Devam",
+    "step": "Adım {n} / 3"
   },
   "profile": {
     "name": "Adın",
@@ -46,7 +50,7 @@
     "position": "Pozisyonun",
     "dontKnow": "Her pozisyon",
     "teamColor": "Takım rengin",
-    "privacy": "Bu bilgiler sadece bu cihazda kalır. Hiçbir yere gönderilmez.",
+    "privacy": "Bu bilgiler sadece senin ve ailenin cihazlarında görünür. Reklam ya da takip yok.",
     "positionHint": "Küçük yaşta herkes her pozisyonu öğrenmeli. \"Her pozisyon\" seçersen uygulama her oyunda seni sırayla başka bir pozisyona koyar."
   },
   "position": {
@@ -856,5 +860,113 @@
         "desc": "Top pivota gidince savunma içeri çöker, dışarı çıkınca geri açılır."
       }
     }
+  },
+  "tour": {
+    "title": "Pozisyonları tanıyalım",
+    "skip": "Atla",
+    "next": "İleri",
+    "prev": "Geri",
+    "finish": "Pozisyonumu seçeyim",
+    "pageN": "{n} / {total}",
+    "intro": {
+      "title": "Sahada 5 kişiyiz",
+      "text": "Her oyuncunun bir numarası ve sahada genelde durduğu bir yeri var. Numaralar 1'den 5'e gider: 1 en çok top süren, 5 potaya en yakın oynayan oyuncudur.",
+      "hint": "Sırayla her pozisyon parlıyor. Sonraki sayfalarda tek tek tanıyacağız!"
+    },
+    "labels": {
+      "where": "Sahada nerede?",
+      "does": "Sahada ne yapar?",
+      "skills": "Neler önemli?",
+      "defense": "Savunmada",
+      "fact": "Biliyor musun?",
+      "zone": "Renkli bölge: genelde oynadığı yer"
+    },
+    "pos": {
+      "1": {
+        "name": "Oyun kurucu",
+        "tagline": "Takımın beyni",
+        "where": "Tepede, üç sayı çizgisinin dışında. Topu geri sahadan o getirir.",
+        "does1": "Topu sürerek getirir ve hücumu başlatır.",
+        "does2": "Kim boşsa ona pas verir, oyunu dağıtır.",
+        "does3": "Arkadaşlarına nereye gideceklerini söyler.",
+        "defense": "Topu getiren rakibi durdurmaya çalışır.",
+        "fact": "Oyun kurucu genelde maçta en çok pas veren ve en çok konuşan oyuncudur."
+      },
+      "2": {
+        "name": "Şutör",
+        "tagline": "Uzaktan atan",
+        "where": "Sağ kanatta ve sağ köşede.",
+        "does1": "Kanatta boşa çıkıp şut atar.",
+        "does2": "Top gelmezse keser, savunmacısını yorar.",
+        "does3": "Hızlı hücumda kenardan koşar.",
+        "defense": "Kendi adamının şut atmasını zorlaştırır, kolunu kaldırır.",
+        "fact": "İyi bir şutör topu almadan önce ayaklarını hazırlar, böylece hızlı atar."
+      },
+      "3": {
+        "name": "Kanat",
+        "tagline": "Her işi yapan",
+        "where": "Sol kanatta. Bazen köşeye, bazen potaya iner.",
+        "does1": "Hem şut atar hem de potaya sürer.",
+        "does2": "Ribaunda yardım eder.",
+        "does3": "Hızlı hücumda kenardan koşup potaya keser.",
+        "defense": "Hızlı ve uzun rakipleri tutabilir, çok yönlüdür.",
+        "fact": "Kanat oyuncusu her şeyden biraz yapabildiği için takımın en esnek oyuncusudur."
+      },
+      "4": {
+        "name": "Uzun forvet",
+        "tagline": "Perde ustası",
+        "where": "Sol köşede ve boyalı alanın köşesinde (dirsek).",
+        "does1": "Arkadaşlarına perde yapar, onları boşa çıkarır.",
+        "does2": "Perdeden sonra açılır ya da potaya döner.",
+        "does3": "Ribaund alır, orta mesafeden atar.",
+        "defense": "Uzun rakibi tutar, ribaund kapatır.",
+        "fact": "İyi bir perde, takıma bir sayı kadar değerlidir: arkadaşın boş kalır!"
+      },
+      "5": {
+        "name": "Pivot",
+        "tagline": "Potanın bekçisi",
+        "where": "Potanın yanında ve boyalı alanda.",
+        "does1": "Sırtı potaya dönük durup top ister.",
+        "does2": "Potanın dibinden atar, kaçan topları kapar.",
+        "does3": "Perde yapıp potaya döner.",
+        "defense": "Potayı korur, ribaundu kapar, kollarını hep yukarıda tutar.",
+        "fact": "Pivot genelde maçta en çok ribaund alan oyuncudur."
+      }
+    },
+    "skills": {
+      "dribble": "Top sürme",
+      "pass": "Pas",
+      "shoot": "Şut",
+      "drive": "Potaya sürüş",
+      "cut": "Kesme",
+      "rebound": "Ribaund",
+      "screen": "Perde",
+      "defend": "Savunma",
+      "talk": "Konuşmak",
+      "post": "Pota dibi",
+      "run": "Koşu"
+    },
+    "secret": {
+      "title": "Önemli bir sır",
+      "text1": "Bu yaşta herkes her pozisyonu öğrenir. Bugün oyun kurucu, yarın pivot olabilirsin!",
+      "text2": "Koçun seni nereye koyarsa oraya hazır ol. Her pozisyonu bilen oyuncu sahada hiç şaşırmaz.",
+      "text3": "Uygulama da sana her oyunda farklı bir pozisyon gösterecek."
+    },
+    "fit": {
+      "title": "Sana hangisi uyabilir?",
+      "question": "En çok neyi yapmayı seversin?",
+      "result": "Belki {pos} sana uyar! Ama hepsini öğrenmeye devam.",
+      "options": {
+        "dribble": "Topu sürüp arkadaşlarıma pas vermeyi",
+        "shoot": "Uzaktan şut atmayı",
+        "drive": "Potaya koşup turnike atmayı",
+        "screen": "Arkadaşıma perde yapıp yer açmayı",
+        "rebound": "Kaçan topları kapmayı"
+      }
+    },
+    "chooseTitle": "Şimdi pozisyonunu seç",
+    "suggested": "Sana uyabilir",
+    "again": "Pozisyonları yeniden tanı",
+    "done": "Bitti"
   }
 }

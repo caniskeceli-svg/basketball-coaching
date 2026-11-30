@@ -17,6 +17,8 @@ export type CourtViewProps = {
   ball?: Point | null;
   arrows?: ArrowDraw[];
   highlightId?: PlayerId | null;
+  /** Vurgulu oyuncunun üstündeki yazı: verilmezse "<ad> · Sen buradasın", false ise hiç yazı yok. */
+  youLabel?: string | false;
   ghosts?: Ghost[];
   /** Oyuncunun yanında kısa etiket (ör. savunma nedeni). */
   labels?: Partial<Record<PlayerId, string>>;
@@ -228,7 +230,9 @@ export function CourtView(props: CourtViewProps) {
           {labels?.[highlightId!] && (
             <Pill x={hp.x} y={hp.y + r * 1.75 + fs * 0.7} text={labels[highlightId!]!} bg={pal.highlight} fg="#111827" fs={fs * 0.8} box={vb} />
           )}
-          <Pill x={hp.x} y={hp.y - r * 1.75 - fs * 0.9} text={name ? `${name} · ${t('player.youAreHere')}` : t('player.youAreHere')} bg={pal.highlight} fg="#111827" fs={fs} box={vb} />
+          {props.youLabel !== false && (
+            <Pill x={hp.x} y={hp.y - r * 1.75 - fs * 0.9} text={props.youLabel ?? (name ? `${name} · ${t('player.youAreHere')}` : t('player.youAreHere'))} bg={pal.highlight} fg="#111827" fs={fs} box={vb} />
+          )}
         </g>
       )}
       {props.overlay}

@@ -4,7 +4,27 @@ import { TEAM_COLORS, TEAM_COLOR_IDS } from '../state/theme';
 import type { ProfileInput as Profile } from '../state/AppState';
 import { t, tDyn } from '../i18n';
 
-export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profile | null; submitLabel: string; onSubmit: (p: Profile) => void }) {
+/** Pozisyon seçimi: "Her pozisyon" (önerilen) ve 1–5. suggested: turda "sana uyabilir" çıkan pozisyon. */
+export function PositionGrid({ value, onChange, suggested }: { value: Position | null | undefined; onChange: (p: Position | null) => void; suggested?: Position | null }) {
+  return (
+    <div className="pos-grid">
+      <button type="button" className={`pos-btn pos-unknown${value === null ? ' selected' : ''}`} onClick={() => onChange(null)} aria-pressed={value === null}>
+        <b>1–5</b>
+        <span>{t('profile.dontKnow')}</span>
+      </button>
+      {POSITIONS.map((p) => (
+        <button type="button" key={p} className={`pos-btn${value === p ? ' selected' : ''}`} onClick={() => onChange(p)} aria-pressed={value === p}>
+          {suggested === p && <em className="pos-suggest">{t('tour.suggested')}</em>}
+          <b>{p}</b>
+          <span>{tDyn(`position.${p}`)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** showPosition=false: ilk açılışın ilk adımı (pozisyon turdan sonra seçilir). */
+export function ProfileForm({ initial, submitLabel, onSubmit, showPosition = true }: { initial: Profile | null; submitLabel: string; onSubmit: (p: Profile) => void; showPosition?: boolean }) {
   const [name, setName] = useState(initial?.name ?? '');
   const [jersey, setJersey] = useState(initial?.jersey ?? '');
   const [position, setPosition] = useState<Position | null | undefined>(initial ? initial.position : null);
@@ -26,23 +46,13 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profi
         <span>{t('profile.jersey')}</span>
         <input value={jersey} inputMode="numeric" maxLength={2} onChange={(e) => setJersey(e.target.value.replace(/\D/g, ''))} placeholder="7" />
       </label>
+      {showPosition && (
       <fieldset className="field">
         <legend>{t('profile.position')}</legend>
         <p className="hint">{t('profile.positionHint')}</p>
-        <div className="pos-grid">
-          <button type="button" className={`pos-btn pos-unknown${position === null ? ' selected' : ''}`} onClick={() => setPosition(null)} aria-pressed={position === null}>
-            <b>1–5</b>
-            <span>{t('profile.dontKnow')}</span>
-          </button>
-          {POSITIONS.map((p) => (
-            <button type="button" key={p} className={`pos-btn${position === p ? ' selected' : ''}`} onClick={() => setPosition(p)} aria-pressed={position === p}>
-              <b>{p}</b>
-              <span>{tDyn(`position.${p}`)}</span>
-            </button>
-          ))}
-
-        </div>
+        <PositionGrid value={position} onChange={setPosition} />
       </fieldset>
+      )}
       <fieldset className="field">
         <legend>{t('profile.teamColor')}</legend>
         <div className="color-row">

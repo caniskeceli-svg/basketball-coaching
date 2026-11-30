@@ -1,10 +1,52 @@
-import { ProfileForm } from '../components/ProfileForm';
-import { useAppState } from '../state/AppState';
+import { useState } from 'react';
+import { PositionGrid, ProfileForm } from '../components/ProfileForm';
+import { PositionTour } from '../components/PositionTour';
+import { useAppState, type ProfileInput } from '../state/AppState';
+import type { Position } from '../plays/schema';
 import { t } from '../i18n';
 import { JoinByCode } from './FamilyJoin';
 
+/**
+ * İlk açılış, üç adım: 1) ad, numara, renk  2) "Pozisyonları tanıyalım" turu (atlanabilir)
+ * 3) pozisyon seçimi ("Her pozisyon" önerilen; turdaki öneri işaretli).
+ */
 export function Onboarding() {
   const { addProfile, problems } = useAppState();
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [basic, setBasic] = useState<ProfileInput | null>(null);
+  const [suggested, setSuggested] = useState<Position | null>(null);
+  const [position, setPosition] = useState<Position | null>(null);
+
+  if (step === 2) {
+    return (
+      <div className="page onboarding">
+        <p className="step-num center">{t('onboarding.step', { n: 2 })}</p>
+        <h1 className="center">{t('tour.title')}</h1>
+        <PositionTour
+          finishLabel={t('tour.finish')}
+          onSkip={() => setStep(3)}
+          onFinish={(s) => {
+            setSuggested(s);
+            setStep(3);
+          }}
+        />
+      </div>
+    );
+  }
+  if (step === 3 && basic) {
+    return (
+      <div className="page onboarding">
+        <p className="step-num center">{t('onboarding.step', { n: 3 })}</p>
+        <h1 className="center">{t('tour.chooseTitle')}</h1>
+        <p className="hint">{t('profile.positionHint')}</p>
+        <PositionGrid value={position} onChange={setPosition} suggested={suggested} />
+        <div className="btn-row onboarding-actions">
+          <button className="btn btn-big" onClick={() => setStep(2)}>{t('tour.again')}</button>
+          <button className="btn btn-primary btn-big" onClick={() => addProfile({ ...basic, position })}>{t('onboarding.start')}</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="page onboarding">
       <div className="hero">
@@ -17,7 +59,16 @@ export function Onboarding() {
       </div>
       {problems.includes('lost') && <p className="banner banner-warn">{t('data.lost')}</p>}
       <JoinByCode />
-      <ProfileForm initial={null} submitLabel={t('onboarding.start')} onSubmit={addProfile} />
+      <p className="step-num center">{t('onboarding.step', { n: 1 })}</p>
+      <ProfileForm
+        initial={basic}
+        showPosition={false}
+        submitLabel={t('onboarding.next')}
+        onSubmit={(p) => {
+          setBasic(p);
+          setStep(2);
+        }}
+      />
     </div>
   );
 }

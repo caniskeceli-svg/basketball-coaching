@@ -17,7 +17,8 @@
     "draw": "TODO",
     "glossary": "TODO",
     "games": "TODO",
-    "learn": "TODO"
+    "learn": "TODO",
+    "positions": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -31,13 +32,16 @@
       "ciz": "TODO",
       "sozluk": "TODO",
       "oyunlar": "TODO",
-      "ogren": "TODO"
+      "ogren": "TODO",
+      "pozisyonlar": "TODO"
     },
     "rotatePosition": "TODO"
   },
   "onboarding": {
     "welcome": "TODO",
-    "start": "TODO"
+    "start": "TODO",
+    "next": "TODO",
+    "step": "TODO"
   },
   "profile": {
     "name": "TODO",
@@ -856,5 +860,113 @@
         "desc": "TODO"
       }
     }
+  },
+  "tour": {
+    "title": "TODO",
+    "skip": "TODO",
+    "next": "TODO",
+    "prev": "TODO",
+    "finish": "TODO",
+    "pageN": "TODO",
+    "intro": {
+      "title": "TODO",
+      "text": "TODO",
+      "hint": "TODO"
+    },
+    "labels": {
+      "where": "TODO",
+      "does": "TODO",
+      "skills": "TODO",
+      "defense": "TODO",
+      "fact": "TODO",
+      "zone": "TODO"
+    },
+    "pos": {
+      "1": {
+        "name": "TODO",
+        "tagline": "TODO",
+        "where": "TODO",
+        "does1": "TODO",
+        "does2": "TODO",
+        "does3": "TODO",
+        "defense": "TODO",
+        "fact": "TODO"
+      },
+      "2": {
+        "name": "TODO",
+        "tagline": "TODO",
+        "where": "TODO",
+        "does1": "TODO",
+        "does2": "TODO",
+        "does3": "TODO",
+        "defense": "TODO",
+        "fact": "TODO"
+      },
+      "3": {
+        "name": "TODO",
+        "tagline": "TODO",
+        "where": "TODO",
+        "does1": "TODO",
+        "does2": "TODO",
+        "does3": "TODO",
+        "defense": "TODO",
+        "fact": "TODO"
+      },
+      "4": {
+        "name": "TODO",
+        "tagline": "TODO",
+        "where": "TODO",
+        "does1": "TODO",
+        "does2": "TODO",
+        "does3": "TODO",
+        "defense": "TODO",
+        "fact": "TODO"
+      },
+      "5": {
+        "name": "TODO",
+        "tagline": "TODO",
+        "where": "TODO",
+        "does1": "TODO",
+        "does2": "TODO",
+        "does3": "TODO",
+        "defense": "TODO",
+        "fact": "TODO"
+      }
+    },
+    "skills": {
+      "dribble": "TODO",
+      "pass": "TODO",
+      "shoot": "TODO",
+      "drive": "TODO",
+      "cut": "TODO",
+      "rebound": "TODO",
+      "screen": "TODO",
+      "defend": "TODO",
+      "talk": "TODO",
+      "post": "TODO",
+      "run": "TODO"
+    },
+    "secret": {
+      "title": "TODO",
+      "text1": "TODO",
+      "text2": "TODO",
+      "text3": "TODO"
+    },
+    "fit": {
+      "title": "TODO",
+      "question": "TODO",
+      "result": "TODO",
+      "options": {
+        "dribble": "TODO",
+        "shoot": "TODO",
+        "drive": "TODO",
+        "screen": "TODO",
+        "rebound": "TODO"
+      }
+    },
+    "chooseTitle": "TODO",
+    "suggested": "TODO",
+    "again": "TODO",
+    "done": "TODO"
   }
 }
