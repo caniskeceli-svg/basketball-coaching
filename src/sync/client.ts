@@ -48,7 +48,8 @@ async function rpc<T>(fn: string, body: unknown, f: Fetch = fetch): Promise<T> {
   const key = syncKey();
   const res = await f(`${syncUrl()}/rest/v1/rpc/${fn}`, {
     method: 'POST',
-    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    // Eski tip anon anahtar (JWT, "eyJ...") Authorization'a da konur; yeni "sb_publishable_..." anahtarı sadece apikey'de gider.
+    headers: { apikey: key, ...(key.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`sync ${fn} ${res.status}`);
