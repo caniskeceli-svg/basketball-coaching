@@ -9,7 +9,7 @@ const TRAIL_O = { O3: p(3.0, 22.0), O4: p(6.0, 24.0), O5: p(9.0, 25.0) };
 const TRAIL_D = { D3: p(4.0, 20.5), D4: p(6.6, 22.4), D5: p(9.6, 23.4) };
 
 // 20 Topu sahaya getirme
-build('20-top-getirme', { id: 'top-getirme', title: 'Topu sahaya getirme', category: 'temel', court: 'full', difficulty: 1, summary: 'Top hep sağ taraftan gelir, herkes önden koşup yerini alır.', defense: 'none' }, [
+build('20-top-getirme', { id: 'top-getirme', title: 'Topu sahaya getirme', category: 'temel', court: 'full', difficulty: 1, summary: 'Top kendi sahamızdan güvenle getirilir: 1 boş taraftan sürer, herkes önden koşup yerini alır.', defense: 'none' }, [
   {
     o: { O1: p(8.6, 24.6), O2: p(12.0, 22.4), O3: p(3.0, 22.4), O4: p(5.6, 24.2), O5: p(7.4, 20.6) }, ball: 'O1',
     text: 'Top bizde, kendi sahamızdayız. 1 numara topu getirecek.',
@@ -18,8 +18,8 @@ build('20-top-getirme', { id: 'top-getirme', title: 'Topu sahaya getirme', categ
   {
     o: { O1: p(10.6, 15.6), O2: p(12.9, 8.4), O3: p(2.1, 8.4), O5: p(9.8, 4.6), O4: p(5.0, 15.0) }, ball: 'O1',
     arrows: [dribble('O1', 1, [p(10.6, 20.2)]), cut('O2'), cut('O3'), cut('O5'), cut('O4')],
-    text: '1 topu sağ taraftan, kenara yapışmadan sürer. Diğerleri önden koşup yerlerine gider.',
-    focus: { '1': 'Sağdan sür ama kenar çizgiye yapışma.', '2': 'Önden koş, sağ kanadı al.', '3': 'Önden koş, sol kanadı al.', '5': 'Potaya koş, yerini al.', '4': 'Arkadan gel, sol köşeye geç.' },
+    text: '1 topu kendi sahamızdan, boş taraftan ve kenara yapışmadan sürer. Diğerleri önden koşup yerlerine gider.',
+    focus: { '1': 'Boş taraftan sür ama kenar çizgiye yapışma.', '2': 'Önden koş, sağ kanadı al.', '3': 'Önden koş, sol kanadı al.', '5': 'Potaya koş, yerini al.', '4': 'Arkadan gel, sol köşeye geç.' },
   },
   {
     o: { O1: p(10.2, 9.4), O2: p(12.9, 6.4), O3: p(2.1, 6.4), O4: p(0.8, 1.4), O5: p(10.3, 2.4) }, ball: 'O1',
@@ -201,7 +201,7 @@ build('27-uce-iki', { id: 'uce-iki', title: 'Hızlı hücum: 3\'e 2', category: 
 ]);
 
 // 28 Sayı sonrası top çıkarma
-build('28-top-cikarma', { id: 'top-cikarma', title: 'Sayı yedikten sonra top çıkarma', category: 'cizgi-disi', court: 'full', difficulty: 1, summary: 'Top dip çizginin dışından, potanın sağından oyuna girer; 1 topun tarafına gelir.', defense: 'manual' }, [
+build('28-top-cikarma', { id: 'top-cikarma', title: 'Sayı yedikten sonra top çıkarma', category: 'cizgi-disi', court: 'full', difficulty: 1, summary: 'Top dip çizginin dışından, potanın yanından oyuna girer; 1 topun tarafına gelir.', defense: 'manual' }, [
   {
     o: { O5: p(7.0, 26.2), O1: p(8.8, 23.4), O2: p(12.0, 21.6), O3: p(3.0, 21.6), O4: p(5.0, 24.4) },
     d: { D1: p(8.0, 15.0), D2: p(11.6, 13.0), D3: p(3.6, 13.0), D4: p(6.0, 12.0), D5: p(9.0, 11.0) }, ball: p(7.7, 27.3),
@@ -210,8 +210,8 @@ build('28-top-cikarma', { id: 'top-cikarma', title: 'Sayı yedikten sonra top ç
   },
   {
     o: { O5: p(9.4, 28.5), O1: p(11.2, 25.0) }, ball: 'O5', arrows: [cut('O5', 1, [p(8.2, 27.0)]), cut('O1', 1)],
-    text: '5 topu alır, dip çizginin dışına, potanın sağına geçer. 1 de topun tarafına, sağa gelir.',
-    focus: { '5': 'Topla dışarı çık, potanın sağına geç.', '1': 'Topun tarafına gel, elini göster.' },
+    text: '5 topu alır, dip çizginin dışına, potanın yanına geçer. 1 de topun tarafına gelir.',
+    focus: { '5': 'Topla dışarı çık, potanın yanına geç.', '1': 'Topun tarafına gel, elini göster.' },
   },
   {
     o: { O2: p(12.8, 15.0), O3: p(2.2, 15.0), O4: p(5.0, 17.0) }, ball: 'O1', arrows: [pass('O5', 'O1', 1), cut('O2', 1), cut('O3', 1), cut('O4', 1)],
@@ -220,8 +220,8 @@ build('28-top-cikarma', { id: 'top-cikarma', title: 'Sayı yedikten sonra top ç
   },
   {
     o: { O5: p(8.2, 24.4), O1: p(10.6, 18.0) }, ball: 'O1', arrows: [cut('O5', 1), dribble('O1', 1)],
-    text: '5 içeri girip arkadan gelir, 1 topu sağdan getirir. Hep sağdan çıkarınca herkes topun nereden geleceğini bilir.',
-    focus: { '5': 'Arkadan gel, top geri gelirse sen al.', '1': 'Sağ taraftan, başın yukarıda sür.' },
+    text: '5 içeri girip arkadan gelir, 1 topu kendi sahamızdan getirir. Herkes yerini bildiği için hücum hızlı başlar.',
+    focus: { '5': 'Arkadan gel, top geri gelirse sen al.', '1': 'Boş taraftan, başın yukarıda sür.' },
   },
 ]);
 

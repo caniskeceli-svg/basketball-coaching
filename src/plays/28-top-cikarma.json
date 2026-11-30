@@ -5,7 +5,7 @@
   "court": "full",
   "team": "offense",
   "difficulty": 1,
-  "summary": "Top dip çizginin dışından, potanın sağından oyuna girer; 1 topun tarafına gelir.",
+  "summary": "Top dip çizginin dışından, potanın yanından oyuna girer; 1 topun tarafına gelir.",
   "steps": [
     {
       "players": {
@@ -123,10 +123,10 @@
           "order": 1
         }
       ],
-      "text": "5 topu alır, dip çizginin dışına, potanın sağına geçer. 1 de topun tarafına, sağa gelir.",
+      "text": "5 topu alır, dip çizginin dışına, potanın yanına geçer. 1 de topun tarafına gelir.",
       "focusNote": {
         "1": "Topun tarafına gel, elini göster.",
-        "5": "Topla dışarı çık, potanın sağına geç."
+        "5": "Topla dışarı çık, potanın yanına geç."
       }
     },
     {
@@ -258,9 +258,9 @@
           "order": 1
         }
       ],
-      "text": "5 içeri girip arkadan gelir, 1 topu sağdan getirir. Hep sağdan çıkarınca herkes topun nereden geleceğini bilir.",
+      "text": "5 içeri girip arkadan gelir, 1 topu kendi sahamızdan getirir. Herkes yerini bildiği için hücum hızlı başlar.",
       "focusNote": {
-        "1": "Sağ taraftan, başın yukarıda sür.",
+        "1": "Boş taraftan, başın yukarıda sür.",
         "5": "Arkadan gel, top geri gelirse sen al."
       }
     }

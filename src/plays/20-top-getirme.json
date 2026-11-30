@@ -5,7 +5,7 @@
   "court": "full",
   "team": "offense",
   "difficulty": 1,
-  "summary": "Top hep sağ taraftan gelir, herkes önden koşup yerini alır.",
+  "summary": "Top kendi sahamızdan güvenle getirilir: 1 boş taraftan sürer, herkes önden koşup yerini alır.",
   "steps": [
     {
       "players": {
@@ -90,9 +90,9 @@
           "from": "O4"
         }
       ],
-      "text": "1 topu sağ taraftan, kenara yapışmadan sürer. Diğerleri önden koşup yerlerine gider.",
+      "text": "1 topu kendi sahamızdan, boş taraftan ve kenara yapışmadan sürer. Diğerleri önden koşup yerlerine gider.",
       "focusNote": {
-        "1": "Sağdan sür ama kenar çizgiye yapışma.",
+        "1": "Boş taraftan sür ama kenar çizgiye yapışma.",
         "2": "Önden koş, sağ kanadı al.",
         "3": "Önden koş, sol kanadı al.",
         "4": "Arkadan gel, sol köşeye geç.",

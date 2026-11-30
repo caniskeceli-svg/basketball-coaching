@@ -74,7 +74,7 @@
         "id": "top-getirme",
         "title": "Topu sahaya getirme",
         "play": "top-getirme",
-        "why": "Top hep sağ taraftan, kenara yapışmadan gelir. Böylece herkes topun nereden geleceğini bilir ve önden koşup yerini alır.",
+        "why": "Top kendi sahamızdan, acele etmeden ve kenara yapışmadan getirilir. 1 topu sürerken herkes önden koşup yerini alır, böylece hücum hazır başlar.",
         "practice": {
           "kind": "place",
           "steps": [
@@ -91,7 +91,7 @@
             "question": "Top sende, kendi sahandasın. Nereden getirirsin?",
             "options": [
               {
-                "text": "Sağ taraftan, kenara yapışmadan",
+                "text": "Boş taraftan, kenara yapışmadan",
                 "correct": true
               },
               {
@@ -101,7 +101,7 @@
                 "text": "Kenar çizgisine yapışarak"
               }
             ],
-            "why": "Kenara yapışırsan savunma seni köşeye sıkıştırır. Hep aynı taraftan gelince arkadaşların nereye koşacağını bilir."
+            "why": "Kenara yapışırsan savunma seni köşeye sıkıştırır. Boş taraftan, başın yukarıda gelirsen arkadaşlarını görürsün."
           },
           {
             "play": "top-getirme",
@@ -736,7 +736,7 @@
         "id": "top-cikarma",
         "title": "Sayı yedikten sonra top çıkarma",
         "play": "top-cikarma",
-        "why": "Sayı yedikten sonra top dip çizginin dışından, potanın sağından oyuna girer. 1 topun tarafına gelir, kanatlar önden koşar.",
+        "why": "Sayı yedikten sonra top dip çizginin dışından, potanın yanından oyuna girer. 1 topun tarafına gelir, kanatlar önden koşar ve top kendi sahamızdan getirilir.",
         "practice": {
           "kind": "place",
           "steps": [
@@ -753,7 +753,7 @@
             "question": "Rakip sayı attı, top potanın altında. Sen 5'sin, ne yaparsın?",
             "options": [
               {
-                "text": "Topu alıp dip çizginin dışına, potanın sağına geçerim",
+                "text": "Topu alıp dip çizginin dışına, potanın yanına geçerim",
                 "correct": true
               },
               {
@@ -772,7 +772,7 @@
             "question": "5 topu sokacak. Sen 1'sin, ne yaparsın?",
             "options": [
               {
-                "text": "Topun tarafına, sağa gelip pası isterim",
+                "text": "Topun tarafına gelip pası isterim",
                 "correct": true
               },
               {
