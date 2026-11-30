@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { familyCode, familyLink, formatCode, lastSync, leaveFamily, startFamily, syncConfigured, syncNow } from '../sync/client';
+import { useEffect, useState } from 'react';
+import { familyCode, familyLink, formatCode, lastSync, leaveFamily, listServerBackups, restoreServerBackup, startFamily, syncConfigured, syncNow, type ServerBackup } from '../sync/client';
 import { useSyncStatus } from '../sync/useSync';
 import { t, tDyn } from '../i18n';
 import { Icon } from './Icon';
@@ -9,6 +9,10 @@ export function SyncCard() {
   const status = useSyncStatus();
   const [code, setCode] = useState(familyCode());
   const [msg, setMsg] = useState('');
+  const [backups, setBackups] = useState<ServerBackup[] | null>(null);
+  useEffect(() => {
+    if (code && status === 'ok') void listServerBackups().then(setBackups);
+  }, [code, status]);
   if (!syncConfigured()) return null;
   const link = code ? familyLink(window.location.href, code) : '';
   const copy = async () => {
@@ -51,6 +55,32 @@ export function SyncCard() {
             <button className="btn" onClick={() => void syncNow()}><Icon name="replay" /> {t('sync.now')}</button>
           </div>
           <p className="hint">{t('sync.secretHint')}</p>
+          {backups && backups.length > 0 && (
+            <>
+              <h3>{t('sync.serverBackups')}</h3>
+              <p className="hint">{t('sync.serverBackupsInfo')}</p>
+              <ul className="arrow-list">
+                {backups.slice(0, 10).map((b) => (
+                  <li key={b.day}>
+                    <span>
+                      {new Date(b.day + 'T12:00:00').toLocaleDateString('tr', { day: 'numeric', month: 'long', weekday: 'short' })}
+                      <br />
+                      <small className="hint">{t('backup.counts', { profiles: b.profiles, plays: b.plays })}</small>
+                    </span>
+                    <button
+                      className="btn btn-small"
+                      onClick={async () => {
+                        if (!window.confirm(t('sync.serverRestoreConfirm'))) return;
+                        setMsg((await restoreServerBackup(b.day)) ? t('backup.restored') : t('sync.joinFail'));
+                      }}
+                    >
+                      {t('backup.restore')}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <button className="btn btn-small" onClick={() => { if (window.confirm(t('sync.leaveConfirm'))) { leaveFamily(); setCode(null); } }}>
             {t('sync.leave')}
           </button>

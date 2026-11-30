@@ -611,6 +611,9 @@
     "enterCode": "TODO",
     "codePlaceholder": "TODO",
     "codeExplain": "TODO",
-    "firstDevice": "TODO"
+    "firstDevice": "TODO",
+    "serverBackups": "TODO",
+    "serverBackupsInfo": "TODO",
+    "serverRestoreConfirm": "TODO"
   }
 }

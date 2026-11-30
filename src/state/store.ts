@@ -290,8 +290,27 @@ export function restoreBackup(key: BackupInfo['key']): boolean {
   const b = parseBackup(key === 'today' ? BACKUP_TODAY : key === 'prev' ? BACKUP_PREV : BACKUP_SAFETY);
   if (!b) return false;
   safetySnapshot('before-restore');
-  update((cur) => touchAll({ ...b.data, activeId: cur.activeId && b.data.profiles.some((p) => p.id === cur.activeId) ? cur.activeId : b.data.activeId }));
+  update((cur) => replaceWith(cur, b.data));
   return true;
+}
+
+/**
+ * Bir yedeğe dönüş: hedefteki her kayıt "şimdi değişti" sayılır, şu an olup hedefte olmayanlar
+ * "şimdi silindi" sayılır. Böylece eşitlemede öbür cihazlar da yedekteki hâle döner.
+ */
+export function replaceWith(cur: AppData, target: AppData, now = Date.now()): AppData {
+  const stamps: Record<string, number> = {};
+  const deleted: Record<string, number> = { ...cur.deleted, ...target.deleted };
+  const keep = (k: string) => {
+    stamps[k] = now;
+    delete deleted[k];
+  };
+  target.profiles.forEach((p) => keep(profileKey(p.id)));
+  target.myPlays.forEach((p) => keep(playKey(p.id)));
+  for (const p of cur.profiles) if (!target.profiles.some((x) => x.id === p.id)) deleted[profileKey(p.id)] = now;
+  for (const p of cur.myPlays) if (!target.myPlays.some((x) => x.id === p.id)) deleted[playKey(p.id)] = now;
+  const activeId = cur.activeId && target.profiles.some((p) => p.id === cur.activeId) ? cur.activeId : target.profiles[0]?.id ?? null;
+  return { ...target, version: 2, activeId, stamps, deleted, updatedAt: now };
 }
 
 /** Bütün verileri siler (yedekler dahil). Sadece kullanıcı açıkça onaylayınca çağrılır. */

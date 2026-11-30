@@ -146,3 +146,32 @@ export function leaveFamily(): void {
 }
 
 export const familyLink = (appUrl: string, code: string) => appUrl.split('#')[0] + '#/aile/' + normalizeCode(code);
+
+// ---------------------------------------------------------------------------
+// Sunucudaki günlük yedekler (supabase/002_backups.sql)
+
+export type ServerBackup = { day: string; profiles: number; plays: number };
+
+/** Son 30 günün yedek listesi. Sunucuda yedekleme kurulmamışsa null. */
+export async function listServerBackups(f: Fetch = fetch): Promise<ServerBackup[] | null> {
+  const loc = readLocal();
+  if (!syncConfigured() || !loc) return null;
+  try {
+    return await rpc<ServerBackup[]>('list_family_backups', { p_code: loc.code }, f);
+  } catch {
+    return null;
+  }
+}
+
+/** Bir günün yedeğine döner: cihazda uygulanır, sonra eşitlemeyle bütün cihazlara yayılır. */
+export async function restoreServerBackup(day: string, f: Fetch = fetch): Promise<boolean> {
+  const loc = readLocal();
+  if (!syncConfigured() || !loc) return false;
+  const data = await rpc<unknown>('get_family_backup', { p_code: loc.code, p_day: day }, f);
+  const target = store.salvage({ ...store.emptyData(), ...(data as object), version: 2 })?.data;
+  if (!data || !target) return false;
+  store.safetySnapshot('before-server-restore');
+  store.update((cur) => store.replaceWith(cur, target));
+  await syncNow(f);
+  return true;
+}

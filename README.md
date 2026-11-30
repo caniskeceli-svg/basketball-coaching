@@ -149,7 +149,8 @@ Belirsiz noktalarda seçilen yollar:
 - **Sunucu tarafı:** `supabase/schema.sql`. Tabloya doğrudan erişim kapalıdır; uygulama sadece `get_family` ve `put_family` fonksiyonlarını çağırabilir, yani kodu bilmeyen veri listeleyemez. Yazmada iyimser kilit (sürüm numarası) vardır.
 - **Birleştirme kuralları (`src/sync/merge.ts`):** Profil ve çizilen oyunlarda en son değişen kazanır. Silinenler iz bırakır, başka cihazdan geri gelmez. Skorlarda en iyi skor korunur. Hangi oyuncunun seçili olduğu cihaza özeldir. Bir cihaz aileye katılınca oradaki veriler silinmez, aileninkiyle birleşir.
 - **Ne zaman eşitlenir:** Açılışta, her değişiklikten ~1 sn sonra, uygulamaya geri dönülünce, internet gelince ve açıkken 20 sn'de bir. İnternet yokken uygulama aynen çalışır.
-- **Kurulum:** Supabase'de proje aç, `supabase/schema.sql`'i SQL Editor'de çalıştır, Project URL ve `anon` anahtarını `.env.production` dosyasına yaz:
+- **Sunucu yedekleri (`supabase/002_backups.sql`):** Aile verisi her gün ilk değiştiğinde, değişmeden önceki hâli `family_backups` tablosuna yedeklenir; son 30 gün tutulur. Ayarlar → Cihazlar arası eşitleme → Sunucudaki yedekler'den geri dönülür. Geri dönüş cihazda uygulanır ve eşitlemeyle bütün cihazlara yayılır.
+- **Kurulum:** Supabase'de proje aç, `supabase/schema.sql` ve ardından `supabase/002_backups.sql`'i SQL Editor'de çalıştır, Project URL ve `anon` anahtarını `.env.production` dosyasına yaz:
   ```
   VITE_SUPABASE_URL=https://xxxx.supabase.co
   VITE_SUPABASE_ANON_KEY=eyJ...

@@ -611,6 +611,9 @@
     "enterCode": "Aile kodu (Ayarlar'da yazar)",
     "codePlaceholder": "ABCD-EFGH-JKLM",
     "codeExplain": "Aile kodu, oyuncularınızı bütün cihazlarda aynı tutan 12 harflik anahtardır. İlk cihazda oyuncu oluşturunca kendiliğinden üretilir ve Ayarlar'da görünür. İlk cihazın buysa kodun yok: aşağıdan oyuncu oluştur.",
-    "firstDevice": "Kodum yok, ilk cihazım bu"
+    "firstDevice": "Kodum yok, ilk cihazım bu",
+    "serverBackups": "Sunucudaki yedekler",
+    "serverBackupsInfo": "Sunucu her gün ailenizin o günkü hâlini saklar (son 30 gün). Bir yedeğe dönünce bütün cihazlar o hâle döner.",
+    "serverRestoreConfirm": "Bütün cihazlarda oyuncular ve çizilen oyunlar bu günün hâline dönsün mü? Şu anki hâl de bu cihazda güvenlik yedeği olarak saklanır."
   }
 }

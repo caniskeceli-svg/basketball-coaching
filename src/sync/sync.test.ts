@@ -193,4 +193,16 @@ describe('iki cihaz arası eşitleme', () => {
     await syncNow(broken);
     expect(store.load().data.profiles[0]!.name).toBe('Ayaz');
   });
+
+  it('bir yedeğe dönüş öbür cihazlara da yayılır (sonradan eklenen silinir, yedekteki geri gelir)', () => {
+    const ayaz = prof('Ayaz');
+    const baba = prof('Baba');
+    const backup = store.upsertProfile(store.emptyData(), ayaz, true, 10); // yedek: sadece Ayaz
+    const otherDevice = store.upsertProfile(store.removeProfile(backup, ayaz.id, 20), baba, true, 30); // sonra: Ayaz silindi, Baba eklendi
+    const restored = store.replaceWith(otherDevice, backup, 40);
+    expect(restored.profiles.map((p) => p.name)).toEqual(['Ayaz']);
+    // öbür cihaz eşitlenince yedekteki hâle döner
+    const synced = mergeData(otherDevice, toRemote(restored));
+    expect(synced.profiles.map((p) => p.name)).toEqual(['Ayaz']);
+  });
 });
