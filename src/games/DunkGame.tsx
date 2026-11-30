@@ -1,154 +1,193 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useRafLoop } from '../lib/useRaf';
 import { useAppState } from '../state/AppState';
 import { TEAM_COLORS } from '../state/theme';
 import { t } from '../i18n';
+import { CX, CY, HEIGHT, WIDTH, createDunk, dunkProgress, dunkScore, stepDunk, type DunkState, type Hand } from './dunkFlight';
 import type { GameProps } from './types';
 
-// Metre cinsinden sahne (mini pota). Ekranda 1 m = 50 px.
-const PX = 50;
-const GROUND = 205;
-const START_X = 0.6;
-export const ZONE = { from: 3.6, to: 4.4 }; // zıplama bölgesi
-/** "Uçan Smaç" gücü: daha geniş bölge, daha yüksek zıplama, daha geniş smaç anı. */
-export const BOOST_ZONE = { from: 3.3, to: 4.7 };
-const RIM_X = 5.9;
-const RIM_H = 2.6;
-const JUMP_T = 0.95; // havada kalma (sn)
-const JUMP_H = 1.1;
-const HAND_STAND = 1.75;
-export const ATTEMPTS = 8;
+const STEP = 1 / 60;
+/** Parmak hareketi → top hareketi kazancı (parmak topu kapatmasın diye göreli kontrol). */
+const GAIN = 1.35;
 
-/** Zıplama bölgesine göre: bölge dışı = kaçtı, orta %30 = mükemmel. */
-export function judgeJump(x: number, zone = ZONE): 'early' | 'late' | 'ok' | 'perfect' {
-  if (x < zone.from) return 'early';
-  if (x > zone.to) return 'late';
-  const mid = (zone.from + zone.to) / 2;
-  return Math.abs(x - mid) <= (zone.to - zone.from) * 0.15 ? 'perfect' : 'ok';
+/** Kol: omuzdan ele forma kolu, ucunda ten rengi ön kol. */
+function Arm({ x1, y1, x2, y2, sleeve, skin, w }: { x1: number; y1: number; x2: number; y2: number; sleeve: string; skin: string; w: number }) {
+  const d = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const k = Math.min(1, 16 / d);
+  const fx = x2 - (x2 - x1) * k;
+  const fy = y2 - (y2 - y1) * k;
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={fx} y2={fy} stroke={sleeve} strokeWidth={w} strokeLinecap="round" />
+      <line x1={fx} y1={fy} x2={x2} y2={y2} stroke={skin} strokeWidth={w * 0.7} strokeLinecap="round" />
+    </g>
+  );
 }
 
-/** Havadaki zamanın oranına (0..1) göre smaç: tepe noktası civarı. */
-export function judgeDunk(f: number, boost = false): 'miss' | 'ok' | 'perfect' {
-  const w = boost ? 0.24 : 0.18;
-  if (f < 0.5 - w || f > 0.5 + w) return 'miss';
-  return Math.abs(f - 0.5) <= 0.07 ? 'perfect' : 'ok';
+/** Savunmacının uzanan kolu: kenardan gelen kol ve açık el. */
+function DefenderArm({ h, color, alien }: { h: Hand; color: string; alien: boolean }) {
+  const skin = alien ? '#4ade80' : '#a16207';
+  const ang = (Math.atan2(h.y - h.cy, h.x - h.cx) * 180) / Math.PI;
+  return (
+    <g>
+      <Arm x1={h.cx} y1={h.cy} x2={h.x} y2={h.y} sleeve={color} skin={skin} w={11} />
+      <g transform={`translate(${h.x} ${h.y}) rotate(${ang})`}>
+        <ellipse rx={7.5} ry={6.5} fill={skin} stroke="#1f2937" strokeWidth={0.8} />
+        {[-5, -1.7, 1.7, 5].map((dy) => (
+          <line key={dy} x1={4} y1={dy} x2={10} y2={dy * 1.25} stroke={skin} strokeWidth={2.6} strokeLinecap="round" />
+        ))}
+        {alien && <circle cx={-2} cy={0} r={1.5} fill="#14532d" />}
+      </g>
+    </g>
+  );
 }
 
-export const dunkPoints = (jump: ReturnType<typeof judgeJump>, dunk: ReturnType<typeof judgeDunk>) =>
-  dunk === 'miss' || jump === 'early' || jump === 'late' ? 0 : 1 + (jump === 'perfect' ? 1 : 0) + (dunk === 'perfect' ? 1 : 0);
+/** Koşu çizgileri (hız hissi): merkezden dışarı akan çizgiler. */
+function Speedlines({ frame, space }: { frame: number; space: boolean }) {
+  const lines = useMemo(() => Array.from({ length: 22 }, (_, i) => ({ a: (i / 22) * Math.PI * 2 + (i % 3) * 0.07, off: (i * 37) % 100 })), []);
+  return (
+    <g stroke={space ? '#c4b5fd' : '#ffffff'} strokeWidth={1.2} opacity={0.5}>
+      {lines.map((l, i) => {
+        const p = ((frame * 2.4 + l.off * 3) % 140) + 20;
+        const x1 = CX + Math.cos(l.a) * p;
+        const y1 = CY + Math.sin(l.a) * p * 0.6;
+        const x2 = CX + Math.cos(l.a) * (p + 18);
+        const y2 = CY + Math.sin(l.a) * (p + 18) * 0.6;
+        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />;
+      })}
+    </g>
+  );
+}
 
-type Phase = { kind: 'run'; t: number } | { kind: 'air'; t: number; x: number; jump: 'ok' | 'perfect' } | { kind: 'result'; t: number; text: string; pts: number; x: number; y: number };
+/** Uzaktaki pota: yaklaştıkça büyür. */
+function Hoop({ progress }: { progress: number }) {
+  const s = 0.35 + progress * 0.9;
+  return (
+    <g transform={`translate(${CX} ${CY - 26 - progress * 8}) scale(${s})`} opacity={0.9}>
+      <rect x={-30} y={-26} width={60} height={40} rx={2} fill="#f8fafc" stroke="#0f172a" strokeWidth={2} />
+      <rect x={-10} y={-10} width={20} height={14} fill="none" stroke="#dc2626" strokeWidth={2} />
+      <ellipse cx={0} cy={8} rx={13} ry={3} fill="none" stroke="#ea580c" strokeWidth={3} />
+      <path d="M -12 9 L -8 24 L 8 24 L 12 9" fill="none" stroke="#f1f5f9" strokeWidth={1.2} />
+    </g>
+  );
+}
 
-/** Smaç Zamanı: yeşil bölgede dokun ve zıpla, en tepede yeniden dokun ve smaç yap! */
-export function DunkGame({ onFinish, boost = false }: GameProps & { boost?: boolean }) {
-  const zone = boost ? BOOST_ZONE : ZONE;
-  const jumpH = boost ? 1.7 : JUMP_H;
+/**
+ * Smaç Uçuşu: potaya uçuyorsun, savunmacıların kolları topa uzanıyor. Parmağını ekranda
+ * kaydır, topu kollardan kaçır. Süre dolana kadar dayanırsan SMAÇ!
+ * boost: "Like" hikâyesinde daha çok can. theme 'space': uzaylı kolları.
+ */
+export function DunkGame({ onFinish, boost = false, theme = 'gym' }: GameProps & { boost?: boolean; theme?: 'gym' | 'space' }) {
   const { profile } = useAppState();
-  const color = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
-  const [attempt, setAttempt] = useState(0);
-  const [score, setScore] = useState(0);
-  const [phase, setPhase] = useState<Phase>({ kind: 'run', t: 0 });
-  const done = useRef(false);
-  const runSpeed = 2.6 + attempt * 0.22; // m/sn, her denemede biraz hızlanır
+  const team = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
+  const state = useRef<DunkState>(createDunk(Date.now() % 1e9, { seconds: 40, lives: boost ? 6 : 4 }));
+  const target = useRef({ x: CX, y: CY });
+  const drag = useRef<{ id: number; x: number; y: number; bx: number; by: number } | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const acc = useRef(0);
+  const [, setTick] = useState(0);
+  const [end, setEnd] = useState<null | 'won' | 'lost'>(null);
+  const reported = useRef(false);
+  const space = theme === 'space';
 
-  const next = (pts: number) => {
-    const s = score + pts;
-    setScore(s);
-    if (attempt + 1 >= ATTEMPTS) {
-      done.current = true;
-      onFinish(s);
-    } else {
-      setAttempt(attempt + 1);
-      setPhase({ kind: 'run', t: 0 });
+  useRafLoop(!end, (dt) => {
+    acc.current += Math.min(dt, 0.1);
+    const s = state.current;
+    while (acc.current >= STEP && !s.done) {
+      acc.current -= STEP;
+      stepDunk(s, target.current);
+      if (s.hitNow && navigator.vibrate) navigator.vibrate(60);
     }
-  };
-
-  useRafLoop(!done.current, (dt) => {
-    if (phase.kind === 'run') {
-      const nt = phase.t + dt;
-      const x = START_X + runSpeed * nt;
-      if (x > RIM_X - 0.3) setPhase({ kind: 'result', t: 0, text: t('games.dunk.late'), pts: 0, x, y: 0 });
-      else setPhase({ kind: 'run', t: nt });
-    } else if (phase.kind === 'air') {
-      const nt = phase.t + dt;
-      if (nt >= JUMP_T) setPhase({ kind: 'result', t: 0, text: t('games.dunk.noDunk'), pts: 0, x: phase.x, y: 0 });
-      else setPhase({ ...phase, t: nt });
-    } else {
-      const nt = phase.t + dt;
-      if (nt >= 1.2) next(phase.pts);
-      else setPhase({ ...phase, t: nt });
+    if (s.done && !reported.current) {
+      reported.current = true;
+      setEnd(s.won ? 'won' : 'lost');
+      window.setTimeout(() => onFinish(dunkScore(s)), s.won ? 1800 : 1200);
     }
+    setTick((n) => n + 1);
   });
 
-  const tap = () => {
-    if (done.current) return;
-    if (phase.kind === 'run') {
-      const x = START_X + runSpeed * phase.t;
-      const j = judgeJump(x, zone);
-      if (j === 'early' || j === 'late') setPhase({ kind: 'result', t: 0, text: t(j === 'early' ? 'games.dunk.early' : 'games.dunk.late'), pts: 0, x, y: 0 });
-      else setPhase({ kind: 'air', t: 0, x, jump: j });
-    } else if (phase.kind === 'air') {
-      const f = phase.t / JUMP_T;
-      const d = judgeDunk(f, boost);
-      const pts = dunkPoints(phase.jump, d);
-      const y = 4 * jumpH * f * (1 - f);
-      const text = d === 'miss' ? t('games.dunk.noDunk') : pts >= 3 ? t('games.dunk.perfect') : t('games.dunk.good');
-      setPhase({ kind: 'result', t: 0, text, pts, x: phase.x, y });
-    }
+  const toSvg = (e: RPointerEvent<SVGSVGElement>) => {
+    const r = svgRef.current!.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * WIDTH, y: ((e.clientY - r.top) / r.height) * HEIGHT };
+  };
+  const down = (e: RPointerEvent<SVGSVGElement>) => {
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const p = toSvg(e);
+    drag.current = { id: e.pointerId, x: p.x, y: p.y, bx: state.current.ball.x, by: state.current.ball.y };
+  };
+  const move = (e: RPointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const p = toSvg(e);
+    target.current = { x: d.bx + (p.x - d.x) * GAIN, y: d.by + (p.y - d.y) * GAIN };
+  };
+  const up = (e: RPointerEvent<SVGSVGElement>) => {
+    if (drag.current?.id !== e.pointerId) return;
+    drag.current = null;
+    target.current = { x: CX, y: CY };
   };
 
-  // Oyuncunun konumu
-  let px = START_X;
-  let py = 0;
-  if (phase.kind === 'run') px = START_X + runSpeed * phase.t;
-  else if (phase.kind === 'air') {
-    const f = phase.t / JUMP_T;
-    px = phase.x + (RIM_X - 0.35 - phase.x) * f; // havada potaya doğru süzülür
-    py = 4 * jumpH * f * (1 - f);
-  } else {
-    px = phase.x;
-    py = Math.max(0, phase.y - phase.t * 2);
-  }
-  const X = (m: number) => 10 + m * PX;
-  const Y = (m: number) => GROUND - m * PX;
-  const scored = phase.kind === 'result' && phase.pts > 0;
-  const ball = scored ? { x: RIM_X + 0.24, y: RIM_H - Math.min(1.5, phase.t * 2.2) } : { x: px + 0.22, y: py + HAND_STAND + 0.1 };
-
+  const s = state.current;
+  const b = s.ball;
+  const prog = dunkProgress(s);
+  const blink = b.hitc > 0 && Math.floor(b.hitc / 4) % 2 === 0;
+  const oppColor = space ? '#7c3aed' : '#1e293b';
   return (
-    <div className="game">
+    <div className="game dunk-flight">
       <div className="game-hud">
-        <span>{t('games.shotN', { n: attempt + 1, total: ATTEMPTS })}</span>
-        <b>{t('games.points', { n: score })}</b>
+        <span aria-label={t('games.dunk.lives')}>{'❤️'.repeat(Math.max(0, s.lives))}</span>
+        <b>{t('games.dunk.progress', { n: Math.floor(prog * 100) })}</b>
       </div>
-      <svg viewBox="0 0 360 240" className="game-svg" role="img" aria-label={t('games.dunk.title')} onPointerDown={tap}>
-        <rect width="360" height="240" fill="#bfe3f5" />
-        <rect y={GROUND} width="360" height={240 - GROUND} fill="#e9b97a" />
-        <rect x={X(zone.from)} y={GROUND} width={(zone.to - zone.from) * PX} height={8} fill="#22c55e" />
-        <rect x={X((zone.from + zone.to) / 2) - (zone.to - zone.from) * PX * 0.15} y={GROUND} width={(zone.to - zone.from) * PX * 0.3} height={8} fill="#15803d" />
-        {boost && <rect x={X(px) - 14} y={GROUND - 4} width={28} height={6} rx={3} fill="#facc15" opacity={0.8} />}
-        {/* pota */}
-        <rect x={X(RIM_X + 0.75)} y={Y(RIM_H + 0.9)} width={6} height={RIM_H * PX + 0.9 * PX} fill="#64748b" />
-        <rect x={X(RIM_X + 0.6)} y={Y(RIM_H + 0.9)} width={7} height={0.9 * PX} fill="#fff" stroke="#334155" />
-        <line x1={X(RIM_X)} y1={Y(RIM_H)} x2={X(RIM_X + 0.6)} y2={Y(RIM_H)} stroke="#ea580c" strokeWidth={4} strokeLinecap="round" />
-        <path d={`M ${X(RIM_X) + 2} ${Y(RIM_H)} L ${X(RIM_X) + 7} ${Y(RIM_H) + 20} L ${X(RIM_X + 0.6) - 7} ${Y(RIM_H) + 20} L ${X(RIM_X + 0.6) - 2} ${Y(RIM_H)}`} fill="none" stroke="#fff" strokeWidth={2} />
-        {/* oyuncu */}
-        <g transform={`translate(${X(px)} ${Y(py)})`}>
-          <rect x={-6} y={-38} width={12} height={38} rx={5} fill="#334155" />
-          <rect x={-9} y={-70} width={18} height={34} rx={7} fill={color} />
-          <circle cy={-79} r={9} fill="#f2c9a0" />
-          <line x1={4} y1={-66} x2={12} y2={phase.kind === 'air' ? -92 : -50} stroke="#f2c9a0" strokeWidth={5} strokeLinecap="round" />
+      <div className="dunk-progress" aria-hidden="true"><i style={{ width: `${prog * 100}%` }} /></div>
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        className="game-svg dunk-svg"
+        role="img"
+        aria-label={t('games.dunk.aria')}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+      >
+        <defs>
+          <linearGradient id="dunkBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={space ? '#0b1026' : '#93c5fd'} />
+            <stop offset="0.55" stopColor={space ? '#3b1d6e' : '#dbeafe'} />
+            <stop offset="0.56" stopColor={space ? '#1e1b4b' : '#d9a35f'} />
+            <stop offset="1" stopColor={space ? '#312e81' : '#b97c3d'} />
+          </linearGradient>
+        </defs>
+        <rect width={WIDTH} height={HEIGHT} fill="url(#dunkBg)" />
+        {space && Array.from({ length: 30 }, (_, i) => <circle key={i} cx={(i * 53) % WIDTH} cy={(i * 29) % 70} r={i % 4 ? 0.6 : 1.1} fill="#fff" opacity={0.8} />)}
+        <Speedlines frame={s.frame} space={space} />
+        <Hoop progress={prog} />
+        {/* Kendi kolların: alttan topa */}
+        <g opacity={0.9}>
+          <Arm x1={96} y1={HEIGHT + 8} x2={b.x - 7} y2={b.y + 4} sleeve={team} skin="#8d5a3b" w={9} />
+          <Arm x1={144} y1={HEIGHT + 8} x2={b.x + 7} y2={b.y + 4} sleeve={team} skin="#8d5a3b" w={9} />
         </g>
-        <circle cx={X(ball.x)} cy={Y(ball.y)} r={8} fill="#f97316" stroke="#7c2d12" strokeWidth={2} />
-        {phase.kind === 'result' && (
-          <text x={180} y={40} textAnchor="middle" fontSize={22} fontWeight={900} fill={phase.pts > 0 ? '#16a34a' : '#dc2626'}>
-            {phase.text}
-          </text>
+        {!blink && (
+          <g transform={`translate(${b.x} ${b.y}) rotate(${(b.angle * 180) / Math.PI})`}>
+            <circle r={9} fill="#e8701a" stroke="#7c2d12" strokeWidth={1.2} />
+            <path d="M -9 0 H 9 M 0 -9 V 9 M -6.3 -6.3 Q 0 0 -6.3 6.3 M 6.3 -6.3 Q 0 0 6.3 6.3" fill="none" stroke="#5b2108" strokeWidth={0.9} />
+          </g>
+        )}
+        {s.hands.map((h, i) => (
+          <DefenderArm key={i} h={h} color={oppColor} alien={space} />
+        ))}
+        {end === 'won' && (
+          <g className="dunk-win">
+            <rect width={WIDTH} height={HEIGHT} fill="#000" opacity={0.35} />
+            <text x={CX} y={CY + 10} textAnchor="middle" fontSize={34} fontWeight={900} fill="#facc15" stroke="#7c2d12" strokeWidth={1.5}>{t('games.dunk.slam')}</text>
+          </g>
+        )}
+        {end === 'lost' && (
+          <text x={CX} y={CY + 8} textAnchor="middle" fontSize={22} fontWeight={900} fill="#fff" stroke="#7f1d1d" strokeWidth={1.2}>{t('games.dunk.blocked')}</text>
         )}
       </svg>
-      <p className="game-msg">{phase.kind === 'air' ? t('games.dunk.tapTop') : phase.kind === 'run' ? t('games.dunk.tapZone') : ''}</p>
-      <button className="btn btn-primary btn-big" onPointerDown={(e) => { e.preventDefault(); tap(); }}>
-        {phase.kind === 'air' ? t('games.dunk.dunkBtn') : t('games.dunk.jumpBtn')}
-      </button>
+      <p className="hint center">{t('games.dunk.how')}</p>
     </div>
   );
 }

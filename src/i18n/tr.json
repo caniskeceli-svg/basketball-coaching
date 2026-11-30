@@ -691,19 +691,16 @@
       "mapAria": "Saha haritası: sepetlerin yeri"
     },
     "dunk": {
-      "title": "Smaç Zamanı",
-      "desc": "Yeşilde zıpla, tepede smaç yap!",
-      "rules": "Oyuncun potaya koşuyor. Yeşil bölgeye gelince dokun: zıplar. Havada en tepeye çıktığında yeniden dokun: smaç! Koyu yeşilde zıplarsan ve tam tepede basarsan ekstra puan. 8 deneme.",
-      "tapZone": "Yeşil bölgede dokun!",
-      "tapTop": "Şimdi en tepede dokun!",
-      "jumpBtn": "Zıpla!",
-      "dunkBtn": "Smaç!",
-      "early": "Erken zıpladın!",
-      "late": "Geç kaldın!",
-      "noDunk": "Smaç olmadı!",
-      "good": "Smaç!",
-      "perfect": "Mükemmel smaç!",
-      "result": "{n} puan topladın!"
+      "title": "Smaç Uçuşu",
+      "desc": "Potaya uçarken savunmacıların kollarından topu kaçır, sonra SMAÇ!",
+      "rules": "Son saniye, takımın 1 sayı geride. Potaya doğru uçuyorsun ama savunmacılar kollarını uzatıp topu almaya çalışıyor! Parmağını ekranda kaydırarak topu kollardan kaçır. 4 canın var: 40 saniye dayanırsan muhteşem bir smaç yaparsın.",
+      "how": "Parmağını ekranda kaydır: top da o yöne gider. Bırakınca top ortaya döner.",
+      "lives": "Kalan can",
+      "progress": "Smaça: %{n}",
+      "aria": "Smaç uçuşu: topu savunmacıların kollarından kaçır",
+      "slam": "SMAÇ!",
+      "blocked": "Top kaptırıldı!",
+      "result": "{n} puan! (100 ve üstü = smaç yaptın)"
     },
     "thunder": {
       "title": "Funderstruck",
@@ -788,7 +785,7 @@
       "ucanSmac": {
         "title": "Uçan Smaç",
         "story": "Koç gözlerine inanamıyor: {name} neredeyse bulutlara kadar zıplıyor!",
-        "goal": "Smaç Zamanı'nda 10 puan topla.",
+        "goal": "Smaç Uçuşu'nda kollardan kaçıp smaçı yap.",
         "power": "Uçan Smaç: kuş gibi zıplıyorsun."
       },
       "uclukYagmuru": {

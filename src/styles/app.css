@@ -517,3 +517,6 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .defend-card span { display: flex; flex-direction: column; gap: 2px; }
 .defend-card b { font-size: 1.2rem; }
 .defend-card em { font-style: normal; align-self: flex-start; }
+.dunk-svg { touch-action: none; border-radius: var(--radius); width: 100%; height: auto; display: block; }
+.dunk-progress { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; margin: 4px 0 8px; }
+.dunk-progress i { display: block; height: 100%; background: linear-gradient(90deg, #f97316, #facc15); }
