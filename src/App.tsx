@@ -128,6 +128,10 @@ export function App() {
       {writeFailed && <div className="banner banner-warn" role="alert">{t('data.writeFailed')}</div>}
       <main>{screenFor(route)}</main>
       <nav className="bottomnav">
+        <a href={href()} className={route.length === 0 ? 'active' : ''} aria-current={route.length === 0 ? 'page' : undefined}>
+          <Icon name="home" />
+          <span>{t('nav.home')}</span>
+        </a>
         {NAV.map((n) => (
           <a key={n.route} href={href(n.route)} className={route[0] === n.route ? 'active' : ''} aria-current={route[0] === n.route ? 'page' : undefined}>
             <Icon name={n.icon} />
