@@ -513,3 +513,7 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .session-list b.good { color: #15803d; }
 .session-list b.mid { color: #b45309; }
 .session-list b.low { color: #b91c1c; }
+.defend-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 12px; border-radius: var(--radius); text-decoration: none; background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #0f172a; border: 2px solid #93c5fd; }
+.defend-card span { display: flex; flex-direction: column; gap: 2px; }
+.defend-card b { font-size: 1.2rem; }
+.defend-card em { font-style: normal; align-self: flex-start; }

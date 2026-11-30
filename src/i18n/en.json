@@ -708,7 +708,12 @@
       "wait": "TODO",
       "result": "TODO"
     },
-    "plus": "TODO"
+    "plus": "TODO",
+    "defend": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO"
+    }
   },
   "sync": {
     "title": "TODO",

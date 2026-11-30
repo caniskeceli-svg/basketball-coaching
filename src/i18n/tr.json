@@ -708,7 +708,12 @@
       "wait": "Yıldırımı bekle… ya da normal at: 1 puan.",
       "result": "{n} puan topladın!"
     },
-    "plus": "+{n}"
+    "plus": "+{n}",
+    "defend": {
+      "title": "Sen savun",
+      "desc": "Hücum oynarken savunmacını doğru yere sürükle. Savunmana göre puan alırsın!",
+      "rules": "Hücum kendi kendine oynar. Sen bir savunmacısın: parmağınla doğru yere sürükle. Doğru yerde geçirdiğin her an puan kazandırır; halka yeşilse doğru yerdesin. Bir akış seç ve \"Sen savun\"a bas."
+    }
   },
   "sync": {
     "title": "Cihazlar arası eşitleme",

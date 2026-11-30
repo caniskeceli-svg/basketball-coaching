@@ -11,7 +11,7 @@ import { Quiz } from './screens/Quiz';
 import { EditorRoute } from './screens/EditorHome';
 import { SharedPlay } from './screens/SharedPlay';
 import { Glossary } from './screens/Glossary';
-import { GameScreen, GamesList } from './screens/Games';
+import { GameScreen, GamesList, DefendGames } from './screens/Games';
 import { LikeChapter, LikeMap } from './screens/LikeStory';
 import { LearnPath, LessonView } from './screens/Learn';
 import { PositionsScreen } from './screens/PositionsScreen';
@@ -46,7 +46,7 @@ function screenFor(route: string[]): ReactNode {
     case 'p':
       return b ? <SharedPlay payload={b} /> : <Home />;
     case 'oyunlar':
-      return b ? <GameScreen key={b} id={b} /> : <GamesList />;
+      return b === 'savun' ? <DefendGames /> : b ? <GameScreen key={b} id={b} /> : <GamesList />;
     case 'like':
       return b ? <LikeChapter key={b} index={Number(b) - 1} /> : <LikeMap />;
     case 'pozisyonlar':

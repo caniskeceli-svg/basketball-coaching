@@ -7,6 +7,7 @@ import { t, tDyn } from '../i18n';
 import { MagicShoes, likeTitle } from './LikeStory';
 import { CHAPTERS } from '../games/likeStory';
 import { TEAM_COLORS } from '../state/theme';
+import { LiveList } from './Live';
 
 export function GamesList() {
   const { data, profile } = useAppState();
@@ -22,6 +23,16 @@ export function GamesList() {
           <small>{t('like.cardDesc', { done: Math.min(stats.like?.best ?? 0, CHAPTERS.length), total: CHAPTERS.length })}</small>
         </span>
       </a>
+      <a className="defend-card" href={href('oyunlar', 'savun')}>
+        <span className="defend-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width={56} height={56}><path d="M12 2 L20 5 V11 Q20 18 12 22 Q4 18 4 11 V5 Z" fill="#2563eb" stroke="#1e3a8a" strokeWidth={1.5} /><path d="M8 12 L11 15 L16 9" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </span>
+        <span>
+          <b>{t('games.defend.title')}</b>
+          <small>{t('games.defend.desc')}</small>
+          {stats['canli-savun'] && <em className="badge">{t('live.best', { n: stats['canli-savun']!.best })}</em>}
+        </span>
+      </a>
       <div className="play-list">
         {GAMES.map((g) => (
           <a key={g.id} className="play-card" href={href('oyunlar', g.id)}>
@@ -35,6 +46,22 @@ export function GamesList() {
           </a>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** "Sen savun": hücum oynarken savunmacını doğru yere sürükle, savunmana göre puan al. */
+export function DefendGames() {
+  return (
+    <div className="page">
+      <div className="title-row">
+        <a className="icon-btn" href={href('oyunlar')} aria-label={t('common.back')}>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+        </a>
+        <h1>{t('games.defend.title')}</h1>
+      </div>
+      <p className="lead">{t('games.defend.rules')}</p>
+      <LiveList />
     </div>
   );
 }
