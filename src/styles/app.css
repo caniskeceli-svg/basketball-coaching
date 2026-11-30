@@ -311,3 +311,10 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .story-text { font-size: 1.15rem; font-weight: 700; }
 .like-ending { font-size: 1.1rem; font-weight: 800; text-align: center; margin-top: 14px; }
 .buzzer { color: var(--bad); font-weight: 900; }
+
+/* Pozisyon: "Her pozisyon" ve ekran içi seçici */
+.pos-unknown { grid-column: 1 / -1; flex-direction: row; gap: 10px; }
+.pos-switch { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; font-weight: 800; }
+.pos-switch button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--border); background: var(--surface); font-weight: 900; font-size: 1.05rem; cursor: pointer; }
+.pos-switch button.on { background: #facc15; border-color: #ca8a04; }
+.pos-switch small { width: 100%; text-align: center; color: var(--muted); font-weight: 700; }

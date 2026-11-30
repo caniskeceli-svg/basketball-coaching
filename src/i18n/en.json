@@ -30,7 +30,8 @@
       "ciz": "TODO",
       "sozluk": "TODO",
       "oyunlar": "TODO"
-    }
+    },
+    "rotatePosition": "TODO"
   },
   "onboarding": {
     "welcome": "TODO",
@@ -43,7 +44,8 @@
     "position": "TODO",
     "dontKnow": "TODO",
     "teamColor": "TODO",
-    "privacy": "TODO"
+    "privacy": "TODO",
+    "positionHint": "TODO"
   },
   "position": {
     "1": "TODO",
@@ -718,5 +720,8 @@
         "power": "TODO"
       }
     }
+  },
+  "positionSwitch": {
+    "label": "TODO"
   }
 }

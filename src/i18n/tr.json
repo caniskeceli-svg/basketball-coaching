@@ -30,7 +30,8 @@
       "ciz": "Kendi oyununu çiz, kaydet ve paylaş.",
       "sozluk": "Basketbol kelimelerinin anlamı.",
       "oyunlar": "Basketbol mini oyunları: oyna, rekorunu kır."
-    }
+    },
+    "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
   "onboarding": {
     "welcome": "Sahadaki yerini, oyunları ve savunmayı adım adım öğren.",
@@ -41,9 +42,10 @@
     "namePlaceholder": "Adını yaz",
     "jersey": "Forma numaran",
     "position": "Pozisyonun",
-    "dontKnow": "Bilmiyorum",
+    "dontKnow": "Her pozisyon",
     "teamColor": "Takım rengin",
-    "privacy": "Bu bilgiler sadece bu cihazda kalır. Hiçbir yere gönderilmez."
+    "privacy": "Bu bilgiler sadece bu cihazda kalır. Hiçbir yere gönderilmez.",
+    "positionHint": "Küçük yaşta herkes her pozisyonu öğrenmeli. \"Her pozisyon\" seçersen uygulama her oyunda seni sırayla başka bir pozisyona koyar."
   },
   "position": {
     "1": "Oyun kurucu",
@@ -718,5 +720,8 @@
         "power": "Şampiyonluk!"
       }
     }
+  },
+  "positionSwitch": {
+    "label": "Sen kaçsın?"
   }
 }

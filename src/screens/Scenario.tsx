@@ -7,6 +7,8 @@ import { ANIM } from '../anim/timeline';
 import { useSmoothed } from '../lib/useSmoothed';
 import { DEFENSE_IDS, OFFENSE_IDS, isOffense, type DefenseId, type OffenseId, type PlayerId, type PlayerPositions } from '../plays/schema';
 import { highlightFor, useAppState } from '../state/AppState';
+import { useEffectivePosition } from '../state/position';
+import { PositionSwitcher } from '../components/PositionSwitcher';
 import type { Point } from '../lib/geom';
 import { t, tDyn } from '../i18n';
 
@@ -28,7 +30,8 @@ export function Scenario() {
   const shown: PlayerPositions = {};
   for (const id of [...OFFENSE_IDS, ...DEFENSE_IDS]) shown[id] = isOffense(id) ? offense[id] : smoothed[id];
 
-  const hl = highlightFor(profile, 'defense');
+  const [myPos, setMyPos] = useEffectivePosition(profile?.position ?? null, 'senaryo');
+  const hl = highlightFor({ position: myPos }, 'defense');
   const labels: Partial<Record<PlayerId, string>> = {};
   if (showLabels) for (const id of DEFENSE_IDS) labels[id] = roleShort(placement[id].role);
 
@@ -56,6 +59,7 @@ export function Scenario() {
             ariaLabel={t('scenario.courtAria')}
           />
         </div>
+        <PositionSwitcher value={myPos} onChange={setMyPos} />
         <div className="controls">
           <button className="btn" onClick={() => { setOffense({ ...BASE_FORMATION }); setBall('O1'); }}>
             {t('scenario.reset')}

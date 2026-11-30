@@ -7,7 +7,7 @@ import { t, tDyn } from '../i18n';
 export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profile | null; submitLabel: string; onSubmit: (p: Profile) => void }) {
   const [name, setName] = useState(initial?.name ?? '');
   const [jersey, setJersey] = useState(initial?.jersey ?? '');
-  const [position, setPosition] = useState<Position | null | undefined>(initial ? initial.position : undefined);
+  const [position, setPosition] = useState<Position | null | undefined>(initial ? initial.position : null);
   const [teamColor, setTeamColor] = useState(initial?.teamColor ?? 'red');
   const ready = position !== undefined;
   return (
@@ -28,17 +28,19 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profi
       </label>
       <fieldset className="field">
         <legend>{t('profile.position')}</legend>
+        <p className="hint">{t('profile.positionHint')}</p>
         <div className="pos-grid">
+          <button type="button" className={`pos-btn pos-unknown${position === null ? ' selected' : ''}`} onClick={() => setPosition(null)} aria-pressed={position === null}>
+            <b>1–5</b>
+            <span>{t('profile.dontKnow')}</span>
+          </button>
           {POSITIONS.map((p) => (
             <button type="button" key={p} className={`pos-btn${position === p ? ' selected' : ''}`} onClick={() => setPosition(p)} aria-pressed={position === p}>
               <b>{p}</b>
               <span>{tDyn(`position.${p}`)}</span>
             </button>
           ))}
-          <button type="button" className={`pos-btn pos-unknown${position === null ? ' selected' : ''}`} onClick={() => setPosition(null)} aria-pressed={position === null}>
-            <b>?</b>
-            <span>{t('profile.dontKnow')}</span>
-          </button>
+
         </div>
       </fieldset>
       <fieldset className="field">

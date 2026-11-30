@@ -25,7 +25,9 @@ function prompt(q: Question): string {
 
 export function Quiz() {
   const { profile, settings, updateSettings } = useAppState();
-  const position = settings.quizScope === 'mine' ? profile?.position ?? null : null;
+  // "Her pozisyon" modunda (sabit pozisyon yok) bütün pozisyonlardan sorulur.
+  const fixed = profile?.position ?? null;
+  const position = settings.quizScope === 'mine' ? fixed : null;
   const [seed, setSeed] = useState(() => Date.now() % 1e9);
   const questions = useMemo(() => generateQuiz({ seed, plays: BUILTIN_PLAYS, position }), [seed, position]);
   const [i, setI] = useState(0);
@@ -55,7 +57,8 @@ export function Quiz() {
   const q = questions[i]!;
   const current = pos ?? q.start;
   const players: PlayerPositions = { ...q.players, [q.playerId]: current };
-  const hl = profile?.position === q.position ? highlightFor(profile, q.kind) : null;
+  // Her soruda çocuk o sorunun oyuncusudur.
+  const hl = highlightFor({ position: q.position }, q.kind);
   const check = () => {
     const ok = isCorrect(q, current);
     setAnswered(ok);
@@ -77,10 +80,10 @@ export function Quiz() {
         <h1>{t('quiz.title')}</h1>
         <span className="badge">{t('quiz.progress', { n: i + 1, total: questions.length })}</span>
       </div>
-      {i === 0 && answered === null && (
+      {i === 0 && answered === null && fixed !== null && (
         <div className="seg quiz-scope">
           {(['mine', 'all'] as const).map((s) => (
-            <button key={s} className={settings.quizScope === s ? 'selected' : ''} aria-pressed={settings.quizScope === s} onClick={() => { updateSettings({ quizScope: s }); restart(); }} disabled={s === 'mine' && !profile?.position}>
+            <button key={s} className={settings.quizScope === s ? 'selected' : ''} aria-pressed={settings.quizScope === s} onClick={() => { updateSettings({ quizScope: s }); restart(); }}>
               {t(s === 'mine' ? 'quiz.scopeMine' : 'quiz.scopeAll')}
             </button>
           ))}

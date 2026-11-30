@@ -4,6 +4,8 @@ import { CourtView } from '../court/CourtView';
 import { useRafLoop } from '../lib/useRaf';
 import type { Play } from '../plays/schema';
 import { highlightFor, useAppState } from '../state/AppState';
+import { useEffectivePosition } from '../state/position';
+import { PositionSwitcher } from './PositionSwitcher';
 import { lt, t } from '../i18n';
 import { Icon } from './Icon';
 
@@ -20,6 +22,7 @@ export function PlayPlayer({ play }: { play: Play }) {
   const [auto, setAuto] = useState(false);
   const [hold, setHold] = useState(0);
   const [speed, setSpeed] = useState<0.5 | 1>(1);
+  const [myPos, setMyPos] = useEffectivePosition(profile?.position ?? null, play.id);
 
   useEffect(() => {
     setIdx(0);
@@ -68,8 +71,8 @@ export function PlayPlayer({ play }: { play: Play }) {
   };
 
   const frame = sampleTimeline(tl, Math.min(time, tl.duration));
-  const hl = highlightFor(profile, play.team);
-  const focus = profile?.position ? step.focusNote?.[String(profile.position) as '1'] : undefined;
+  const hl = highlightFor({ position: myPos }, play.team);
+  const focus = step.focusNote?.[String(myPos) as '1'];
 
   return (
     <div className="player">
@@ -83,6 +86,7 @@ export function PlayPlayer({ play }: { play: Play }) {
           ariaLabel={t('watch.courtAria', { step: idx + 1, total: steps.length })}
         />
       </div>
+      <PositionSwitcher value={myPos} onChange={setMyPos} />
       <div className="step-dots" role="tablist" aria-label={t('watch.steps')}>
         {steps.map((_, i) => (
           <button key={i} role="tab" aria-selected={i === idx} className={i === idx ? 'on' : i < idx ? 'done' : ''} onClick={() => goTo(i, i > 0)} aria-label={t('watch.stepN', { n: i + 1 })} />

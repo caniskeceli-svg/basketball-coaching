@@ -10,7 +10,7 @@ export function Home() {
     <div className="page home">
       <h1>{profile?.name ? t('home.helloName', { name: profile.name }) : t('home.hello')}</h1>
       <p className="lead">
-        {profile?.position ? t('home.yourPosition', { n: profile.position, pos: tDyn(`position.${profile.position}`) }) : t('home.noPosition')}
+        {profile?.position ? t('home.yourPosition', { n: profile.position, pos: tDyn(`position.${profile.position}`) }) : t('home.rotatePosition')}
       </p>
       <div className="tiles">
         {[...NAV, ...EXTRA].map((n) => (

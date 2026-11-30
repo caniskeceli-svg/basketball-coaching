@@ -157,3 +157,4 @@ Belirsiz noktalarda seçilen yollar:
   VITE_SUPABASE_ANON_KEY=eyJ...
   ```
   `anon` anahtarı gizli değildir (tarayıcıya zaten gider). Bu iki değer yoksa eşitleme kendiliğinden kapalıdır.
+- **Pozisyon: "Her pozisyon" varsayılan.** Küçük yaşta pozisyonlar oturmadığı için çocuk tek role kilitlenmesin diye, yeni profillerde varsayılan "Her pozisyon"dur ("Bilmiyorum" seçeneğinin yerine geçti; artık vurgusuz mod yok). Bu modda İzle ve Top kimde? her yeni oyunda çocuğu sırayla başka pozisyona koyar; Quiz bütün pozisyonlardan sorar ve her soruda çocuk o sorunun oyuncusudur. İzle ve Top kimde?'de "Sen kaçsın?" seçicisiyle pozisyon her an değiştirilebilir. Sabit pozisyon seçeneği duruyor.
