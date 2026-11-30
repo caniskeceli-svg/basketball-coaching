@@ -105,3 +105,40 @@ describe('Hakem Ol', () => {
     for (const c of CALLS) expect(Object.values(REF_SITUATIONS)).toContain(c);
   });
 });
+
+import { aimFromPull } from './DragShootCourt';
+import { ATTEMPTS, ZONE, dunkPoints, judgeDunk, judgeJump } from './DunkGame';
+import { BALLS_PER_RACK, ballPoints } from './ThreePointGame';
+import { MAX_POWER, MIN_POWER } from './hoopPhysics';
+
+describe('Sürükle-fırlat nişan', () => {
+  it('geri ve aşağı çekmek ileri ve yukarı atar; çok çekmek tam güç', () => {
+    const a = aimFromPull(-100, 100, 400);
+    expect(a.angle).toBeCloseTo(45, 5);
+    expect(a.power).toBeGreaterThan(MIN_POWER);
+    expect(aimFromPull(-1000, 1000, 400).power).toBeCloseTo(MAX_POWER, 5);
+    expect(aimFromPull(100, 0, 400).angle).toBe(85); // ters yöne çekmek dik atış
+  });
+});
+
+describe('Smaç Zamanı', () => {
+  it('zıplama ve smaç değerlendirmesi', () => {
+    expect(judgeJump(ZONE.from - 0.1)).toBe('early');
+    expect(judgeJump(ZONE.to + 0.1)).toBe('late');
+    expect(judgeJump((ZONE.from + ZONE.to) / 2)).toBe('perfect');
+    expect(judgeDunk(0.5)).toBe('perfect');
+    expect(judgeDunk(0.4)).toBe('ok');
+    expect(judgeDunk(0.1)).toBe('miss');
+    expect(dunkPoints('perfect', 'perfect')).toBe(3);
+    expect(dunkPoints('ok', 'ok')).toBe(1);
+    expect(dunkPoints('perfect', 'miss')).toBe(0);
+    expect(ATTEMPTS).toBe(8);
+  });
+});
+
+describe('Üçlük Yarışması', () => {
+  it('her sepetin son topu 2 sayı', () => {
+    expect(ballPoints(BALLS_PER_RACK - 1)).toBe(2);
+    expect(ballPoints(0)).toBe(1);
+  });
+});

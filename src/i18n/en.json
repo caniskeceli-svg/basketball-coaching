@@ -580,6 +580,50 @@
           "why": "TODO"
         }
       }
+    },
+    "drag": {
+      "aria": "TODO",
+      "how": "TODO",
+      "made": "TODO",
+      "miss": "TODO"
+    },
+    "ladder": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "level": "TODO",
+      "result": "TODO",
+      "names": {
+        "turnike": "TODO",
+        "yay": "TODO",
+        "uzak": "TODO",
+        "duvar": "TODO",
+        "pencere": "TODO",
+        "anahtar": "TODO"
+      }
+    },
+    "uclukYarisma": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "rackN": "TODO",
+      "money": "TODO",
+      "result": "TODO"
+    },
+    "dunk": {
+      "title": "TODO",
+      "desc": "TODO",
+      "rules": "TODO",
+      "tapZone": "TODO",
+      "tapTop": "TODO",
+      "jumpBtn": "TODO",
+      "dunkBtn": "TODO",
+      "early": "TODO",
+      "late": "TODO",
+      "noDunk": "TODO",
+      "good": "TODO",
+      "perfect": "TODO",
+      "result": "TODO"
     }
   },
   "sync": {

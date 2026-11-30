@@ -580,6 +580,50 @@
           "why": "Durup topu tuttuktan sonra pas vermek doğru bir hareket."
         }
       }
+    },
+    "drag": {
+      "aria": "Şut sahası: parmağını geri çek ve bırak",
+      "how": "Parmağını ekrana koy, geri çek ve bırak. Ne kadar çok çekersen o kadar güçlü atarsın.",
+      "made": "Sayı!",
+      "miss": "Olmadı!"
+    },
+    "ladder": {
+      "title": "Şut Merdiveni",
+      "desc": "Sapan gibi geri çek, bırak, potaya at. Her seviye biraz daha zor.",
+      "rules": "Parmağını geri çekip bırakınca top uçar. Her girişte bir üst seviyeye çıkarsın: pota uzaklaşır, önüne engel gelir. 3 top hakkın var. Sarı çizgi topun yolunu gösterir.",
+      "level": "Seviye {n} / {total}",
+      "result": "{n} seviye geçtin!",
+      "names": {
+        "turnike": "Yakından ısın!",
+        "yay": "Yüksek bir yay çiz.",
+        "uzak": "Uzaktan dene!",
+        "duvar": "Duvarın üstünden!",
+        "pencere": "Tavana çarpma!",
+        "anahtar": "En zoru: direk ve tavan!"
+      }
+    },
+    "uclukYarisma": {
+      "title": "Üçlük Yarışması",
+      "desc": "3 sepet, 15 top, 75 saniye. Renkli top 2 sayı!",
+      "rules": "Üç sayı çizgisindesin. Her sepette 5 top var, son top mavi renkli ve 2 sayı. Parmağını geri çekip bırakarak şut at. 75 saniyede kaç sayı yapabilirsin?",
+      "rackN": "{n}. sepet",
+      "money": "Renkli top: 2 sayı!",
+      "result": "{n} sayı topladın!"
+    },
+    "dunk": {
+      "title": "Smaç Zamanı",
+      "desc": "Yeşilde zıpla, tepede smaç yap!",
+      "rules": "Oyuncun potaya koşuyor. Yeşil bölgeye gelince dokun: zıplar. Havada en tepeye çıktığında yeniden dokun: smaç! Koyu yeşilde zıplarsan ve tam tepede basarsan ekstra puan. 8 deneme.",
+      "tapZone": "Yeşil bölgede dokun!",
+      "tapTop": "Şimdi en tepede dokun!",
+      "jumpBtn": "Zıpla!",
+      "dunkBtn": "Smaç!",
+      "early": "Erken zıpladın!",
+      "late": "Geç kaldın!",
+      "noDunk": "Smaç olmadı!",
+      "good": "Smaç!",
+      "perfect": "Mükemmel smaç!",
+      "result": "{n} puan topladın!"
     }
   },
   "sync": {

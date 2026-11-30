@@ -6,7 +6,7 @@
 - **Top kimde?:** Topu bir hücumcuya ver, hücumcuları sürükle. Adam adama savunma kural motoruyla canlı yerleşir, her savunmacının yanında nedeni yazar.
 - **Quiz:** "Nerede durmalısın?" Oyuncunu doğru yere sürükle, "Kontrol et"e bas. Puan ya da rozet yok, sadece anlık geri bildirim ve oturum özeti var.
 - **Çiz:** Kendi oyununu çiz, cihazına kaydet, linkle (WhatsApp) paylaş.
-- **Oyunlar:** 6 basketbol mini oyunu: Şut Ustası, Pas Yolu, Top Sürme Slalomu, 2 mi 3 mü?, Ribaund Kap, Hakem Ol. Her oyuncunun en iyi skoru ayrı tutulur.
+- **Oyunlar:** 9 basketbol mini oyunu: Şut Merdiveni, Üçlük Yarışması, Smaç Zamanı, Şut Ustası, Pas Yolu, Top Sürme Slalomu, 2 mi 3 mü?, Ribaund Kap, Hakem Ol. Şut fiziği açık kaynak [Hooping](https://github.com/douvy/hooping) projesinden (MIT); ayrıntılar `THIRD_PARTY_NOTICES.md`. Her oyuncunun en iyi skoru ayrı tutulur.
 - **Birden fazla oyuncu:** Açılışta "Kim oynuyor?" diye sorulur. Pozisyon, tema ve skorlar oyuncuya özeldir.
 - **Sözlük**, **Lejant**, iki görünüm (**Çocuk modu**, **Koç modu**), ana ekrana eklenebilir ve çevrimdışı çalışır (PWA).
 

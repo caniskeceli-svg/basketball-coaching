@@ -278,3 +278,14 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .sync-ok { color: var(--good); }
 .sync-error, .sync-offline { color: #b45309; }
 .family-code { font-family: ui-monospace, monospace; font-size: 1.15rem; letter-spacing: 0.05em; }
+
+/* Sürükle-fırlat ve üçlük yarışması */
+.drag-svg { touch-action: none; cursor: grab; max-height: 58dvh; }
+.racks { display: flex; justify-content: center; gap: 14px; }
+.rack { display: flex; gap: 4px; padding: 4px 6px; border-radius: 10px; border: 2px solid transparent; }
+.rack.current { border-color: var(--primary); }
+.rack-ball { width: 14px; height: 14px; border-radius: 50%; background: #fdba74; display: inline-block; }
+.rack-ball.money { background: #93c5fd; }
+.rack-ball.in { background: #16a34a; }
+.rack-ball.out { background: #9ca3af; }
+.rack-ball.now { outline: 2px solid var(--text); }
