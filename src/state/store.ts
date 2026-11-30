@@ -307,6 +307,25 @@ export function wipeEverything(): void {
   globalThis.dispatchEvent?.(new Event(STORE_EVENT));
 }
 
+/**
+ * Tek seferlik sıfırlama: RESET_EPOCH değiştirilince her cihaz bir sonraki açılışta
+ * eski bütün verilerini (aile kodu dahil) siler ve sıfırdan başlar. Her cihazda bir kez çalışır.
+ * Yeni bir toplu sıfırlama gerekmedikçe bu değer DEĞİŞTİRİLMEZ.
+ */
+export const RESET_EPOCH = '2026-11-30';
+const EPOCH_KEY = 'epoch';
+
+export function applyResetEpoch(): boolean {
+  const s = ls();
+  if (!s) return false;
+  if (getRaw(EPOCH_KEY) === RESET_EPOCH) return false;
+  let hadData = false;
+  for (let i = 0; i < s.length; i++) if (s.key(i)?.startsWith(PREFIX)) hadData = true;
+  if (hadData) wipeEverything();
+  setRaw(EPOCH_KEY, RESET_EPOCH);
+  return hadData;
+}
+
 // ---------------------------------------------------------------------------
 // Profil ve oyun işlemleri (saf)
 

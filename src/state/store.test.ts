@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  applyResetEpoch, RESET_EPOCH,
   DATA_KEY, PREFIX, exportBackup, importBackup, listBackups, listCorrupt, load, migrateV1, newId, recordGame,
   removeProfile, restoreBackup, safetySnapshot, update, upsertProfile, wipeEverything, type Profile,
 } from './store';
@@ -147,5 +148,20 @@ describe('veri deposu', () => {
     wipeEverything();
     expect(load().source).toBe('empty');
     expect(mem.getItem('baska-uygulama')).toBe('x');
+  });
+
+  it('toplu sıfırlama her cihazda bir kez çalışır', () => {
+    mem.setItem('baska-uygulama', 'x');
+    update((d) => upsertProfile(d, prof()));
+    mem.setItem(PREFIX + 'sync.v1', '{"code":"ABCDEFGHJKLM"}');
+    expect(applyResetEpoch()).toBe(true);
+    expect(load().source).toBe('empty');
+    expect(mem.getItem(PREFIX + 'sync.v1')).toBeNull();
+    expect(mem.getItem(PREFIX + 'epoch')).toBe(RESET_EPOCH);
+    expect(mem.getItem('baska-uygulama')).toBe('x');
+    // ikinci açılışta yeni veri silinmez
+    update((d) => upsertProfile(d, prof({ name: 'Yeni' })));
+    expect(applyResetEpoch()).toBe(false);
+    expect(load().data.profiles[0]!.name).toBe('Yeni');
   });
 });
