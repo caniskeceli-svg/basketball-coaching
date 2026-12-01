@@ -2,7 +2,7 @@
   "name": "basket-taktik",
   "private": true,
   "version": "1.0.0",
-  "description": "8 yaş çocuklar için kuşbakışı basketbol taktik uygulaması",
+  "description": "8 ya\u015f \u00e7ocuklar i\u00e7in ku\u015fbak\u0131\u015f\u0131 basketbol taktik uygulamas\u0131",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -12,22 +12,36 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "i18n:sync": "node scripts/sync-en.mjs",
-    "plays:sheet": "vite-node scripts/contact-sheet.tsx"
+    "plays:sheet": "vite-node scripts/contact-sheet.tsx",
+    "lint": "eslint . --max-warnings 0",
+    "test:e2e": "playwright test",
+    "check": "tsc --noEmit && eslint . --max-warnings 0 && vitest run"
   },
   "dependencies": {
     "lz-string": "^1.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "typescript": "^5.9.3",
-    "vite": "^5.4.21",
-    "vite-plugin-pwa": "^0.20.5",
-    "vitest": "^2.1.9"
+    "vite": "^6.4.6",
+    "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^4.1.12",
+    "eslint": "~9.39.5",
+    "@eslint/js": "~9.39.4",
+    "typescript-eslint": "~8.73.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.5.0",
+    "@playwright/test": "1.63.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.7"
+    }
   }
 }

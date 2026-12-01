@@ -30,6 +30,7 @@ export function useMatchInput(enabled: boolean) {
 
   useEffect(() => {
     if (!enabled) return;
+    const held = keys.current;
     const down = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
@@ -49,7 +50,7 @@ export function useMatchInput(enabled: boolean) {
     return () => {
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
-      keys.current.clear();
+      held.clear();
     };
   }, [enabled]);
 

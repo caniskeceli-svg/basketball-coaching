@@ -1,0 +1,44 @@
+name: Kontroller (tip, lint, test, derleme, tarayıcı)
+
+# main dışındaki dallar ve PR'lar için. main'in yayın akışı (deploy.yml) değişmedi.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tip denetimi
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Birim ve entegrasyon testleri
+        run: npm test
+      - name: Üretim derlemesi
+        run: npm run build
+      - name: Playwright tarayıcısı
+        run: npx playwright install --with-deps chromium
+      - name: Tarayıcı testleri
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

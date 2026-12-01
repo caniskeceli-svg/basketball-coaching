@@ -35,6 +35,8 @@ export function Quiz() {
   const position = settings.quizScope === 'mine' ? fixed : null;
   const [seed, setSeed] = useState(() => Date.now() % 1e9);
   const questions = useMemo(() => generateQuiz({ seed, plays: BUILTIN_PLAYS, position }), [seed, position]);
+  // Yeni ders/tur için yeni oturum kimliği: bağımlılık bilerek eklendi.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const sessionId = useMemo(() => answerId(), [seed]);
   const [i, setI] = useState(0);
   const [pos, setPos] = useState<Point | null>(null);

@@ -72,6 +72,8 @@ export function LessonView({ id }: { id: string }) {
 
 function LessonRun({ lesson }: { lesson: Lesson }) {
   const { markLesson, recordAnswer } = useAppState();
+  // Yeni ders/tur için yeni oturum kimliği: bağımlılık bilerek eklendi.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const sessionId = useMemo(() => answerId(), [lesson.id]);
   const play = findBuiltin(lesson.play)!;
   const parts: Part[] = ['watch', 'why', ...(lesson.practice ? (['practice'] as const) : []), 'decide'];
