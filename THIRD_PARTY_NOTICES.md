@@ -61,3 +61,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## lonski67/hoops — mekanik referansı (kod kopyalanmadı)
+
+Maç simülatörü (`src/match/`) yazılırken https://github.com/lonski67/hoops projesinin oyun mekanikleri incelendi (README'de "License: MIT" yazıyor; depoda ayrı LICENSE dosyası yok). Kod kopyalanmadı; şu fikirler özgün kodla yeniden uygulandı: şut hazırlığında savunmacının yaklaşması (closeout), basılı tutup bırakılan şut gücü ve ideal bölge bonusu, her top değişiminde check-ball, solda joystick ve sağda şut/pas/çal düğmeleri, sprite'ların kodla üretilmesi. Projedeki görseller (`assets/backgrounds`) ve NBA/WNBA takım adları kullanılmadı.

@@ -22,7 +22,8 @@
     "star": "TODO",
     "progress": "TODO",
     "home": "TODO",
-    "films": "TODO"
+    "films": "TODO",
+    "match": "TODO"
   },
   "home": {
     "hello": "TODO",
@@ -40,7 +41,8 @@
       "pozisyonlar": "TODO",
       "yildizim": "TODO",
       "gelisim": "TODO",
-      "filmler": "TODO"
+      "filmler": "TODO",
+      "mac": "TODO"
     },
     "rotatePosition": "TODO"
   },
@@ -1261,5 +1263,135 @@
     "doc": "TODO",
     "trailer": "TODO",
     "note": "TODO"
+  },
+  "match": {
+    "title": "TODO",
+    "lead": "TODO",
+    "prototype": "TODO",
+    "setup": {
+      "format": "TODO",
+      "difficulty": "TODO",
+      "coach": "TODO",
+      "view": "TODO",
+      "length": "TODO"
+    },
+    "format": {
+      "1v1": "TODO",
+      "2v2": "TODO",
+      "3v3": "TODO"
+    },
+    "diff": {
+      "easy": "TODO",
+      "normal": "TODO",
+      "hard": "TODO"
+    },
+    "coachLevel": {
+      "beginner": "TODO",
+      "intermediate": "TODO",
+      "advanced": "TODO",
+      "pro": "TODO"
+    },
+    "coachLevelHint": {
+      "beginner": "TODO",
+      "intermediate": "TODO",
+      "advanced": "TODO",
+      "pro": "TODO"
+    },
+    "view": {
+      "A": "TODO",
+      "B": "TODO",
+      "C": "TODO"
+    },
+    "start": "TODO",
+    "keys": "TODO",
+    "home": "TODO",
+    "away": "TODO",
+    "shotClock": "TODO",
+    "status": {
+      "yourBall": "TODO",
+      "theirBall": "TODO",
+      "onBall": "TODO",
+      "offBall": "TODO",
+      "defense": "TODO"
+    },
+    "controls": {
+      "stick": "TODO",
+      "shoot": "TODO",
+      "pass": "TODO",
+      "steal": "TODO"
+    },
+    "paused": "TODO",
+    "pause": "TODO",
+    "resume": "TODO",
+    "restart": "TODO",
+    "settings": "TODO",
+    "again": "TODO",
+    "toGames": "TODO",
+    "you": "TODO",
+    "mate": "TODO",
+    "rival": "TODO",
+    "result": {
+      "win": "TODO",
+      "loss": "TODO",
+      "draw": "TODO"
+    },
+    "stats": {
+      "player": "TODO",
+      "pts": "TODO",
+      "fg": "TODO",
+      "ast": "TODO",
+      "reb": "TODO",
+      "stl": "TODO",
+      "tov": "TODO"
+    },
+    "teamPlay": "TODO",
+    "metric": {
+      "openPasses": "TODO",
+      "moveAfterPass": "TODO",
+      "spacing": "TODO",
+      "defense": "TODO",
+      "shots": "TODO",
+      "helps": "TODO"
+    },
+    "metricNote": "TODO",
+    "coach": {
+      "name": "TODO",
+      "summaryTitle": "TODO",
+      "tips": {
+        "openTeammate": "TODO",
+        "dontHold": "TODO",
+        "moveAfterPass": "TODO",
+        "spacing": "TODO",
+        "getOpen": "TODO",
+        "findMan": "TODO",
+        "help": "TODO",
+        "betterShot": "TODO",
+        "betterShotPass": "TODO",
+        "turnover": "TODO",
+        "goodPass": "TODO",
+        "niceShot": "TODO",
+        "niceSteal": "TODO",
+        "niceRebound": "TODO",
+        "niceHelp": "TODO"
+      },
+      "good": {
+        "openPasses": "TODO",
+        "moveAfterPass": "TODO",
+        "spacing": "TODO",
+        "defense": "TODO",
+        "help": "TODO",
+        "shotSelection": "TODO"
+      },
+      "work": {
+        "moveAfterPass": "TODO",
+        "spacing": "TODO",
+        "defense": "TODO",
+        "shotSelection": "TODO"
+      }
+    },
+    "length": {
+      "short": "TODO",
+      "normal": "TODO"
+    }
   }
 }

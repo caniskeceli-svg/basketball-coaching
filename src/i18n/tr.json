@@ -22,7 +22,8 @@
     "star": "Yıldızım",
     "progress": "Gelişim",
     "home": "Ana sayfa",
-    "films": "Filmler"
+    "films": "Filmler",
+    "match": "Maç"
   },
   "home": {
     "hello": "Merhaba!",
@@ -40,7 +41,8 @@
       "pozisyonlar": "Beş pozisyonu tanı: nerede durur, ne yapar?",
       "yildizim": "Favori NBA yıldızın ve takımın: videolar, bilgiler.",
       "gelisim": "Cevap istatistikleri ve haftalık gelişim.",
-      "filmler": "En iyi 50 basketbol filmi ve fragmanları."
+      "filmler": "En iyi 50 basketbol filmi ve fragmanları.",
+      "mac": "Kendi oyuncunla 2’ye 2 maç oyna (prototip)."
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -1261,5 +1263,135 @@
     "doc": "Belgesel",
     "trailer": "Fragmanı izle",
     "note": "Sıralama eleştirmen ve izleyici beğenisine göre derlendi, resmî bir liste değil. Yaş etiketleri ABD film derecelendirmesine göre: Aile (G/PG), 13+ (PG-13), 18+ (R). Fragman linki YouTube aramasını açar; bir büyüğünle birlikte izle."
+  },
+  "match": {
+    "title": "Maç Simülatörü",
+    "lead": "Kendi oyuncunu yönet: top sür, pas ver, şut at, savunma yap. Takım arkadaşın ve rakipler kendi kendine oynar; sanal koç yol gösterir.",
+    "prototype": "Prototip: grafikler geçici çizimlerdir. Üç görünümü deneyip hangisini beğendiğini söyle.",
+    "setup": {
+      "format": "Maç",
+      "difficulty": "Zorluk",
+      "coach": "Sanal koç",
+      "view": "Görünüm",
+      "length": "Maç uzunluğu"
+    },
+    "format": {
+      "1v1": "1’e 1",
+      "2v2": "2’ye 2",
+      "3v3": "3’e 3"
+    },
+    "diff": {
+      "easy": "Kolay",
+      "normal": "Normal",
+      "hard": "Zor"
+    },
+    "coachLevel": {
+      "beginner": "Başlangıç",
+      "intermediate": "Orta",
+      "advanced": "İleri",
+      "pro": "Profesyonel"
+    },
+    "coachLevelHint": {
+      "beginner": "Doğru yer yeşil halkayla gösterilir, koç sık sık ipucu verir ve över.",
+      "intermediate": "Halka yok, koç daha seyrek ipucu verir.",
+      "advanced": "Maç sırasında yardım yok; maç sonunda değerlendirme.",
+      "pro": "Maç sırasında yardım yok; maç sonunda ayrıntılı karar değerlendirmesi."
+    },
+    "view": {
+      "A": "A · Taktik",
+      "B": "B · Retro",
+      "C": "C · Modern"
+    },
+    "start": "Maça başla",
+    "keys": "Klavye: oklar/WASD hareket · Boşluk ya da K basılı tut-bırak şut · J ya da E pas · L ya da Q top çal · Shift hızlı koşu. Telefonda: soldaki joystick ve sağdaki düğmeler.",
+    "home": "BİZ",
+    "away": "RAKİP",
+    "shotClock": "Hücum {n}",
+    "status": {
+      "yourBall": "Top sizde: tepeden başla.",
+      "theirBall": "Top rakipte: adamını bul.",
+      "onBall": "Top sende: sür, pas ver ya da şut at.",
+      "offBall": "Top arkadaşında: boşluğa git ya da potaya kat et.",
+      "defense": "Savunmadasın: adamınla pota arasında dur."
+    },
+    "controls": {
+      "stick": "Hareket joystick’i",
+      "shoot": "Şut",
+      "pass": "Pas",
+      "steal": "Çal"
+    },
+    "paused": "Duraklatıldı",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "restart": "Yeniden başlat",
+    "settings": "Ayarlar",
+    "again": "Yeniden oyna",
+    "toGames": "Oyunlara dön",
+    "you": "Sen",
+    "mate": "Takım arkadaşı",
+    "rival": "Rakip",
+    "result": {
+      "win": "Kazandınız!",
+      "loss": "Bu sefer rakip kazandı",
+      "draw": "Berabere"
+    },
+    "stats": {
+      "player": "Oyuncu",
+      "pts": "Sayı",
+      "fg": "İsabet",
+      "ast": "Asist",
+      "reb": "Rib.",
+      "stl": "Top çalma",
+      "tov": "Top kaybı"
+    },
+    "teamPlay": "Takım oyunun (senin oyuncun)",
+    "metric": {
+      "openPasses": "Boştaki arkadaşa pas: {n}",
+      "moveAfterPass": "Pas verdikten sonra hareket ettin: {moved} kez, durdun: {stood} kez",
+      "spacing": "Top arkadaşındayken boşluk bıraktığın zaman: %{n}",
+      "defense": "Savunmada doğru yerde geçen zaman: %{n}",
+      "shots": "Boş şut: {open} · Rakip yakınken şut: {contested}",
+      "helps": "Yardım savunması: {n}"
+    },
+    "metricNote": "Bu değerler sadece bu oyundaki kararlarını gösterir; gerçek sahadaki yeteneğinin ölçümü değildir.",
+    "coach": {
+      "name": "Koç:",
+      "summaryTitle": "Koçun notları",
+      "tips": {
+        "openTeammate": "Takım arkadaşın boşta. Pas seçeneğini düşün!",
+        "dontHold": "Topu çok tuttun. Sür, pas ver ya da şut at.",
+        "moveAfterPass": "Pas verdikten sonra hareket et: potaya kat et ya da boşluğa git.",
+        "spacing": "Top arkadaşındayken ondan biraz uzaklaş, boş alan oluştur.",
+        "getOpen": "Savunman yakında. Bir kat et ya da yön değiştir, boşa çık!",
+        "findMan": "Kendi oyuncuna dikkat et: onunla pota arasında dur.",
+        "help": "Takım arkadaşın geçildi, yardım savunmasını düşün!",
+        "betterShot": "Daha iyi bir şut pozisyonu bulabilirsin: biraz daha yaklaş ya da boşa çık.",
+        "betterShotPass": "Rakip yakındı, arkadaşın boştaydı. Pas da iyi bir seçenek olabilirdi.",
+        "turnover": "Top kaybı oldu, sorun değil. Pas yolunu kontrol et, sonra savunmaya hazırlan.",
+        "goodPass": "Harika pas! Asist yaptın.",
+        "niceShot": "Güzel sayı!",
+        "niceSteal": "Süper top çalma!",
+        "niceRebound": "İyi ribaund!",
+        "niceHelp": "Çok iyi yardım savunması!"
+      },
+      "good": {
+        "openPasses": "Boştaki arkadaşını görüp pas verdin.",
+        "moveAfterPass": "Pas verdikten sonra durmadın, hareket ettin.",
+        "spacing": "Top arkadaşındayken iyi boşluk bıraktın.",
+        "defense": "Savunmada çoğu zaman doğru yerdeydin.",
+        "help": "Takım arkadaşın geçilince yardıma gittin.",
+        "shotSelection": "Şutlarını çoğunlukla boştayken attın."
+      },
+      "work": {
+        "moveAfterPass": "Pas verdikten sonra hareket etmeyi dene: ver ve kaç!",
+        "spacing": "Top arkadaşındayken ona yaklaşma; boşluk bırak ki pas yolu açılsın.",
+        "defense": "Savunmada adamınla pota arasında kalmaya çalış.",
+        "shotSelection": "Rakip dibindeyken şut yerine pas ya da sürüşü dene."
+      }
+    },
+    "length": {
+      "short": "Kısa (7 sayı · 2 dk)",
+      "normal": "Normal (11 sayı · 4 dk)"
+    }
   }
 }

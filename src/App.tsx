@@ -18,6 +18,7 @@ import { PositionsScreen } from './screens/PositionsScreen';
 import { MyStar } from './screens/MyStar';
 import { Progress } from './screens/Progress';
 import { Films } from './screens/Films';
+import { Match } from './screens/Match';
 import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
@@ -60,6 +61,8 @@ function screenFor(route: string[]): ReactNode {
       return <Progress />;
     case 'filmler':
       return <Films />;
+    case 'mac':
+      return <Match />;
     case 'sozluk':
       return <Glossary />;
     case 'ayarlar':

@@ -23,6 +23,15 @@ export function GamesList() {
           <small>{t('like.cardDesc', { done: Math.min(stats.like?.best ?? 0, CHAPTERS.length), total: CHAPTERS.length })}</small>
         </span>
       </a>
+      <a className="like-card match-card" href={href('mac')}>
+        <span className="match-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width={64} height={64}><circle cx="12" cy="12" r="10" fill="#f97316" stroke="#7c2d12" strokeWidth="1.2" /><path d="M2 12 H22 M12 2 V22 M5 5 Q10 12 5 19 M19 5 Q14 12 19 19" fill="none" stroke="#7c2d12" strokeWidth="1.1" /></svg>
+        </span>
+        <span>
+          <b>{t('match.title')}</b>
+          <small>{t('home.desc.mac')}</small>
+        </span>
+      </a>
       <a className="like-card funder-card" href={href('funderstruck')}>
         <FunderHero size={84} />
         <span>

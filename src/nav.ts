@@ -13,6 +13,7 @@ export const NAV: NavItem[] = [
 
 /** Ana sayfadaki ek kutular. */
 export const EXTRA: NavItem[] = [
+  { route: 'mac', icon: 'ball', label: 'nav.match', desc: 'home.desc.mac' },
   { route: 'gelisim', icon: 'legend', label: 'nav.progress', desc: 'home.desc.gelisim' },
   { route: 'yildizim', icon: 'star', label: 'nav.star', desc: 'home.desc.yildizim' },
   { route: 'filmler', icon: 'watch', label: 'nav.films', desc: 'home.desc.filmler' },
