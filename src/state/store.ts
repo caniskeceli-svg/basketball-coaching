@@ -448,6 +448,13 @@ export function markLesson(d: AppData, profileId: string, lessonId: string, now 
   return { ...d, progress: { ...d.progress, [profileId]: { ...d.progress[profileId], [lessonId]: now } } };
 }
 
+/** İlerleme haritasına bir sayı yazar; eskisinden büyükse (eşitlemede de büyük değer kalır). */
+export function setProgressMax(d: AppData, profileId: string, key: string, value: number): AppData {
+  const cur = d.progress[profileId]?.[key] ?? 0;
+  if (!(value > cur)) return d;
+  return { ...d, progress: { ...d.progress, [profileId]: { ...d.progress[profileId], [key]: value } } };
+}
+
 /** "Sen savun" akışı başına en iyi puan: ilerleme haritasında "savun:<akış>" anahtarıyla (eşitlemede büyüğü kalır). */
 export const flowBestKey = (flowId: string) => 'savun:' + flowId;
 export function recordFlowBest(d: AppData, profileId: string, flowId: string, pct: number): AppData {

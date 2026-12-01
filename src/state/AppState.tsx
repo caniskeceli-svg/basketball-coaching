@@ -25,6 +25,8 @@ type Ctx = {
   setFavorites: (f: { favStar?: string | null; favTeam?: string | null }) => void;
   recordGame: (game: GameId, score: number) => void;
   markLesson: (lessonId: string) => void;
+  /** İlerleme haritasına yazar (büyük değer kalır): akademi yıldızı, favori, son açılış… */
+  setProgressMax: (key: string, value: number) => void;
   recordFlowBest: (flowId: string, pct: number) => void;
   /** Bir cevabı etkin profile kaydeder (istatistik). */
   recordAnswer: (a: Omit<Answer, 'i' | 't'>) => void;
@@ -97,6 +99,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       recordAnswer: (a) => mutate((d) => (d.activeId ? store.recordAnswer(d, d.activeId, a) : d)),
       recordFlowBest: (flowId, pct) => mutate((d) => (d.activeId ? store.recordFlowBest(d, d.activeId, flowId, pct) : d)),
       markLesson: (lessonId) => mutate((d) => (d.activeId ? store.markLesson(d, d.activeId, lessonId) : d)),
+      setProgressMax: (key, value) => mutate((d) => (d.activeId ? store.setProgressMax(d, d.activeId, key, value) : d)),
       recordGame: (game, score) =>
         mutate((d) => (d.activeId ? store.recordGame(d, d.activeId, game, score) : d)),
       problems: initial.problems,
