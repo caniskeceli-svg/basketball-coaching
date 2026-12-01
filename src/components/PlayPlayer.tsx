@@ -6,13 +6,30 @@ import type { Play } from '../plays/schema';
 import { highlightFor, useAppState } from '../state/AppState';
 import { useEffectivePosition } from '../state/position';
 import { PositionSwitcher } from './PositionSwitcher';
-import { lt, t } from '../i18n';
+import { getLang, lt, t } from '../i18n';
 import { Icon } from './Icon';
 
 const READ_DELAY = 2.6; // sn: otomatik oynatmada adımlar arası okuma süresi (1x)
 
 /** Bir oyunu adım adım oynatır. İzle modu ve paylaşılan oyun önizlemesi bunu kullanır. */
-export function PlayPlayer({ play }: { play: Play }) {
+/** Boş alan göstergesi: oyunculardan en az 3,2 m uzak noktalar (yarım saha ızgarası). */
+function openSpots(players: Record<string, { x: number; y: number } | undefined>, court: 'half' | 'full') {
+  const out: { x: number; y: number }[] = [];
+  const maxY = court === 'half' ? 12 : 26;
+  for (let y = 1.5; y <= maxY; y += 1.5)
+    for (let x = 1; x <= 14; x += 1.5) {
+      const d = Math.min(99, ...Object.values(players).filter(Boolean).map((p) => Math.hypot(p!.x - x, p!.y - y)));
+      if (d >= 3.2) out.push({ x, y });
+    }
+  return out;
+}
+
+const SPEEDS = [0.5, 1, 1.5] as const;
+
+/**
+ * stopAt: bu adıma gelince animasyon biter bitmez durur ve onStop çağrılır (derslerde karar noktası).
+ */
+export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: number; onStop?: () => void }) {
   const { profile } = useAppState();
   const steps = play.steps;
   const last = steps.length - 1;
@@ -21,7 +38,8 @@ export function PlayPlayer({ play }: { play: Play }) {
   const [frozen, setFrozen] = useState(false);
   const [auto, setAuto] = useState(false);
   const [hold, setHold] = useState(0);
-  const [speed, setSpeed] = useState<0.5 | 1>(1);
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
+  const [showSpace, setShowSpace] = useState(false);
   const [myPos, setMyPos] = useEffectivePosition(profile?.position ?? null, play.id);
 
   useEffect(() => {
@@ -42,6 +60,11 @@ export function PlayPlayer({ play }: { play: Play }) {
       return;
     }
     if (!auto) return;
+    if (stopAt !== undefined && idx >= stopAt) {
+      setAuto(false);
+      onStop?.();
+      return;
+    }
     const h = hold + d;
     if (h >= READ_DELAY) {
       setHold(0);
@@ -71,6 +94,17 @@ export function PlayPlayer({ play }: { play: Play }) {
   };
 
   const frame = sampleTimeline(tl, Math.min(time, tl.duration));
+  const stopped = stopAt !== undefined && idx >= stopAt;
+  const say = () => {
+    try {
+      const u = new SpeechSynthesisUtterance(lt(step.text));
+      u.lang = getLang() === 'tr' ? 'tr-TR' : 'en-US';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* konuşma desteklenmiyor */
+    }
+  };
   const hl = highlightFor({ position: myPos }, play.team);
   const focus = step.focusNote?.[String(myPos) as '1'];
 
@@ -83,6 +117,7 @@ export function PlayPlayer({ play }: { play: Play }) {
           ball={frame.ball}
           arrows={tl.arrows}
           highlightId={hl}
+          underlay={showSpace ? <g className="open-space" pointerEvents="none">{openSpots(frame.players, play.court).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={0.75} />)}</g> : undefined}
           ariaLabel={t('watch.courtAria', { step: idx + 1, total: steps.length })}
         />
       </div>
@@ -108,16 +143,30 @@ export function PlayPlayer({ play }: { play: Play }) {
         <button className="ctrl ctrl-main" onClick={togglePlay} aria-label={auto ? t('watch.pause') : t('watch.play')}>
           <Icon name={auto ? 'pause' : 'play'} size={34} />
         </button>
-        <button className="ctrl" onClick={() => idx < last && goTo(idx + 1, true)} disabled={idx >= last} aria-label={t('watch.next')}>
+        <button className="ctrl" onClick={() => idx < last && !stopped && goTo(idx + 1, true)} disabled={idx >= last || stopped} aria-label={t('watch.next')}>
           <Icon name="next" size={28} />
         </button>
         <button className="ctrl" onClick={() => goTo(idx, idx > 0)} aria-label={t('watch.replay')}>
           <Icon name="replay" size={26} />
         </button>
-        <button className="ctrl ctrl-speed" onClick={() => setSpeed(speed === 1 ? 0.5 : 1)} aria-label={t('watch.speed')}>
-          {speed === 1 ? t('watch.speed1') : t('watch.speed05')}
+        <button className="ctrl ctrl-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]!)} aria-label={t('watch.speed')}>
+          {speed === 1 ? t('watch.speed1') : speed === 0.5 ? t('watch.speed05') : t('watch.speed15')}
         </button>
       </div>
+      <div className="controls controls-extra">
+        <label className="scrub">
+          <span>{t('watch.frame')}</span>
+          <input type="range" min={0} max={1} step={0.02} value={animating ? time / tl.duration : 1}
+            onChange={(e) => {
+              setAuto(false);
+              setFrozen(true);
+              setTime(Number(e.target.value) * tl.duration);
+            }} aria-label={t('watch.frameAria')} />
+        </label>
+        <button className={`btn btn-small${showSpace ? ' btn-primary' : ''}`} aria-pressed={showSpace} onClick={() => setShowSpace(!showSpace)}>{t('watch.space')}</button>
+        {'speechSynthesis' in window && <button className="btn btn-small" onClick={say} aria-label={t('academy.speak')}>🔊</button>}
+      </div>
+      {stopped && !animating && onStop && <button className="btn btn-primary btn-big" onClick={onStop}>{t('watch.decide')}</button>}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { findBuiltin } from '../plays';
-import { findLesson } from '../learn';
+import { findLesson } from '../academy';
 import { SITUATION_DEFS } from '../quiz/situations';
 import { lt, tDyn } from '../i18n';
 
@@ -14,6 +14,14 @@ export function questionLabel(q: string): string {
   if (kind === 'oyun') {
     const p = findBuiltin(a);
     return p ? tDyn('progress.label.play', { title: lt(p.title) }) : q;
+  }
+  if (kind === 'ak' || kind === 'iq') {
+    const l = findLesson(a);
+    if (a.startsWith('taktik-')) {
+      const p = findBuiltin(a.slice(7));
+      return p ? tDyn('progress.label.play', { title: lt(p.title) }) : q;
+    }
+    return l ? tDyn('progress.label.lessonDecision', { title: lt(l.title) }) : q;
   }
   if (kind === 'ders') {
     const l = findLesson(a);

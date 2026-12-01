@@ -1,0 +1,400 @@
+import { useMemo, useState, type ReactNode } from 'react';
+import { CourtView } from '../../court/CourtView';
+import { ANIM } from '../../anim/timeline';
+import { PlayPlayer } from '../../components/PlayPlayer';
+import { PlaceQuestion } from '../../components/PlaceQuestion';
+import { GuidedRun } from '../../screens/Scenario';
+import { GUIDED } from '../../engine/scenarioTasks';
+import { findBuiltin } from '../../plays';
+import { dist, distToSegment, makeRng, type Point } from '../../lib/geom';
+import { href } from '../../lib/router';
+import { getLang, lt, t, tDyn } from '../../i18n';
+import { isOffense, type PlayerId, type PlayerPositions } from '../../plays/schema';
+import { findScenario } from '../../match/scenario';
+import { inZone, zoneSample } from '../zones';
+import { placeQuestion, sceneFrame } from '../scene';
+import type { Block, Option, Scene, Tx } from '../types';
+import { ScenarioRun } from './ScenarioRun';
+import { GAMES } from '../../games/registry';
+
+/** Bir sorunun sonucu: ilk denemede doğru mu, ipucu kullanıldı mı, sonradan doğru bulundu mu. */
+export type Outcome = { ok: boolean; hint?: boolean; retryOk?: boolean; m?: number };
+export type BlockProps = { onAnswer: (o: Outcome) => void; onNext: () => void };
+
+/** Sesli anlatım: tarayıcının konuşma sentezi (çevrimdışı da çalışabilir; yoksa düğme gizlenir). */
+export function Speak({ text }: { text: Tx }) {
+  const ok = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  if (!ok) return null;
+  const say = () => {
+    try {
+      const u = new SpeechSynthesisUtterance(lt(text));
+      u.lang = getLang() === 'tr' ? 'tr-TR' : 'en-US';
+      u.rate = 0.95;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* konuşma desteklenmiyor */
+    }
+  };
+  return (
+    <button type="button" className="btn btn-small speak-btn" onClick={say} aria-label={t('academy.speak')}>
+      🔊 {t('academy.listen')}
+    </button>
+  );
+}
+
+function withBall(players: PlayerPositions, ball: Point | null, holder: PlayerId | null): Point | null {
+  if (holder && players[holder]) return { x: players[holder]!.x + ANIM.ballOffset.x, y: players[holder]!.y + ANIM.ballOffset.y };
+  return ball;
+}
+
+function SceneCourt({ scene, you, children, ...rest }: { scene: Scene; you?: PlayerId; children?: ReactNode } & Partial<React.ComponentProps<typeof CourtView>>) {
+  const f = sceneFrame(scene);
+  if (!f) return null;
+  const players = rest.players ?? f.players;
+  return (
+    <div className="court-wrap lesson-court">
+      <CourtView court={f.court} players={players} ball={withBall(players, f.ball, f.holder)} highlightId={you ?? null} ariaLabel={t('learn.decisionAria')} {...rest} />
+      {children}
+    </div>
+  );
+}
+
+function Feedback({ ok, why, onNext, extra }: { ok: boolean; why: Tx; onNext: () => void; extra?: ReactNode }) {
+  return (
+    <div className={`feedback ${ok ? 'ok' : 'bad'}`} role="status">
+      <b>{ok ? t('quiz.correct') : t('learn.gotIt')}</b>
+      <p>{lt(why)}</p>
+      {extra}
+      <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>
+    </div>
+  );
+}
+
+// ——— LEARN ——————————————————————————————————————————————
+
+export function LearnBlock({ b, onNext }: { b: Extract<Block, { t: 'learn' }> } & BlockProps) {
+  return (
+    <div className="why-card learn-card">
+      {b.scene && <SceneCourt scene={b.scene} you={b.you} />}
+      <p>{lt(b.text)}</p>
+      <div className="btn-row">
+        <Speak text={b.text} />
+        <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>
+      </div>
+    </div>
+  );
+}
+
+// ——— Seçenekler (tek ya da çok doğru) —————————————————————————
+
+function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q: Tx; options: Option[]; multi?: boolean; hint?: Tx; scene?: Scene; you?: PlayerId } & BlockProps) {
+  const [picked, setPicked] = useState<number[]>([]);
+  const [tries, setTries] = useState(0);
+  const [done, setDone] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [lastWrong, setLastWrong] = useState<number[]>([]);
+  const correct = options.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0);
+  const check = (sel: number[]) => {
+    const ok = sel.length === correct.length && sel.every((i) => correct.includes(i));
+    if (tries === 0) onAnswer({ ok, hint: showHint });
+    else if (ok) onAnswer({ ok: true, retryOk: true });
+    setTries(tries + 1);
+    if (ok) setDone(true);
+    else setLastWrong(sel.filter((i) => !correct.includes(i)).concat(correct.filter((i) => !sel.includes(i) && multi)));
+  };
+  return (
+    <div className="player decision">
+      {scene && <SceneCourt scene={scene} you={you} />}
+      <div className="step-text">
+        <span className="step-num">{multi ? t('academy.pickAll') : t('learn.whatWouldYouDo')}</span>
+        <p><b>{lt(q)}</b></p>
+        <Speak text={q} />
+      </div>
+      <div className="choice-list">
+        {options.map((o, i) => {
+          const sel = picked.includes(i);
+          const cls = done ? (o.ok ? ' right' : sel ? ' wrong' : '') : sel ? ' selected' : '';
+          return (
+            <button key={i} className={`btn btn-big choice${cls}`} disabled={done} aria-pressed={sel}
+              onClick={() => {
+                if (multi) setPicked(sel ? picked.filter((x) => x !== i) : [...picked, i]);
+                else {
+                  setPicked([i]);
+                  check([i]);
+                }
+              }}>
+              {lt(o.text)}
+            </button>
+          );
+        })}
+      </div>
+      {multi && !done && <button className="btn btn-primary btn-big" disabled={!picked.length} onClick={() => check(picked)}>{t('academy.check')}</button>}
+      {!done && hint && !showHint && tries === 0 && <button className="btn btn-small" onClick={() => setShowHint(true)}>{t('academy.hint')}</button>}
+      {!done && showHint && hint && <p className="hint">{lt(hint)}</p>}
+      {!done && lastWrong.length > 0 && (
+        <div className="feedback bad" role="status">
+          <b>{t('learn.thinkAgain')}</b>
+          {lastWrong.slice(0, 2).map((i) => <p key={i}>{lt(options[i]!.why)}</p>)}
+        </div>
+      )}
+      {done && (
+        <Feedback ok={tries === 1} why={options[correct[0]!]!.why} onNext={onNext}
+          extra={multi && correct.length > 1 ? correct.slice(1).map((i) => <p key={i}>{lt(options[i]!.why)}</p>) : null} />
+      )}
+    </div>
+  );
+}
+
+export const ChoiceBlock = ({ b, ...p }: { b: Extract<Block, { t: 'choice' }> } & BlockProps) => <Options q={b.q} options={b.options} multi={b.multi} hint={b.hint} scene={b.scene} you={b.you} {...p} />;
+
+// ——— WATCH (karar noktalı) ——————————————————————————————————
+
+export function WatchBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'watch' }> } & BlockProps) {
+  const play = findBuiltin(b.play)!;
+  const [paused, setPaused] = useState(false);
+  const [answered, setAnswered] = useState(!b.pause);
+  return (
+    <div className="watch-block">
+      {b.note && <p className="lead">{lt(b.note)}</p>}
+      {!paused || answered ? (
+        <PlayPlayer play={play} stopAt={b.pause && !answered ? b.pause.step : undefined} onStop={() => setPaused(true)} />
+      ) : (
+        <Options q={b.pause!.q} options={b.pause!.options} scene={{ play: b.play, step: b.pause!.step }} you={b.you} onAnswer={onAnswer} onNext={() => setAnswered(true)} />
+      )}
+      {answered && <button className="btn btn-primary btn-big lesson-next" onClick={onNext}>{t('learn.continue')}</button>}
+      {b.pause && !answered && !paused && <p className="hint">{t('academy.watchPause')}</p>}
+    </div>
+  );
+}
+
+// ——— ORDER ——————————————————————————————————————————————
+
+export function OrderBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'order' }> } & BlockProps) {
+  const start = useMemo(() => {
+    const idx = b.items.map((_, i) => i);
+    const rng = makeRng(b.items.length * 7919 + b.items[0]!.tr.length);
+    for (let k = 0; k < 20 && idx.every((v, i) => v === i); k++) idx.sort(() => rng() - 0.5);
+    if (idx.every((v, i) => v === i)) idx.reverse();
+    return idx;
+  }, [b]);
+  const [order, setOrder] = useState(start);
+  const [tries, setTries] = useState(0);
+  const [done, setDone] = useState(false);
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d;
+    if (j < 0 || j >= order.length) return;
+    const o = [...order];
+    [o[i], o[j]] = [o[j]!, o[i]!];
+    setOrder(o);
+  };
+  const check = () => {
+    const ok = order.every((v, i) => v === i);
+    if (tries === 0) onAnswer({ ok });
+    else if (ok) onAnswer({ ok: true, retryOk: true });
+    setTries(tries + 1);
+    if (ok) setDone(true);
+  };
+  return (
+    <div className="player">
+      <div className="step-text"><p><b>{lt(b.q)}</b></p><span className="hint">{t('academy.orderHint')}</span></div>
+      <ol className="order-list">
+        {order.map((v, i) => (
+          <li key={v} className={done ? 'right' : tries > 0 && v !== i ? 'wrong' : ''}>
+            <span className="order-num">{i + 1}</span>
+            <span className="order-text">{lt(b.items[v]!)}</span>
+            {!done && (
+              <span className="order-btns">
+                <button className="icon-btn" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t('academy.up')}>▲</button>
+                <button className="icon-btn" onClick={() => move(i, 1)} disabled={i === order.length - 1} aria-label={t('academy.down')}>▼</button>
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {!done && <button className="btn btn-primary btn-big" onClick={check}>{t('academy.check')}</button>}
+      {!done && tries > 0 && <p className="game-msg bad">{t('academy.orderWrong')}</p>}
+      {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
+    </div>
+  );
+}
+
+// ——— ZONE ——————————————————————————————————————————————
+
+export function ZoneBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'zone' }> } & BlockProps) {
+  const [tap, setTap] = useState<Point | null>(null);
+  const [tries, setTries] = useState(0);
+  const [done, setDone] = useState(false);
+  const f = b.scene ? sceneFrame(b.scene) : null;
+  const ballX = f?.ball?.x ?? 7.5;
+  const court = b.court ?? f?.court ?? 'half';
+  const onTap = (p: Point) => {
+    if (done) return;
+    setTap(p);
+    const ok = inZone(b.zone, p, ballX);
+    if (tries === 0) onAnswer({ ok });
+    else if (ok) onAnswer({ ok: true, retryOk: true });
+    setTries(tries + 1);
+    if (ok) setDone(true);
+  };
+  const sample = zoneSample(b.zone, ballX);
+  const overlay = (
+    <g pointerEvents="none">
+      {tap && <circle cx={tap.x} cy={tap.y} r={0.45} className={done ? 'tap-ok' : 'tap-bad'} />}
+      {!done && tries >= 2 && <circle cx={sample.x} cy={sample.y} r={0.7} className="tap-hint" />}
+    </g>
+  );
+  return (
+    <div className="player">
+      <div className="step-text"><p><b>{lt(b.q)}</b></p></div>
+      <div className="court-wrap lesson-court">
+        <CourtView court={court} players={f?.players ?? {}} ball={f ? withBall(f.players, f.ball, f.holder) : null} onCourtTap={onTap} overlay={overlay} ariaLabel={lt(b.q)} />
+      </div>
+      {!done && tries > 0 && <p className="game-msg bad">{t('academy.zoneWrong')}</p>}
+      {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
+    </div>
+  );
+}
+
+// ——— PASS ——————————————————————————————————————————————
+
+export function PassBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'pass' }> } & BlockProps) {
+  const f = sceneFrame(b.scene)!;
+  const [tries, setTries] = useState(0);
+  const [picked, setPicked] = useState<PlayerId | null>(null);
+  const [done, setDone] = useState(false);
+  const mates = (Object.keys(f.players) as PlayerId[]).filter((id) => isOffense(id) && id !== b.you);
+  const tapPlayer = (id: PlayerId) => {
+    if (done || !mates.includes(id)) return;
+    const ok = b.open.includes(id);
+    setPicked(id);
+    if (tries === 0) onAnswer({ ok });
+    else if (ok) onAnswer({ ok: true, retryOk: true });
+    setTries(tries + 1);
+    if (ok) setDone(true);
+  };
+  const from = f.players[b.you]!;
+  const to = picked ? f.players[picked] : null;
+  const overlay = to ? <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} className={done ? 'pass-ok' : 'pass-bad'} pointerEvents="none" /> : null;
+  return (
+    <div className="player">
+      <div className="step-text"><p><b>{lt(b.q)}</b></p><span className="hint">{t('academy.passHint')}</span></div>
+      <div className="court-wrap lesson-court">
+        <CourtView court={f.court} players={f.players} ball={withBall(f.players, f.ball, f.holder)} highlightId={b.you} interactiveIds={mates} onPlayerTap={tapPlayer} overlay={overlay} youLabel={false} ariaLabel={lt(b.q)} />
+      </div>
+      {!done && picked && <p className="game-msg bad">{b.wrong?.[picked] ? lt(b.wrong[picked]!) : t('academy.passWrong')}</p>}
+      {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
+    </div>
+  );
+}
+
+// ——— PLACE ——————————————————————————————————————————————
+
+export function PlaceBlock({ b, onAnswer, onNext, seed }: { b: Extract<Block, { t: 'place' }>; seed: number } & BlockProps) {
+  const q = useMemo(() => placeQuestion(b.from, makeRng(seed)), [b, seed]);
+  if (!q) return <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>;
+  return <PlaceQuestion q={q} nextLabel={t('learn.continue')} onAnswer={(ok, m) => onAnswer({ ok, m })} onNext={onNext} />;
+}
+
+// ——— DRAW ——————————————————————————————————————————————
+
+export function DrawBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'draw' }> } & BlockProps) {
+  const f = sceneFrame(b.scene)!;
+  const start = f.players[b.you]!;
+  const [path, setPath] = useState<Point[]>([start]);
+  const [tries, setTries] = useState(0);
+  const [done, setDone] = useState(false);
+  const [why, setWhy] = useState<'far' | 'through' | null>(null);
+  const cur = path[path.length - 1]!;
+  const players = { ...f.players, [b.you]: cur };
+  const finish = () => {
+    const end = path[path.length - 1]!;
+    const avoid = b.avoid ? f.players[b.avoid] : null;
+    const through = !!avoid && path.some((p, i) => i > 0 && distToSegment(avoid, path[i - 1]!, p) < 0.7);
+    const ok = dist(end, b.to) <= (b.radius ?? 1.5) && !through;
+    if (tries === 0) onAnswer({ ok });
+    else if (ok) onAnswer({ ok: true, retryOk: true });
+    setTries(tries + 1);
+    if (ok) setDone(true);
+    else {
+      setWhy(through ? 'through' : 'far');
+      setPath([start]);
+    }
+  };
+  const overlay = (
+    <g pointerEvents="none">
+      <polyline points={path.map((p) => `${p.x},${p.y}`).join(' ')} className="draw-path" />
+      {(done || tries >= 2) && <circle cx={b.to.x} cy={b.to.y} r={b.radius ?? 1.5} className="tap-hint" />}
+    </g>
+  );
+  return (
+    <div className="player">
+      <div className="step-text"><p><b>{lt(b.q)}</b></p><span className="hint">{t('academy.drawHint')}</span></div>
+      <div className="court-wrap lesson-court">
+        <CourtView court={f.court} players={players} ball={withBall(players, f.ball, f.holder)} highlightId={b.you} interactiveIds={done ? [] : [b.you]}
+          onDragStart={() => setPath([start])}
+          onDragMove={(_, p) => setPath((ps) => (dist(ps[ps.length - 1]!, p) > 0.25 ? [...ps, p] : ps))}
+          onDragEnd={finish} overlay={overlay} ariaLabel={lt(b.q)} />
+      </div>
+      {!done && why && <p className="game-msg bad">{t(why === 'through' ? 'academy.drawThrough' : 'academy.drawFar')}</p>}
+      {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
+    </div>
+  );
+}
+
+// ——— PRACTICE: rehberli görev, senaryo, saha antrenmanı, mini oyun —————————————
+
+export function GuidedBlock({ b, onNext }: { b: Extract<Block, { t: 'guided' }> } & BlockProps) {
+  const g = GUIDED.find((x) => x.id === b.id)!;
+  return <GuidedRun sc={g} embedded onDone={onNext} />;
+}
+
+export function ScenarioBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'scenario' }> } & BlockProps) {
+  const sc = findScenario(b.id)!;
+  return <ScenarioRun sc={sc} embedded onFirstResult={(ok) => onAnswer({ ok })} onDone={onNext} />;
+}
+
+export function DrillBlock({ b, onNext }: { b: Extract<Block, { t: 'drill' }> } & BlockProps) {
+  const [checked, setChecked] = useState<number[]>([]);
+  return (
+    <div className="card drill-card">
+      <span className="step-num">{t('academy.drill')}</span>
+      <h2>{lt(b.title)}</h2>
+      <ol className="drill-steps">
+        {b.steps.map((s, i) => (
+          <li key={i}>
+            <label>
+              <input type="checkbox" checked={checked.includes(i)} onChange={() => setChecked(checked.includes(i) ? checked.filter((x) => x !== i) : [...checked, i])} />
+              <span>{lt(s)}</span>
+            </label>
+          </li>
+        ))}
+      </ol>
+      <p><b>{t('academy.reps')}</b> {lt(b.reps)}</p>
+      {b.safety && <p className="hint">⚠️ {lt(b.safety)}</p>}
+      <p className="hint">{t('academy.drillNote')}</p>
+      <div className="btn-row">
+        <Speak text={{ tr: b.steps.map((s) => s.tr).join(' '), en: b.steps.map((s) => s.en).join(' ') }} />
+        <button className="btn btn-primary btn-big" onClick={onNext}>{checked.length === b.steps.length ? t('academy.drillDone') : t('academy.drillLater')}</button>
+      </div>
+    </div>
+  );
+}
+
+export function GameBlock({ b, onNext }: { b: Extract<Block, { t: 'game' }> } & BlockProps) {
+  return (
+    <div className="card drill-card">
+      <span className="step-num">{t('academy.gameTask')}</span>
+      <h2>{tDyn(`games.${gameKey(b.id)}.title`)}</h2>
+      <p>{lt(b.task)}</p>
+      <p className="hint">{t('academy.gameNote')}</p>
+      <div className="btn-row">
+        <a className="btn btn-big" href={href('oyunlar', b.id)} target="_blank" rel="noopener">{t('academy.playGame')}</a>
+        <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Oyun kimliği → tr.json'daki games.<anahtar> (oyun kayıt defterinden). */
+const gameKey = (id: string) => GAMES.find((g) => g.id === id)?.key ?? id;

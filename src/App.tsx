@@ -13,7 +13,10 @@ import { SharedPlay } from './screens/SharedPlay';
 import { Glossary } from './screens/Glossary';
 import { GameScreen, GamesList, DefendGames } from './screens/Games';
 import { FunderChapter, FunderMap, LikeChapter, LikeMap } from './screens/LikeStory';
-import { LearnPath, LessonView } from './screens/Learn';
+import { AcademyHome, AcademyMap, LessonList, MistakeReview } from './academy/ui/AcademyScreens';
+import { LessonScreen } from './academy/ui/LessonPlayer';
+import { IQCenter } from './academy/ui/IQCenter';
+import { ScenarioPage } from './academy/ui/ScenarioPage';
 import { PositionsScreen } from './screens/PositionsScreen';
 import { MyStar } from './screens/MyStar';
 import { Progress } from './screens/Progress';
@@ -36,7 +39,14 @@ function screenFor(route: string[]): ReactNode {
     case undefined:
       return <Home />;
     case 'ogren':
-      return b ? <LessonView key={b} id={b} /> : <LearnPath />;
+      if (!b) return <AcademyHome />;
+      if (b === 'a') return <AcademyMap id={c ?? 'rookie'} />;
+      if (b === 'liste') return <LessonList key={route.join('/')} filter={c ?? 'ara'} arg={route[3]} />;
+      if (b === 'tekrar') return <MistakeReview />;
+      if (b === 'senaryo') return <ScenarioPage key={c} id={c ?? ''} />;
+      return <LessonScreen key={b} id={b} />;
+    case 'iq':
+      return <IQCenter key={b ?? ''} mode={b} />;
     case 'izle':
       return b ? <WatchPlay id={b} /> : <WatchList />;
     case 'senaryo':

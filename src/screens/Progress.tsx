@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { href } from '../lib/router';
 import { useAppState } from '../state/AppState';
-import { ALL_LESSONS } from '../learn';
+import { LESSONS as ALL_LESSONS } from '../academy';
 import { activeDays, groupBy, hardest, lastTwoWeeks, rate, sessions, tally, weekly, type Answer, type Tally } from '../stats/answers';
 import { questionLabel } from '../stats/labels';
 import { POSITIONS } from '../plays/schema';
