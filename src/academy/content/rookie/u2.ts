@@ -1,0 +1,140 @@
+import { learn, no, ok, P, scene, S, tx, unit } from '../kit';
+
+const SAFE = tx('Kaygan olmayan bir zeminde, etrafında eşya yokken çalış.', 'Practice on a non-slippery floor with nothing around you.');
+
+/** Ünite 2 — Top bende: temel beceriler. */
+export default unit('rookie', 'r2', [
+  {
+    id: 'r-uclu-tehdit', cat: 'skills', diff: 1, min: 3, tags: ['footwork', 'reading'],
+    title: tx('Üçlü tehdit duruşu', 'Triple threat stance'),
+    goal: tx('Topu yakalayınca şut, pas ve sürüşe hazır duruşa geçer ve önce potaya bakar.', 'Gets into a stance ready to shoot, pass or drive after the catch and looks at the basket first.'),
+    blocks: [
+      learn('Topu yakalayınca dizlerini bük, topu beline yakın tut ve potaya bak. Buna üçlü tehdit denir.', 'When you catch, bend your knees, hold the ball near your hip and face the basket. That is the triple threat.'),
+      learn('Bu duruşta üç seçeneğin var: şut, pas ya da sürüş. Savunmacın hangisini yapacağını bilemez.', 'From here you have three options: shoot, pass or drive. Your defender cannot know which.'),
+      { t: 'choice', q: tx('Topu kanatta yakaladın. İlk ne yaparsın?', 'You caught the ball on the wing. What do you do first?'),
+        options: [ok('Potaya dönüp bakarım', 'Turn and look at the basket', 'Potaya bakınca hem şutu, hem boş arkadaşı, hem sürüş yolunu görürsün.', 'Facing the basket lets you see the shot, open teammates and driving lanes.'), no('Hemen sürmeye başlarım', 'Start dribbling right away', 'Hemen sürersen bir seçeneğini harcarsın. Önce bak.', 'Dribbling right away uses up an option. Look first.'), no('Topu başımın üstüne kaldırırım', 'Lift the ball over my head', 'Top yukarıdayken sürmek ve şut atmak yavaşlar. Beline yakın tut.', 'With the ball overhead, driving and shooting get slower. Keep it near your hip.')], assess: true },
+      { t: 'drill', title: tx('Yakala ve dön', 'Catch and face'), steps: [tx('Topu duvara at, dönerken yakala.', 'Throw the ball against a wall and catch it.'), tx('Dizlerini bük, topu beline al.', 'Bend your knees and bring the ball to your hip.'), tx('Potaya (ya da duvardaki işarete) dön ve "şut, pas, sürüş" de.', 'Face the basket (or a mark on the wall) and say "shot, pass, drive".')], reps: tx('10 kez', '10 times'), safety: SAFE },
+    ],
+    recap: tx('Yakala, dizlerini bük, potaya bak: şut, pas, sürüş.', 'Catch, bend your knees, face the basket: shot, pass, drive.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'r-top-surme', cat: 'skills', diff: 1, min: 4, tags: ['dribble'], games: ['top-surme'],
+    title: tx('Top sürme: başın yukarıda', 'Dribbling: head up'),
+    goal: tx('Parmak uçlarıyla, topa bakmadan, beline kadar sektirerek sürer.', 'Dribbles with fingertips, eyes up, bouncing the ball no higher than the waist.'),
+    blocks: [
+      learn('Topu avucunla değil parmak uçlarınla it. Top belinden yukarı çıkmasın.', 'Push the ball with your fingertips, not your palm. Keep it below your waist.'),
+      learn('Sürerken topa değil sahaya bak. Böylece boş arkadaşını ve savunmacını görürsün.', 'While dribbling, look at the court, not the ball. Then you see open teammates and defenders.'),
+      { t: 'choice', q: tx('Sürerken nereye bakmalısın?', 'Where should you look while dribbling?'),
+        options: [ok('Sahaya ve arkadaşlarıma', 'At the court and my teammates', 'Başın yukarıdaysa pas fırsatlarını görürsün.', 'With your head up you see passing chances.'), no('Topa', 'At the ball', 'Topa bakarsan önündeki savunmacıyı ve boş arkadaşını göremezsin.', 'Looking at the ball, you miss the defender and open teammates.')], assess: true },
+      { t: 'drill', title: tx('Gözü kapalı sayı', 'Eyes-up counting'), steps: [tx('Yerinde topu sağ elinle sür.', 'Dribble in place with your right hand.'), tx('Biri parmaklarıyla bir sayı göstersin, sen topa bakmadan söyle.', 'Have someone hold up fingers; call the number without looking at the ball.'), tx('Sonra sol elinle tekrarla.', 'Then repeat with your left hand.')], reps: tx('Her elle 30 saniye, 3 tur', '30 seconds each hand, 3 rounds'), safety: SAFE },
+      { t: 'game', id: 'top-surme', task: tx('Top Sürme Ritmi oyununda ritmi tut.', 'Keep the beat in the Dribble Rhythm game.') },
+    ],
+    recap: tx('Parmak uçları, bel hizası, baş yukarıda.', 'Fingertips, waist high, head up.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'r-iki-el', cat: 'skills', diff: 1, min: 3, tags: ['dribble'],
+    title: tx('İki elle de sür', 'Dribble with both hands'),
+    goal: tx('Savunmacıdan uzak eliyle sürmesi gerektiğini bilir ve iki elle de sürmeyi çalışır.', 'Knows to dribble with the hand away from the defender and practices both hands.'),
+    blocks: [
+      learn('Topu savunmacından uzak elinle sür. Savunmacın soldaysa sağ elinle, sağdaysa sol elinle.', 'Dribble with the hand farther from your defender. Defender on your left: right hand. On your right: left hand.'),
+      { t: 'choice', q: tx('Sola doğru sürüyorsun, savunmacın sağ tarafında. Hangi elle sürersin?', 'You are dribbling left and the defender is on your right. Which hand?'),
+        options: [ok('Sol elimle', 'My left hand', 'Sol el savunmacıdan uzaktadır, vücudun topu korur.', 'Your left hand is away from the defender; your body protects the ball.'), no('Sağ elimle', 'My right hand', 'Sağ el savunmacıya yakın kalır, top kolayca çalınır.', 'Your right hand is near the defender, so the ball is easy to steal.')], assess: true },
+      { t: 'drill', title: tx('Sağ-sol merdiveni', 'Right-left ladder'), steps: [tx('Sağ elle 10 sektir.', '10 bounces with the right hand.'), tx('Sol elle 10 sektir.', '10 bounces with the left hand.'), tx('Önden el değiştirerek 10 kez (crossover).', '10 crossovers in front of you.')], reps: tx('3 tur', '3 rounds'), safety: SAFE },
+    ],
+    recap: tx('Savunmacından uzak elle sür; zayıf elini her gün biraz çalış.', 'Dribble with the hand away from the defender; work your weak hand a little every day.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'r-durus', cat: 'skills', diff: 1, min: 3, tags: ['footwork'],
+    title: tx('İki ayakla dur', 'The jump stop'),
+    goal: tx('Koşarken topu alınca iki ayağıyla aynı anda dengeli durur.', 'Stops on both feet at once, balanced, after catching on the move.'),
+    blocks: [
+      learn('Koşarken topu yakalayınca küçük bir sıçrayışla iki ayağının üstüne aynı anda dur. Dizlerin bükük olsun.', 'When you catch on the run, land on both feet at the same time with a small hop. Knees bent.'),
+      learn('Böyle durunca iki ayağından birini pivot ayağı seçebilirsin ve adımlama yapmazsın.', 'Stopping like this lets you choose either foot as your pivot, and you won\'t travel.'),
+      { t: 'choice', q: tx('İki ayakla durmanın en büyük faydası nedir?', 'What is the biggest benefit of a jump stop?'),
+        options: [ok('Dengeli kalırım ve iki ayağımla da pivot yapabilirim', 'I stay balanced and can pivot on either foot', 'Dengeli dururken pas ve şut kolaylaşır.', 'Balanced, you can pass and shoot more easily.'), no('Daha hızlı koşarım', 'I run faster', 'Durmak hız için değil, kontrol için.', 'Stopping is for control, not speed.')], assess: true },
+      { t: 'drill', title: tx('Koş, yakala, dur', 'Run, catch, stop'), steps: [tx('Topu önüne doğru hafifçe at.', 'Toss the ball a little ahead of you.'), tx('Koşup yakala ve iki ayakla dur.', 'Run, catch it and jump stop.'), tx('"Donmuş heykel" gibi bir saniye kıpırdamadan bekle.', 'Freeze like a statue for one second.')], reps: tx('8 kez', '8 times'), safety: SAFE },
+    ],
+    recap: tx('Yakala, iki ayakla dur, dizler bükük, denge.', 'Catch, two-foot stop, knees bent, balance.'),
+    src: ['player-dev', 'fiba-rules'],
+  },
+  {
+    id: 'r-pivot', cat: 'skills', diff: 1, min: 3, tags: ['footwork'],
+    title: tx('Pivot: bir ayak yerde dön', 'Pivot: turn with one foot down'),
+    goal: tx('Pivot ayağını kaldırmadan dönerek topu savunmacıdan korur ve pas açısı bulur.', 'Turns without lifting the pivot foot to protect the ball and find a passing angle.'),
+    blocks: [
+      learn('Pivot ayağının ön kısmı yerde kalır, öbür ayağınla dönersin. Sanki ayağın yere çivili.', 'The ball of your pivot foot stays down and you turn with the other foot, as if it were nailed to the floor.'),
+      { t: 'choice', q: tx('Durdun, savunmacı önüne geldi, arkadaşın arkanda boş. Ne yaparsın?', 'You stopped, a defender is in front and a teammate is open behind you. What do you do?'), scene: scene({ O1: P(7.5, 8.6), D1: P(7.5, 7.6), O2: P(10.6, 11.2), O3: S.lWing, O4: S.lCorner, O5: S.rBlock }, 'O1'), you: 'O1',
+        options: [ok('Pivotla dönüp ona pas veririm', 'Pivot and pass to them', 'Pivot hem topu korur hem yeni bir pas açısı açar.', 'A pivot protects the ball and opens a new passing angle.'), no('Topu savunmacının üstünden atarım', 'Throw it over the defender', 'Savunmacının elleri yukarıda, top kolayca kapılır.', 'The defender\'s hands are up; the ball is easily stolen.'), no('Topu yeniden sürerim', 'Dribble again', 'Sürmeyi bitirdin, yeniden sürmek çift driplingtir.', 'You already stopped; dribbling again is a double dribble.')], assess: true },
+      { t: 'drill', title: tx('Saat pivotu', 'Clock pivots'), steps: [tx('Sol ayağını pivot ayağı yap.', 'Make your left foot the pivot.'), tx('Sağ ayağınla öne ve arkaya dönerek bir tur tamamla.', 'Step forward and back with your right foot to turn a full circle.'), tx('Ayak değiştir.', 'Switch feet.')], reps: tx('Her ayakla 4 tur', '4 circles each foot'), safety: SAFE },
+    ],
+    recap: tx('Bir ayak yere çivili, öbürüyle dön: top güvende.', 'One foot nailed down, turn with the other: the ball is safe.'),
+    src: ['player-dev', 'fiba-rules'],
+  },
+  {
+    id: 'r-gogus-pasi', cat: 'skills', diff: 1, min: 3, tags: ['passing'],
+    title: tx('Göğüs pası', 'The chest pass'),
+    goal: tx('İki elle, adım atarak, arkadaşının göğsüne düz bir pas verir.', 'Throws a straight two-hand pass to a teammate\'s chest while stepping in.'),
+    blocks: [
+      learn('Topu göğsünde iki elle tut, arkadaşına doğru bir adım at ve kollarını uzatıp başparmaklarını aşağı çevir.', 'Hold the ball at your chest with both hands, step toward your teammate and push your arms out, thumbs turning down.'),
+      { t: 'order', q: tx('Göğüs pasını sırala.', 'Put the chest pass in order.'), items: [tx('Arkadaşına bak', 'Look at your teammate'), tx('Topu göğsünde tut', 'Hold the ball at your chest'), tx('Ona doğru adım at', 'Step toward them'), tx('Kollarını uzat, başparmaklar aşağı', 'Extend your arms, thumbs down')], why: tx('Önce hedef, sonra adım ve itiş: top düz ve hızlı gider.', 'Target first, then step and push: the ball goes straight and fast.'), assess: true },
+      { t: 'drill', title: tx('Duvar pası', 'Wall passes'), steps: [tx('Duvardan 3 adım uzakta dur.', 'Stand 3 steps from a wall.'), tx('Göğüs hizasında bir işarete göğüs pası at.', 'Chest pass to a mark at chest height.'), tx('Topu yakala ve tekrarla.', 'Catch and repeat.')], reps: tx('20 pas', '20 passes'), safety: SAFE },
+    ],
+    recap: tx('Bak, adım at, it: başparmaklar aşağı.', 'Look, step, push: thumbs down.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'r-sektirme-pasi', cat: 'skills', diff: 2, min: 3, tags: ['passing', 'reading'],
+    title: tx('Sektirme pası ne zaman?', 'When to use a bounce pass'),
+    goal: tx('Savunmacının elleri yukarıdayken sektirme pası kullanmayı seçer.', 'Chooses a bounce pass when the defender\'s hands are up.'),
+    blocks: [
+      learn('Savunmacının elleri yukarıdaysa topu yerden sektirerek ver. Top, yolun üçte ikisinde yere değsin.', 'If the defender\'s hands are up, bounce the pass. Aim to hit the floor about two-thirds of the way.'),
+      { t: 'choice', q: tx('Savunmacın kollarını havaya kaldırmış, 5 potanın yanında boş. Nasıl pas verirsin?', 'Your defender has both arms up and 5 is open near the basket. How do you pass?'), scene: scene({ O3: P(4.2, 6.8), D3: P(4.9, 6.0), O5: P(6.2, 3.0), D5: P(7.8, 1.8), O1: S.top, O2: S.rWing, O4: S.rCorner }, 'O3'), you: 'O3',
+        options: [ok('Sektirme pası', 'A bounce pass', 'Eller yukarıdayken alttan giden pas en güvenlisidir.', 'With the hands up, a pass under them is safest.'), no('Yüksek bir lob pası', 'A high lob', 'Yüksek pası savunmacı eliyle yakalayabilir.', 'The defender can reach a high pass.'), no('Hiç pas vermem', 'No pass at all', '5 boş. Doğru pasla kolay sayı gelir.', '5 is open. The right pass gives an easy basket.')], assess: true },
+    ],
+    recap: tx('Eller yukarıdaysa top aşağıdan gider.', 'Hands up? The ball goes under.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'r-sut-formu', cat: 'skills', diff: 1, min: 4, tags: ['shooting'], games: ['sut-ustasi'],
+    title: tx('Şut: denge, göz, dirsek, bilek', 'Shooting: balance, eyes, elbow, wrist'),
+    goal: tx('Şut atarken dengede durur, çembere bakar, dirseğini altta tutar ve bileğini kırar.', 'Shoots balanced, eyes on the rim, elbow under the ball and wrist snapped.'),
+    blocks: [
+      learn('Ayaklar omuz genişliğinde, gözler çemberde. Dirsek topun altında, atışta bilek "kurabiye kavanozuna el sokar" gibi kırılır.', 'Feet shoulder-width apart, eyes on the rim. Elbow under the ball; on release, snap your wrist like reaching into a cookie jar.'),
+      { t: 'order', q: tx('Şutu sırala.', 'Put the shot in order.'), items: [tx('Ayaklar dengede', 'Balanced feet'), tx('Gözler çemberde', 'Eyes on the rim'), tx('Dizlerden yukarı it', 'Push up from the legs'), tx('Bileği kır ve öyle bekle', 'Snap the wrist and hold it')], why: tx('Güç bacaktan gelir, yön bilek ve parmaklardan.', 'Power comes from the legs, direction from wrist and fingers.'), assess: true },
+      { t: 'drill', title: tx('Yakın şut', 'Close-range shots'), steps: [tx('Potanın önünde, bir adım uzakta dur.', 'Stand one step in front of the basket.'), tx('Tek elle, bilek kırarak 10 şut at.', 'Shoot 10 one-hand shots, snapping your wrist.'), tx('5 girerse bir adım geri git.', 'Make 5 and take one step back.')], reps: tx('3 nokta', '3 spots'), safety: tx('Pota ve top yaşına uygun olsun; ağır topla zorlanma.', 'Use a basket and ball suited to your age; don\'t strain with a heavy ball.') },
+      { t: 'game', id: 'sut-ustasi', task: tx('Şut Ustası oyununda zamanlamayı yakala.', 'Find your timing in the Shot Master game.') },
+    ],
+    recap: tx('Denge, göz, dirsek, bilek: güç bacaktan.', 'Balance, eyes, elbow, wrist: power from the legs.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'r-turnike', cat: 'skills', diff: 2, min: 4, tags: ['shooting', 'footwork'],
+    title: tx('Turnike adımları', 'Layup steps'),
+    goal: tx('Sağdan turnikede sağ-sol adımla sol ayaktan sıçrayıp sağ elle atar.', 'On a right-side layup, steps right-left and jumps off the left foot to shoot with the right hand.'),
+    blocks: [
+      learn('Sağdan turnikede: sağ adım, sol adım, sol ayaktan sıçra, sağ elle topu panodaki karenin köşesine bırak.', 'Right-side layup: right step, left step, jump off your left foot, lay the ball off the top corner of the square with your right hand.'),
+      { t: 'order', q: tx('Sağdan turnikeyi sırala.', 'Order the right-hand layup.'), items: [tx('Topu yakala', 'Gather the ball'), tx('Sağ adım', 'Right step'), tx('Sol adım ve sol ayaktan sıçra', 'Left step and jump off the left foot'), tx('Sağ elle panoya bırak', 'Lay it off the glass with your right hand')], why: tx('İki adım serbesttir; üçüncüsü adımlama olur.', 'Two steps are allowed; a third is a travel.'), assess: true },
+      { t: 'choice', q: tx('Soldan turnikede hangi elle atarsın?', 'On a left-side layup, which hand do you shoot with?'),
+        options: [ok('Sol elle', 'Left hand', 'Potadan uzak el savunmacıdan da uzaktır.', 'The outside hand is also farther from the defender.'), no('Sağ elle', 'Right hand', 'Soldan sağ elle atınca top savunmacıya yaklaşır ve vücudunun önünden geçer.', 'Shooting right-handed from the left brings the ball across your body toward the defender.')], assess: true },
+      { t: 'drill', title: tx('Adım adım turnike', 'Step-by-step layup'), steps: [tx('Topsuz: sağ-sol-zıpla, sağ dizini kaldır.', 'Without a ball: right-left-jump, lift your right knee.'), tx('Topu elinde tutarak aynı adımlar.', 'Same steps holding the ball.'), tx('Bir sektirmeyle başla ve panoya bırak.', 'Start with one dribble and lay it off the glass.')], reps: tx('Her taraftan 8', '8 from each side'), safety: SAFE },
+    ],
+    recap: tx('Sağdan: sağ-sol-zıpla, sağ el. Soldan: sol-sağ-zıpla, sol el.', 'Right side: right-left-jump, right hand. Left side: left-right-jump, left hand.'),
+    src: ['player-dev', 'fiba-rules'],
+  },
+  {
+    id: 'r-top-yakalama', cat: 'skills', diff: 1, min: 3, tags: ['passing', 'offball'],
+    title: tx('Topu yakalamak: eller hazır', 'Catching: hands ready'),
+    goal: tx('Pası isterken ellerini hedef gibi gösterir ve topa doğru bir adım atarak yakalar.', 'Shows a target with the hands and steps toward the pass to catch it.'),
+    blocks: [
+      learn('Pası isterken ellerini göster: arkadaşın nereye atacağını bilir. Top gelince ona doğru bir adım at.', 'Show your hands when you want the ball so your teammate knows where to throw. Step toward the pass as it comes.'),
+      { t: 'choice', q: tx('Pas sana geliyor, savunmacın arkanda. Ne yaparsın?', 'A pass is coming and your defender is behind you. What do you do?'),
+        options: [ok('Topa doğru adım atıp yakalarım', 'Step toward the ball and catch it', 'Topa giderek savunmacının pası kesmesini zorlaştırırsın.', 'Meeting the pass makes it hard for the defender to cut it off.'), no('Topun bana gelmesini beklerim', 'Wait for it to reach me', 'Beklersen savunmacın önüne geçip topu kesebilir.', 'If you wait, the defender can step in front and steal it.')], assess: true },
+      { t: 'drill', title: tx('Hedef eller', 'Target hands'), steps: [tx('Bir aile büyüğü sana pas atsın.', 'Have a parent pass to you.'), tx('Pastan önce ellerini göğüs hizasında göster.', 'Show your hands at chest height before the pass.'), tx('Bir adım öne çıkıp yakala, üçlü tehdide geç.', 'Step in, catch it and get into triple threat.')], reps: tx('15 pas', '15 passes'), safety: SAFE },
+    ],
+    recap: tx('Ellerini göster, topa git, yakala, potaya bak.', 'Show hands, meet the ball, catch, face the basket.'),
+    src: ['player-dev'],
+  },
+]);

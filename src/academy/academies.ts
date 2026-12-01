@@ -1,0 +1,64 @@
+import type { Academy, AcademyId, CategoryId, Tx, Unit } from './types';
+
+const T = (tr: string, en: string): Tx => ({ tr, en });
+
+/** Beş akademi. Yaşlar yalnızca önerilen başlangıçtır; hiçbir akademi kilitli değildir. */
+export const ACADEMIES: Academy[] = [
+  { id: 'rookie', title: T('Rookie Akademi', 'Rookie Academy'), ages: T('6–8 yaş', 'Ages 6–8'), color: '#f97316', target: 105, phase: '2A', focus: T('Top bende değilken ne yapmalıyım? Nerede durmalı, kime pas vermeli, kimi savunmalıyım?', 'What do I do without the ball? Where do I stand, who do I pass to, who do I guard?') },
+  { id: 'rising', title: T('Rising Star Akademi', 'Rising Star Academy'), ages: T('9–10 yaş', 'Ages 9–10'), color: '#22c55e', target: 105, phase: '2B', focus: T('Doğru zamanda doğru yere: zamanlama, okuma ve iki kişilik oyunlar.', 'Right place, right time: timing, reading and two-player actions.') },
+  { id: 'allstar', title: T('All-Star Akademi', 'All-Star Academy'), ages: T('11–12 yaş', '11–12'), color: '#3b82f6', target: 105, phase: '2B', focus: T('Takım arkadaşlarıyla koordineli hücum ve savunma: üç kişilik oyunlar, rotasyonlar.', 'Coordinated team offense and defense: three-player actions and rotations.') },
+  { id: 'pro', title: T('Pro Akademi', 'Pro Academy'), ages: T('13–15 yaş', 'Ages 13–15'), color: '#a855f7', target: 105, phase: '2C', focus: T('Rakibin savunmasını okuyup ona göre boşluk ve avantaj yaratma.', 'Reading the opponent\'s defense and creating space and advantages against it.') },
+  { id: 'elite', title: T('Elite Akademi', 'Elite Academy'), ages: T('16+ yaş', 'Ages 16+'), color: '#e11d48', target: 105, phase: '2C', focus: T('Savunma rotasyonlarını manipüle eden takım hücumu, maç planı ve oyun yönetimi.', 'Team offense that manipulates rotations, game plans and game management.') },
+];
+
+export const findAcademy = (id: string) => ACADEMIES.find((a) => a.id === id);
+
+/** Kategori adları ve simgeleri. */
+export const CATEGORIES: Record<CategoryId, { title: Tx; icon: string }> = {
+  rules: { title: T('Kurallar ve saha', 'Rules and court'), icon: '📏' },
+  skills: { title: T('Temel beceriler', 'Fundamentals'), icon: '🏀' },
+  passing: { title: T('Pas ve karar', 'Passing and decisions'), icon: '🤝' },
+  offball: { title: T('Topsuz oyun ve boş alan', 'Off-ball and space'), icon: '🏃' },
+  offense: { title: T('Hücum', 'Offense'), icon: '🎯' },
+  defense: { title: T('Savunma', 'Defense'), icon: '🛡️' },
+  sets: { title: T('Set oyunları', 'Set plays'), icon: '📋' },
+  inbound: { title: T('Top çıkarma ve baskı', 'Inbounds and pressure'), icon: '↩️' },
+  transition: { title: T('Hızlı hücum ve geçiş', 'Fast break and transition'), icon: '⚡' },
+  iq: { title: T('Basketbol zekâsı', 'Basketball IQ'), icon: '🧠' },
+  physical: { title: T('Fiziksel gelişim', 'Physical development'), icon: '💪' },
+  mental: { title: T('Mental gelişim ve takım', 'Mindset and teamwork'), icon: '💬' },
+};
+
+/** Rookie üniteleri: her ünite bir çocuk sorusuna cevap verir. */
+export const UNITS: Unit[] = [
+  { id: 'r1', academy: 'rookie', icon: '🗺️', title: T('Sahayı tanı', 'Know the court'), question: T('Sahada nerede durmalıyım?', 'Where should I stand on the court?') },
+  { id: 'r2', academy: 'rookie', icon: '🏀', title: T('Top bende', 'I have the ball'), question: T('Topla ne yapabilirim?', 'What can I do with the ball?') },
+  { id: 'r3', academy: 'rookie', icon: '👀', title: T('Top bende değilken', 'Without the ball'), question: T('Top bende değilken ne yapmalıyım?', 'What should I do without the ball?') },
+  { id: 'r4', academy: 'rookie', icon: '🎯', title: T('Nereye pas?', 'Where to pass?'), question: T('Nereye pas vermeliyim?', 'Where should I pass?') },
+  { id: 'r5', academy: 'rookie', icon: '↗️', title: T('Pas verdikten sonra', 'After the pass'), question: T('Pas verdikten sonra nereye gitmeliyim?', 'Where do I go after I pass?') },
+  { id: 'r6', academy: 'rookie', icon: '🌌', title: T('Boş alanı bul', 'Find open space'), question: T('Nasıl boş alan bulabilirim?', 'How can I find open space?') },
+  { id: 'r7', academy: 'rookie', icon: '🛡️', title: T('Kimi savunuyorum?', 'Who am I guarding?'), question: T('Kimi savunmalıyım?', 'Who should I guard?') },
+  { id: 'r8', academy: 'rookie', icon: '⚡', title: T('Top el değiştirince', 'When the ball changes hands'), question: T('Top kaybedilince ne yapmalıyım?', 'What do I do after a turnover?') },
+  { id: 'r9', academy: 'rookie', icon: '↩️', title: T('Top oyuna giriyor', 'Getting the ball in'), question: T('Top nasıl oyuna sokulur?', 'How is the ball put in play?') },
+  { id: 'r10', academy: 'rookie', icon: '📋', title: T('Koçun taktiği', 'The coach\'s plays'), question: T('Koçun söylediği taktikleri nasıl uygularım?', 'How do I run the plays my coach calls?') },
+  { id: 'r11', academy: 'rookie', icon: '💪', title: T('Beden ve takım', 'Body and team'), question: T('İyi bir takım arkadaşı ve sağlıklı bir sporcu nasıl olurum?', 'How do I become a good teammate and a healthy athlete?') },
+];
+
+/**
+ * Henüz içeriği hazırlanmamış akademilerin plan dağılımı (kategori → ders sayısı, toplam 105).
+ * Ayrıntılı konu planı: docs/ACADEMY_CURRICULUM.md. Bu sayılar PLANDIR, ders değildir.
+ */
+export const PLANNED: Record<Exclude<AcademyId, 'rookie'>, Record<CategoryId, number>> = {
+  rising: { rules: 8, skills: 12, passing: 10, offball: 11, offense: 10, defense: 12, sets: 8, inbound: 8, transition: 9, iq: 7, physical: 5, mental: 5 },
+  allstar: { rules: 7, skills: 10, passing: 9, offball: 10, offense: 12, defense: 13, sets: 10, inbound: 8, transition: 9, iq: 8, physical: 4, mental: 5 },
+  pro: { rules: 6, skills: 8, passing: 8, offball: 9, offense: 13, defense: 14, sets: 12, inbound: 7, transition: 9, iq: 10, physical: 4, mental: 5 },
+  elite: { rules: 5, skills: 7, passing: 7, offball: 8, offense: 13, defense: 14, sets: 13, inbound: 7, transition: 9, iq: 13, physical: 4, mental: 5 },
+};
+
+/** Planlanan akademilerin üniteleri (başlıklar; dersler sonraki fazlarda). */
+export const PLANNED_UNITS: Record<Exclude<AcademyId, 'rookie'>, Tx[]> = {
+  rising: [T('Kurallar: ihlaller ve fauller', 'Rules: violations and fouls'), T('İki elle top hâkimiyeti', 'Two-hand ball control'), T('Doğru zamanda kat etmek', 'Cutting at the right time'), T('İki kişilik oyun: ver-kaç ve perde', 'Two-player game: give-and-go and screens'), T('Pas açıları ve pas fintleri', 'Passing angles and fakes'), T('Top tarafı savunması', 'Ball-side defense'), T('Yardım ve dönüş zamanlaması', 'Help-and-recover timing'), T('Hızlı hücumda doğru koridor', 'The right lane on the break'), T('Basit set oyunları', 'Simple set plays'), T('Odak ve takım iletişimi', 'Focus and team communication')],
+  allstar: [T('Hakem işaretleri ve süre kuralları', 'Referee signals and time rules'), T('Üç kişilik hareketler', 'Three-player actions'), T('Pick and roll ve pick and pop', 'Pick and roll and pick and pop'), T('Topsuz perdeler', 'Off-ball screens'), T('Motion hücumu temelleri', 'Motion offense basics'), T('Savunma rotasyonu', 'Defensive rotation'), T('Perde savunması', 'Screen defense'), T('3\'e 2 ve geçiş savunması', '3-on-2 and transition defense'), T('Pres ve pres kırma', 'Press and press break'), T('Liderlik ve rol kabulü', 'Leadership and roles')],
+  pro: [T('Kural farkları: FIBA, okul, kulüp', 'Rule differences: FIBA, school, club'), T('Savunmayı okuma', 'Reading the defense'), T('4-out ve 5-out', '4-out and 5-out'), T('Pick and roll okuma', 'Reading the pick and roll'), T('Closeout ve şut seçimi', 'Closeouts and shot selection'), T('Bölge savunmasına karşı', 'Attacking zones'), T('Savunmada iletişim ve değişim', 'Defensive communication and switching'), T('Son saniye oyunları', 'End-of-game plays'), T('Fiziksel hazırlık temelleri', 'Strength and conditioning basics'), T('Baskı altında karar', 'Decisions under pressure')],
+  elite: [T('Maç yönetimi kuralları', 'Game-management rules'), T('Rotasyonları manipüle etmek', 'Manipulating rotations'), T('Avantaj yaratma ve sürdürme', 'Creating and keeping advantages'), T('Set oyunu aileleri', 'Families of set plays'), T('Savunma planları ve eşleşmeler', 'Defensive game plans and matchups'), T('Geçiş oyununun ileri prensipleri', 'Advanced transition principles'), T('Özel durumlar', 'Special situations'), T('Video ile rakip analizi', 'Scouting with video'), T('Performans ve toparlanma', 'Performance and recovery'), T('Takım kültürü ve liderlik', 'Team culture and leadership')],
+};
