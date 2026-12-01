@@ -5,7 +5,11 @@ import { nearestOpponentDist } from './ai';
 
 const run = (s: MatchState, seconds: number, input: (s: MatchState) => Input = () => NO_INPUT) => {
   const n = Math.round(seconds * 60);
-  for (let i = 0; i < n && s.phase !== 'ended'; i++) step(s, input(s));
+  for (let i = 0; i < n && s.phase !== 'ended'; i++) {
+    step(s, input(s));
+    // Koç "dur ve öğret" anında oyunu durdurur; testte "Devam"a basılmış sayılır.
+    if (s.teach) s.teach = null;
+  }
   return s;
 };
 
@@ -17,7 +21,7 @@ function bot(s: MatchState): Input {
   const move = target ? sub(target, me.pos) : { x: 0, y: 0 };
   const m = Math.hypot(move.x, move.y);
   const dir = m > 0.3 ? { x: move.x / m, y: move.y / m } : { x: 0, y: 0 };
-  const hasBall = h?.id === me.id && s.phase === 'live';
+  const hasBall = h?.id === me.id && (s.phase === 'live' || s.phase === 'freethrow');
   const open = nearestOpponentDist(s, me) > 2;
   return {
     move: dir,
@@ -161,5 +165,93 @@ describe('sanal koç önerisi', () => {
     const t = createMatch({ seed: 21, coach: 'intermediate' });
     run(t, 2);
     expect(t.ghost).toBeNull();
+  });
+});
+
+describe('Faz 1b kuralları ve davranışları', () => {
+  it('kurallı oyunda faul ve serbest atış olur; arcade kuralında faul olmaz', () => {
+    let fouls = 0;
+    let fts = 0;
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const s = run(createMatch({ seed, rules: 'standard', coach: 'advanced' }), 300, bot);
+      fouls += s.events.filter((e) => e.kind === 'foul').length;
+      fts += s.events.filter((e) => e.kind === 'freeThrow').length;
+      const a = run(createMatch({ seed, rules: 'arcade', coach: 'advanced' }), 300, bot);
+      expect(a.events.filter((e) => e.kind === 'foul')).toHaveLength(0);
+    }
+    expect(fouls).toBeGreaterThan(0);
+    expect(fts).toBeGreaterThan(0);
+  });
+
+  it('top saha dışına çıkınca rakip kenardan oyuna sokar (inbound)', () => {
+    const s = createMatch({ seed: 3 });
+    run(s, 1.5);
+    s.ball = { kind: 'loose', vel: { x: -6, y: 0 }, since: s.time };
+    s.ballPos = { x: 0.4, y: 7 };
+    s.ballZ = 0.5;
+    s.lastTouch = 'home';
+    s.players.forEach((p, i) => (p.pos = { x: 9 + i * 0.9, y: 9 }));
+    run(s, 0.4);
+    expect(s.events.some((e) => e.kind === 'outOfBounds' && e.team === 'away')).toBe(true);
+    run(s, 1.2);
+    expect(s.phase).toBe('inbound');
+    expect(holderOf(s)?.team).toBe('away');
+    run(s, 4);
+    expect(['live', 'scored', 'check']).toContain(s.phase);
+  });
+
+  it('perde çağır: arkadaş gelir, perde kurulur, sonra potaya döner ya da açılır', () => {
+    const s = createMatch({ seed: 6, format: '2v2' });
+    run(s, 1.4);
+    step(s, { ...NO_INPUT, callScreen: true });
+    expect(byId(s, 'h2').screen?.state).toBe('move');
+    run(s, 4);
+    expect(s.events.some((e) => e.kind === 'screen' && e.by === 'h2' && e.for === 'h1')).toBe(true);
+  });
+
+  it('yapay zekâ pick and roll oynar (perde olayları oluşur)', () => {
+    let screens = 0;
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const s = run(createMatch({ seed, format: '3v3', coach: 'advanced' }), 300, bot);
+      screens += s.events.filter((e) => e.kind === 'screen' && e.by.startsWith('a')).length;
+    }
+    expect(screens).toBeGreaterThan(0);
+  });
+
+  it('3v3: rakip takımın üç oyuncusu da topa dokunur', () => {
+    const touched = new Set<string>();
+    for (const seed of [1, 2, 3]) {
+      const s = run(createMatch({ seed, format: '3v3', coach: 'advanced' }), 300, bot);
+      for (const p of s.players.filter((q) => q.team === 'away')) if (s.stats[p.id].passes + s.stats[p.id].fga + s.stats[p.id].reb > 0) touched.add(p.id);
+    }
+    expect(touched).toEqual(new Set(['a1', 'a2', 'a3']));
+  });
+
+  it('oyuncu değiştirme açıkken hücumda top kimdeyse kullanıcı onu yönetir', () => {
+    const s = createMatch({ seed: 7, switching: true });
+    run(s, 1.3);
+    step(s, { ...NO_INPUT, pass: true });
+    run(s, 1.2);
+    if (holderOf(s)?.id === 'h2') expect(byId(s, 'h2').human).toBe(true);
+    const off = createMatch({ seed: 7, switching: false });
+    run(off, 1.3);
+    step(off, { ...NO_INPUT, pass: true });
+    run(off, 1.2);
+    expect(byId(off, 'h1').human).toBe(true);
+  });
+
+  it('başlangıç seviyesinde koç oyunu durdurup öğretir (savunmada adamını kaybedince)', () => {
+    const s = createMatch({ seed: 8, coach: 'beginner' });
+    // Kullanıcının takımı savunmaya geçsin: topu rakibe ver.
+    s.possession = 'away';
+    let froze = false;
+    for (let i = 0; i < 60 * 40 && !froze; i++) {
+      step(s, { ...NO_INPUT, move: { x: -1, y: 1 } });
+      if (s.teach) froze = true;
+    }
+    expect(froze).toBe(true);
+    const t = s.time;
+    step(s, NO_INPUT);
+    expect(s.time).toBe(t); // durdu
   });
 });

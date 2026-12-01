@@ -35,17 +35,39 @@ export type Player = {
   /** Yapay zekânın seçtiği boşluk noktası (titremesin diye hatırlanır). */
   aiTarget: Point | null;
   /** Görünüm için: son eylem ve ne zaman. */
-  action: { kind: 'none' | 'pass' | 'shoot' | 'steal' | 'catch'; at: number };
+  action: { kind: 'none' | 'pass' | 'shoot' | 'steal' | 'catch' | 'rebound' | 'screen' | 'cross'; at: number };
+  /** Perde: kimin için, hangi aşamada (yürüyor / kurdu / potaya dönüyor / açılıyor), ne zamana kadar. */
+  screen: { for: PlayerId; state: 'move' | 'set' | 'roll' | 'pop'; until: number } | null;
+  /** Perdeye takılan savunmacı bu zamana kadar yavaşlar. */
+  hungUntil: number;
+  /** Crossover / yön değiştirme: bu zamana kadar hızlı ve yön değiştirmiş. */
+  burstUntil: number;
+  burstDir: Point;
+  /** Ölü top anında gideceği yer (check, top çıkarma, serbest atış dizilişi). */
+  setTarget: Point | null;
 };
 
 export type BallState =
   | { kind: 'held'; holder: PlayerId }
   | { kind: 'pass'; from: PlayerId; to: PlayerId; start: Point; end: Point; t0: number; dur: number; interceptBy: PlayerId | null }
-  | { kind: 'shot'; shooter: PlayerId; start: Point; t0: number; dur: number; made: boolean; points: 2 | 3; reboundSpot: Point }
+  | { kind: 'shot'; shooter: PlayerId; start: Point; t0: number; dur: number; made: boolean; points: 1 | 2 | 3; reboundSpot: Point; ft?: boolean; and1?: boolean }
   | { kind: 'loose'; vel: Point; since: number }
   | { kind: 'dead' };
 
-export type Phase = 'check' | 'live' | 'scored' | 'ended';
+/**
+ * check: top tepeden başlar · inbound: top saha dışından oyuna girer · freethrow: serbest atış
+ * live: oyun akıyor · scored: ölü top (sayı, faul, saha dışı) sonrası kısa ara · ended: maç bitti
+ */
+export type Phase = 'check' | 'inbound' | 'freethrow' | 'live' | 'scored' | 'ended';
+
+/** Ölü toptan sonra ne olacak. */
+export type Restart =
+  | { kind: 'check'; team: TeamId }
+  | { kind: 'inbound'; team: TeamId; spot: Point }
+  | { kind: 'ft'; shooter: PlayerId; total: number };
+
+/** Kural seti: arcade (faul yok) ya da kurallı (faul + serbest atış). Bu oyunun basitleştirilmiş kurallarıdır, resmî kural değildir. */
+export type RuleSet = 'arcade' | 'standard';
 
 export type PlayerStats = {
   pts: number;
@@ -58,6 +80,10 @@ export type PlayerStats = {
   stl: number;
   tov: number;
   passes: number;
+  /** Kişisel faul, serbest atış isabet/deneme. */
+  pf: number;
+  ftm: number;
+  fta: number;
 };
 
 /** Takım oyunu ölçüleri (sadece kullanıcının oyuncusu için; sayı/asist dışındaki davranışlar). */
@@ -90,6 +116,12 @@ export type GameEvent =
   | { kind: 'rebound'; by: PlayerId; offensive: boolean; at: number }
   | { kind: 'shotClock'; team: TeamId; at: number }
   | { kind: 'check'; team: TeamId; at: number }
+  | { kind: 'foul'; by: PlayerId; on: PlayerId; shooting: boolean; at: number }
+  | { kind: 'freeThrow'; by: PlayerId; made: boolean; at: number }
+  | { kind: 'outOfBounds'; team: TeamId; at: number }
+  | { kind: 'screen'; by: PlayerId; for: PlayerId; at: number }
+  | { kind: 'rim'; at: number }
+  | { kind: 'start'; at: number }
   | { kind: 'end'; at: number };
 
 export type MatchConfig = {
@@ -103,6 +135,10 @@ export type MatchConfig = {
   /** Hücum süresi (sn). */
   shotClock: number;
   seed: number;
+  /** Kural seti (varsayılan: kurallı). */
+  rules: RuleSet;
+  /** Oyuncu değiştirme: eğitim maçında kapalı (hep kendi karakterin). Açıksa hücumda top kimdeyse onu, savunmada değiştir düğmesiyle seçtiğini yönetirsin. */
+  switching: boolean;
 };
 
 export type MatchState = {
@@ -131,6 +167,18 @@ export type MatchState = {
   ghost: Point | null;
   winner: TeamId | null;
   rngState: number;
+  /** Ölü toptan sonra ne olacak. */
+  next: Restart | null;
+  /** Serbest atış: atan, kalan ve toplam hak. */
+  ft: { shooter: PlayerId; left: number; total: number; readyAt: number } | null;
+  /** Top çıkaran oyuncu (inbound). */
+  inbounder: PlayerId | null;
+  /** Topa en son dokunan takım (saha dışı için). */
+  lastTouch: TeamId | null;
+  /** Kullanıcının pas seçenekleri (koç gösterimi için): açık mı riskli mi. */
+  passOptions: { to: PlayerId; open: boolean }[];
+  /** Sanal koç "dur ve öğret" anı: ekran oyunu durdurur, açıklar, tekrar dene sunar. */
+  teach: { key: string; at: number } | null;
 };
 
 /** Kullanıcı girdisi: hareket yönü (-1..1) ve o karede basılan düğmeler. */
@@ -144,6 +192,12 @@ export type Input = {
   steal: boolean;
   /** Hızlı koşu. */
   sprint: boolean;
+  /** Oyuncu değiştir (savunmada topa en yakın arkadaşa geç). */
+  switchPlayer?: boolean;
+  /** Perde çağır: en yakın arkadaş gelip senin savunmacına perde yapar. */
+  callScreen?: boolean;
+  /** Crossover / yön değiştirme hareketi (top sendeyken). */
+  move2?: boolean;
 };
 
 export const NO_INPUT: Input = { move: { x: 0, y: 0 }, pass: false, shoot: false, steal: false, sprint: false };

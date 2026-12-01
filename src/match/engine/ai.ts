@@ -76,6 +76,23 @@ export function spacingSpot(s: MatchState, p: Player): Point {
 /** Kat etme (cut) yolu: potanın önüne, adamın geldiği tarafta. */
 export const cutSpot = (p: Player): Point => ({ x: p.pos.x < 7.5 ? 6.6 : 8.4, y: 2.3 });
 
+/**
+ * Perde yeri: top sürücüsünün savunmacısının yanında, sürücünün potaya gideceği tarafta.
+ * Perdeci gövdesiyle savunmacının yolunu kapatır.
+ */
+export function screenSpot(s: MatchState, screener: Player, forP: Player): Point {
+  const guard = opponents(s, forP).find((o) => o.matchup === forP.id) ?? forP;
+  const toBasket = unit(sub(BASKET, forP.pos));
+  const perp = { x: -toBasket.y, y: toBasket.x };
+  const sideSign = (screener.pos.x - forP.pos.x) * perp.x + (screener.pos.y - forP.pos.y) * perp.y >= 0 ? 1 : -1;
+  return clampToCourt(add(guard.pos, add(scale(perp, 0.6 * sideSign), scale(toBasket, -0.15))));
+}
+
+/** Perde kurulmuşsa top sürücüsü perdenin öbür tarafından potaya sürer. */
+export function screenFor(s: MatchState, p: Player): Player | null {
+  return teammates(s, p).find((m) => m.screen && m.screen.for === p.id && m.screen.state === 'set') ?? null;
+}
+
 /** Bir yapay zekâ oyuncusunun gitmek istediği yer. */
 export function aiTarget(s: MatchState, p: Player): Point {
   const offense = p.team === s.possession;
@@ -88,6 +105,15 @@ export function aiTarget(s: MatchState, p: Player): Point {
     }
   }
   if (s.ball.kind === 'pass' && s.ball.to === p.id) return s.ball.end;
+  // Şut havadayken: savunma adamını kutular (box out), hücumda potaya yakın olanlar ribaunda girer.
+  if (s.ball.kind === 'shot' && !s.ball.ft) {
+    if (!offense) {
+      const man = byId(s, p.matchup);
+      return clampToCourt(add(man.pos, scale(unit(sub(BASKET, man.pos)), 0.8)));
+    }
+    if (p.id !== s.ball.shooter && dist(p.pos, BASKET) < 6.5) return { x: BASKET.x + (p.pos.x < BASKET.x ? -1.6 : 1.6), y: BASKET.y + 1.4 };
+    return p.pos;
+  }
   if (!offense) {
     const help = helpNeeded(s);
     if (help && p.matchup !== help.handler.id) {
@@ -100,11 +126,28 @@ export function aiTarget(s: MatchState, p: Player): Point {
   }
   const h = holderOf(s);
   if (h && h.id === p.id) return p.pos; // top sürücüsü ayrı karar verir
+  // Perde: yerine git ve kur; sonra potaya dön (roll) ya da açıl (pop).
+  if (p.screen && h) {
+    if (p.screen.state === 'move' || p.screen.state === 'set') return screenSpot(s, p, byId(s, p.screen.for));
+    if (p.screen.state === 'roll') return { x: BASKET.x + (p.pos.x < BASKET.x ? -0.7 : 0.7), y: BASKET.y + 1.0 };
+    return popSpot(s, p);
+  }
   if (p.cutUntil > s.time) return cutSpot(p);
+  // Top sürücüsü sıkıştıysa en yakın arkadaş ona doğru gelip pas seçeneği olur.
+  if (h && h.team === p.team && h.holdTime > 1.1 && nearestOpponentDist(s, h) < 1.2) {
+    const closest = teammates(s, h).filter((m) => !m.screen).sort((a, b) => dist(a.pos, h.pos) - dist(b.pos, h.pos))[0];
+    if (closest?.id === p.id) return clampToCourt(add(h.pos, scale(unit(sub(p.pos, h.pos)), 3.6)));
+  }
   return spacingSpot(s, p);
 }
 
-export type HandlerDecision = { kind: 'shoot' } | { kind: 'pass'; to: PlayerId } | { kind: 'drive'; dir: Point } | { kind: 'hold' };
+/** Perdeden sonra açılma: toptan 4 m'den uzak, perdeciye yakın boşluk noktası. */
+function popSpot(s: MatchState, p: Player): Point {
+  const spots = SPACING_SPOTS.filter((q) => dist(q, s.ballPos) > 4);
+  return [...spots].sort((a, b) => dist(a, p.pos) - dist(b, p.pos))[0] ?? p.pos;
+}
+
+export type HandlerDecision = { kind: 'shoot' } | { kind: 'pass'; to: PlayerId } | { kind: 'drive'; dir: Point } | { kind: 'hold' } | { kind: 'screen'; by: PlayerId };
 
 /** Top sürücüsü yapay zekâ: şut, pas ya da sürüş. Rastgelelik yok; eşikler zorluğa göre. */
 export function handlerDecision(s: MatchState, p: Player): HandlerDecision {
@@ -120,7 +163,11 @@ export function handlerDecision(s: MatchState, p: Player): HandlerDecision {
   // Boştaki ya da potaya kat eden arkadaşa pas.
   if (p.holdTime > (shareFirst ? 0.45 : 1.1)) {
     const options = teammates(s, p)
-      .map((m) => ({ m, open: nearestOpponentDist(s, m), lane: laneClearance(s, p, m), cutting: m.cutUntil > s.time && dist(m.pos, BASKET) < 4 }))
+      .map((m) => {
+        const touches = s.coachMemory['touch:' + m.id] ?? 0;
+        // Topa hiç dokunmamış arkadaşa küçük bir öncelik: 3'e 3'te kimse pasif kalmasın.
+        return { m, open: nearestOpponentDist(s, m) + (touches === 0 ? 0.8 : 0), lane: laneClearance(s, p, m), cutting: m.cutUntil > s.time && dist(m.pos, BASKET) < 4 };
+      })
       .filter((o) => o.lane > 0.7 && (o.open > 1.6 || o.cutting))
       .sort((a, b) => Number(b.cutting) - Number(a.cutting) || b.open - a.open);
     const best = options[0];
@@ -130,9 +177,24 @@ export function handlerDecision(s: MatchState, p: Player): HandlerDecision {
     const any = teammates(s, p)[0];
     return any ? { kind: 'pass', to: any.id } : { kind: 'shoot' };
   }
-  // Sürüş: potaya doğru, en yakın savunmacıdan uzağa kıvrılarak.
+  // Pick and roll: tepede sıkıştıysa bir arkadaşı perdeye çağırır (hücum başına bir kez).
+  const screener = screenFor(s, p);
+  const pnrDone = (s.coachMemory['ai:pnr'] ?? 0) > 0;
+  const anyScreen = teammates(s, p).some((m) => m.screen);
+  if (!screener && !anyScreen && !pnrDone && mood > 0.2 && mood < 0.8 && p.holdTime > 0.6 && dBasket > 5.2 && near < 1.7) {
+    const mate = teammates(s, p).filter((m) => m.cutUntil < s.time).sort((a, b) => dist(a.pos, p.pos) - dist(b.pos, p.pos))[0];
+    if (mate) return { kind: 'screen', by: mate.id };
+  }
+  if (anyScreen && !screener && teammates(s, p).some((m) => m.screen?.state === 'move')) return { kind: 'hold' };
+  // Sürüş: potaya doğru, en yakın savunmacıdan uzağa kıvrılarak; perde varsa perdenin öbür tarafından.
   const guard = opponents(s, p).sort((a, b) => dist(a.pos, p.pos) - dist(b.pos, p.pos))[0];
   let dir = unit(sub(BASKET, p.pos));
+  if (screener) {
+    const side = { x: -dir.y, y: dir.x };
+    const toScreen = sub(screener.pos, p.pos);
+    const sign = side.x * toScreen.x + side.y * toScreen.y >= 0 ? 1 : -1;
+    return { kind: 'drive', dir: unit(add(dir, scale(side, 0.8 * sign))) };
+  }
   if (guard && dist(guard.pos, p.pos) < 1.6) {
     const away = unit(sub(p.pos, guard.pos));
     const side = { x: -dir.y, y: dir.x };

@@ -1,13 +1,15 @@
 import { add, dist, distToSegment, scale, sub, unit, type Point } from '../../lib/geom';
-import { BASKET, BOUNDS, CHECK_SPOT, RIM_HEIGHT, SPACING_SPOTS, clampToCourt, shotPoints } from './court';
-import { aiTarget, byId, defenseSpot, handlerDecision, helpNeeded, holderOf, nearestOpponentDist, opponents, spacingSpot, teammates } from './ai';
+import { BASKET, BOUNDS, CHECK_SPOT, COURT_RECT, FT_SPOT, LANE_SPOTS, RIM_HEIGHT, SPACING_SPOTS, clampToCourt, inboundSpot, isOut, shotPoints } from './court';
+import {
+  aiTarget, byId, defenseSpot, handlerDecision, helpNeeded, holderOf, nearestOpponentDist, opponents, screenSpot, spacingSpot, teammates,
+} from './ai';
 import { updateCoach } from './coach';
-import type { Format, Input, MatchConfig, MatchState, Player, PlayerId, PlayerStats, TeamId } from './types';
+import type { Format, Input, MatchConfig, MatchState, Player, PlayerId, PlayerStats, Restart, TeamId } from './types';
 
 /** Simülasyon adımı (sn). Motor sabit adımla ilerler: aynı tohum + aynı girdi → aynı maç. */
 export const STEP = 1 / 60;
 const PASS_SPEED = 11;
-const RUN_SPEED = 4.6;
+export const RUN_SPEED = 4.6;
 const CATCH_RADIUS = 1.3;
 const GRAB_RADIUS = 0.75;
 
@@ -19,9 +21,11 @@ export const DEFAULT_CONFIG: MatchConfig = {
   gameSeconds: 240,
   shotClock: 14,
   seed: 1,
+  rules: 'standard',
+  switching: false,
 };
 
-const emptyStats = (): PlayerStats => ({ pts: 0, fga: 0, fgm: 0, tpa: 0, tpm: 0, ast: 0, reb: 0, stl: 0, tov: 0, passes: 0 });
+const emptyStats = (): PlayerStats => ({ pts: 0, fga: 0, fgm: 0, tpa: 0, tpm: 0, ast: 0, reb: 0, stl: 0, tov: 0, passes: 0, pf: 0, ftm: 0, fta: 0 });
 
 /** Tohumlu rastgele sayı (mulberry32); durum MatchState içinde saklanır. */
 export function rand(s: MatchState): number {
@@ -44,6 +48,7 @@ function makePlayer(id: PlayerId, team: TeamId, number: number, matchup: PlayerI
     skill: { shoot: base, pass: base, defense: base, speed: 0.85 + aiBoost * 0.5 },
     cutUntil: 0, stealCooldown: 0, holdTime: 0, aiTarget: null,
     action: { kind: 'none', at: -9 },
+    screen: null, hungUntil: 0, burstUntil: 0, burstDir: { x: 0, y: 0 }, setTarget: null,
   };
 }
 
@@ -73,54 +78,133 @@ export function createMatch(partial: Partial<MatchConfig> = {}): MatchState {
     stats,
     metrics: { openPasses: 0, contestedShots: 0, openShots: 0, movedAfterPass: 0, stoodAfterPass: 0, spacingGood: 0, spacingTotal: 0, defenseGood: 0, defenseTotal: 0, helps: 0 },
     lastPass: null,
-    events: [],
+    events: [{ kind: 'start', at: 0 }],
     coachTip: null,
     coachLog: [],
     coachMemory: {},
     ghost: null,
     winner: null,
     rngState: config.seed >>> 0,
+    next: null,
+    ft: null,
+    inbounder: null,
+    lastTouch: null,
+    passOptions: [],
+    teach: null,
   };
-  setupCheck(s, 'home');
+  setupCheck(s, 'home', true);
   return s;
-}
-
-/** Top kontrolü (check): hücum tepeden başlar, savunma adamını bulur. Yarım saha kuralı. */
-export function setupCheck(s: MatchState, team: TeamId) {
-  s.possession = team;
-  s.phase = 'check';
-  s.phaseUntil = s.time + 1.2;
-  s.shotClock = s.config.shotClock;
-  const offense = s.players.filter((p) => p.team === team);
-  const handler = offense[0]!;
-  const spots = [SPACING_SPOTS[1]!, SPACING_SPOTS[0]!, SPACING_SPOTS[2]!];
-  offense.forEach((p, i) => {
-    p.pos = i === 0 ? { ...CHECK_SPOT } : { ...spots[i - 1]! };
-    p.vel = { x: 0, y: 0 };
-    p.holdTime = 0;
-    p.cutUntil = 0;
-    p.aiTarget = i === 0 ? null : { ...spots[i - 1]! };
-  });
-  s.ball = { kind: 'held', holder: handler.id };
-  s.ballPos = { ...handler.pos };
-  s.ballZ = 1;
-  for (const d of s.players.filter((p) => p.team !== team)) {
-    d.pos = defenseSpot(s, d);
-    d.vel = { x: 0, y: 0 };
-  }
-  s.lastPass = null;
-  s.coachMemory['ai:mood'] = rand(s);
-  s.coachMemory['ai:passes'] = 0;
-  s.events.push({ kind: 'check', team, at: s.time });
 }
 
 const other = (t: TeamId): TeamId => (t === 'home' ? 'away' : 'home');
 
-function changePossession(s: MatchState, team: TeamId, delay = 0.9) {
+function resetPossessionState(s: MatchState) {
+  s.shotClock = s.config.shotClock;
+  s.lastPass = null;
+  s.coachMemory['ai:mood'] = rand(s);
+  s.coachMemory['ai:passes'] = 0;
+  s.coachMemory['ai:pnr'] = 0;
+  for (const p of s.players) {
+    p.holdTime = 0;
+    p.cutUntil = 0;
+    p.screen = null;
+    p.hungUntil = 0;
+    p.burstUntil = 0;
+    touchCount(s, p.id, true);
+  }
+}
+
+/** Hücum başına topa dokunma sayısı (yapay zekâ herkesi oyuna katmak için kullanır). */
+export function touchCount(s: MatchState, id: PlayerId, reset = false): number {
+  if (reset) s.coachMemory['touch:' + id] = 0;
+  return s.coachMemory['touch:' + id] ?? 0;
+}
+
+/**
+ * Top kontrolü (check): hücum tepeden başlar. Oyuncular yeni yerlerine YÜRÜR (ışınlanma yok);
+ * instant=true sadece maç başında. Yarım saha sokak kuralı; resmî kural değildir.
+ */
+export function setupCheck(s: MatchState, team: TeamId, instant = false) {
+  s.possession = team;
+  s.phase = 'check';
+  s.phaseUntil = s.time + (instant ? 1.2 : 1.8);
+  s.next = null;
+  s.ft = null;
+  s.inbounder = null;
+  resetPossessionState(s);
+  const offense = s.players.filter((p) => p.team === team);
+  const handler = handlerFor(s, team);
+  const spots = [SPACING_SPOTS[1]!, SPACING_SPOTS[0]!, SPACING_SPOTS[2]!];
+  let k = 0;
+  for (const p of offense) {
+    p.setTarget = p === handler ? { ...CHECK_SPOT } : { ...spots[k++]! };
+    p.aiTarget = p === handler ? null : { ...p.setTarget };
+  }
+  s.ball = { kind: 'held', holder: handler.id };
+  s.lastTouch = team;
+  for (const d of s.players.filter((p) => p.team !== team)) d.setTarget = null; // savunma adamını takip eder
+  if (instant) {
+    for (const p of s.players) {
+      if (p.setTarget) p.pos = { ...p.setTarget };
+      p.vel = { x: 0, y: 0 };
+    }
+    for (const d of s.players.filter((p) => p.team !== team)) d.pos = defenseSpot(s, d);
+  }
+  s.ballPos = { ...handler.pos };
+  s.ballZ = 1;
+  s.events.push({ kind: 'check', team, at: s.time });
+}
+
+/** Hücumu kim başlatır: kullanıcının takımında (eğitim maçı) kullanıcı; yoksa 1 numara. */
+function handlerFor(s: MatchState, team: TeamId): Player {
+  const offense = s.players.filter((p) => p.team === team);
+  return offense.find((p) => p.human) ?? offense[0]!;
+}
+
+/** Top çıkarma: top saha dışından (en yakın kenar noktası) oyuna girer. */
+function setupInbound(s: MatchState, team: TeamId, spot: Point) {
+  s.possession = team;
+  s.phase = 'inbound';
+  s.phaseUntil = s.time + 2.2;
+  s.next = null;
+  resetPossessionState(s);
+  const offense = s.players.filter((p) => p.team === team);
+  // Top çıkaran: kullanıcı değilse, kenara en yakın yapay zekâ oyuncusu (tek kişilikse kendisi).
+  const ai = offense.filter((p) => !p.human);
+  const inb = (ai.length && offense.length > 1 ? ai : offense).sort((a, b) => dist(a.pos, spot) - dist(b.pos, spot))[0]!;
+  s.inbounder = inb.id;
+  inb.setTarget = { ...spot };
+  for (const p of offense) if (p !== inb) p.setTarget = null;
+  s.ball = { kind: 'held', holder: inb.id };
+  s.lastTouch = team;
+}
+
+/** Serbest atış dizilişi: atıcı çizgide, diğerleri koridorda (savunma potaya yakın yerlerde). */
+function setupFreeThrow(s: MatchState, shooter: PlayerId, total: number) {
+  const sh = byId(s, shooter);
+  s.possession = sh.team;
+  s.phase = 'freethrow';
+  s.next = null;
+  s.ft = { shooter, left: total, total, readyAt: s.time + 1.6 };
+  s.ball = { kind: 'held', holder: shooter };
+  sh.setTarget = { ...FT_SPOT };
+  const def = s.players.filter((p) => p.team !== sh.team);
+  const off = s.players.filter((p) => p.team === sh.team && p.id !== shooter);
+  def.forEach((p, i) => (p.setTarget = { ...LANE_SPOTS[i % 2 === 0 ? 0 : 1]!, y: LANE_SPOTS[0]!.y + Math.floor(i / 2) * 1.6 }));
+  off.forEach((p, i) => (p.setTarget = { ...LANE_SPOTS[i % 2 === 0 ? 2 : 3]! }));
+  for (const p of s.players) {
+    p.holdTime = 0;
+    p.screen = null;
+  }
+}
+
+/** Ölü top: kısa ara, sonra `next` ile oyun yeniden başlar. */
+function deadBall(s: MatchState, next: Restart, delay = 1.0) {
   s.phase = 'scored';
   s.phaseUntil = s.time + delay;
-  s.possession = team;
+  s.next = next;
   s.ball = { kind: 'dead' };
+  s.possession = next.kind === 'ft' ? byId(s, next.shooter).team : next.team;
 }
 
 function shotChance(s: MatchState, p: Player): number {
@@ -141,26 +225,55 @@ export function powerFactor(power: number | undefined): number {
   return d < 0.1 ? 1.2 : d < 0.2 ? 1.0 : 0.6;
 }
 
+function reboundSpotFor(s: MatchState, from: Point): Point {
+  // Kaçan şut çoğunlukla karşı tarafa, 1,5–3 m uzağa düşer.
+  const side = from.x < 7.5 ? 1 : -1;
+  const ang = (rand(s) - 0.5) * 1.2;
+  const r = 1.5 + rand(s) * 1.5;
+  return clampToCourt({ x: BASKET.x + side * Math.cos(ang) * r, y: BASKET.y + Math.abs(Math.sin(ang)) * r + 0.6 });
+}
+
 export function shoot(s: MatchState, p: Player, power?: number) {
   const points = shotPoints(p.pos);
   const chance = Math.min(0.95, shotChance(s, p) * powerFactor(power));
-  const made = rand(s) < chance;
+  let made = rand(s) < chance;
   const st = s.stats[p.id];
+  const contestDist = nearestOpponentDist(s, p);
+  if (p.human) {
+    if (contestDist < 1.2) s.metrics.contestedShots++;
+    else if (contestDist > 2.2) s.metrics.openShots++;
+  }
+  // Şut faulü (kurallı oyunda): savunmacı çok yakınken atılan şutta küçük olasılık.
+  let and1 = false;
+  if (s.config.rules === 'standard' && contestDist < 0.8) {
+    const fouler = opponents(s, p).sort((a, b) => dist(a.pos, p.pos) - dist(b.pos, p.pos))[0]!;
+    if (rand(s) < 0.2) {
+      foul(s, fouler, p, true);
+      if (made) and1 = true;
+      else {
+        // Kaçan şutta faul: deneme sayılmaz, 2 ya da 3 serbest atış.
+        s.ball = { kind: 'shot', shooter: p.id, start: { ...p.pos }, t0: s.time, dur: 0.75 + dist(p.pos, BASKET) * 0.06, made: false, points, reboundSpot: reboundSpotFor(s, p.pos) };
+        s.coachMemory['pendingFt'] = points;
+        p.action = { kind: 'shoot', at: s.time };
+        p.holdTime = 0;
+        s.lastTouch = p.team;
+        return;
+      }
+    }
+  }
   st.fga++;
   if (points === 3) st.tpa++;
-  if (p.human) {
-    if (nearestOpponentDist(s, p) < 1.2) s.metrics.contestedShots++;
-    else if (nearestOpponentDist(s, p) > 2.2) s.metrics.openShots++;
-  }
-  // Kaçan şut çoğunlukla karşı tarafa, 1,5–3 m uzağa düşer.
-  const side = p.pos.x < 7.5 ? 1 : -1;
-  const ang = (rand(s) - 0.5) * 1.2;
-  const r = 1.5 + rand(s) * 1.5;
-  const reboundSpot = clampToCourt({ x: BASKET.x + side * Math.cos(ang) * r, y: BASKET.y + Math.abs(Math.sin(ang)) * r + 0.6 });
+  if (and1) made = true;
   const d = dist(p.pos, BASKET);
-  s.ball = { kind: 'shot', shooter: p.id, start: { ...p.pos }, t0: s.time, dur: 0.75 + d * 0.06, made, points, reboundSpot };
+  s.ball = { kind: 'shot', shooter: p.id, start: { ...p.pos }, t0: s.time, dur: 0.75 + d * 0.06, made, points, reboundSpot: reboundSpotFor(s, p.pos), and1 };
   p.action = { kind: 'shoot', at: s.time };
   p.holdTime = 0;
+  s.lastTouch = p.team;
+}
+
+function foul(s: MatchState, by: Player, on: Player, shooting: boolean) {
+  s.stats[by.id].pf++;
+  s.events.push({ kind: 'foul', by: by.id, on: on.id, shooting, at: s.time });
 }
 
 export function passTo(s: MatchState, from: Player, to: Player) {
@@ -186,10 +299,12 @@ export function passTo(s: MatchState, from: Player, to: Player) {
   s.coachMemory['ai:passes'] = (s.coachMemory['ai:passes'] ?? 0) + 1;
   if (from.human && nearestOpponentDist(s, to) > 2.0) s.metrics.openPasses++;
   s.lastPass = { from: from.id, to: to.id, at: s.time };
+  s.lastTouch = from.team;
   from.action = { kind: 'pass', at: s.time };
   from.holdTime = 0;
-  // Ver-kaç: yapay zekâ pas verdikten sonra potaya kat eder (her zaman değil: boşluk da önemli).
-  if (!from.human && rand(s) < 0.55) from.cutUntil = s.time + 1.3;
+  // Ver-kaç: yapay zekâ pas verdikten sonra çoğunlukla potaya kat eder, bazen boşluğa açılır.
+  if (!from.human && rand(s) < 0.6) from.cutUntil = s.time + 1.4;
+  if (from.screen) from.screen = null;
   if (from.human) {
     s.coachMemory.humanPassAt = s.time;
     s.coachMemory.humanPassX = from.pos.x;
@@ -217,49 +332,73 @@ function grab(s: MatchState, p: Player) {
   s.ball = { kind: 'held', holder: p.id };
   p.holdTime = 0;
   p.action = { kind: 'catch', at: s.time };
+  s.lastTouch = p.team;
+  s.coachMemory['touch:' + p.id] = touchCount(s, p.id) + 1;
+  // Oyuncu değiştirme açıksa: hücumda top kimdeyse kullanıcı onu yönetir.
+  if (s.config.switching && p.team === 'home' && !p.human) setHuman(s, p);
 }
 
-function score(s: MatchState, shooter: Player, points: 2 | 3) {
+/** Kullanıcının kontrol ettiği oyuncuyu değiştirir (aynı takımda). */
+export function setHuman(s: MatchState, p: Player) {
+  for (const q of s.players) if (q.team === p.team) q.human = q === p;
+}
+
+function score(s: MatchState, shooter: Player, points: number) {
   s.score[shooter.team] += points;
   const st = s.stats[shooter.id];
   st.pts += points;
-  st.fgm++;
-  if (points === 3) st.tpm++;
+  if (points >= 2) {
+    st.fgm++;
+    if (points === 3) st.tpm++;
+  }
   const lp = s.lastPass;
-  const assist = lp && lp.to === shooter.id && s.time - lp.at < 4 ? lp.from : null;
+  const assist = points >= 2 && lp && lp.to === shooter.id && s.time - lp.at < 4 ? lp.from : null;
   if (assist) s.stats[assist].ast++;
   s.events.push({ kind: 'score', team: shooter.team, points, by: shooter.id, assist, at: s.time });
   if (s.score[shooter.team] >= s.config.targetScore) {
-    s.phase = 'ended';
-    s.winner = shooter.team;
-    s.events.push({ kind: 'end', at: s.time });
-    return;
+    endGame(s, shooter.team);
+    return true;
   }
-  changePossession(s, other(shooter.team), 1.4);
+  return false;
+}
+
+function endGame(s: MatchState, winner: TeamId | null) {
+  s.phase = 'ended';
+  s.winner = winner;
+  s.ball = { kind: 'dead' };
+  s.events.push({ kind: 'end', at: s.time });
 }
 
 function turnover(s: MatchState, by: Player, newTeam: TeamId) {
   s.stats[by.id].tov++;
-  changePossession(s, newTeam, 1.0);
+  deadBall(s, { kind: 'check', team: newTeam }, 1.0);
 }
 
-/** Bir simülasyon adımı (STEP saniye). input: kullanıcının oyuncusu (h1) için. */
+/** Bir simülasyon adımı (STEP saniye). input: kullanıcının oyuncusu için. */
 export function step(s: MatchState, input: Input): MatchState {
-  if (s.phase === 'ended') return s;
+  if (s.phase === 'ended' || s.teach) return s;
   const dt = STEP;
   s.time += dt;
 
-  if (s.phase === 'scored' && s.time >= s.phaseUntil) setupCheck(s, s.possession);
-  if (s.phase === 'check' && s.time >= s.phaseUntil) s.phase = 'live';
+  if (s.phase === 'scored' && s.time >= s.phaseUntil && s.next) {
+    const n = s.next;
+    if (n.kind === 'check') setupCheck(s, n.team);
+    else if (n.kind === 'inbound') setupInbound(s, n.team, n.spot);
+    else setupFreeThrow(s, n.shooter, n.total);
+  }
+  if (s.phase === 'check' && s.time >= s.phaseUntil) {
+    s.phase = 'live';
+    for (const p of s.players) p.setTarget = null;
+  }
+  if (s.phase === 'inbound') updateInbound(s, input);
+  if (s.phase === 'freethrow') updateFreeThrow(s, input);
 
   if (s.phase === 'live') {
     s.gameClock -= dt;
     s.shotClock -= dt;
     if (s.gameClock <= 0) {
       s.gameClock = 0;
-      s.phase = 'ended';
-      s.winner = s.score.home === s.score.away ? null : s.score.home > s.score.away ? 'home' : 'away';
-      s.events.push({ kind: 'end', at: s.time });
+      endGame(s, s.score.home === s.score.away ? null : s.score.home > s.score.away ? 'home' : 'away');
       return s;
     }
     if (s.shotClock <= 0 && (s.ball.kind === 'held' || s.ball.kind === 'pass')) {
@@ -269,6 +408,7 @@ export function step(s: MatchState, input: Input): MatchState {
     }
   }
 
+  if (s.phase === 'live') handleSwitchAndScreens(s, input);
   moveAll(s, input);
   if (s.phase === 'live') {
     updateBall(s, input);
@@ -276,45 +416,122 @@ export function step(s: MatchState, input: Input): MatchState {
   } else if (s.ball.kind === 'held') {
     const h = byId(s, s.ball.holder);
     s.ballPos = add(h.pos, scale(h.facing, 0.35));
+    s.ballZ = 1;
+  } else if (s.ball.kind === 'shot') {
+    updateBall(s, input); // serbest atış uçuşu
   }
   updateCoach(s, input);
   return s;
 }
 
+function updateInbound(s: MatchState, input: Input) {
+  const inb = s.inbounder ? byId(s, s.inbounder) : null;
+  if (!inb || s.ball.kind !== 'held') return;
+  inb.holdTime += STEP;
+  const ready = dist(inb.pos, inb.setTarget ?? inb.pos) < 0.4 && inb.holdTime > 1.0;
+  const auto = s.time >= s.phaseUntil + (inb.human ? 2.5 : 0);
+  if ((inb.human && input.pass && inb.holdTime > 0.6) || (ready && s.time >= s.phaseUntil - 0.8) || auto) {
+    const mates = teammates(s, inb);
+    const to = inb.human && Math.hypot(input.move.x, input.move.y) > 0.3 ? humanPassTarget(s, inb, input.move) : [...mates].sort((a, b) => nearestOpponentDist(s, b) - nearestOpponentDist(s, a))[0];
+    s.phase = 'live';
+    s.inbounder = null;
+    inb.setTarget = null;
+    if (to) passTo(s, inb, to);
+  }
+}
+
+function updateFreeThrow(s: MatchState, input: Input) {
+  const ft = s.ft;
+  if (!ft || s.ball.kind !== 'held') return;
+  const sh = byId(s, ft.shooter);
+  if (s.time < ft.readyAt) return;
+  // Kullanıcı atmayı unutursa 10 sn sonra kendiliğinden atar (oyun takılmasın).
+  const go = sh.human ? input.shoot || s.time > ft.readyAt + 10 : s.time > ft.readyAt + 0.6;
+  if (!go) return;
+  const power = sh.human ? input.shotPower : undefined;
+  const chance = Math.min(0.95, (0.55 + 0.3 * sh.skill.shoot) * powerFactor(power) * (sh.team === 'home' ? { easy: 1.15, normal: 1, hard: 0.95 }[s.config.difficulty] : 1));
+  const made = rand(s) < chance;
+  s.stats[sh.id].fta++;
+  s.ball = { kind: 'shot', shooter: sh.id, start: { ...sh.pos }, t0: s.time, dur: 0.9, made, points: 1, reboundSpot: reboundSpotFor(s, sh.pos), ft: true };
+  sh.action = { kind: 'shoot', at: s.time };
+  ft.left--;
+}
+
+function handleSwitchAndScreens(s: MatchState, input: Input) {
+  const me = s.players.find((p) => p.human && p.team === 'home');
+  if (!me) return;
+  // Oyuncu değiştir: savunmada topa en yakın arkadaşa geç.
+  if (input.switchPlayer && s.config.switching && me.team !== s.possession) {
+    const mates = s.players.filter((p) => p.team === me.team);
+    const next = [...mates].sort((a, b) => dist(a.pos, s.ballPos) - dist(b.pos, s.ballPos))[0]!;
+    if (next !== me) setHuman(s, next);
+    else if (mates.length > 1) setHuman(s, mates[(mates.indexOf(me) + 1) % mates.length]!);
+  }
+  // Perde çağır: top sendeyken en yakın arkadaş gelip savunmacına perde yapar.
+  if (input.callScreen && holderOf(s) === me) {
+    const mate = teammates(s, me).sort((a, b) => dist(a.pos, me.pos) - dist(b.pos, me.pos))[0];
+    if (mate) {
+      mate.screen = { for: me.id, state: 'move', until: s.time + 3.5 };
+      mate.cutUntil = 0;
+    }
+  }
+  // Crossover: kısa süre hızlı ve yan yöne; yakındaki savunmacı bir an takılabilir.
+  if (input.move2 && holderOf(s) === me && me.burstUntil < s.time - 0.8) {
+    const m = Math.hypot(input.move.x, input.move.y) > 0.2 ? unit(input.move) : { x: -me.facing.y, y: me.facing.x };
+    me.burstDir = m;
+    me.burstUntil = s.time + 0.35;
+    me.action = { kind: 'cross', at: s.time };
+    const guard = opponents(s, me).find((o) => o.matchup === me.id);
+    if (guard && dist(guard.pos, me.pos) < 1.6 && rand(s) < 0.55 - guard.skill.defense * 0.2) guard.hungUntil = s.time + 0.5;
+  }
+}
+
 function moveAll(s: MatchState, input: Input) {
   const dt = STEP;
   const holder = holderOf(s);
+  const live = s.phase === 'live';
   for (const p of s.players) {
     let desired: Point;
-    if (p.human) {
+    const target = p.setTarget;
+    if (p.human && s.inbounder !== p.id && s.phase !== 'freethrow' && (live || (Math.hypot(input.move.x, input.move.y) > 0.1 && (s.phase === 'check' || s.phase === 'inbound')))) {
       const m = Math.min(1, Math.hypot(input.move.x, input.move.y));
       const dir = m > 0.05 ? unit(input.move) : { x: 0, y: 0 };
       desired = scale(dir, m * RUN_SPEED * (input.sprint ? 1.25 : 1) * (p === holder ? 0.88 : 1));
-    } else if (s.phase === 'scored' || (s.phase === 'check' && p.team === s.possession)) {
+      if (p.burstUntil > s.time) desired = scale(p.burstDir, RUN_SPEED * 1.5);
+    } else if (s.phase === 'scored' && !target) {
       desired = { x: 0, y: 0 };
-    } else if (p === holder && s.phase === 'live') {
+    } else if (!live && target) {
+      // Ölü top: yeni yerine yürü.
+      const to = sub(target, p.pos);
+      const d = Math.hypot(to.x, to.y);
+      desired = d > 0.05 ? scale(unit(to), Math.min(RUN_SPEED * 0.85, d * 3)) : { x: 0, y: 0 };
+    } else if (p === holder && live && !p.human) {
       const dec = handlerDecision(s, p);
       desired = dec.kind === 'drive' ? scale(dec.dir, RUN_SPEED * 0.8 * p.skill.speed) : { x: 0, y: 0 };
     } else {
       // Topsuz hücumcu sıkı tutuluyorsa potaya kat eder (savunmacısından kurtulmak için).
-      if (s.phase === 'live' && p.team === s.possession && holder && holder !== p && p.cutUntil < s.time - 2.2 && nearestOpponentDist(s, p) < 1.3 && holder.holdTime > 0.5) {
+      if (live && p.team === s.possession && holder && holder !== p && !p.screen && p.cutUntil < s.time - 2.2 && nearestOpponentDist(s, p) < 1.3 && holder.holdTime > 0.5) {
         p.cutUntil = s.time + 1.3;
       }
-      const target = aiTarget(s, p);
-      if (p.team === s.possession && !(p === holder)) p.aiTarget = target;
-      const to = sub(target, p.pos);
+      const t = aiTarget(s, p);
+      if (p.team === s.possession && p !== holder) p.aiTarget = t;
+      const to = sub(t, p.pos);
       const d = Math.hypot(to.x, to.y);
       const defending = p.team !== s.possession;
       const speed = Math.min(RUN_SPEED * p.skill.speed * (defending ? 0.92 : 1), d * 3);
       desired = d > 0.05 ? scale(unit(to), speed) : { x: 0, y: 0 };
     }
+    // Perdeye takılan savunmacı yavaşlar.
+    if (p.hungUntil > s.time) desired = scale(desired, 0.2);
     const k = Math.min(1, dt * (p.team !== s.possession && !p.human ? 6 : 9));
     p.vel = { x: p.vel.x + (desired.x - p.vel.x) * k, y: p.vel.y + (desired.y - p.vel.y) * k };
-    p.pos = clampToCourt(add(p.pos, scale(p.vel, dt)));
+    const outOk = s.inbounder === p.id;
+    p.pos = outOk ? add(p.pos, scale(p.vel, dt)) : clampToCourt(add(p.pos, scale(p.vel, dt)));
     if (Math.hypot(p.vel.x, p.vel.y) > 0.3) p.facing = unit(p.vel);
     else if (p.team !== s.possession) p.facing = unit(sub(byId(s, p.matchup).pos, p.pos));
-    else p.facing = unit(sub(BASKET, p.pos));
+    else p.facing = unit(sub(holder && holder !== p ? holder.pos : BASKET, p.pos));
   }
+  if (live) updateScreens(s);
   // Oyuncular üst üste binmesin.
   for (let i = 0; i < s.players.length; i++)
     for (let j = i + 1; j < s.players.length; j++) {
@@ -323,10 +540,39 @@ function moveAll(s: MatchState, input: Input) {
       const d = dist(a.pos, b.pos);
       if (d < 0.55 && d > 1e-6) {
         const push = scale(unit(sub(a.pos, b.pos)), (0.55 - d) / 2);
-        a.pos = clampToCourt(add(a.pos, push));
-        b.pos = clampToCourt(sub(b.pos, push));
+        a.pos = s.inbounder === a.id ? a.pos : clampToCourt(add(a.pos, push));
+        b.pos = s.inbounder === b.id ? b.pos : clampToCourt(sub(b.pos, push));
       }
     }
+}
+
+/** Perde durumları: yerine varınca kurar; savunmacı içinden geçmeye çalışırsa takılır; sonra pota/açılma. */
+function updateScreens(s: MatchState) {
+  for (const p of s.players) {
+    const sc = p.screen;
+    if (!sc) continue;
+    const forP = byId(s, sc.for);
+    if (s.time > sc.until || p.team !== s.possession) {
+      p.screen = null;
+      continue;
+    }
+    if (sc.state === 'move' && dist(p.pos, screenSpot(s, p, forP)) < 0.45) {
+      sc.state = 'set';
+      sc.until = s.time + 1.4;
+      p.action = { kind: 'screen', at: s.time };
+      s.events.push({ kind: 'screen', by: p.id, for: forP.id, at: s.time });
+    }
+    if (sc.state === 'set') {
+      const guard = opponents(s, p).find((o) => o.matchup === forP.id);
+      if (guard && dist(guard.pos, p.pos) < 0.75 && guard.hungUntil < s.time) guard.hungUntil = s.time + 0.8;
+      if (s.time > sc.until - 0.3 || dist(forP.pos, p.pos) > 2.4) {
+        // Perdeden sonra: çoğunlukla potaya dön (roll), bazen açıl (pop).
+        sc.state = rand(s) < 0.65 ? 'roll' : 'pop';
+        sc.until = s.time + 1.6;
+        if (sc.state === 'roll') p.cutUntil = s.time + 1.6;
+      }
+    }
+  }
 }
 
 function updateBall(s: MatchState, input: Input) {
@@ -348,6 +594,12 @@ function updateBall(s: MatchState, input: Input) {
       const dec = handlerDecision(s, h);
       if (dec.kind === 'shoot') shoot(s, h);
       else if (dec.kind === 'pass') passTo(s, h, byId(s, dec.to));
+      else if (dec.kind === 'screen') {
+        const mate = byId(s, dec.by);
+        mate.screen = { for: h.id, state: 'move', until: s.time + 3.5 };
+        mate.cutUntil = 0;
+        s.coachMemory['ai:pnr'] = (s.coachMemory['ai:pnr'] ?? 0) + 1;
+      }
     }
     if (s.ball.kind !== 'held') return;
     // Top çalma: kullanıcı (düğmeyle) ya da yapay zekâ savunmacısı (yakınsa, küçük olasılıkla).
@@ -366,11 +618,24 @@ function updateBall(s: MatchState, input: Input) {
       if (!tryIt) continue;
       d.stealCooldown = 0.9;
       d.action = { kind: 'steal', at: s.time };
-      if (rand(s) < p) {
+      const r = rand(s);
+      if (r < p) {
         s.stats[d.id].stl++;
         s.events.push({ kind: 'steal', by: d.id, from: h.id, at: s.time });
         grab(s, d);
         turnover(s, h, d.team);
+        return;
+      }
+      // Başarısız deneme: kurallı oyunda bazen faul (top hücumda kalır, kenardan çıkar), bazen top sekip serbest kalır.
+      if (s.config.rules === 'standard' && r > 1 - 0.18) {
+        foul(s, d, h, false);
+        deadBall(s, { kind: 'inbound', team: h.team, spot: inboundSpot(h.pos) }, 1.2);
+        return;
+      }
+      if (r > p && r < p + 0.12) {
+        s.ball = { kind: 'loose', vel: scale(unit(sub(h.pos, d.pos)), 3), since: s.time };
+        s.ballZ = 0.6;
+        s.lastTouch = d.team;
         return;
       }
     }
@@ -393,7 +658,7 @@ function updateBall(s: MatchState, input: Input) {
     if (f >= 1) {
       const r = byId(s, b.to);
       if (dist(r.pos, b.end) < CATCH_RADIUS) grab(s, r);
-      else s.ball = { kind: 'loose', vel: scale(unit(sub(b.end, b.start)), 2), since: s.time };
+      else s.ball = { kind: 'loose', vel: scale(unit(sub(b.end, b.start)), 2.5), since: s.time };
     }
     return;
   }
@@ -402,24 +667,21 @@ function updateBall(s: MatchState, input: Input) {
     s.ballPos = { x: b.start.x + (BASKET.x - b.start.x) * f, y: b.start.y + (BASKET.y - b.start.y) * f };
     const apex = RIM_HEIGHT + 1.2 + dist(b.start, BASKET) * 0.08;
     s.ballZ = 2.1 * (1 - f) + RIM_HEIGHT * f + Math.sin(Math.PI * f) * (apex - (2.1 + RIM_HEIGHT) / 2);
-    if (f >= 1) {
-      const shooter = byId(s, b.shooter);
-      if (b.made) score(s, shooter, b.points);
-      else {
-        s.events.push({ kind: 'miss', by: shooter.id, at: s.time });
-        const v = scale(sub(b.reboundSpot, BASKET), 1.6);
-        s.ball = { kind: 'loose', vel: v, since: s.time };
-        s.ballZ = RIM_HEIGHT;
-        s.shotClock = s.config.shotClock;
-      }
-    }
+    if (f >= 1) resolveShot(s, b);
     return;
   }
   if (b.kind === 'loose') {
-    s.ballPos = clampToCourt(add(s.ballPos, scale(b.vel, dt)));
+    s.ballPos = add(s.ballPos, scale(b.vel, dt));
     b.vel = scale(b.vel, 0.96);
     const age = s.time - b.since;
     s.ballZ = Math.max(0.25, RIM_HEIGHT - age * 4) + Math.abs(Math.sin(age * 7)) * Math.max(0, 0.6 - age * 0.3);
+    // Saha dışı: topa en son dokunan takımın rakibi kenardan çıkarır.
+    if (isOut(s.ballPos)) {
+      const team = s.lastTouch ? other(s.lastTouch) : other(s.possession);
+      s.events.push({ kind: 'outOfBounds', team, at: s.time });
+      deadBall(s, { kind: 'inbound', team, spot: inboundSpot(s.ballPos) }, 1.1);
+      return;
+    }
     if (s.ballZ > 2.2) return;
     const near = [...s.players].sort((a, c) => dist(a.pos, s.ballPos) - dist(c.pos, s.ballPos))[0]!;
     if (dist(near.pos, s.ballPos) < GRAB_RADIUS) {
@@ -427,10 +689,62 @@ function updateBall(s: MatchState, input: Input) {
       s.stats[near.id].reb++;
       s.events.push({ kind: 'rebound', by: near.id, offensive, at: s.time });
       grab(s, near);
+      near.action = { kind: 'rebound', at: s.time };
       if (offensive) s.shotClock = s.config.shotClock;
-      else changePossession(s, near.team, 0.9);
+      else deadBall(s, { kind: 'check', team: near.team }, 0.9);
     }
   }
+}
+
+function resolveShot(s: MatchState, b: Extract<MatchState['ball'], { kind: 'shot' }>) {
+  const shooter = byId(s, b.shooter);
+  if (b.ft) {
+    s.events.push({ kind: 'freeThrow', by: shooter.id, made: b.made, at: s.time });
+    if (b.made) {
+      s.stats[shooter.id].ftm++;
+      if (score(s, shooter, 1)) return;
+    }
+    const ft = s.ft;
+    if (ft && ft.left > 0) {
+      s.ball = { kind: 'held', holder: shooter.id };
+      ft.readyAt = s.time + 1.0;
+      return;
+    }
+    s.ft = null;
+    if (b.made) deadBall(s, { kind: 'check', team: other(shooter.team) }, 1.0);
+    else {
+      // Son serbest atış kaçtı: top oyunda, ribaund mücadelesi.
+      s.phase = 'live';
+      for (const p of s.players) p.setTarget = null;
+      s.ball = { kind: 'loose', vel: scale(sub(b.reboundSpot, BASKET), 1.6), since: s.time };
+      s.ballZ = RIM_HEIGHT;
+      s.lastTouch = shooter.team;
+      s.shotClock = s.config.shotClock;
+      s.events.push({ kind: 'rim', at: s.time });
+    }
+    return;
+  }
+  const pendingFt = s.coachMemory['pendingFt'];
+  if (pendingFt) {
+    // Kaçan şutta faul: serbest atışlar.
+    delete s.coachMemory['pendingFt'];
+    s.events.push({ kind: 'rim', at: s.time });
+    deadBall(s, { kind: 'ft', shooter: shooter.id, total: pendingFt }, 1.0);
+    return;
+  }
+  if (b.made) {
+    if (score(s, shooter, b.points)) return;
+    if (b.and1) deadBall(s, { kind: 'ft', shooter: shooter.id, total: 1 }, 1.4);
+    else deadBall(s, { kind: 'check', team: other(shooter.team) }, 1.4);
+    return;
+  }
+  s.events.push({ kind: 'miss', by: shooter.id, at: s.time });
+  s.events.push({ kind: 'rim', at: s.time });
+  const v = scale(sub(b.reboundSpot, BASKET), 1.6);
+  s.ball = { kind: 'loose', vel: v, since: s.time };
+  s.ballZ = RIM_HEIGHT;
+  s.lastTouch = shooter.team;
+  s.shotClock = s.config.shotClock;
 }
 
 /** Kullanıcının oyuncusu için önerilen yer (sanal koç, başlangıç seviyesi). */
@@ -446,4 +760,4 @@ export function suggestedSpot(s: MatchState, p: Player): Point | null {
   return spacingSpot(s, p);
 }
 
-export { BOUNDS };
+export { BOUNDS, COURT_RECT };

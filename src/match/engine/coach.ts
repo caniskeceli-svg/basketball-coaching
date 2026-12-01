@@ -1,6 +1,6 @@
 import { dist } from '../../lib/geom';
 import { BASKET } from './court';
-import { defenseSpot, helpNeeded, holderOf, nearestOpponentDist, spacingSpot, teammates } from './ai';
+import { defenseSpot, helpNeeded, holderOf, laneClearance, nearestOpponentDist, spacingSpot, teammates } from './ai';
 import type { CoachTip, Input, MatchState, Player } from './types';
 
 /**
@@ -14,7 +14,11 @@ export const TIP_SHOW = 3.4;
 const SAME_KEY_GAP = 9;
 const ANY_GAP = 3.8;
 
-const human = (s: MatchState): Player => s.players.find((p) => p.human)!;
+const human = (s: MatchState): Player => s.players.find((p) => p.human && p.team === 'home') ?? s.players.find((p) => p.human)!;
+
+/** Başlangıç seviyesinde oyunu durdurup anlatılan hatalar ("dur ve öğret"). */
+export const TEACHABLE = ['findMan', 'moveAfterPass', 'spacing', 'help'] as const;
+const TEACH_GAP = 25;
 
 function say(s: MatchState, key: string, tone: CoachTip['tone']) {
   const mem = s.coachMemory;
@@ -25,6 +29,11 @@ function say(s: MatchState, key: string, tone: CoachTip['tone']) {
   if (s.time - last < SAME_KEY_GAP * gapMul || s.time - lastAny < ANY_GAP * gapMul) return;
   if (level === 'intermediate' && tone === 'praise') return;
   mem['tip:' + key] = s.time;
+  // Başlangıç seviyesinde önemli hatalarda oyun durur, koç kısaca anlatır ve tekrar deneme sunar.
+  if (level === 'beginner' && tone === 'tip' && (TEACHABLE as readonly string[]).includes(key) && s.time - (mem.lastTeach ?? -99) > TEACH_GAP) {
+    mem.lastTeach = s.time;
+    s.teach = { key, at: s.time };
+  }
   mem.lastTip = s.time;
   const tip: CoachTip = { key, at: s.time, tone };
   s.coachLog.push(tip);
@@ -47,6 +56,7 @@ export function updateCoach(s: MatchState, _input: Input) {
   const me = human(s);
   if (s.coachTip && s.time - s.coachTip.at > TIP_SHOW) s.coachTip = null;
   s.ghost = null;
+  s.passOptions = [];
   if (s.phase !== 'live') return;
   const mem = s.coachMemory;
   const holder = holderOf(s);
@@ -88,7 +98,12 @@ export function updateCoach(s: MatchState, _input: Input) {
 
   if (onOffense) {
     if (holder?.id === me.id) {
+      // Pas seçenekleri (başlangıç ve orta seviyede sahada gösterilir).
+      if (s.config.coach === 'beginner' || s.config.coach === 'intermediate') {
+        s.passOptions = teammates(s, me).map((m) => ({ to: m.id, open: nearestOpponentDist(s, m) > 2 && laneClearance(s, me, m) > 1.0 }));
+      }
       const pressured = nearestOpponentDist(s, me) < 1.3;
+      if (me.holdTime > 1.2 && !pressured && nearestOpponentDist(s, me) > 2.4 && dist(me.pos, BASKET) < 5) say(s, 'shootNow', 'tip');
       const mateOpen = teammates(s, me).some((m) => nearestOpponentDist(s, m) > 2.5);
       if (me.holdTime > 1.6 && pressured && mateOpen) say(s, 'openTeammate', 'tip');
       if (me.holdTime > 4) say(s, 'dontHold', 'tip');
@@ -105,6 +120,10 @@ export function updateCoach(s: MatchState, _input: Input) {
     const off = dist(me.pos, target);
     s.metrics.defenseTotal += dt;
     if (off < 1.6) s.metrics.defenseGood += dt;
+    if (sustained(s, 'whoDefend', s.time - (mem.lastWho ?? -99) > 60 && me.team !== s.possession, 0.4)) {
+      mem.lastWho = s.time;
+      say(s, 'whoToGuard', 'tip');
+    }
     if (help && help.handler.id !== me.matchup) {
       if (off < 1.3 && (mem.lastHelp ?? -9) < s.time - 2) {
         s.metrics.helps++;
