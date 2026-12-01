@@ -23,7 +23,7 @@ export default unit('rookie', 'r8', [
       learn('Geri koşarken önce potanın önüne gel. Herkes geldikten sonra kendi adamını bul.', 'Running back, get in front of the basket first. Once everyone is back, find your player.'),
       { t: 'watch', play: 'geri-donus' },
       { t: 'order', q: tx('Geri dönüşü sırala.', 'Order getting back.'), items: [tx('Top kaybedildi', 'The ball is lost'), tx('Kendi potama koşarım', 'I sprint to my basket'), tx('Topu durdururum ya da potayı korurum', 'I stop the ball or protect the basket'), tx('Adamımı bulurum', 'I find my player')], why: tx('Önce pota, sonra top, sonra adam.', 'Basket, then ball, then your player.'), assess: true },
-      { t: 'place', from: { play: 'geri-donus', step: 2 } },
+      { t: 'place', from: { play: 'geri-donus', step: 1 } },
     ],
     recap: tx('Önce pota, sonra top, sonra adam.', 'Basket, ball, then your player.'),
     src: ['player-dev'],

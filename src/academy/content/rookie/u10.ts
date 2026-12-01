@@ -44,7 +44,7 @@ export default unit('rookie', 'r10', [
     blocks: [
       learn('Oyuncular üst üste dizilir; işaretle her biri farklı yöne açılır. Savunma kimi tutacağını şaşırır.', 'Players line up in a stack; on a signal each breaks a different way. The defense gets confused.'),
       { t: 'watch', play: 'yan-cizgi-stack' },
-      { t: 'place', from: { play: 'yan-cizgi-stack', step: 2 }, assess: true },
+      { t: 'place', from: { play: 'yan-cizgi-stack', step: 1 }, assess: true },
     ],
     recap: tx('Üst üste diz, farklı yönlere açıl.', 'Stack up, break different ways.'),
   },
