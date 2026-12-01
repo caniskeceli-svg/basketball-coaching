@@ -138,7 +138,8 @@ function drawPlayer(ctx: CanvasRenderingContext2D, P: Projection, p: Player, s: 
   const speed = Math.hypot(p.vel.x, p.vel.y);
   const ph = s.time * 11 + idx * 1.7;
   const swing = speed > 0.4 ? Math.sin(ph) * u * 0.12 : 0;
-  const shooting = p.action.kind === 'shoot' && s.time - p.action.at < 0.5;
+  const rebounding = p.action.kind === 'rebound' && s.time - p.action.at < 0.45;
+  const shooting = (p.action.kind === 'shoot' && s.time - p.action.at < 0.5) || rebounding;
   const jump = shooting ? Math.sin(Math.min(1, (s.time - p.action.at) / 0.5) * Math.PI) * u * 0.35 : 0;
   const skin = SKIN[idx % SKIN.length]!;
   const footY = f.y - jump;
@@ -270,7 +271,23 @@ export function ModernRenderer({ state, tick, homeColor }: RendererProps) {
         drawBall(ctx, P, s);
         ballDrawn = true;
       }
-      if (p.human) {
+      const opt = s.passOptions.find((o) => o.to === p.id);
+      if (opt) {
+        const f = project(P, p.pos.x, p.pos.y);
+        ctx.strokeStyle = opt.open ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(f.x, f.y, f.s * 0.5, f.s * 0.18, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (p.screen?.state === 'set') {
+        const f = project(P, p.pos.x, p.pos.y);
+        ctx.fillStyle = 'rgba(124,58,237,0.35)';
+        ctx.beginPath();
+        ctx.ellipse(f.x, f.y, f.s * 0.55, f.s * 0.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (p.human && p.team === 'home') {
         const f = project(P, p.pos.x, p.pos.y);
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 3;

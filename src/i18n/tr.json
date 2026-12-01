@@ -1273,7 +1273,10 @@
       "difficulty": "Zorluk",
       "coach": "Sanal koç",
       "view": "Görünüm",
-      "length": "Maç uzunluğu"
+      "length": "Maç uzunluğu",
+      "mode": "Oyun türü",
+      "control": "Kontroller",
+      "rules": "Kurallar"
     },
     "format": {
       "1v1": "1’e 1",
@@ -1303,7 +1306,7 @@
       "C": "C · Modern"
     },
     "start": "Maça başla",
-    "keys": "Klavye: oklar/WASD hareket · Boşluk ya da K basılı tut-bırak şut · J ya da E pas · L ya da Q top çal · Shift hızlı koşu. Telefonda: soldaki joystick ve sağdaki düğmeler.",
+    "keys": "Klavye: oklar/WASD hareket · Boşluk ya da K basılı tut-bırak şut · J ya da E pas (yön tuşuyla yönlendirilir) · L ya da Q top çal · Shift hızlı koşu · Z oyuncu değiştir · X perde çağır · C crossover.",
     "home": "BİZ",
     "away": "RAKİP",
     "shotClock": "Hücum {n}",
@@ -1312,13 +1315,23 @@
       "theirBall": "Top rakipte: adamını bul.",
       "onBall": "Top sende: sür, pas ver ya da şut at.",
       "offBall": "Top arkadaşında: boşluğa git ya da potaya kat et.",
-      "defense": "Savunmadasın: adamınla pota arasında dur."
+      "defense": "Savunmadasın: adamınla pota arasında dur.",
+      "yourFreeThrow": "Serbest atış senin: Şut düğmesine bas.",
+      "freeThrow": "Serbest atış. Koridorda bekle, kaçarsa ribaunda gir.",
+      "inboundOurs": "Top kenardan oyuna giriyor: boşa çık, pası iste.",
+      "inboundTheirs": "Rakip topu kenardan oyuna sokuyor: adamını bul."
     },
     "controls": {
       "stick": "Hareket joystick’i",
       "shoot": "Şut",
       "pass": "Pas",
-      "steal": "Çal"
+      "steal": "Çal",
+      "offBallHint": "Joystick ile boşluğa git ya da potaya kat et.",
+      "defend": "Savun",
+      "sprint": "Hızlı",
+      "screen": "Perde",
+      "cross": "Crossover",
+      "switch": "Değiştir"
     },
     "paused": "Duraklatıldı",
     "pause": "Duraklat",
@@ -1342,7 +1355,9 @@
       "ast": "Asist",
       "reb": "Rib.",
       "stl": "Top çalma",
-      "tov": "Top kaybı"
+      "tov": "Top kaybı",
+      "ft": "SA",
+      "pf": "Faul"
     },
     "teamPlay": "Takım oyunun (senin oyuncun)",
     "metric": {
@@ -1372,7 +1387,9 @@
         "niceShot": "Güzel sayı!",
         "niceSteal": "Süper top çalma!",
         "niceRebound": "İyi ribaund!",
-        "niceHelp": "Çok iyi yardım savunması!"
+        "niceHelp": "Çok iyi yardım savunması!",
+        "shootNow": "Boştasın ve potaya yakınsın: şut zamanı!",
+        "whoToGuard": "Savunmadasın: sarı çizgiyle gösterilen oyuncuyu tut."
       },
       "good": {
         "openPasses": "Boştaki arkadaşını görüp pas verdin.",
@@ -1387,11 +1404,56 @@
         "spacing": "Top arkadaşındayken ona yaklaşma; boşluk bırak ki pas yolu açılsın.",
         "defense": "Savunmada adamınla pota arasında kalmaya çalış.",
         "shotSelection": "Rakip dibindeyken şut yerine pas ya da sürüşü dene."
+      },
+      "teachTitle": "Koç durdurdu",
+      "retry": "Tekrar dene",
+      "continue": "Devam",
+      "teach": {
+        "findMan": "Savunmada adamını kaybettin. Sarı çizgi tuttuğun oyuncuyu gösteriyor: onunla pota arasında, ona bir kol boyu yakın dur. Tekrar dene!",
+        "moveAfterPass": "Pas verdin ve durdun. Pas verince hemen hareket et: potaya kat et (ver-kaç) ya da boş bir yere git. Yeşil halka gidebileceğin yeri gösteriyor.",
+        "spacing": "Topu tutan arkadaşına çok yaklaştın; ikinizi bir savunmacı tutabilir. Yeşil halkadaki boş yere git ki pas yolu açılsın.",
+        "help": "Takım arkadaşın geçildi ve rakip potaya gidiyor. En yakın oyuncu sensin: potanın önüne geç, yolunu kes!"
       }
     },
     "length": {
       "short": "Kısa (7 sayı · 2 dk)",
       "normal": "Normal (11 sayı · 4 dk)"
-    }
+    },
+    "mode": {
+      "training": "Eğitim maçı",
+      "free": "Serbest maç"
+    },
+    "modeHint": {
+      "training": "Hep kendi oyuncunu yönetirsin; koç seni izler ve yardım eder.",
+      "free": "Hücumda top kimdeyse onu yönetirsin; savunmada Değiştir ile topa en yakın oyuncuna geçersin."
+    },
+    "control": {
+      "easy": "Kolay",
+      "advanced": "Gelişmiş"
+    },
+    "controlHint": {
+      "easy": "Joystick ile hareket; büyük Şut, Pas ve Savun düğmeleri. Şut için tek dokunuş yeter (6–8 yaş için).",
+      "advanced": "Şut gücü (basılı tut-bırak), joystick yönüne pas, hızlı koşu, top çalma, oyuncu değiştirme, perde çağırma ve crossover."
+    },
+    "rules": {
+      "standard": "Kurallı",
+      "arcade": "Arcade (faulsüz)"
+    },
+    "rulesNote": "Bu oyunun basitleştirilmiş kurallarıdır (yarım saha, her top değişiminde tepeden başlama); resmî basketbol kuralı değildir.",
+    "call": {
+      "shootingFoul": "Düdük! Şut faulü: serbest atış.",
+      "foul": "Düdük! Faul: top kenardan oyuna girecek.",
+      "out": "Top saha dışına çıktı!",
+      "shotClock": "Hücum süresi doldu!"
+    },
+    "getReady": "Hazır ol!",
+    "sound": {
+      "on": "Ses açık",
+      "off": "Ses kapalı",
+      "volume": "Ses seviyesi: %{n}",
+      "volumeAria": "Ses seviyesi",
+      "mute": "Sessiz mod"
+    },
+    "keysEasy": "Klavye: oklar/WASD hareket · Boşluk şut · J pas · L savun (top çal)."
   }
 }

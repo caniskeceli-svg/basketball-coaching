@@ -1273,7 +1273,10 @@
       "difficulty": "TODO",
       "coach": "TODO",
       "view": "TODO",
-      "length": "TODO"
+      "length": "TODO",
+      "mode": "TODO",
+      "control": "TODO",
+      "rules": "TODO"
     },
     "format": {
       "1v1": "TODO",
@@ -1312,13 +1315,23 @@
       "theirBall": "TODO",
       "onBall": "TODO",
       "offBall": "TODO",
-      "defense": "TODO"
+      "defense": "TODO",
+      "yourFreeThrow": "TODO",
+      "freeThrow": "TODO",
+      "inboundOurs": "TODO",
+      "inboundTheirs": "TODO"
     },
     "controls": {
       "stick": "TODO",
       "shoot": "TODO",
       "pass": "TODO",
-      "steal": "TODO"
+      "steal": "TODO",
+      "offBallHint": "TODO",
+      "defend": "TODO",
+      "sprint": "TODO",
+      "screen": "TODO",
+      "cross": "TODO",
+      "switch": "TODO"
     },
     "paused": "TODO",
     "pause": "TODO",
@@ -1342,7 +1355,9 @@
       "ast": "TODO",
       "reb": "TODO",
       "stl": "TODO",
-      "tov": "TODO"
+      "tov": "TODO",
+      "ft": "TODO",
+      "pf": "TODO"
     },
     "teamPlay": "TODO",
     "metric": {
@@ -1372,7 +1387,9 @@
         "niceShot": "TODO",
         "niceSteal": "TODO",
         "niceRebound": "TODO",
-        "niceHelp": "TODO"
+        "niceHelp": "TODO",
+        "shootNow": "TODO",
+        "whoToGuard": "TODO"
       },
       "good": {
         "openPasses": "TODO",
@@ -1387,11 +1404,56 @@
         "spacing": "TODO",
         "defense": "TODO",
         "shotSelection": "TODO"
+      },
+      "teachTitle": "TODO",
+      "retry": "TODO",
+      "continue": "TODO",
+      "teach": {
+        "findMan": "TODO",
+        "moveAfterPass": "TODO",
+        "spacing": "TODO",
+        "help": "TODO"
       }
     },
     "length": {
       "short": "TODO",
       "normal": "TODO"
-    }
+    },
+    "mode": {
+      "training": "TODO",
+      "free": "TODO"
+    },
+    "modeHint": {
+      "training": "TODO",
+      "free": "TODO"
+    },
+    "control": {
+      "easy": "TODO",
+      "advanced": "TODO"
+    },
+    "controlHint": {
+      "easy": "TODO",
+      "advanced": "TODO"
+    },
+    "rules": {
+      "standard": "TODO",
+      "arcade": "TODO"
+    },
+    "rulesNote": "TODO",
+    "call": {
+      "shootingFoul": "TODO",
+      "foul": "TODO",
+      "out": "TODO",
+      "shotClock": "TODO"
+    },
+    "getReady": "TODO",
+    "sound": {
+      "on": "TODO",
+      "off": "TODO",
+      "volume": "TODO",
+      "volumeAria": "TODO",
+      "mute": "TODO"
+    },
+    "keysEasy": "TODO"
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent as RPointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import type { Input } from './engine';
 import { t } from '../i18n';
 
@@ -6,20 +6,30 @@ import { t } from '../i18n';
 export const CHARGE_SECONDS = 1.0;
 export const chargeValue = (heldSec: number) => Math.min(1, heldSec / CHARGE_SECONDS);
 
-type Pending = { pass: boolean; steal: boolean; shoot: number | null };
+export type ControlMode = 'easy' | 'advanced';
+type Pending = { pass: boolean; steal: boolean; shoot: number | null; tapShoot: boolean; switchPlayer: boolean; callScreen: boolean; move2: boolean };
+const EMPTY: Pending = { pass: false, steal: false, shoot: null, tapShoot: false, switchPlayer: false, callScreen: false, move2: false };
 
 /**
- * Maç girdisi: klavye (oklar/WASD hareket, Boşluk/K şut — basılı tut ve bırak, J/E pas,
- * L/Q top çal, Shift hızlı koşu) ve dokunmatik (joystick + düğmeler) aynı yapıya yazar.
- * read() o karenin girdisini verir; tek seferlik düğmeler okununca temizlenir.
+ * Maç girdisi: klavye ve dokunmatik aynı yapıya yazar. read() o karenin girdisini verir;
+ * tek seferlik düğmeler okununca temizlenir.
+ * Klavye: oklar/WASD hareket · Boşluk/K şut (Kolay: dokun; Gelişmiş: basılı tut-bırak) · J/E pas
+ * · L/Q top çal · Shift hızlı koşu · Z oyuncu değiştir · X perde çağır · C crossover.
  */
-export function useMatchInput(enabled: boolean) {
+export function useMatchInput(enabled: boolean, mode: ControlMode) {
   const keys = useRef(new Set<string>());
   const stick = useRef({ x: 0, y: 0 });
-  const pending = useRef<Pending>({ pass: false, steal: false, shoot: null });
+  const sprintTouch = useRef(false);
+  const pending = useRef<Pending>({ ...EMPTY });
   const chargeStart = useRef<number | null>(null);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
 
   const startCharge = () => {
+    if (modeRef.current === 'easy') {
+      pending.current.tapShoot = true;
+      return;
+    }
     if (chargeStart.current === null) chargeStart.current = performance.now();
   };
   const releaseCharge = () => {
@@ -35,14 +45,17 @@ export function useMatchInput(enabled: boolean) {
       const k = e.key.toLowerCase();
       if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
       if (e.repeat) return;
-      keys.current.add(k);
+      held.add(k);
       if (k === ' ' || k === 'k') startCharge();
       if (k === 'j' || k === 'e') pending.current.pass = true;
       if (k === 'l' || k === 'q') pending.current.steal = true;
+      if (k === 'z') pending.current.switchPlayer = true;
+      if (k === 'x') pending.current.callScreen = true;
+      if (k === 'c') pending.current.move2 = true;
     };
     const up = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
-      keys.current.delete(k);
+      held.delete(k);
       if (k === ' ' || k === 'k') releaseCharge();
     };
     window.addEventListener('keydown', down);
@@ -63,26 +76,31 @@ export function useMatchInput(enabled: boolean) {
       y = stick.current.y;
     }
     const p = pending.current;
+    const adv = modeRef.current === 'advanced';
     const out: Input = {
       move: { x, y },
       pass: p.pass,
       steal: p.steal,
-      shoot: p.shoot !== null,
+      shoot: p.shoot !== null || p.tapShoot,
+      // Kolay modda dokunuş ideal güçte sayılır (çubuk yok).
       shotPower: p.shoot ?? undefined,
-      sprint: k.has('shift'),
+      sprint: adv && (k.has('shift') || sprintTouch.current),
+      switchPlayer: adv && p.switchPlayer,
+      callScreen: adv && p.callScreen,
+      move2: adv && p.move2,
     };
-    pending.current = { pass: false, steal: false, shoot: null };
+    pending.current = { ...EMPTY };
     return out;
   };
 
   const charge = () => (chargeStart.current === null ? null : chargeValue((performance.now() - chargeStart.current) / 1000));
-  return { read, charge, stick, pending, startCharge, releaseCharge };
+  return { read, charge, stick, pending, sprintTouch, startCharge, releaseCharge };
 }
 
 export type MatchInput = ReturnType<typeof useMatchInput>;
 
-/** Dokunmatik kontroller: solda yüzen joystick, sağda Şut (basılı tut), Pas, Çal. */
-export function TouchControls({ input, onBall }: { input: MatchInput; onBall: boolean }) {
+/** Joystick: dokunduğun yerde ortalanır; her parmak ayrı izlenir (çoklu dokunma). */
+export function Joystick({ input }: { input: MatchInput }) {
   const base = useRef<{ x: number; y: number; id: number } | null>(null);
   const knob = useRef<HTMLSpanElement>(null);
   const R = 46;
@@ -103,47 +121,81 @@ export function TouchControls({ input, onBall }: { input: MatchInput; onBall: bo
     if (knob.current) knob.current.style.transform = '';
   };
   return (
-    <div className="match-touch">
-      <div
-        className="match-stick"
-        onPointerDown={(e) => {
-          try {
-            e.currentTarget.setPointerCapture(e.pointerId);
-          } catch {
-            /* bazı tarayıcılarda sentetik olaylar yakalanamaz; joystick yine çalışır */
-          }
-          const r = e.currentTarget.getBoundingClientRect();
-          base.current = { x: r.left + r.width / 2, y: r.top + r.height / 2, id: e.pointerId };
-          move(e);
-        }}
-        onPointerMove={move}
-        onPointerUp={end}
-        onPointerCancel={end}
-        aria-label={t('match.controls.stick')}
-        role="application"
-      >
-        <span ref={knob} className="match-knob" />
+    <div
+      className="match-stick"
+      onPointerDown={(e) => {
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          /* bazı tarayıcılarda sentetik olaylar yakalanamaz; joystick yine çalışır */
+        }
+        const r = e.currentTarget.getBoundingClientRect();
+        base.current = { x: r.left + r.width / 2, y: r.top + r.height / 2, id: e.pointerId };
+        move(e);
+      }}
+      onPointerMove={move}
+      onPointerUp={end}
+      onPointerCancel={end}
+      aria-label={t('match.controls.stick')}
+      role="application"
+    >
+      <span ref={knob} className="match-knob" />
+    </div>
+  );
+}
+
+function Btn({ cls, label, disabled, onDown, onUp, children }: { cls: string; label: string; disabled?: boolean; onDown: () => void; onUp?: () => void; children?: ReactNode }) {
+  return (
+    <button
+      className={`match-btn ${cls}`}
+      disabled={disabled}
+      aria-label={label}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        onDown();
+      }}
+      onPointerUp={() => onUp?.()}
+      onPointerLeave={() => onUp?.()}
+      onPointerCancel={() => onUp?.()}
+    >
+      {children ?? label}
+    </button>
+  );
+}
+
+/**
+ * Dokunmatik düğmeler. Kolay: Şut / Pas (top sendeyken) ya da Savun (top çalma; savunmada) — büyük.
+ * Gelişmiş: Şut (basılı tut), Pas (joystick yönüne), Çal, Hızlı koş, Değiştir, Perde, Crossover.
+ */
+export function ActionButtons({ input, onBall, offense, mode, freeThrow }: { input: MatchInput; onBall: boolean; offense: boolean; mode: ControlMode; freeThrow: boolean }) {
+  const set = (k: keyof Pending) => () => {
+    (input.pending.current as Record<string, unknown>)[k] = true;
+  };
+  if (mode === 'easy') {
+    return (
+      <div className="match-btns easy">
+        {onBall || freeThrow ? (
+          <>
+            <Btn cls="shoot big" label={t('match.controls.shoot')} onDown={input.startCharge} onUp={input.releaseCharge} />
+            {!freeThrow && <Btn cls="pass big" label={t('match.controls.pass')} onDown={set('pass')} />}
+          </>
+        ) : offense ? (
+          <p className="match-btn-hint">{t('match.controls.offBallHint')}</p>
+        ) : (
+          <Btn cls="steal big" label={t('match.controls.defend')} onDown={set('steal')} />
+        )}
       </div>
-      <div className="match-btns">
-        <button
-          className="match-btn shoot"
-          disabled={!onBall}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            input.startCharge();
-          }}
-          onPointerUp={() => input.releaseCharge()}
-          onPointerLeave={() => input.releaseCharge()}
-        >
-          {t('match.controls.shoot')}
-        </button>
-        <button className="match-btn pass" disabled={!onBall} onPointerDown={(e) => { e.preventDefault(); input.pending.current.pass = true; }}>
-          {t('match.controls.pass')}
-        </button>
-        <button className="match-btn steal" disabled={onBall} onPointerDown={(e) => { e.preventDefault(); input.pending.current.steal = true; }}>
-          {t('match.controls.steal')}
-        </button>
-      </div>
+    );
+  }
+  return (
+    <div className="match-btns advanced">
+      <Btn cls="shoot" label={t('match.controls.shoot')} disabled={!onBall && !freeThrow} onDown={input.startCharge} onUp={input.releaseCharge} />
+      <Btn cls="pass" label={t('match.controls.pass')} disabled={!onBall} onDown={set('pass')} />
+      <Btn cls="steal" label={t('match.controls.steal')} disabled={onBall || offense} onDown={set('steal')} />
+      <Btn cls="sprint" label={t('match.controls.sprint')} onDown={() => (input.sprintTouch.current = true)} onUp={() => (input.sprintTouch.current = false)} />
+      <Btn cls="screen" label={t('match.controls.screen')} disabled={!onBall} onDown={set('callScreen')} />
+      <Btn cls="cross" label={t('match.controls.cross')} disabled={!onBall} onDown={set('move2')} />
+      <Btn cls="switch" label={t('match.controls.switch')} disabled={offense} onDown={set('switchPlayer')} />
     </div>
   );
 }

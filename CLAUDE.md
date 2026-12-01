@@ -12,13 +12,16 @@ npm test               # vitest run (all tests)
 npx vitest run src/engine            # one folder / file
 npx vitest run -t "pivot"            # tests whose name matches
 npm run build          # tsc --noEmit && vite build (build = typecheck + bundle)
+npm run lint           # ESLint (flat config, eslint.config.js); warnings fail
+npm run check          # tsc + lint + vitest
+npm run build && npm run test:e2e   # Playwright browser tests in e2e/ (vite preview on :4173; set PW_CHROMIUM=/opt/pw-browsers/chromium in this cloud env)
 npm run i18n:sync      # copy new tr.json keys into en.json as "TODO"
 npm run plays:sheet -- out.html      # render every step of every built-in play to one HTML page (visual check)
 npx vite-node scripts/build-plays.ts   # REGENERATES src/plays/04–19 JSON (overwrites hand edits)
 npx vite-node scripts/build-plays-2.ts # REGENERATES src/plays/20–28 JSON (learning-path plays)
 ```
 
-There is no linter; `tsc --noEmit` (strict, `noUncheckedIndexedAccess`) is the gate. CI (`.github/workflows/deploy.yml`) runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages on every push to `main`. The user wants work committed and pushed directly to `main` (no branches/PRs). `vite.config.ts` derives `base` from the repo name (`/basketball-coaching/`).
+`tsc --noEmit` (strict, `noUncheckedIndexedAccess`) and ESLint are the gates. CI: `.github/workflows/deploy.yml` runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages on every push to `main`; `.github/workflows/ci.yml` runs tsc, lint, unit tests, build and Playwright on other branches and PRs. npm 10.9 crashes ("edgesOut") when resolving this dependency set — regenerate the lockfile with `npx npm@11 install --package-lock-only`; `npm ci` works on npm 10. The user wants work committed and pushed directly to `main` (no branches/PRs). `vite.config.ts` derives `base` from the repo name (`/basketball-coaching/`).
 
 ## Architecture
 
@@ -42,13 +45,13 @@ There is no linter; `tsc --noEmit` (strict, `noUncheckedIndexedAccess`) is the g
 
 **Mini games** (`src/games/`): registered in `registry.ts` (id must also be in `GAME_IDS` in store.ts, strings under `games.<key>` in tr.json). Pure logic is in `logic.ts`/exported helpers and unit-tested. `hoopPhysics.ts` is ported from douvy/hooping (MIT, see THIRD_PARTY_NOTICES.md) and drives `DragShootCourt` (slingshot drag-to-shoot) used by Şut Merdiveni, Üçlük Yarışması, Funderstruck and the story mode. `likeStory.tsx` + `screens/LikeStory.tsx` implement story modes (`Story`: "Like {name}" at `#/like`, "Funderstruck: Uzay Maçı" at `#/funderstruck`); progress is stored as the `like` / `funder-hikaye` game's best score (= chapters completed). Üçlük Yarışması and story shots use `DragShootCourt` with `control="meter"` (hold, release in the green zone; zone computed from physics by `makeZone`). Smaç Uçuşu (`dunkFlight.ts`) is adapted from cxong/Dunkman (MIT). `ribaund-kap` stays in `GAME_IDS` only for old scores.
 
-**Match simulator** (`src/match/`, route `#/mac`): renderer-independent engine in `src/match/engine/` (pure TS, fixed step `STEP = 1/60`, seeded RNG stored in state → deterministic; rule-based AI in `ai.ts`; virtual coach in `coach.ts`; tests in `match.test.ts` use a scripted "user bot"). Three renderers in `src/match/render/` read the same `MatchState`: A tactical SVG, B retro pixel canvas (200×225, pixelated), C modern 2.5D canvas; shared perspective in `project.ts`. `screens/Match.tsx` keeps state in a ref so switching views never resets the match. Controls (`match/controls.tsx`): keyboard + touch joystick/buttons write the same `Input`. Prototype art is temporary; the match writes no persistent data. Design: `docs/GAME_ENGINE_DESIGN.md`.
+**Match simulator** (`src/match/`, route `#/mac`): renderer-independent engine in `src/match/engine/` (pure TS, fixed step `STEP = 1/60`, seeded RNG stored in state → deterministic; rule-based AI in `ai.ts`; virtual coach in `coach.ts`; tests in `match.test.ts` use a scripted "user bot"). Three renderers in `src/match/render/` read the same `MatchState`: A tactical SVG, B retro pixel canvas (224×240, pixelated; priority game look; sprites drawn in code in `pixelSprites.ts`, 4 directions × poses, outlined and cached), C modern 2.5D canvas; shared perspective in `project.ts`. Rules: dead-ball restarts via `next` (check / inbound / free throws), players walk to `setTarget`; fouls + FTs only in `rules: 'standard'`; screens/pick and roll via `Player.screen`; `switching` only in free mode. Sound: `match/sound.ts` (Web Audio, no files). Beginner coach sets `state.teach` → engine pauses; the screen offers retry from a snapshot. Test hook: `window.__basketMatch` only when `localStorage['basket-taktik.debug']==='1'`. Branch previews are published as a private claude.ai artifact built with `BASE_PATH=./ VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY=` (sync off) — not to GitHub Pages. `screens/Match.tsx` keeps state in a ref so switching views never resets the match. Controls (`match/controls.tsx`): keyboard + touch joystick/buttons write the same `Input`. Prototype art is temporary; the match writes no persistent data. Design: `docs/GAME_ENGINE_DESIGN.md`.
 
 ## Project docs and working standards
 
 Long-term plan and decisions live in `docs/` (PRODUCT_VISION, CURRENT_STATE_ANALYSIS, COMPETITIVE_ANALYSIS, ARCHITECTURE, DATABASE_ARCHITECTURE, GAME_ENGINE_DESIGN, CURRICULUM_DESIGN, UI_UX_DESIGN, SECURITY_AND_PRIVACY, DEVELOPMENT_ROADMAP, BACKLOG, TEST_STRATEGY, DEVELOPMENT_STATUS, THIRD_PARTY_LICENSES). Read DEVELOPMENT_STATUS.md and DEVELOPMENT_ROADMAP.md first when continuing the master plan; update DEVELOPMENT_STATUS.md at the end of each phase with real test results.
 
-- Each phase ends with: `npx tsc --noEmit`, `npm test`, `npm run build`, a Playwright check at 360 px and desktop (see TEST_STRATEGY.md), and an honest report (failed/untested items stated as such). There is no linter yet.
+- Each phase ends with: `npx tsc --noEmit`, `npm run lint`, `npm test`, `npm run build`, `npm run test:e2e`, a Playwright check at 360 px and desktop (see TEST_STRATEGY.md), and an honest report (failed/untested items stated as such).
 - Never report an untested feature as done; no placeholder content or fake stats presented as real.
 - Licenses: MIT/BSD/Apache code may be used with notices kept (THIRD_PARTY_NOTICES.md). If asset rights are unclear, redraw assets; if code permission is unclear, study mechanics and write our own implementation. Document uncertainties but keep going.
 - Child-facing gamification: no gambling-like mechanics, no paid random rewards, no pay-to-win; in-game ratings are never presented as real athletic measurements.

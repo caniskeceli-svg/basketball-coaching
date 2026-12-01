@@ -2,14 +2,19 @@
 
 Öncelik: P0 (sıradaki), P1, P2. Durum işaretleri: [ ] yapılmadı.
 
-## P0 — Faz 1b (grafik kararından sonra)
-- [ ] Seçilen görünüm için nihai sanat: karakter sprite'ları (koşu, sürme, pas, şut, smaç), forma/saç/ten seçenekleri, tribün animasyonu.
-- [ ] Ses efektleri (Web Audio, dosyasız): sektirme, file, düdük, kalabalık; ses ayarı.
-- [ ] Yatay ekran düzeni.
-- [ ] Playwright E2E testlerini depoya ve CI'ya ekle (maç akışı, görünüm geçişi, mobil kontroller).
-- [ ] ESLint + typescript-eslint.
-- [ ] Maç: perde (Z/düğme ile çağır), pick and roll AI; faul + serbest atış; "Juke" hareketi.
-- [ ] Maç: kullanıcının kontrol ettiği oyuncuyu savunmada değiştirme (top sürücüsünü tutan).
+## Faz 1b'de yapıldı
+- [x] Retro görünüm: yönlü sprite'lar ve animasyonlar, tribün, skor tabelası, efektler, başlangıç/bitiş
+- [x] Ses efektleri (Web Audio) ve ses ayarı · [x] Yatay ekran · [x] Kolay/Gelişmiş kontroller
+- [x] Playwright testleri + dal CI'ı · [x] ESLint · [x] Bağımlılık güvenliği (npm audit 0)
+- [x] Perde + pick and roll, faul + serbest atış, saha dışı + top çıkarma, crossover, oyuncu değiştirme
+- [x] Koç: pas seçenekleri, koşu oku, durdur-öğret-tekrar dene
+
+## P0 — Faz 1b sonrası (kullanıcı değerlendirmesine göre)
+- [ ] Karakter özelleştirme (saç, ten, forma, ayakkabı) ve takım seçimi
+- [ ] Hızlı hücum / geçiş (check-ball yerine "temizle" kuralı seçeneği)
+- [ ] Smaç, alley-oop, blok, adımlama ve hücum faulü
+- [ ] Topsuz perde (off-ball screen), birden fazla set oyunu
+- [ ] Gerçek telefonda kullanılabilirlik testi (çocukla birlikte)
 
 ## P1
 - [ ] Lesson Engine + akademi yapısı; 17 dersi taşı (kimlikler korunur).

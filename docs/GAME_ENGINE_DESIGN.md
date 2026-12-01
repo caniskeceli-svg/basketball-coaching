@@ -18,14 +18,28 @@ Kod: `src/match/engine/` (grafikten bağımsız, saf TypeScript, React yok). Ren
 | `ai.ts` | Savunma yeri (top adamında: adamla pota arası, şut hazırlığında yaklaşma; topsuz: top–adam–pota üçgeni), yardım savunması (top sürücüsü potaya 3,2 m'den yakın ve savunmacısı geride), boşluk noktası seçimi (toptan ve arkadaştan uzak, yol uzunluğu cezası, seçime bağlılık), kat etme (sıkı tutulunca ve ver-kaç), top sürücüsü kararı (şut / pas / sürüş) |
 | `coach.ts` | Sanal koç: ipuçları, övgüler, takım oyunu ölçüleri, maç sonu özeti |
 
+## Faz 1b eklemeleri
+- **Ölü top akışı**: `scored` aşamasından sonra `next` ile yeniden başlar: `check` (tepeden), `inbound` (kenardan top çıkarma) ya da `ft` (serbest atış). Oyuncular yeni yerlerine **yürür** (`setTarget`), ışınlanma yok.
+- **Faul ve serbest atış** (kural seti `standard`): baskı altındaki şutta (%20) şut faulü → kaçarsa 2/3 serbest atış, girerse +1 (and-one); başarısız top çalma denemesinde faul → kenardan top. `arcade` kural setinde faul yok. Kişisel faul istatistiği tutulur; faulle oyundan atılma yok.
+- **Saha dışı**: serbest top yarım sahanın dışına çıkarsa (`isOut`) topa en son dokunan takımın rakibi en yakın kenardan oyuna sokar (`inboundSpot`).
+- **Perde ve pick and roll**: oyuncunun `screen` durumu (yürüyor → kurdu → roll/pop). Perdeci savunmacının yanına gider (`screenSpot`); perdeye değen savunmacı 0,8 sn yavaşlar (`hungUntil`); top sürücüsü perdenin öbür tarafından sürer; perdeci %65 potaya döner, %35 açılır. Yapay zekâ hücum başına bir kez tepede sıkışınca perde çağırır; kullanıcı "Perde" düğmesiyle çağırır.
+- **Kutulama (box out)**: şut havadayken savunmacılar adamıyla pota arasına girer, potaya yakın hücumcular ribaunda koşar; ribaund alan zıplar (`rebound` eylemi).
+- **3'e 3 katılımı**: hücum başına dokunma sayısı tutulur; topa hiç dokunmamış arkadaşa pas önceliği. Top sürücüsü sıkışınca en yakın arkadaş ona doğru gelir.
+- **Oyuncu değiştirme** (`switching`, sadece serbest maç): hücumda top kimdeyse kullanıcı onu yönetir; savunmada Değiştir ile topa en yakına geçer. Eğitim maçında hep kendi karakteri.
+- **Crossover**: 0,35 sn hızlı yan adım; yakın savunmacı bir an takılabilir.
+- **Sanal koç**: pas seçenekleri (açık yeşil / riskli kırmızı), önerilen yer + koşu oku, savunmada "kimi tutuyorsun" çizgisi, "şut zamanı" ipucu. Başlangıç seviyesinde önemli hatalarda (adamını kaybetme, pas sonrası durma, yığılma, yardım) oyun **durur**, koç açıklar; "Tekrar dene" ~3 sn önceki ana döner (ekran her saniye anlık görüntü tutar), "Devam" sürdürür. Aynı durdurma 25 sn içinde tekrar etmez.
+- **Ses** (`match/sound.ts`): Web Audio ile üretilir (dosya yok): sektirme, pas, tutma, çember, file, düdük, seyirci, "ooh", korna, başlangıç. Ses seviyesi ve sessiz mod cihazda saklanır.
+- **Kontroller**: Kolay (joystick + büyük Şut/Pas ya da Savun; şut tek dokunuş, ideal güç) ve Gelişmiş (şut gücü, yönlü pas, hızlı koşu, çal, değiştir, perde, crossover). Telefon yatayda joystick | saha | düğmeler yan yana; üst/alt menü gizlenir.
+- **Tam saha / 5v5 için altyapı**: `Format`, `COURT_RECT`, `Restart` ve `setTarget` mekanizması genişletilebilir; bu fazda eklenmedi.
+
 ## Kurallar (prototip, yarım saha sokak kuralları)
 - Maç: kısa (7 sayı / 2 dk) ya da normal (11 sayı / 4 dk). 2 ve 3 sayılık şutlar (FIBA çizgisi).
 - **Check-ball**: her top değişiminde (sayı, savunma ribaundu, top çalma, şut saati) yeni hücum tepeden başlar. Hücum ribaundu sürer, şut saati yenilenir. Basit ve çocuk için anlaşılır.
-- Şut saati 14 sn. Faul ve serbest atış **yok** (sonraki faz).
-- Format: 1v1, 2v2, 3v3. Kullanıcı her zaman `h1`'i kontrol eder (hücumda da savunmada da).
+- Şut saati 14 sn. Faul ve serbest atış yalnızca `standard` kural setinde (bkz. Faz 1b).
+- Format: 1v1, 2v2, 3v3. Eğitim maçında kullanıcı hep `h1`'i kontrol eder; serbest maçta oyuncu değiştirme açık.
 
 ## Girdi
-`Input = { move, pass, shoot, shotPower, steal, sprint }`. Klavye ve dokunmatik aynı yapıya yazar (`src/match/controls.tsx`). Tek seferlik düğmeler bir kez okunur. Şut: basılı tut → çubuk 1 sn'de dolar → bırak; 0,65–0,85 ideal (+%20), 0,55–0,95 nötr, dışı −%40.
+`Input = { move, pass, shoot, shotPower, steal, sprint, switchPlayer, callScreen, move2 }`. Klavye ve dokunmatik aynı yapıya yazar (`src/match/controls.tsx`). Tek seferlik düğmeler bir kez okunur. Şut: basılı tut → çubuk 1 sn'de dolar → bırak; 0,65–0,85 ideal (+%20), 0,55–0,95 nötr, dışı −%40.
 
 ## Sanal koç
 - Seviyeler: başlangıç (yeşil öneri halkası + ipucu + övgü), orta (halka yok, seyrek ipucu, övgü yok), ileri ve profesyonel (maç sırasında gösterim yok; kayıt tutulur, maç sonunda özet).
@@ -35,14 +49,14 @@ Kod: `src/match/engine/` (grafikten bağımsız, saf TypeScript, React yok). Ren
 
 ## Renderer'lar
 - **A — Taktik 2D** (SVG): uygulamanın saha çizgileri, oyuncu numaraları, pas yolları (yeşil açık/kırmızı kapalı), boştaki oyuncu halkası, savunma eşleşme çizgileri, önerilen yer, pas çizgisi.
-- **B — Retro piksel** (Canvas 200×225, `image-rendering: pixelated`): perspektifli parke, piksel çizgiler, tribün (sayıda zıplar), pota ve file, kodla çizilen 10×20 / 12×23 sprite'lar (koşu döngüsü, şut pozu, siluet çizgisi), piksel skor tabelası.
+- **B — Retro piksel** (Canvas 224×240, `image-rendering: pixelated`; oyun için öncelikli görünüm): tahta parke, takım renginde boyalı alan, tribün ve LED bandı, jumbotron skor tabelası, pota/file animasyonu, `pixelSprites.ts`'te kodla çizilen 4 yönlü ve pozlu sprite'lar (dış çizgi, önbellek), efektler.
 - **C — Modern 2.5D** (Canvas, devicePixelRatio): perspektif kamera, gradyan parke ve ışıklar, vinyet, yumuşak gölgeler, stilize karakterler (gradyanlı forma, numara, sallanan kol/bacak, şut zıplaması), şeffaf pano.
 - Ortak izdüşüm: `render/project.ts` (kamera derinliği 11 m: oyun çoğunlukla üç sayı çizgisi civarında).
-- **Tüm görseller geçicidir** (programcı sanatı). Nihai sanat yönü kullanıcı kararını bekliyor.
+- Görseller özgün, kodla çizilmiş sanattır; Faz 1b'de B öncelikli seçildi. Profesyonel sanat sonraki iş.
 
 ## Genişleme noktaları (sonraki fazlar)
 - 5v5 ve tam saha: `Format`'a ekleme + `court.ts`'te tam saha sınırları + geçiş (transition) mantığı.
-- Faul/serbest atış, perde (screen) eylemi, pick and roll AI: `ai.ts`'te yeni kararlar, `sim.ts`'te temas.
+- Topsuz perde, hücum faulü, blok/smaç: `ai.ts` ve `sim.ts`'te yeni kararlar.
 - Replay: deterministik olduğu için girdi kaydı (`Input[]` + tohum) tekrar oynatmaya yeter.
 - Kural setleri: `MatchConfig`'e yaş kategorisi alanları (mini basketbol: 2,60 m pota vb.).
 - Koç senaryoları: başlangıç dizilişi ve hedef koşulu veren `Scenario` tipi.

@@ -554,7 +554,7 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .match-status { margin: 4px 0 6px; font-weight: 700; font-size: 0.92rem; min-height: 1.3em; }
 .match-stage { position: relative; border-radius: var(--radius); overflow: hidden; background: #0b1020; touch-action: none; user-select: none; -webkit-user-select: none; }
 .match-canvas { display: block; width: 100%; height: auto; }
-.match-canvas.pixel { image-rendering: pixelated; image-rendering: crisp-edges; aspect-ratio: 200 / 225; }
+.match-canvas.pixel { image-rendering: pixelated; image-rendering: crisp-edges; aspect-ratio: 224 / 240; }
 .match-canvas.modern { aspect-ratio: 1 / 1; }
 .coach-tip { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(15, 23, 42, 0.88); color: #fff; font-size: 0.95rem; animation: tipIn 0.25s ease-out; }
 .coach-tip.praise { background: rgba(21, 128, 61, 0.92); }
@@ -565,12 +565,9 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .shot-meter i.sweet { background: #16a34a; }
 .shot-meter em { position: absolute; left: 0; right: 0; bottom: 65%; height: 20%; border-top: 2px solid #15803d; border-bottom: 2px solid #15803d; background: rgba(34,197,94,0.25); }
 .match-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); color: #fff; font-size: 1.6rem; font-weight: 900; }
-.match-touch { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 10px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 .match-stick { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle, var(--surface) 55%, var(--border)); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; touch-action: none; }
 .match-knob { width: 52px; height: 52px; border-radius: 50%; background: var(--primary); box-shadow: 0 3px 8px rgba(0,0,0,0.3); pointer-events: none; }
-.match-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .match-btn { min-width: 76px; min-height: 60px; border-radius: 18px; border: none; font-weight: 900; font-size: 1.05rem; color: #fff; touch-action: none; }
-.match-btn.shoot { grid-row: span 2; background: #dc2626; min-height: 128px; }
 .match-btn.pass { background: #2563eb; }
 .match-btn.steal { background: #16a34a; }
 .match-btn:disabled { opacity: 0.35; }
@@ -581,7 +578,76 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .match-stats tr.away td { color: var(--muted); }
 .match-metrics { padding-left: 18px; }
 .feedback.mid { background: #fef3c7; color: #78350f; }
-@media (min-width: 900px) { .match-stage { max-width: 560px; margin: 0 auto; } }
+@media (min-width: 900px) { .match-layout .match-stage { width: min(100%, 600px); justify-self: center; } }
 @media (hover: none) { .match-keys { display: none; } }
 .match-canvas.tactical { max-height: 62vh; }
-@media (hover: hover) and (pointer: fine) { .match-touch { display: none; } }
+
+/* Maç düzeni (Faz 1b): dikeyde saha üstte, altında joystick ve düğmeler; yatayda joystick | saha | düğmeler */
+.match-layout { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'stage stage' 'left right'; gap: 10px; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.match-layout .match-stage { grid-area: stage; }
+.match-side.left { grid-area: left; display: flex; justify-content: flex-start; }
+.match-side.right { grid-area: right; display: flex; justify-content: flex-end; }
+.match-btns { display: grid; gap: 8px; }
+.match-btns.easy { grid-template-columns: 1fr 1fr; width: 100%; max-width: 230px; }
+.match-btns.advanced { grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 250px; }
+.match-btn { min-width: 56px; min-height: 52px; border-radius: 16px; border: none; font-weight: 900; font-size: 0.95rem; color: #fff; touch-action: none; box-shadow: 0 3px 0 rgba(0,0,0,0.25); }
+.match-btn:active { transform: translateY(2px); box-shadow: none; }
+.match-btn.big { min-height: 96px; font-size: 1.25rem; border-radius: 22px; }
+.match-btns.easy .match-btn.big:only-child { grid-column: span 2; }
+.match-btn.shoot { background: #dc2626; }
+.match-btns.advanced .match-btn.shoot { grid-row: span 2; }
+.match-btn.pass { background: #2563eb; }
+.match-btn.steal { background: #16a34a; }
+.match-btn.sprint { background: #f59e0b; }
+.match-btn.screen { background: #7c3aed; }
+.match-btn.cross { background: #0891b2; }
+.match-btn.switch { background: #475569; }
+.match-btn-hint { grid-column: span 2; margin: 0; font-weight: 700; color: var(--muted); text-align: center; }
+.match-toolbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 8px 0; }
+.match-toolbar .match-views { margin: 0; }
+.sound-panel { margin: 6px 0; }
+.sound-panel input[type='range'] { width: 100%; min-height: 32px; }
+.check-row { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; }
+.check-row input { width: 22px; height: 22px; }
+.match-overlay.intro { flex-direction: column; gap: 4px; background: rgba(0,0,0,0.35); }
+.countdown { font-size: 4.5rem; font-weight: 900; color: #facc15; text-shadow: 0 4px 0 #7c2d12; animation: countPop 0.7s ease-out; }
+.match-overlay.intro small { font-size: 1.1rem; font-weight: 800; }
+@keyframes countPop { from { transform: scale(2.2); opacity: 0; } 40% { transform: scale(0.9); opacity: 1; } to { transform: scale(1); } }
+.match-overlay.teach { background: rgba(2,6,23,0.55); padding: 12px; }
+.teach-card { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 14px; max-width: 420px; font-size: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.4); animation: tipIn 0.25s ease-out; }
+.teach-card b { color: #b45309; font-size: 1.1rem; }
+.teach-card .btn-row { margin-top: 10px; }
+.match-overlay.final { flex-direction: column; gap: 6px; background: radial-gradient(circle, rgba(250,204,21,0.25), rgba(0,0,0,0.55)); animation: tipIn 0.5s ease-out; }
+.final-title { font-size: 1.7rem; font-weight: 900; color: #facc15; text-shadow: 0 3px 0 #7c2d12; }
+.final-score { font-size: 2.6rem; font-weight: 900; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .match-side { display: none !important; } .match-layout { grid-template-areas: 'stage stage'; } }
+
+/* Telefon yatay: menüler gizlenir, saha ortada, joystick solda, düğmeler sağda; parmaklar sahayı kapatmaz */
+/* Dokunmatik cihazda maç sırasında üst ve alt menü gizlenir (çıkış: Ayarlar düğmesi) — saha ve düğmeler sığsın. */
+@media (hover: none) {
+  body.in-match .topbar, body.in-match .bottomnav { display: none; }
+  body.in-match main { padding-bottom: 0; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .match.page { padding-top: 4px; max-width: none; }
+  .match-hud { max-width: 560px; margin: 0 auto; }
+  .match-score { font-size: 0.95rem; padding: 3px 8px; }
+  .match-clock small { display: none; }
+  .match-status { display: none; }
+  .match-toolbar { margin: 4px 0 0; }
+  .match-toolbar .btn-small { min-height: 34px; padding: 0 10px; font-size: 0.8rem; }
+  .match-layout { grid-template-columns: auto 1fr auto; grid-template-areas: 'left stage right'; gap: 8px; }
+  .match-layout .match-stage { height: calc(100vh - 84px); max-width: none; display: flex; justify-content: center; background: transparent; }
+  .match-layout .match-canvas { height: 100%; width: auto; max-width: 100%; }
+  .match-layout .match-canvas.tactical { max-height: none; }
+  .match-stick { width: 120px; height: 120px; }
+  .match-btns.easy { max-width: 200px; grid-template-columns: 1fr; }
+  .match-btns.easy .match-btn.big:only-child { grid-column: auto; }
+  .match-btns.advanced { max-width: 190px; }
+  .match-keys, .match-actions { display: none; }
+}
+/* Koç balonu B ve C'de üstte (tribün tarafı) dursun ki oyuncuları kapatmasın; A'da altta (pota üstte). */
+.match-stage.view-B .coach-tip, .match-stage.view-C .coach-tip { top: 8px; bottom: auto; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .coach-tip { left: 50%; right: auto; transform: translateX(-50%); width: min(92%, 420px); font-size: 0.85rem; padding: 6px 8px; }
+}
