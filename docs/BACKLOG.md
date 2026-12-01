@@ -16,10 +16,16 @@
 - [ ] Topsuz perde (off-ball screen), birden fazla set oyunu
 - [ ] Gerçek telefonda kullanılabilirlik testi (çocukla birlikte)
 
+## Faz 2A'da yapıldı
+- [x] Lesson Engine, akademi arayüzü, Rookie 105 ders, 21 senaryo, IQ merkezi, gelişim motoru, içerik doğrulama
+
+## P0 — Faz 2B (onaydan sonra)
+- [ ] Rising Star 105 + All-Star 105 ders; yeni taktik animasyonları; akademiler arası gelişim
+- [ ] Taktik adım metinleri ve quiz durumlarının İngilizcesi
+- [ ] Uzman antrenör incelemesi akışı (review: expert yalnızca gerçek incelemeden sonra)
+
 ## P1
-- [ ] Lesson Engine + akademi yapısı; 17 dersi taşı (kimlikler korunur).
 - [ ] Animasyon içinde karar noktaları ("Savunmacı pas yolunu kapattı, ne yaparsın?").
-- [ ] Progression Engine: XP, seviye, seri, rozetler; Gelişim raporuna bağla.
 - [ ] Game SDK: duraklat/devam, zorluk, XP, başarı, klavye/dokunmatik standardı.
 - [ ] hoops88 (MIT) entegrasyonu: arcade şut oyunu.
 - [ ] Maçtan derse köprü: koç ölçülerine göre ders önerisi.

@@ -122,7 +122,7 @@ export default unit('rookie', 'r1', [
     title: tx('Küçükler için kurallar', 'Rules for young players'),
     goal: tx('Küçük yaş liglerinde potanın, topun ve bazı kuralların farklı olabileceğini bilir.', 'Knows that youth leagues may use a different basket, ball and some rules.'),
     blocks: [
-      learn('Birçok mini basketbol liginde pota daha alçaktır (2,60 m) ve top daha küçüktür (5 numara).', 'Many mini-basketball leagues use a lower basket (2.60 m) and a smaller ball (size 5).'),
+      learn('Mini basketbolda pota çoğu zaman daha alçaktır (ör. 2,60 m) ve top daha küçüktür (yaşa göre 3 ya da 5 numara).', 'Mini-basketball often uses a lower basket (e.g. 2.60 m) and a smaller ball (size 3 or 5 depending on age).'),
       learn('Kurallar lige göre değişir. Kendi liginin kuralını koçuna sor. Uygulamadaki maç oyununun kuralları da resmî değildir.', 'Rules change from league to league. Ask your coach about yours. The rules of the in-app match game are not official either.'),
       { t: 'choice', q: tx('Arkadaşın "Bizim ligde de 24 saniye kesin var" dedi. En doğru cevap?', 'A friend says "Our league surely has a 24-second clock." The best answer?'),
         options: [ok('Ligden lige değişir, koça soralım', 'It depends on the league; let\'s ask the coach', 'Küçük yaş liglerinde hücum süresi farklı olabilir ya da hiç olmayabilir.', 'Youth leagues may use a different shot clock or none at all.'), no('Evet, her yerde aynıdır', 'Yes, it is the same everywhere', 'Kurallar yaşa ve lige göre değişebilir.', 'Rules can change by age and league.')], assess: true },

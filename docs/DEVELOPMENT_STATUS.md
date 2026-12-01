@@ -2,47 +2,44 @@
 
 Son güncelleme: 2026-12-01 · Dal: `claude/basket-taktik-app-kme8nv` (GitHub'a gönderildi; main'e birleştirilmedi).
 
-## Faz 0 — Tamamlandı
-Depo incelemesi, güvenlik taraması, rakip ve açık kaynak araştırması, mimari kararlar, backlog.
+## Faz 0, 1, 1b — Tamamlandı
+Depo incelemesi ve dokümanlar; maç motoru (1v1/2v2/3v3 yarım saha), A/B/C görünümleri, sanal koç; retro görünüm, ses, kolay/gelişmiş kontroller, yatay ekran, Playwright testleri ve CI. Ayrıntı: GAME_ENGINE_DESIGN.md, TEST_STRATEGY.md.
 
-## Faz 1 — Maç simülatörü prototipi — Tamamlandı
-2v2 yarım saha, A/B/C görünümleri, sanal koç, istatistikler.
+## Faz 2A — Akademi temeli ve Rookie Akademi — Tamamlandı (kullanıcı değerlendirmesi bekleniyor)
 
-## Faz 1b — Oynanış ve görsel iyileştirmeler — Tamamlandı (kullanıcı değerlendirmesi bekleniyor)
-
-### Kabul kriterleri
-| Kriter | Durum | Nasıl doğrulandı |
+| Hedef | Durum | Kanıt |
 |---|---|---|
-| Mevcut özellikler korunmuş | ✅ | 346 birim test; e2e "smoke": 12 ekran hatasız, yatay taşma yok (telefon + masaüstü) |
-| 1v1, 2v2, 3v3 oynanabilir | ✅ | Birim testler (kurulum + tam maçlar); ekran görüntüleri 2v2 ve 3v3 |
-| A/B/C geçişi | ✅ | e2e: geçişte süre devam ediyor, maç sıfırlanmıyor |
-| Retro görünüm belirgin şekilde gelişti | ✅ (görsel) | Ekran görüntüleri: 4 yönlü sprite'lar, koşu/sürme/pas/şut/zıplama/savunma/top çalma/perde pozları, dış çizgi, gölge, forma numarası, takım renkleri, seçim halkası ve oku, pas seçeneği okları, tahta parke, ışık bandı, takım renginde boyalı alan, tribün (sayıda zıplar, flaş), LED bandı, jumbotron skor tabelası, sayı parçacıkları, +2/+3, file dalgası, çember titremesi, şut izi, ekran sarsıntısı. Değerlendirme kullanıcıda. |
-| Klavye ve mobil kontroller | ✅ | e2e: klavye hareket + pas; dokunmatik joystick + Pas |
-| Mobil yatay ekran | ✅ | e2e: 851×393'te menüler gizli, joystick | saha | düğmeler yan yana, saha ekrana sığıyor |
-| Kolay ve Gelişmiş kontroller | ✅ | e2e: gelişmişte 7 düğme; kolayda büyük düğmeler |
-| Takım arkadaşları daha anlamlı | ✅ | Testler: 3v3'te rakibin üç oyuncusu da topa dokunuyor; yapay zekâ pick and roll oynuyor; sıkışan top sürücüsüne yardım, kutulama, ver-kaç |
-| Perde ve pick and roll | ✅ | Testler: kullanıcı perde çağırınca arkadaş gelip kuruyor; yapay zekâ maçlarında perde olayları |
-| Sanal koçun eğitim kabiliyeti | ✅ | Test: başlangıç seviyesinde koç oyunu durdurup açıklıyor; "Tekrar dene" anlık görüntüye dönüyor (ekranda denendi) |
-| Ses ayarlanabilir | ✅ | e2e: sessiz mod kaydediliyor. Sesin kulakla kontrolü yapılmadı (ortamda hoparlör yok). |
-| Otomatik testler depoda | ✅ | `src/**/*.test.ts` (Vitest), `e2e/*.spec.ts` (Playwright), `.github/workflows/ci.yml` |
-| Regresyon yok | ✅ | Tüm eski testler geçiyor |
-| Güvenlik açıkları raporlandı | ✅ | `npm audit`: 0 açık (bkz. SECURITY_AND_PRIVACY.md) |
+| Ortak ders motoru (veri odaklı, tek oynatıcı) | ✅ | `src/academy/types.ts`, `ui/LessonPlayer.tsx`, 12 blok türü |
+| Yeni akademi arayüzü | ✅ | `#/ogren` (5 akademi kartı, seviye/XP, görevler, öneriler), `#/ogren/a/<akademi>` ders haritası, listeler: kategori, zorluk, arama, favori, son, hatalı, tekrar, senaryolar, rozetler |
+| 525 derslik müfredat planı | ✅ (plan) | `docs/ACADEMY_CURRICULUM.md`; uygulamada planlanan akademiler "Dersler hazırlanıyor" |
+| Rookie: 105 gerçek ders | ✅ | Doğrulama aracı: 105/105 gerçek ders, sorun 0 (`npm run academy:report`) |
+| Mevcut 17 ders korunuyor | ✅ | Kimlikler aynı; test |
+| ≥25 Rookie taktik animasyonu, ≥10 yeni | ✅ | Derslerde 37 taktik kullanılıyor; 11 yeni (29–39) |
+| ≥20 oynanabilir maç motoru senaryosu | ✅ | 21 senaryo; testte bir "kullanıcı botu" her birini çözüyor |
+| İnteraktif karar senaryoları | ✅ | Animasyon karar noktaları, pas hedefi, çizim, bölge, sıralama |
+| Temel uyarlamalı öğrenme | ✅ | Beceri durumu (en az 4 kanıt), öneriler, hata kütüphanesi, aralıklı tekrar |
+| XP ve gelişim altyapısı | ✅ | XP, seviye, ünite/akademi tamamlama, sertifika, rozet, günlük/haftalık görev, günlük hedef, koç ataması için içerik referansları (hesap sistemi yok) |
+| Basketball IQ Center ilk sürüm | ✅ | `#/iq`: 10 mod, uygulama içi IQ puanı (bilimsel ölçüm değil) |
+| İçerik doğrulama araçları | ✅ | `src/academy/validate.ts` + testler |
+| TR + EN içerik | ✅ (dersler) | Doğrulama tüm ders metinlerinde iki dili arıyor. Taktik animasyonlarının adım metinleri ve quiz durumları hâlâ yalnız Türkçe. |
+| Otomatik testler | ✅ | Bkz. test sonuçları |
 
-### Kurallar (oyunun basitleştirilmiş kuralları; resmî kural değildir)
-Yarım saha; her top değişiminde tepeden başlama (check); 14 sn hücum süresi; 2 ve 3 sayı; şut faulü ve serbest atış; reach-in faulü → kenardan top; saha dışı → rakip kenardan; arcade kural setinde faul yok.
+### Test sonuçları (bu fazın sonunda, gerçek çıktılar)
+- `npx tsc --noEmit`: hatasız · `npm run lint`: hatasız
+- `npm test`: 441 test geçti (akademi içeriği, gelişim motoru, 21 senaryo × oynanabilirlik, taktikler dahil)
+- `npm run build`: başarılı
+- `npm run test:e2e`: akademi ana ekranı, 105 düğümlü harita, bir dersi baştan sona bitirme, maç senaryosu, IQ merkezi; telefon ve masaüstü. Çoklu dokunma testi tam yükte bir kez zaman aşımına düştü, tekrar çalıştırınca geçti (dalgalı test olarak izleniyor).
 
 ### Bilinen eksikler
-- Sanat hâlâ kodla çizilmiş özgün piksel sanatıdır; profesyonel bir piksel sanatçısının elinden çıkmış gibi değildir. Karakter özelleştirme (saç/forma seçimi) yok.
-- Sesler sentez; gerçek kayıt değil. Kulakla doğrulanmadı.
-- Tam saha, 5v5, hızlı hücum/geçiş oyunu yok (check-ball). Faulle oyundan atılma, takım faulü, hücum faulü, adımlama gibi ihlaller yok.
-- Perde sadece "üstten pick and roll"; topsuz perde ve hareketli perde ihlali yok.
-- Gerçek telefonda denenmedi; dokunmatik testler emülasyonla (Pixel 5) yapıldı.
-- Önizleme adresi (claude.ai sayfası) bu oturumda kendi tarayıcımda açılarak doğrulanamadı.
-
-### Nasıl denenir
-- **Önizleme (canlı siteyi etkilemez):** https://claude.ai/artifact/7qHCFfkJmAPvGBQAys6oL5 (claude.ai hesabıyla açılır; eşitleme kapalı). İçeride: ana sayfa → "Maç".
-- **Yerel:** `npm ci && npm run dev` → http://localhost:5173/basketball-coaching/#/mac
-- **Testler:** `npm run check` (tip + lint + birim), `npm run build && npm run test:e2e`.
+- Rising Star, All-Star, Pro, Elite: yalnızca plan (420 ders Faz 2B/2C).
+- Dersler uzman antrenör tarafından incelenmedi (`internal`).
+- Taktik animasyonu adım metinleri ve 30 quiz durumu İngilizceye çevrilmedi (ders metinleri çevrildi).
+- Hedef toplam 110 taktik animasyonu Faz 2C sonu içindir; şu an 39 taktik var.
+- Yanlış seçimin "alternatif sonucu" animasyonla değil, seçeneğe özel açıklamayla gösteriliyor; animasyon doğru sonucu oynatır.
+- Sesli anlatım tarayıcının konuşma sentezine bağlı; Türkçe ses her cihazda olmayabilir. Kulakla denenmedi.
+- Maç senaryoları faul kuralını kapatır (arcade) ve yarım saha / en çok 3'e 3'tür.
+- Mini oyun görevi yeni sekmede açılır; dersin içinde gömülü değildir.
+- Gerçek telefonda ve çocukla kullanılabilirlik testi yapılmadı.
 
 ## Sıradaki
-Kullanıcı Faz 1b'yi değerlendirecek. Sonraki büyük fazlara (akademiler, Game Center, kariyer, koç-veli) başlanmadı.
+Kullanıcı öğrenme deneyimini ve içerik kalitesini değerlendirecek; ardından Faz 2B (Rising Star + All-Star). Main'e birleştirme onay bekliyor.

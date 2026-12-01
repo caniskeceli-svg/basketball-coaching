@@ -15,7 +15,8 @@
     "plays:sheet": "vite-node scripts/contact-sheet.tsx",
     "lint": "eslint . --max-warnings 0",
     "test:e2e": "playwright test",
-    "check": "tsc --noEmit && eslint . --max-warnings 0 && vitest run"
+    "check": "tsc --noEmit && eslint . --max-warnings 0 && vitest run",
+    "academy:report": "npx -y vite-node scripts/academy-report.ts"
   },
   "dependencies": {
     "lz-string": "^1.5.0",

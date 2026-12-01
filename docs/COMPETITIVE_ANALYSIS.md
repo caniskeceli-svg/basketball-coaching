@@ -43,3 +43,14 @@ Lisans politikası (kullanıcı kararı, 2026-12-01): MIT/BSD/Apache kod kullan�
 3. **Sesli koç (TTS)**: tarayıcının yerleşik konuşma sentezi ile ipuçlarını okumak — okuma yükü az, harici servis yok.
 4. **Ebeveyn için haftalık özet kartı**: tek ekranda "bu hafta öğrendiği 3 şey + çalışılacak 1 şey".
 5. **Takım arkadaşı rolü değiştirme**: maçta "sen 1 numarasın, sen 5 numarasın" gibi pozisyon görevleriyle oynamak (pozisyon turu ile bağlantı).
+
+## Faz 2 güncellemesi (2026-12-01): öğrenme mekanikleri
+Bu bölümde yalnızca bu oturumda kaynağını açtığımız/aradığımız bilgiler var; doğrulanamayanlar belirtildi.
+
+| Uygulama | Doğrulanan mekanik | Kaynak | Bizde nasıl (özgün uygulama) |
+|---|---|---|---|
+| Duolingo | Öğrenme yolunun içine tekrar düzeyleri yerleştirir (aralıklı tekrar); hataları tekrar etme bölümü vardır (Practice Hub abonelik özelliği). | blog.duolingo.com (practice hub, how to review lessons) | Ders haritası (ünite → düğümler), hata kütüphanesi ücretsiz, tekrar zamanı gelen dersler (Leitner kutuları). |
+| Lichess | Başarısız olunan bulmacalar giderek artan aralıklarla yeniden sorulur; bulmacalar temalara ayrılır; bulmaca puanı oyun puanından ayrıdır. | lichess.org blog "New puzzles are here", "Some puzzling analysis" | Beceri etiketleri (25 kavram), hata tekrarında aynı kavramdan farklı bir durum, IQ puanı maçtan ayrı ve "oyun içi" diye etiketli. |
+| HooperIQ | App Store tanımına göre: NBA görüntülerinden kısa video quizleri, "durdur–tahmin et–tepki ver", XP, seri, kalp. | apps.apple.com/app/id1662110984 | Animasyon karar noktasında durur ve sorar (lisanslı video yok, kendi animasyonlarımız). Kalp/can mekanizması **kullanılmadı** (çocuk hata yapmaktan korkmasın). |
+
+Doğrulanamayanlar: Jr. NBA, HomeCourt, Ballogy, The Hoops Geek, Elite Hoops, MOJO, Khan Academy Kids, Brilliant ve Chess.com'un güncel özellikleri bu fazda yeniden doğrulanmadı; Faz 0 notları geçerli. Kaynaklar: https://blog.duolingo.com/guide-to-duolingo-practice-hub/ , https://blog.duolingo.com/how-to-review-lessons-on-duolingo , https://lichess.org/blog/X-S6gRUAAGjNX4ki/new-puzzles-are-here , https://lichess.org/blog/YAMFfhUAAGjN49-C/some-puzzling-analysis , https://apps.apple.com/app/id1662110984
