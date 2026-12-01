@@ -51,9 +51,9 @@ export default unit('rookie', 'r10', [
   {
     id: 'r-set-uygula', cat: 'sets', diff: 2, min: 5, tags: ['setplay', 'screens'],
     title: tx('Senaryo: koçun dediğini uygula', 'Scenario: run the coach\'s call'),
-    goal: tx('Canlı maç anında koçun istediği hareketi (pas ve perde) uygular.', 'In a live moment, carries out the coach\'s call (pass and screen).'),
+    goal: tx('Canlı maç anında koçun istediği hareketi (perde iste, boştakine ver) uygular.', 'In a live moment, carries out the coach\'s call (get a screen, hit the open player).'),
     blocks: [
-      learn('Koç "Pas ver, perde kur!" dedi. Pası ver, sonra arkadaşının savunmacısının yanına gidip sabit dur.', 'The coach says "Pass and screen!". Pass, then go stand still next to your teammate\'s defender.'),
+      learn('Koç "Perde iste, boştakine ver!" dedi. Perde isteyip arkadaşın kurana kadar bekle, perdeden çıkınca boştaki arkadaşı bul.', 'The coach says "Get a screen, hit the open man!". Call for the screen, wait until it is set, then find the open teammate as you come off it.'),
       { t: 'scenario', id: 'set-pas-perde' },
       { t: 'choice', q: tx('Perdeyi kurdun ve arkadaşın geçti. Sen ne yaparsın?', 'You set the screen and your teammate went by. What do you do?'), scene: step('perdele-don', 3), you: 'O5',
         options: [ok('Potaya dönerim (roll)', 'Roll to the basket', 'Perdeci de boşa çıkar: perdele-dön.', 'The screener gets open too: pick and roll.'), no('Perdede beklemeye devam ederim', 'Keep standing in the screen', 'İş bitince hareket et; perdeci de pas alabilir.', 'Move once the job is done; the screener can get the ball too.')], assess: true },

@@ -1,0 +1,238 @@
+{
+  "id": "yan-cizgi-basit",
+  "title": "Yan çizgiden top çıkarma: topa gel",
+  "category": "cizgi-disi",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Yan çizgiden top sokulurken önce uzaklaş, sonra hızla topa gel ve elini göster.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 11.8,
+          "y": 6.2
+        },
+        "O2": {
+          "x": 15.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O4": {
+          "x": 4,
+          "y": 6
+        },
+        "O5": {
+          "x": 9,
+          "y": 3
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 14.7,
+          "y": 6.4
+        },
+        "D3": {
+          "x": 8.8,
+          "y": 8.3
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 5.3
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 2.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "Top dışarı çıktı, 2 yan çizgiden oyuna sokacak. 1 savunmacısıyla yakın.",
+      "focusNote": {
+        "1": "Önce savunmacından uzaklaş."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.4,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 15.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 9.6,
+          "y": 5
+        },
+        "O4": {
+          "x": 4,
+          "y": 6
+        },
+        "O5": {
+          "x": 9,
+          "y": 3
+        },
+        "D1": {
+          "x": 14,
+          "y": 8.3
+        },
+        "D2": {
+          "x": 14.7,
+          "y": 6.4
+        },
+        "D3": {
+          "x": 9.2,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 5.3
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 2.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1",
+          "via": [
+            {
+              "x": 10.4,
+              "y": 5
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": "1 önce içeri gider, sonra hızla topa doğru gelir ve elini gösterir.",
+      "focusNote": {
+        "1": "İçeri git, sonra topa gel, el göster."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.4,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 15.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 9.6,
+          "y": 5
+        },
+        "O4": {
+          "x": 4,
+          "y": 6
+        },
+        "O5": {
+          "x": 9,
+          "y": 3
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 14.4,
+          "y": 7.8
+        },
+        "D3": {
+          "x": 9.2,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 2.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        }
+      ],
+      "text": "2 topa gelen 1'e kısa pas verir. Top oyunda!",
+      "focusNote": {
+        "1": "Topu aldın, potaya dön."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.4,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 9.6,
+          "y": 5
+        },
+        "O4": {
+          "x": 4,
+          "y": 6
+        },
+        "O5": {
+          "x": 9,
+          "y": 3
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 7.4
+        },
+        "D3": {
+          "x": 9.2,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 2.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": "Top çıkaran 2 de hemen sahaya girip kanadı alır.",
+      "focusNote": {
+        "2": "Pası verdin: sahaya gir, kanadı al."
+      }
+    }
+  ]
+}

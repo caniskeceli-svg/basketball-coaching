@@ -162,7 +162,7 @@ function handlerFor(s: MatchState, team: TeamId): Player {
 }
 
 /** Top çıkarma: top saha dışından (en yakın kenar noktası) oyuna girer. */
-function setupInbound(s: MatchState, team: TeamId, spot: Point) {
+export function setupInbound(s: MatchState, team: TeamId, spot: Point) {
   s.possession = team;
   s.phase = 'inbound';
   s.phaseUntil = s.time + 2.2;

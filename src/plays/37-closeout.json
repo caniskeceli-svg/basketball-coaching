@@ -1,0 +1,187 @@
+{
+  "id": "closeout",
+  "title": "Yaklaşma: kısa adımlar, eller yukarı",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 2,
+  "summary": "Yardımdan adamına dönerken hızlı koş, son adımları kısa at, elini kaldır.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "Top sağ kanatta. 3'ün savunmacısı yardım tarafında, ortada.",
+      "focusNote": {
+        "3": "Ortadasın: hem topu hem adamını gör."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "D3",
+          "order": 2
+        }
+      ],
+      "text": "Top çevrilip 3'e geldi. Savunmacısı hızla koşar, son adımları kısa atar.",
+      "focusNote": {
+        "3": "Hızlı koş, sonra kısa adım, el yukarı."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 4.2
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 4,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": "3 sürmeye kalkar ama savunmacı dengede olduğu için önünü keser.",
+      "focusNote": {
+        "3": "Dengedeydin: önünü kestin."
+      }
+    }
+  ]
+}

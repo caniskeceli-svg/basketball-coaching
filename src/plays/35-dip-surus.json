@@ -1,0 +1,185 @@
+{
+  "id": "dip-surus",
+  "title": "Dip çizgiden sürüş",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Savunmacı dip çizgiyi açık bırakınca oradan sür; arkadaşlar köşeye ve dirseğe kayar.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.5,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 4.3
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 1.4,
+          "y": 2.5
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 1.9
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": "Top sol taraftaki 3'te. Savunmacısı onu ortaya itiyor.",
+      "focusNote": {
+        "3": "Savunmacın ortayı kapatıyor; dip çizgi açık."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 8.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3.8,
+          "y": 1.2
+        },
+        "O4": {
+          "x": 4.4,
+          "y": 8.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 10.8,
+          "y": 5
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 2.6
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 7.4
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O1"
+        }
+      ],
+      "text": "3 dip çizgi tarafından sürer ama çizgiye basmaz. 4 sol tepeye, 1 sağa kayar.",
+      "focusNote": {
+        "3": "Dipten sür, çizgiye basma."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 8.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3.8,
+          "y": 1.2
+        },
+        "O4": {
+          "x": 4.4,
+          "y": 8.6
+        },
+        "O5": {
+          "x": 10.4,
+          "y": 3.8
+        },
+        "D1": {
+          "x": 10.4,
+          "y": 6.9
+        },
+        "D2": {
+          "x": 11.7,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 5.7,
+          "y": 1
+        },
+        "D4": {
+          "x": 6,
+          "y": 6.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 3.2
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": "5'in savunmacısı 3'ü durdurmaya gelince 5 boşalır ve pası alır.",
+      "focusNote": {
+        "5": "Savunmacın gitti: elini göster."
+      }
+    }
+  ]
+}

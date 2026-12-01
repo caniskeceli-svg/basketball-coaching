@@ -1,0 +1,240 @@
+{
+  "id": "set-14",
+  "title": "Koçun oyunu: 1-4 yüksek",
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "1 tepede, iki uzun dirseklerde, kanatlar köşelerde. Dirseğe pas, ver-kaç.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O3": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O4": {
+          "x": 4.9,
+          "y": 5.8
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 13.2,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 1.8,
+          "y": 2.6
+        },
+        "D4": {
+          "x": 4.9,
+          "y": 4.6
+        },
+        "D5": {
+          "x": 10.1,
+          "y": 4.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "1-4 yüksek dizilişi: 1 tepede, 4 ve 5 dirseklerde, 2 ve 3 köşelerde.",
+      "focusNote": {
+        "1": "Tepedesin, oyun seninle başlıyor.",
+        "4": "Sol dirsektesin, pası bekle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O3": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O4": {
+          "x": 4.9,
+          "y": 6.8
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 10,
+          "y": 2.9
+        },
+        "D3": {
+          "x": 2,
+          "y": 2.4
+        },
+        "D4": {
+          "x": 5.3,
+          "y": 5.9
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 5.1
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4",
+          "order": 2
+        }
+      ],
+      "text": "4 biraz yukarı çıkar ve 1 ona pas verir.",
+      "focusNote": {
+        "1": "Dirseğe ver, sonra koş!",
+        "4": "Yukarı çık, topu al."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.6,
+          "y": 2.8
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.9,
+          "y": 6.8
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 7.1,
+          "y": 2.2
+        },
+        "D2": {
+          "x": 10,
+          "y": 2.9
+        },
+        "D3": {
+          "x": 3.5,
+          "y": 6.3
+        },
+        "D4": {
+          "x": 5.3,
+          "y": 5.9
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 5.1
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": "1 pası verince potaya kat eder. 3 köşeden kanada çıkar.",
+      "focusNote": {
+        "1": "Ver ve kaç: potaya!",
+        "3": "Kanada çık, ikinci seçenek ol."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.6,
+          "y": 2.8
+        },
+        "O2": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.9,
+          "y": 6.8
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 7.1,
+          "y": 2.1
+        },
+        "D2": {
+          "x": 10,
+          "y": 1.2
+        },
+        "D3": {
+          "x": 3.3,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 5.6,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 4.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O1"
+        }
+      ],
+      "text": "4 boş kalan 1'e geri verir. 1 kapalıysa top kanattaki 3'e gider.",
+      "focusNote": {
+        "4": "Kat edeni gör; kapalıysa kanada çevir."
+      }
+    }
+  ]
+}

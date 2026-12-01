@@ -1,0 +1,227 @@
+{
+  "id": "hucum-ribaund",
+  "title": "Şut gidince potaya git",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": "Şut atılınca potaya yönel: kaçan top yere düşmeden yakala.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": "Top sağ kanatta, 2'de. 2 boş, şut atacak."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.1,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": "2 şutu attı. Top havada!",
+      "focusNote": {
+        "4": "Köşeden potaya doğru gel.",
+        "5": "Şut gitti: potaya dön!"
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.2,
+          "y": 3.8
+        },
+        "O4": {
+          "x": 5.8,
+          "y": 2.2
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 3,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2.6
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": "Şut kaçtı. 4 ve 5 potaya gitti, 5 ribaundu kaptı.",
+      "focusNote": {
+        "5": "Topu en yüksek noktada yakala."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.2,
+          "y": 3.8
+        },
+        "O4": {
+          "x": 5.8,
+          "y": 2.2
+        },
+        "O5": {
+          "x": 8,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 3,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2.6
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O5"
+        }
+      ],
+      "text": "Hücum ribaundu ikinci bir şans demek. 5 yakından atar."
+    }
+  ]
+}

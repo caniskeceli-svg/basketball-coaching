@@ -1,0 +1,249 @@
+{
+  "id": "ucgen",
+  "title": "Pas üçgeni: tepe, kanat, köşe",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Top kanattayken tepe ve köşe ile üçgen kurulur; top süren hep iki seçenek görür.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top tepede. Oyuncular dış noktalarda."
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 7
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 5,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.6,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 5.4,
+          "y": 3.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O4",
+          "via": [
+            {
+              "x": 4,
+              "y": 0.9
+            },
+            {
+              "x": 10,
+              "y": 0.9
+            }
+          ],
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O5",
+          "order": 2
+        }
+      ],
+      "text": "Top sağ kanada gidince 4 sağ köşeye geçer. Tepe, kanat ve köşe bir üçgen kurar.",
+      "focusNote": {
+        "2": "Topu aldın: iki pas seçeneğin var, tepe ve köşe.",
+        "4": "Köşeye geç, üçgeni kur."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 12.9,
+          "y": 4.9
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 13.2,
+          "y": 1.4
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 1.1
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O4"
+        }
+      ],
+      "text": "2 açık olan köşeye pas verir. Üçgen sayesinde top güvenle döner.",
+      "focusNote": {
+        "4": "Topu aldın, potaya bak."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.2,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.5,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.7,
+          "y": 4.1
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 4.5
+        },
+        "D4": {
+          "x": 13.2,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": "Pas veren 2 hareket eder ve top ona geri gelir. Üçgen hep iki seçenek demektir."
+    }
+  ]
+}

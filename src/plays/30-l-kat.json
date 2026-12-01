@@ -1,0 +1,229 @@
+{
+  "id": "l-kat",
+  "title": "L kat ile boşa çık",
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": "Önce boyalıya düz in, sonra keskin dönüşle kanada çık: yolun L harfi gibi.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 6.9
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de. 3'ün savunmacısı pas yolunda duruyor.",
+      "focusNote": {
+        "3": "Savunmacın pas yolunda, onu kandır."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.6,
+          "y": 4.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": "3 önce boyalının köşesine doğru iner. Savunmacısı onunla gelir.",
+      "focusNote": {
+        "3": "İçeri in, savunmacını götür."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 6.6
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.8,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": "3 keskin dönüp kanada çıkar ve topu alır. Yolu L harfine benzer.",
+      "focusNote": {
+        "1": "Dışarı çıkan 3'e ver.",
+        "3": "Keskin dön, dışarı çık, elini göster."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 6.6
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8.1
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.5
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 5.9
+        },
+        "D4": {
+          "x": 1.5,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.9
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": "3 topu alınca potaya döner: şut, sürüş ya da pas.",
+      "focusNote": {
+        "3": "Önce potaya bak."
+      }
+    }
+  ]
+}

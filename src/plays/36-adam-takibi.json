@@ -1,0 +1,227 @@
+{
+  "id": "adam-takibi",
+  "title": "Adamını takip et",
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 1,
+  "summary": "Adam adama savunmada adamın nereye giderse sen de oraya: hep onunla pota arasında.",
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": "Top 1'de. Herkes kendi adamını tutuyor.",
+      "focusNote": {
+        "3": "Senin adamın 3. Onu gözünden kaçırma."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3,
+          "y": 0.9
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 5.3,
+          "y": 4
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": "3 köşeye koşar. 3'ün savunmacısı da onunla gider.",
+      "focusNote": {
+        "3": "Adamın köşeye gitti, sen de git."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.9,
+          "y": 5.8
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 5.9,
+          "y": 6.5
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": "3 dirseğe çıkar. Savunmacısı yine onunla pota arasında kalır.",
+      "focusNote": {
+        "3": "Hep onunla pota arasında kal."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.9,
+          "y": 5.8
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.7,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 10,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 5.4,
+          "y": 4.9
+        },
+        "D4": {
+          "x": 2.1,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 2.3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": "Top 3'e gelince savunmacısı bir kol boyu yaklaşır.",
+      "focusNote": {
+        "3": "Top adamında: yaklaş, eller hazır."
+      }
+    }
+  ]
+}
