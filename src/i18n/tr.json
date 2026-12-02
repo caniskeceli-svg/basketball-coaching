@@ -1729,7 +1729,16 @@
       "hakem": "Hakem kararları",
       "karisik": "Karışık sınav",
       "hatalar": "Hata tekrarları",
-      "sureli": "Süreli karar"
+      "sureli": "Süreli karar",
+      "ileri-pas": "İleri pas: açı ve çevirme",
+      "topsuz": "Topsuz hareket",
+      "perde-oku": "Perdeyi oku",
+      "rotasyon": "Rotasyon ve yardım",
+      "cizgi-disi": "Çizgi dışı ve pres",
+      "gecis": "Hızlı hücum ve geri dönüş",
+      "oyun-yonetimi": "Oyun yönetimi",
+      "perspektif": "Aynı an, farklı gözler",
+      "gorev": "Görevini bil"
     },
     "desc": {
       "gunun": "Her gün bir soru.",
@@ -1741,7 +1750,16 @@
       "hakem": "Kuralları bil, kararı ver.",
       "karisik": "10 karışık soru.",
       "hatalar": "Yanlış yaptığın konular, farklı durumlarla.",
-      "sureli": "Her soruya 20 saniye (isteğe bağlı)."
+      "sureli": "Her soruya 20 saniye (isteğe bağlı).",
+      "ileri-pas": "Skip pas, top çevirme, pivota pas.",
+      "topsuz": "Kat et, kay, zamanla.",
+      "perde-oku": "Pick and roll ve topsuz perdelerde karar.",
+      "rotasyon": "Yardım et, dön, kim kimi alacak?",
+      "cizgi-disi": "Dip/yan çizgi setleri ve presten çıkış.",
+      "gecis": "Koşu yolları, sayı üstünlüğü, geri dönüş.",
+      "oyun-yonetimi": "Hücum süresi, skor, son hücum.",
+      "perspektif": "Aynı durum: hücumcu ve savunmacı gözünden.",
+      "gorev": "Taktikte vurgulanan oyuncunun görevi ne?"
     }
   },
   "lab": {

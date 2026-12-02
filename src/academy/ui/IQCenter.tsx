@@ -7,6 +7,7 @@ import { BUILTIN_PLAYS } from '../../plays';
 import { LESSONS } from '../index';
 import * as G from '../progress';
 import { isQuestion, type Block, type SkillTag } from '../types';
+import { roleItems } from '../roleItems';
 import { QuestionSession, reviewItems, type QItem } from './AcademyScreens';
 
 /**
@@ -14,10 +15,19 @@ import { QuestionSession, reviewItems, type QItem } from './AcademyScreens';
  * Puan uygulama içi eğitim performansıdır; bilimsel zekâ ya da gerçek sportif yetenek ölçümü değildir.
  * Başlangıçta zaman baskısı yoktur; süreli mod isteğe bağlıdır.
  */
-export const IQ_MODES = ['gunun', 'pozisyon', 'pas-sut', 'nereye', 'kimi', 'taktik', 'hakem', 'karisik', 'hatalar', 'sureli'] as const;
+export const IQ_MODES = [
+  'gunun', 'pozisyon', 'pas-sut', 'nereye', 'kimi', 'taktik', 'hakem', 'karisik', 'hatalar', 'sureli',
+  // IQ 2.0 (Faz 2B): takım oyunu konuları ve çoklu perspektif
+  'ileri-pas', 'topsuz', 'perde-oku', 'rotasyon', 'cizgi-disi', 'gecis', 'oyun-yonetimi', 'perspektif', 'gorev',
+] as const;
 export type IqMode = (typeof IQ_MODES)[number];
 
-const ICON: Record<IqMode, string> = { gunun: '📅', pozisyon: '🧭', 'pas-sut': '🎯', nereye: '🏃', kimi: '🛡️', taktik: '📋', hakem: '🧑‍⚖️', karisik: '🔀', hatalar: '🔁', sureli: '⏱️' };
+const ICON: Record<IqMode, string> = {
+  gunun: '📅', pozisyon: '🧭', 'pas-sut': '🎯', nereye: '🏃', kimi: '🛡️', taktik: '📋', hakem: '🧑‍⚖️', karisik: '🔀', hatalar: '🔁', sureli: '⏱️',
+  'ileri-pas': '📐', topsuz: '👟', 'perde-oku': '🧱', rotasyon: '🔄', 'cizgi-disi': '📥', gecis: '⚡', 'oyun-yonetimi': '⏳', perspektif: '👀', gorev: '🎭',
+};
+const hasTag = (tags: SkillTag[], ...want: SkillTag[]) => want.some((w) => tags.includes(w));
+const QUICK = (b: Block) => b.t !== 'place' || !('defense' in b.from);
 
 /** Tüm ders soruları (karar noktalı izleme ve senaryolar hariç: IQ'da hızlı sorular). */
 export function questionPool(filter: (b: Block, tags: SkillTag[], cat: string) => boolean): QItem[] {
@@ -74,6 +84,15 @@ export function itemsFor(mode: IqMode, rng: () => number, answers: Parameters<ty
     case 'karisik': return pick(rng, questionPool(() => true), 10);
     case 'hatalar': return reviewItems(answers, 10);
     case 'sureli': return pick(rng, questionPool((b) => b.t === 'choice' || b.t === 'pass' || b.t === 'zone'), 10);
+    case 'ileri-pas': return pick(rng, questionPool((b, tags) => QUICK(b) && hasTag(tags, 'passAngle', 'ballReversal', 'postPlay')), 8);
+    case 'topsuz': return pick(rng, questionPool((b, tags) => QUICK(b) && hasTag(tags, 'cutting', 'relocation', 'timing', 'offball')), 8);
+    case 'perde-oku': return pick(rng, questionPool((_b, tags) => hasTag(tags, 'screens', 'pnr', 'offballScreen')), 8);
+    case 'rotasyon': return pick(rng, questionPool((_b, tags) => hasTag(tags, 'rotation', 'closeout', 'help')), 8);
+    case 'cizgi-disi': return pick(rng, questionPool((_b, tags) => hasTag(tags, 'inbound', 'pressBreak', 'press')), 8);
+    case 'gecis': return pick(rng, questionPool((_b, tags) => hasTag(tags, 'transition', 'transitionD')), 8);
+    case 'oyun-yonetimi': return pick(rng, questionPool((_b, tags) => hasTag(tags, 'gameManagement')), 8);
+    case 'perspektif': return pick(rng, questionPool((b) => b.t === 'persp'), 6);
+    case 'gorev': return roleItems(rng, 6);
   }
 }
 

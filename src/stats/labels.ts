@@ -17,6 +17,10 @@ export function questionLabel(q: string): string {
   }
   if (kind === 'ak' || kind === 'iq') {
     const l = findLesson(a);
+    if (a.startsWith('gorev-')) {
+      const p = findBuiltin(a.slice(6));
+      return p ? tDyn('progress.label.play', { title: lt(p.title) }) : q;
+    }
     if (a.startsWith('taktik-')) {
       const p = findBuiltin(a.slice(7));
       return p ? tDyn('progress.label.play', { title: lt(p.title) }) : q;

@@ -1729,7 +1729,16 @@
       "hakem": "Referee calls",
       "karisik": "Mixed test",
       "hatalar": "Mistake review",
-      "sureli": "Timed decisions"
+      "sureli": "Timed decisions",
+      "ileri-pas": "Advanced passing: angles and swings",
+      "topsuz": "Moving without the ball",
+      "perde-oku": "Reading screens",
+      "rotasyon": "Rotation and help",
+      "cizgi-disi": "Inbounds and the press",
+      "gecis": "Fast break and getting back",
+      "oyun-yonetimi": "Game management",
+      "perspektif": "One moment, different eyes",
+      "gorev": "Know your job"
     },
     "desc": {
       "gunun": "One question every day.",
@@ -1741,7 +1750,16 @@
       "hakem": "Know the rules, make the call.",
       "karisik": "10 mixed questions.",
       "hatalar": "Topics you missed, in new situations.",
-      "sureli": "20 seconds per question (optional)."
+      "sureli": "20 seconds per question (optional).",
+      "ileri-pas": "Skip passes, ball reversal, post entry.",
+      "topsuz": "Cut, relocate, time it.",
+      "perde-oku": "Decisions in the pick and roll and off-ball screens.",
+      "rotasyon": "Help, recover, who takes whom?",
+      "cizgi-disi": "Baseline/sideline sets and beating the press.",
+      "gecis": "Lanes, numbers, getting back.",
+      "oyun-yonetimi": "Shot clock, score, last possession.",
+      "perspektif": "The same situation through an attacker's and a defender's eyes.",
+      "gorev": "What is the highlighted player's job in the play?"
     }
   },
   "lab": {
