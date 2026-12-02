@@ -72,6 +72,18 @@ function checkBlock(b: Block, l: Lesson, e: (m: string) => void) {
       checkBranches(b.options, b.scene, e);
       break;
     }
+    case 'persp': {
+      checkScene(b.scene, e);
+      if (b.asks.length < 2) e('çoklu perspektif en az iki oyuncu sormalı');
+      if (new Set(b.asks.map((a) => a.you)).size !== b.asks.length) e('perspektifte aynı oyuncu iki kez');
+      const f = sceneFrame(b.scene);
+      for (const a of b.asks) {
+        if (f && !f.players[a.you]) e(`perspektif oyuncusu sahnede yok: ${a.you}`);
+        checkOptions(a.options, false, e);
+        checkBranches(a.options, b.scene, e);
+      }
+      break;
+    }
     case 'order':
       if (b.items.length < 3) e('sıralama en az 3 madde olmalı');
       if (new Set(b.items.map((i) => i.tr)).size !== b.items.length) e('sıralamada tekrar eden madde');

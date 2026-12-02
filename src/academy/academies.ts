@@ -42,6 +42,18 @@ export const UNITS: Unit[] = [
   { id: 'r9', academy: 'rookie', icon: '↩️', title: T('Top oyuna giriyor', 'Getting the ball in'), question: T('Top nasıl oyuna sokulur?', 'How is the ball put in play?') },
   { id: 'r10', academy: 'rookie', icon: '📋', title: T('Koçun taktiği', 'The coach\'s plays'), question: T('Koçun söylediği taktikleri nasıl uygularım?', 'How do I run the plays my coach calls?') },
   { id: 'r11', academy: 'rookie', icon: '💪', title: T('Beden ve takım', 'Body and team'), question: T('İyi bir takım arkadaşı ve sağlıklı bir sporcu nasıl olurum?', 'How do I become a good teammate and a healthy athlete?') },
+  // Rising Star (9–10): bireysel bilgiden takım oyununa.
+  { id: 'rs1', academy: 'rising', icon: '📏', title: T('Kurallar: ihlaller ve fauller', 'Rules: violations and fouls'), question: T('Hangi hareket kurala uygun, hangisi değil?', 'Which moves are legal and which are not?') },
+  { id: 'rs2', academy: 'rising', icon: '🏀', title: T('İki elle top hâkimiyeti', 'Two-handed ball control'), question: T('Baskı altında topu nasıl korurum?', 'How do I protect the ball under pressure?') },
+  { id: 'rs3', academy: 'rising', icon: '⏱️', title: T('Doğru zamanda kat etmek', 'Cutting at the right time'), question: T('Ne zaman, nereye kat etmeliyim?', 'When and where should I cut?') },
+  { id: 'rs4', academy: 'rising', icon: '📐', title: T('Pas açıları ve kararlar', 'Passing angles and decisions'), question: T('Hangi pas güvenli, hangisi riskli?', 'Which pass is safe and which is risky?') },
+  { id: 'rs5', academy: 'rising', icon: '🤜', title: T('İki ve üç kişilik oyun', 'Two- and three-player actions'), question: T('Arkadaşımla birlikte nasıl avantaj yaratırım?', 'How do I create an advantage with a teammate?') },
+  { id: 'rs6', academy: 'rising', icon: '🔺', title: T('Top–sen–adam üçgeni', 'The ball–you–man triangle'), question: T('Topsuz oyuncuyu nasıl savunurum?', 'How do I guard a player without the ball?') },
+  { id: 'rs7', academy: 'rising', icon: '🔄', title: T('Yardım ve dönüş', 'Help and recover'), question: T('Ne zaman yardım edip ne zaman dönerim?', 'When do I help and when do I recover?') },
+  { id: 'rs8', academy: 'rising', icon: '⚡', title: T('Hızlı hücum ve geri dönüş', 'Fast break and getting back'), question: T('Koşu yollarını ve kararları nasıl okurum?', 'How do I read the lanes and the decisions?') },
+  { id: 'rs9', academy: 'rising', icon: '↩️', title: T('Top çıkarma ve baskıdan kurtulma', 'Inbounds and beating pressure'), question: T('Baskı altında top nasıl güvenle oyuna girer?', 'How does the ball get in safely under pressure?') },
+  { id: 'rs10', academy: 'rising', icon: '📋', title: T('Basit set oyunları', 'Simple set plays'), question: T('Takımın oyununda benim görevim ne?', 'What is my job in the team\'s play?') },
+  { id: 'rs11', academy: 'rising', icon: '🧠', title: T('Oyunu okumak', 'Reading the game'), question: T('Topu almadan önce ne görmeliyim?', 'What should I see before I get the ball?') },
 ];
 
 /**

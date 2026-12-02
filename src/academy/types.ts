@@ -23,6 +23,9 @@ export const SKILL_TAGS = [
   'court', 'rules', 'dribble', 'shooting', 'passing', 'passTarget', 'afterPass', 'offball', 'spacing', 'cutting',
   'screens', 'onball', 'manDefense', 'help', 'rebound', 'transition', 'inbound', 'press', 'setplay', 'positions',
   'teamwork', 'mindset', 'fitness', 'footwork', 'reading',
+  // Faz 2B: takım oyunu kavramları
+  'passAngle', 'timing', 'relocation', 'pnr', 'offballScreen', 'motion', 'rotation', 'closeout', 'boxOut',
+  'communication', 'transitionD', 'pressBreak', 'gameManagement', 'zone', 'postPlay', 'ballReversal',
 ] as const;
 export type SkillTag = (typeof SKILL_TAGS)[number];
 
@@ -68,6 +71,8 @@ export type Block =
   | { t: 'scenario'; id: string }
   /** Gerçek sahada antrenman: çocuk yapar ve işaretler (değerlendirilmez). */
   | { t: 'drill'; title: Tx; steps: Tx[]; reps: Tx; safety?: Tx }
+  /** Aynı durum, farklı oyuncuların gözünden: her soru başka bir oyuncuyu vurgular (çoklu perspektif). */
+  | { t: 'persp'; scene: Scene; asks: { you: PlayerId; q: Tx; options: Option[] }[]; assess?: true }
   /** Mini oyun görevi (isteğe bağlı, ders tamamlamayı engellemez). */
   | { t: 'game'; id: GameId; task: Tx };
 
@@ -91,6 +96,7 @@ export function phaseOf(b: Block): Phase {
     case 'zone':
     case 'pass':
     case 'draw':
+    case 'persp':
       return b.assess ? 'assess' : 'decide';
     case 'place':
       return b.assess ? 'assess' : 'practice';
@@ -100,7 +106,7 @@ export function phaseOf(b: Block): Phase {
 }
 
 /** Soru sayılan (cevabı kaydedilen) bloklar. */
-export const isQuestion = (b: Block) => ['choice', 'order', 'zone', 'pass', 'place', 'draw'].includes(b.t) || (b.t === 'watch' && !!b.pause);
+export const isQuestion = (b: Block) => ['choice', 'order', 'zone', 'pass', 'place', 'draw', 'persp'].includes(b.t) || (b.t === 'watch' && !!b.pause);
 
 export type ReviewStatus = 'draft' | 'internal' | 'expert';
 

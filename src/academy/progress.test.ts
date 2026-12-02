@@ -61,3 +61,25 @@ describe('gelişim motoru', () => {
     expect(P.parseRef('x:y')).toBeNull();
   });
 });
+
+import { foundationsOf, SKILL_EDGES } from './skills';
+import { SKILL_TAGS } from './types';
+describe('beceri haritası', () => {
+  it('kenarlar geçerli kavramlar ve döngü yok', () => {
+    for (const [a, b] of SKILL_EDGES) {
+      expect(SKILL_TAGS).toContain(a);
+      expect(SKILL_TAGS).toContain(b);
+    }
+    for (const t of SKILL_TAGS) expect(foundationsOf(t)).not.toContain(t);
+  });
+  it('motion hücumu: boşluk ve kat etme temelleri üzerinden', () => {
+    const f = foundationsOf('motion');
+    expect(f).toEqual(expect.arrayContaining(['cutting', 'spacing', 'offball']));
+  });
+  it('zayıf kavramın ölçülmemiş temeli için önce temel ders önerilir', () => {
+    const l = LESSONS.find((x) => x.tags.includes('cutting'))!;
+    const wrong = [0, 1, 2, 3, 4].map((i) => ans(P.qKey('ak', l.id, i), 0, i + 1));
+    const recs = P.recommendations({}, wrong);
+    expect(recs.some((r) => r.base)).toBe(true);
+  });
+});

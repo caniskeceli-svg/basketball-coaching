@@ -1,6 +1,7 @@
 import type { Answer } from '../stats/answers';
 import { activeDays, dayStart, weekStart } from '../stats/answers';
 import { ACADEMIES, UNITS } from './academies';
+import { foundationsOf } from './skills';
 import { findLesson, LESSONS } from './index';
 import type { AcademyId, LessonInfo, SkillTag } from './types';
 
@@ -143,18 +144,31 @@ export function nextInPath(p: ProgressMap, academy: AcademyId): LessonInfo | und
   return LESSONS.find((l) => l.academy === academy && !isDone(p, l.id));
 }
 
-/** Kişisel öneriler: zayıf kavramlara ait dersler (tamamlanmamışlar önce, sonra tekrar). */
-export function recommendations(p: ProgressMap, answers: Answer[], limit = 4): { lesson: LessonInfo; why: SkillTag }[] {
-  const weak = mastery(answers).filter((m) => m.status === 'weak').sort((a, b) => a.rate - b.rate);
-  const out: { lesson: LessonInfo; why: SkillTag }[] = [];
+/**
+ * Kişisel öneriler: zayıf kavramlara ait dersler; ayrıca o kavramın TEMELLERİ zayıf ya da
+ * ölçülmemişse önce temel dersler (hangi akademiden olursa olsun, kolaydan zora).
+ */
+export function recommendations(p: ProgressMap, answers: Answer[], limit = 4): { lesson: LessonInfo; why: SkillTag; base?: SkillTag }[] {
+  const ms = mastery(answers);
+  const status = (t: SkillTag) => ms.find((m) => m.tag === t)?.status ?? 'unknown';
+  const weak = ms.filter((m) => m.status === 'weak').sort((a, b) => a.rate - b.rate);
+  const out: { lesson: LessonInfo; why: SkillTag; base?: SkillTag }[] = [];
+  const order = (a: LessonInfo, b: LessonInfo) => Number(isDone(p, a.id)) - Number(isDone(p, b.id)) || a.diff - b.diff || (ACAD_ORDER[a.academy] ?? 0) - (ACAD_ORDER[b.academy] ?? 0) || a.order - b.order;
   for (const w of weak) {
-    const cands = LESSONS.filter((l) => l.tags.includes(w.tag) && !out.some((o) => o.lesson.id === l.id));
-    cands.sort((a, b) => Number(isDone(p, a.id)) - Number(isDone(p, b.id)) || a.order - b.order);
+    // Önce zayıf ya da hiç ölçülmemiş temel kavram (en yakın olan).
+    const base = foundationsOf(w.tag).find((f) => status(f) === 'weak' || status(f) === 'unknown');
+    if (base) {
+      const l = LESSONS.filter((x) => x.tags.includes(base) && !out.some((o) => o.lesson.id === x.id)).sort(order)[0];
+      if (l) out.push({ lesson: l, why: w.tag, base });
+    }
+    const cands = LESSONS.filter((l) => l.tags.includes(w.tag) && !out.some((o) => o.lesson.id === l.id)).sort(order);
     for (const l of cands.slice(0, 2)) out.push({ lesson: l, why: w.tag });
     if (out.length >= limit) break;
   }
   return out.slice(0, limit);
 }
+
+const ACAD_ORDER: Record<string, number> = { rookie: 0, rising: 1, allstar: 2, pro: 3, elite: 4 };
 
 /** Son açılan dersler. */
 export function recentLessons(p: ProgressMap, limit = 6): LessonInfo[] {

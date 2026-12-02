@@ -1627,7 +1627,23 @@
       "mindset": "Zihin",
       "fitness": "Fiziksel",
       "footwork": "Ayak işi",
-      "reading": "Oyunu okuma"
+      "reading": "Oyunu okuma",
+      "passAngle": "Pas açısı",
+      "timing": "Zamanlama",
+      "relocation": "Yer değiştirme",
+      "pnr": "Pick and roll",
+      "offballScreen": "Topsuz perde",
+      "motion": "Motion hücumu",
+      "rotation": "Savunma rotasyonu",
+      "closeout": "Yaklaşma (closeout)",
+      "boxOut": "Ribaund kapatma",
+      "communication": "Savunmada iletişim",
+      "transitionD": "Geçiş savunması",
+      "pressBreak": "Pres kırma",
+      "gameManagement": "Maç yönetimi",
+      "zone": "Alan savunması",
+      "postPlay": "Pivot oyunu",
+      "ballReversal": "Topu ters çevirme"
     },
     "badge": {
       "ilk-ders": "İlk ders",
@@ -1678,7 +1694,11 @@
       "positionBad": "Bu yerden adamını ve potayı koruyamazsın.",
       "reset": "Başa dön",
       "explore": "Diğer seçeneklere dokunup sonuçlarını görebilirsin (puanı değiştirmez)."
-    }
+    },
+    "perspN": "Bakış {n} / {total}",
+    "perspYou": "Şimdi {n} numarasın ({side}).",
+    "perspOff": "hücum",
+    "perspDef": "savunma"
   },
   "iq": {
     "title": "Basketbol IQ Merkezi",

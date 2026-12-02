@@ -10,7 +10,7 @@ import { findSource } from '../sources';
 import { favKey, isFav, qKey, starsFor, starsOf } from '../progress';
 import { isQuestion, phaseOf, PHASES, type Block, type LessonInfo, type Phase } from '../types';
 import {
-  ChoiceBlock, DrawBlock, DrillBlock, GameBlock, GuidedBlock, LearnBlock, OrderBlock, PassBlock, PlaceBlock, ScenarioBlock, WatchBlock, ZoneBlock, type Outcome,
+  ChoiceBlock, PerspBlock, DrawBlock, DrillBlock, GameBlock, GuidedBlock, LearnBlock, OrderBlock, PassBlock, PlaceBlock, ScenarioBlock, WatchBlock, ZoneBlock, type Outcome,
 } from './blocks';
 
 const ORDER: Record<Phase, number> = { learn: 0, watch: 1, decide: 2, practice: 3, assess: 4, review: 5 };
@@ -153,6 +153,7 @@ export function BlockView({ b, seed, onAnswer, onNext }: { b: Block; seed: numbe
     case 'learn': return <LearnBlock b={b} {...p} />;
     case 'watch': return <WatchBlock b={b} {...p} />;
     case 'choice': return <ChoiceBlock b={b} {...p} />;
+    case 'persp': return <PerspBlock b={b} {...p} />;
     case 'order': return <OrderBlock b={b} {...p} />;
     case 'zone': return <ZoneBlock b={b} {...p} />;
     case 'pass': return <PassBlock b={b} {...p} />;

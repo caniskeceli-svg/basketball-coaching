@@ -181,6 +181,26 @@ function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q:
   );
 }
 
+/** Çoklu perspektif: aynı sahne, sırayla farklı oyuncular. Hepsi ilk denemede doğruysa doğru sayılır. */
+export function PerspBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'persp' }> } & BlockProps) {
+  const [k, setK] = useState(0);
+  const [allOk, setAllOk] = useState(true);
+  const a = b.asks[k]!;
+  return (
+    <div className="persp">
+      <p className="persp-head"><span className="step-num">{t('academy.perspN', { n: k + 1, total: b.asks.length })}</span> <b>{t('academy.perspYou', { n: a.you.slice(1), side: t(a.you.startsWith('D') ? 'academy.perspDef' : 'academy.perspOff') })}</b></p>
+      <Options key={k} q={a.q} options={a.options} scene={b.scene} you={a.you}
+        onAnswer={(o) => {
+          if (o.retryOk) return;
+          const ok = allOk && o.ok;
+          setAllOk(ok);
+          if (k === b.asks.length - 1) onAnswer({ ok });
+        }}
+        onNext={() => (k + 1 < b.asks.length ? setK(k + 1) : onNext())} />
+    </div>
+  );
+}
+
 export const ChoiceBlock = ({ b, ...p }: { b: Extract<Block, { t: 'choice' }> } & BlockProps) => <Options q={b.q} options={b.options} multi={b.multi} hint={b.hint} scene={b.scene} you={b.you} {...p} />;
 
 // ——— WATCH (karar noktalı) ——————————————————————————————————

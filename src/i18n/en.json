@@ -1627,7 +1627,23 @@
       "mindset": "Mindset",
       "fitness": "Fitness",
       "footwork": "Footwork",
-      "reading": "Reading the game"
+      "reading": "Reading the game",
+      "passAngle": "Passing angles",
+      "timing": "Timing",
+      "relocation": "Relocation",
+      "pnr": "Pick and roll",
+      "offballScreen": "Off-ball screens",
+      "motion": "Motion offense",
+      "rotation": "Defensive rotation",
+      "closeout": "Closeouts",
+      "boxOut": "Boxing out",
+      "communication": "Defensive communication",
+      "transitionD": "Transition defense",
+      "pressBreak": "Press break",
+      "gameManagement": "Game management",
+      "zone": "Zone defense",
+      "postPlay": "Post play",
+      "ballReversal": "Ball reversal"
     },
     "badge": {
       "ilk-ders": "First lesson",
@@ -1678,7 +1694,11 @@
       "positionBad": "From here you can protect neither your player nor the basket.",
       "reset": "Back to start",
       "explore": "Tap other options to see their outcomes (your score won't change)."
-    }
+    },
+    "perspN": "View {n} / {total}",
+    "perspYou": "Now you are number {n} ({side}).",
+    "perspOff": "offense",
+    "perspDef": "defense"
   },
   "iq": {
     "title": "Basketball IQ Center",
