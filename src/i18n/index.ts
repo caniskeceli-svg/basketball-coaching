@@ -18,6 +18,24 @@ export const setLang = (l: Lang) => {
 };
 export const getLang = (): Lang => current;
 
+/** Dil seçimi cihazda saklanır (kişisel veri değil). Açılışta main.tsx okur; değişince sayfa yenilenir. */
+const LANG_KEY = 'basket-taktik.lang';
+export function loadLang(): Lang {
+  try {
+    const v = localStorage.getItem(LANG_KEY);
+    return v === 'en' || v === 'tr' ? v : DEFAULT_LANG;
+  } catch {
+    return DEFAULT_LANG;
+  }
+}
+export function saveLang(l: Lang) {
+  try {
+    localStorage.setItem(LANG_KEY, l);
+  } catch {
+    /* depolama yok: bu oturumda yine de geçerli */
+  }
+}
+
 function lookup(dict: unknown, key: string): string | undefined {
   let node: unknown = dict;
   for (const part of key.split('.')) {

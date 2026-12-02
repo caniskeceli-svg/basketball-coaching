@@ -5,7 +5,7 @@ import { Avatar } from '../components/Avatar';
 import { SyncCard } from '../components/SyncCard';
 import { useAppState } from '../state/AppState';
 import * as store from '../state/store';
-import { t } from '../i18n';
+import { LANGS, getLang, saveLang, t } from '../i18n';
 
 function downloadText(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -57,6 +57,18 @@ export function Settings() {
 
       {profile && (
         <section className="card">
+          <h2>{t('settings.language')}</h2>
+          <div className="seg" role="group" aria-label={t('settings.language')}>
+            {LANGS.map((l) => (
+              <button key={l} className={getLang() === l ? 'selected' : ''} aria-pressed={getLang() === l}
+                onClick={() => {
+                  saveLang(l);
+                  window.location.reload();
+                }}>
+                {t(l === 'tr' ? 'settings.langTr' : 'settings.langEn')}
+              </button>
+            ))}
+          </div>
           <h2>{t('settings.theme')}</h2>
           <div className="seg">
             {(['kid', 'coach'] as const).map((th) => (

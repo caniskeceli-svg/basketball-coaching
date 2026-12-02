@@ -1,3 +1,4 @@
+import { loadLang, setLang } from './i18n';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
@@ -9,6 +10,8 @@ import { registerSW } from 'virtual:pwa-register';
 // Toplu sıfırlama (bkz. RESET_EPOCH): React başlamadan önce, cihaz başına bir kez.
 applyResetEpoch();
 
+setLang(loadLang());
+document.documentElement.lang = loadLang();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppStateProvider>

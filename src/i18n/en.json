@@ -3,119 +3,119 @@
     "name": "Basket Taktik"
   },
   "common": {
-    "close": "TODO",
-    "back": "TODO",
-    "save": "TODO",
-    "cancel": "TODO",
-    "yes": "TODO",
-    "no": "TODO"
+    "close": "Close",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
   },
   "nav": {
-    "watch": "TODO",
-    "scenario": "TODO",
-    "quiz": "TODO",
-    "draw": "TODO",
-    "glossary": "TODO",
-    "games": "TODO",
-    "learn": "TODO",
-    "positions": "TODO",
-    "star": "TODO",
-    "progress": "TODO",
-    "home": "TODO",
-    "films": "TODO",
-    "match": "TODO",
+    "watch": "Watch",
+    "scenario": "Who has the ball?",
+    "quiz": "Quiz",
+    "draw": "Draw",
+    "glossary": "Glossary",
+    "games": "Games",
+    "learn": "Learn",
+    "positions": "Positions",
+    "star": "My star",
+    "progress": "Progress",
+    "home": "Home",
+    "films": "Films",
+    "match": "Match",
     "iq": "Basketball IQ"
   },
   "home": {
-    "hello": "TODO",
-    "helloName": "TODO",
-    "yourPosition": "TODO",
-    "noPosition": "TODO",
+    "hello": "Hello!",
+    "helloName": "Hello {name}!",
+    "yourPosition": "Your position: {n} – {pos}",
+    "noPosition": "If you don't know your position, no problem: we will learn them all.",
     "desc": {
-      "izle": "TODO",
-      "senaryo": "TODO",
-      "quiz": "TODO",
-      "ciz": "TODO",
-      "sozluk": "TODO",
-      "oyunlar": "TODO",
-      "ogren": "TODO",
-      "pozisyonlar": "TODO",
-      "yildizim": "TODO",
-      "gelisim": "TODO",
-      "filmler": "TODO",
-      "mac": "TODO",
+      "izle": "Watch plays step by step.",
+      "senaryo": "Give someone the ball and see how the defense sets up.",
+      "quiz": "Where should you stand? Drag your player to the right spot.",
+      "ciz": "Draw your own play, save it and share it.",
+      "sozluk": "What basketball words mean.",
+      "oyunlar": "Basketball mini-games: play and beat your record.",
+      "ogren": "A step-by-step learning path: watch, understand why, try, decide.",
+      "pozisyonlar": "Get to know the five positions: where they stand, what they do.",
+      "yildizim": "Your favorite NBA star and team: videos and facts.",
+      "gelisim": "Answer stats and weekly progress.",
+      "filmler": "The 50 best basketball films and their trailers.",
+      "mac": "Play a 2-on-2 match with your own player (prototype).",
       "iq": "Daily question, pass or shoot, who to guard?"
     },
-    "rotatePosition": "TODO"
+    "rotatePosition": "In every play you try a different position: point guard today, center tomorrow!"
   },
   "onboarding": {
-    "welcome": "TODO",
-    "start": "TODO",
-    "next": "TODO",
-    "step": "TODO"
+    "welcome": "Learn your spot on the court, the plays and the defense step by step.",
+    "start": "Start",
+    "next": "Continue",
+    "step": "Step {n} / 4"
   },
   "profile": {
-    "name": "TODO",
-    "namePlaceholder": "TODO",
-    "jersey": "TODO",
-    "position": "TODO",
-    "dontKnow": "TODO",
-    "teamColor": "TODO",
-    "privacy": "TODO",
-    "positionHint": "TODO"
+    "name": "Your name",
+    "namePlaceholder": "Type your name",
+    "jersey": "Your jersey number",
+    "position": "Your position",
+    "dontKnow": "Every position",
+    "teamColor": "Your team color",
+    "privacy": "This information is only visible on your and your family's devices. No ads, no tracking.",
+    "positionHint": "At a young age everyone should learn every position. If you choose \"Every position\", the app puts you in a different position in each play."
   },
   "position": {
-    "1": "TODO",
-    "2": "TODO",
-    "3": "TODO",
-    "4": "TODO",
-    "5": "TODO"
+    "1": "Point guard",
+    "2": "Shooter",
+    "3": "Wing",
+    "4": "Power forward",
+    "5": "Center"
   },
   "colors": {
-    "red": "TODO",
-    "blue": "TODO",
-    "green": "TODO",
-    "orange": "TODO",
-    "purple": "TODO",
-    "navy": "TODO",
-    "black": "TODO"
+    "red": "Red",
+    "blue": "Blue",
+    "green": "Green",
+    "orange": "Orange",
+    "purple": "Purple",
+    "navy": "Navy",
+    "black": "Black"
   },
   "category": {
-    "mine": "TODO",
-    "temel": "TODO",
-    "set": "TODO",
-    "cizgi-disi": "TODO",
-    "hizli-hucum": "TODO",
-    "savunma": "TODO",
-    "pres-geri-donus": "TODO"
+    "mine": "My plays",
+    "temel": "Basics",
+    "set": "Set plays",
+    "cizgi-disi": "Out of bounds",
+    "hizli-hucum": "Fast break",
+    "savunma": "Defense (man-to-man)",
+    "pres-geri-donus": "Press and getting back"
   },
   "court": {
-    "aria": "TODO",
-    "half": "TODO",
-    "full": "TODO"
+    "aria": "Basketball court",
+    "half": "Half court",
+    "full": "Full court"
   },
   "player": {
-    "youAreHere": "TODO",
-    "you": "TODO"
+    "youAreHere": "You are here",
+    "you": "You"
   },
   "watch": {
-    "title": "TODO",
-    "difficulty": "TODO",
-    "notFound": "TODO",
-    "backToList": "TODO",
-    "courtAria": "TODO",
-    "steps": "TODO",
-    "stepN": "TODO",
-    "stepOf": "TODO",
-    "prev": "TODO",
-    "next": "TODO",
-    "play": "TODO",
-    "pause": "TODO",
-    "replay": "TODO",
-    "speed": "TODO",
-    "speed1": "TODO",
-    "speed05": "TODO",
-    "more": "TODO",
+    "title": "Plays",
+    "difficulty": "Difficulty: {n} / 3",
+    "notFound": "This play was not found.",
+    "backToList": "Back to the play list",
+    "courtAria": "Court, step {step} / {total}",
+    "steps": "Steps",
+    "stepN": "Step {n}",
+    "stepOf": "Step {n} / {total}",
+    "prev": "Previous step",
+    "next": "Next step",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Show this step again",
+    "speed": "Speed",
+    "speed1": "1x",
+    "speed05": "0.5x",
+    "more": "Share and edit",
     "speed15": "1.5x",
     "frame": "Frame by frame",
     "frameAria": "Scrub within the step",
@@ -127,1280 +127,1283 @@
     "searchPlaceholder": "e.g. give and go, screen, defense"
   },
   "legend": {
-    "title": "TODO",
-    "button": "TODO",
-    "cut": "TODO",
-    "pass": "TODO",
-    "dribble": "TODO",
-    "screen": "TODO",
-    "playersKid": "TODO",
-    "playersCoach": "TODO",
-    "ball": "TODO",
-    "you": "TODO"
+    "title": "Legend",
+    "button": "Legend",
+    "cut": "Solid arrow: run or cut",
+    "pass": "Dashed arrow: pass",
+    "dribble": "Zigzag arrow: dribble",
+    "screen": "Line with a T end: screen",
+    "playersKid": "Our team on the left, the opponents on the right. An opponent's number is the number of the player they guard.",
+    "playersCoach": "O: offensive player, X: defensive player. An X's number is the number of the player they guard.",
+    "ball": "Ball",
+    "you": "Glowing ring: you"
   },
   "settings": {
-    "title": "TODO",
-    "theme": "TODO",
-    "themeKid": "TODO",
-    "themeCoach": "TODO",
-    "profile": "TODO",
-    "saved": "TODO",
-    "data": "TODO",
-    "dataInfo": "TODO",
-    "clear": "TODO",
-    "clearConfirm": "TODO",
-    "about": "TODO",
-    "clearWord": "TODO"
+    "title": "Settings",
+    "theme": "Look",
+    "themeKid": "Kid mode",
+    "themeCoach": "Coach mode",
+    "profile": "Player info",
+    "saved": "Saved!",
+    "data": "My data",
+    "dataInfo": "All information and the plays you draw are stored only on this device.",
+    "clear": "Delete all data",
+    "clearConfirm": "All players, scores, drawn plays and automatic backups will be deleted. It is a good idea to download a backup file first.",
+    "about": "Basket Taktik · MIT license · No ads, no tracking.",
+    "clearWord": "DELETE",
+    "language": "Language",
+    "langTr": "Türkçe",
+    "langEn": "English"
   },
   "scenario": {
-    "title": "TODO",
-    "help": "TODO",
-    "courtAria": "TODO",
-    "reset": "TODO",
-    "hideLabels": "TODO",
-    "showLabels": "TODO",
-    "you": "TODO",
-    "listLead": "TODO",
-    "freeTitle": "TODO",
-    "freeDesc": "TODO",
-    "taskN": "TODO",
+    "title": "Who has the ball?",
+    "help": "Tap an attacker: the ball goes to them. Drag: move them. The defense sets itself up.",
+    "courtAria": "Scenario court: drag attackers, give the ball",
+    "reset": "Reset",
+    "hideLabels": "Hide labels",
+    "showLabels": "Show labels",
+    "you": "You:",
+    "listLead": "Do the tasks in order: you run the offense and see where your defender goes and why.",
+    "freeTitle": "Free play",
+    "freeDesc": "Give the ball to anyone and drag players anywhere. The defense sets itself up.",
+    "taskN": "Task {n} / {total}",
     "task": {
-      "ball": "TODO",
-      "move": "TODO"
+      "ball": "Give the ball to number {n}: tap them.",
+      "move": "Drag number {n} {where} (green circle)."
     },
     "where": {
-      "solKanat": "TODO",
-      "sagKanat": "TODO",
-      "sagKose": "TODO",
-      "potaDibi": "TODO",
-      "tepe": "TODO"
+      "solKanat": "to the left wing",
+      "sagKanat": "to the right wing",
+      "sagKose": "to the right corner",
+      "potaDibi": "under the basket",
+      "tepe": "to the top"
     },
-    "youNumber": "TODO",
-    "next": "TODO",
-    "finish": "TODO",
-    "again": "TODO",
-    "backToList": "TODO",
-    "allDone": "TODO",
-    "allDoneText": "TODO",
+    "youNumber": "You ({n}):",
+    "next": "Next",
+    "finish": "Finish",
+    "again": "Again",
+    "backToList": "Back to tasks",
+    "allDone": "Task done!",
+    "allDoneText": "You saw how your defender moves. On to the next task!",
     "guided": {
       "topaSahip": {
-        "title": "TODO",
-        "intro": "TODO"
+        "title": "Guard the ball handler",
+        "intro": "You are the defender guarding number 1 (glowing ring). Let's see how to stay close to the player with the ball."
       },
       "tarafDegistir": {
-        "title": "TODO",
-        "intro": "TODO"
+        "title": "Ball side or help side?",
+        "intro": "You are guarding 2 on the right wing. When the ball changes sides, you move too."
       },
       "kosedekiAdam": {
-        "title": "TODO",
-        "intro": "TODO"
+        "title": "The player in the corner",
+        "intro": "You are guarding 4 in the left corner. The corner player is sometimes far away, sometimes one pass away."
       },
       "pivotuSavun": {
-        "title": "TODO",
-        "intro": "TODO"
+        "title": "Guard the post",
+        "intro": "You are guarding 5 under the basket. Wherever the ball is, don't leave the post alone."
       },
       "kesenAdam": {
-        "title": "TODO",
-        "intro": "TODO"
+        "title": "Your player is cutting!",
+        "intro": "You are guarding 3 on the left wing and the ball is on the right wing. What do you do if your player runs to the basket?"
       }
     },
-    "guidedTitle": "TODO"
+    "guidedTitle": "Tasks"
   },
   "engine": {
     "short": {
-      "onBall": "TODO",
-      "deny": "TODO",
-      "helpMidline": "TODO",
-      "helpPaint": "TODO",
-      "postBehind": "TODO",
-      "postSide": "TODO"
+      "onBall": "Close to the ball",
+      "deny": "Deny the pass",
+      "helpMidline": "Help: middle",
+      "helpPaint": "Help: paint",
+      "postBehind": "Behind the post",
+      "postSide": "Beside the post"
     },
     "long": {
-      "onBall": "TODO",
-      "deny": "TODO",
-      "helpMidline": "TODO",
-      "helpPaint": "TODO",
-      "postBehind": "TODO",
-      "postSide": "TODO"
+      "onBall": "Player with the ball: stay close, keep the basket behind you.",
+      "deny": "One pass away: block the passing lane between your player and the ball.",
+      "helpMidline": "Help side: sag to the middle line and see both the ball and your player.",
+      "helpPaint": "Help side: stand at the edge of the paint and see both the ball and your player.",
+      "postBehind": "Post, ball up top: stand behind the post, on the basket side.",
+      "postSide": "Post, ball in the corner: stand beside the post, on the ball side."
     }
   },
   "quiz": {
-    "title": "TODO",
-    "progress": "TODO",
-    "scopeMine": "TODO",
-    "scopeAll": "TODO",
-    "kindDefense": "TODO",
-    "kindOffense": "TODO",
-    "defensePrompt": "TODO",
-    "offensePrompt": "TODO",
-    "dragMe": "TODO",
-    "courtAria": "TODO",
-    "check": "TODO",
-    "correct": "TODO",
-    "wrong": "TODO",
-    "next": "TODO",
-    "finish": "TODO",
-    "doneTitle": "TODO",
-    "summary": "TODO",
-    "doneGreat": "TODO",
-    "doneGood": "TODO",
-    "doneTry": "TODO",
-    "again": "TODO",
-    "ghostHint": "TODO",
-    "plusScore": "TODO"
+    "title": "Where should you stand?",
+    "progress": "Question {n} / {total}",
+    "scopeMine": "My position",
+    "scopeAll": "All positions",
+    "kindDefense": "Defense",
+    "kindOffense": "Offense",
+    "defensePrompt": "The ball is with number {ball}. You are the defender guarding number {n}. Where should you stand?",
+    "offensePrompt": "{title}: {text} Drag number {n} to the right spot.",
+    "dragMe": "Drag me",
+    "courtAria": "Quiz court: drag your player to the right spot",
+    "check": "Check",
+    "correct": "Great!",
+    "wrong": "Almost, look here!",
+    "next": "Next question",
+    "finish": "See the result",
+    "doneTitle": "Done!",
+    "summary": "{correct} of {total} correct",
+    "doneGreat": "Superstar! You know the court really well.",
+    "doneGood": "Very good! With a little more practice you'll know them all.",
+    "doneTry": "Good start! Look at the plays in Watch mode and try again.",
+    "again": "Play again",
+    "ghostHint": "The faded player with the green ring shows the right spot.",
+    "plusScore": "{n} / 10"
   },
   "editor": {
-    "homeTitle": "TODO",
-    "continueDraft": "TODO",
-    "untitled": "TODO",
-    "newHalf": "TODO",
-    "newFull": "TODO",
-    "copyTitle": "TODO",
-    "copyPick": "TODO",
-    "copyStart": "TODO",
-    "copyName": "TODO",
-    "edit": "TODO",
-    "delete": "TODO",
-    "deleteConfirm": "TODO",
-    "title": "TODO",
-    "titlePlaceholder": "TODO",
-    "undo": "TODO",
-    "redo": "TODO",
-    "tools": "TODO",
+    "homeTitle": "Draw a play",
+    "continueDraft": "Continue the draft: {title}",
+    "untitled": "My new play",
+    "newHalf": "Empty half court",
+    "newFull": "Empty full court",
+    "copyTitle": "Start by copying a play",
+    "copyPick": "Choose a play",
+    "copyStart": "Edit a copy",
+    "copyName": "{title} (copy)",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this play?",
+    "title": "Play name",
+    "titlePlaceholder": "Play name",
+    "undo": "Undo",
+    "redo": "Redo",
+    "tools": "Tools",
     "tool": {
-      "move": "TODO",
-      "ball": "TODO",
-      "pass": "TODO",
-      "cut": "TODO",
-      "dribble": "TODO",
-      "screen": "TODO"
+      "move": "Move",
+      "ball": "Ball",
+      "pass": "Pass",
+      "cut": "Cut",
+      "dribble": "Dribble",
+      "screen": "Screen"
     },
-    "hintFirst": "TODO",
+    "hintFirst": "The first step is the starting setup: drag the players into place. Add a step to draw arrows.",
     "hint": {
-      "move": "TODO",
-      "ball": "TODO",
-      "pass": "TODO",
-      "cut": "TODO",
-      "dribble": "TODO",
-      "screen": "TODO"
+      "move": "Drag a player to move them.",
+      "ball": "Tap the player you want to give the ball to.",
+      "pass": "Drag from the passer to the receiver, or tap them one after the other.",
+      "cut": "Drag a player to where they will run: a solid arrow is drawn.",
+      "dribble": "Drag the dribbler to where they will go: a zigzag arrow is drawn.",
+      "screen": "Drag the screener to the screen spot: a line with a T end is drawn."
     },
-    "passTo": "TODO",
-    "courtAria": "TODO",
-    "addStep": "TODO",
-    "deleteStep": "TODO",
-    "moveLeft": "TODO",
-    "moveRight": "TODO",
-    "stepText": "TODO",
-    "stepTextPlaceholder": "TODO",
-    "deleteArrow": "TODO",
-    "details": "TODO",
-    "summary": "TODO",
-    "category": "TODO",
-    "team": "TODO",
-    "teamOffense": "TODO",
-    "teamDefense": "TODO",
-    "difficulty": "TODO",
-    "addDefense": "TODO",
-    "removeDefense": "TODO",
-    "preview": "TODO",
-    "backToEdit": "TODO",
-    "saved": "TODO"
+    "passTo": "Pass to whom?",
+    "courtAria": "Drawing court",
+    "addStep": "Add step",
+    "deleteStep": "Delete step",
+    "moveLeft": "Move step earlier",
+    "moveRight": "Move step later",
+    "stepText": "What happens in this step?",
+    "stepTextPlaceholder": "Example: number 1 passes to 2.",
+    "deleteArrow": "Delete arrow",
+    "details": "Play details",
+    "summary": "Short description",
+    "category": "Category",
+    "team": "From whose view?",
+    "teamOffense": "Offense",
+    "teamDefense": "Defense",
+    "difficulty": "Difficulty (1–3)",
+    "addDefense": "Add defense",
+    "removeDefense": "Remove defense",
+    "preview": "Preview",
+    "backToEdit": "Back to editing",
+    "saved": "Saved! It's in the \"My plays\" list."
   },
   "share": {
-    "title": "TODO",
-    "share": "TODO",
-    "whatsapp": "TODO",
-    "copy": "TODO",
-    "copied": "TODO",
-    "copyManual": "TODO",
-    "text": "TODO",
-    "namePlaceholder": "TODO",
-    "nameRemoved": "TODO",
-    "preview": "TODO",
-    "save": "TODO",
-    "badTitle": "TODO",
-    "badText": "TODO"
+    "title": "Share",
+    "share": "Share",
+    "whatsapp": "WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied!",
+    "copyManual": "Copy the link:",
+    "text": "Basket Taktik play: {title}",
+    "namePlaceholder": "Player",
+    "nameRemoved": "Your name was removed from the link for privacy.",
+    "preview": "Shared play",
+    "save": "Save this play",
+    "badTitle": "This link could not be opened",
+    "badText": "The link may be incomplete or broken. Ask the sender again."
   },
   "glossary": {
-    "title": "TODO",
-    "search": "TODO",
-    "searchPlaceholder": "TODO",
-    "empty": "TODO",
+    "title": "Glossary",
+    "search": "Search",
+    "searchPlaceholder": "Type a word",
+    "empty": "This word is not in the glossary.",
     "items": {
       "adamAdama": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Man-to-man defense",
+        "def": "Each defender guards one opponent. Your number is the number of the opponent you guard."
       },
       "boyaliAlan": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Paint",
+        "def": "The colored rectangle in front of the basket. An attacker can't stay here more than 3 seconds."
       },
       "bosluk": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Spacing",
+        "def": "Staying away from your teammates on offense. It makes passing and getting to the basket easier."
       },
       "kesme": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Cut",
+        "def": "Running fast into an open space, often toward the basket."
       },
       "perde": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Screen",
+        "def": "Blocking your teammate's defender with your body. You don't move while screening."
       },
       "topsuzPerde": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Off-ball screen",
+        "def": "A screen set for a teammate without the ball. The teammate comes off the screen and gets open."
       },
       "perdeleDon": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Pick and roll",
+        "def": "Set a screen for the teammate with the ball, then turn and run to the basket."
       },
       "verKac": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Give and go",
+        "def": "Pass and sprint to the basket right away, asking for the ball back."
       },
       "arkaKapi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Backdoor cut",
+        "def": "Running behind your defender to the basket when they deny the passing lane."
       },
       "pasYolu": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Passing lane",
+        "def": "The path the ball takes through the air from one player to another."
       },
       "topTarafi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Ball side",
+        "def": "The side of the imaginary middle line where the ball is. Here the defense blocks the passing lanes."
       },
       "yardimTarafi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Help side",
+        "def": "The side without the ball. Defenders here sag to the middle and see both the ball and their player."
       },
       "hayaliCizgi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Imaginary middle line",
+        "def": "The line joining the two baskets that splits the court into right and left. It isn't painted on the court."
       },
       "yardimEtDon": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Help and recover",
+        "def": "Step in front of the ball when a teammate is beaten, then get back to your own player when the ball moves."
       },
       "adamDegistir": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Switching",
+        "def": "Two defenders swapping the players they guard after a screen. You shout \"Switch!\""
       },
       "ribaund": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Rebound",
+        "def": "Grabbing the ball after a missed shot."
       },
       "ribaundKapatma": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Boxing out",
+        "def": "When a shot goes up, turning to your player, putting your back on them and keeping them from the basket."
       },
       "turnike": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Layup",
+        "def": "A one-handed shot taken while running right up to the basket."
       },
       "oyunKurucu": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Point guard (1)",
+        "def": "The player who brings the ball up and starts the offense."
       },
       "sutor": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Shooter (2)",
+        "def": "A good long-range shooter who usually plays on the wing."
       },
       "kanat": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Wing (3)",
+        "def": "The player on the side of the court. \"Wing\" is also the name of that side area."
       },
       "uzunForvet": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Power forward (4)",
+        "def": "A big player who can play both outside and near the basket."
       },
       "pivot": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Center (5)",
+        "def": "The big player who plays closest to the basket."
       },
       "kose": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Corner",
+        "def": "Where the baseline meets the sideline."
       },
       "ucSayi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Three-point line",
+        "def": "The big arc around the basket. A shot from outside it is worth 3."
       },
       "dipCizgi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Baseline",
+        "def": "The line behind the basket."
       },
       "cizgiDisi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Out of bounds play",
+        "def": "Putting the ball into play from outside the court. The inbounder has 5 seconds."
       },
       "cikisPasi": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Outlet pass",
+        "def": "The first pass after a rebound, to a teammate on the side."
       },
       "hizliHucum": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Fast break",
+        "def": "Running to the basket fast before the defense is set."
       },
       "koridor": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Lane",
+        "def": "The path you run on a fast break: right side, middle and left side."
       },
       "geriDonus": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Getting back",
+        "def": "Sprinting back to our basket after a turnover or an opponent's rebound. Basket first, then your player."
       },
       "pres": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Press",
+        "def": "Pressuring the opponent all over the court, even while they inbound."
       },
       "ortayaGelme": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Middle flash",
+        "def": "Running to the middle of the court and asking for the pass when breaking a press."
       },
       "durus": {
-        "term": "TODO",
-        "def": "TODO"
+        "term": "Defensive stance",
+        "def": "Knees bent, arms out, weight on the balls of your feet."
       }
     }
   },
   "confirm": {
-    "typeToConfirm": "TODO"
+    "typeToConfirm": "Type \"{word}\" to confirm"
   },
   "profiles": {
-    "title": "TODO",
-    "whoIsPlaying": "TODO",
-    "add": "TODO",
-    "newTitle": "TODO",
-    "create": "TODO",
-    "noName": "TODO",
-    "active": "TODO",
-    "switch": "TODO",
-    "switchHint": "TODO",
-    "deleteTitle": "TODO",
-    "deleteMessage": "TODO",
-    "deleted": "TODO",
-    "placeholderName": "TODO"
+    "title": "Players",
+    "whoIsPlaying": "Who is playing?",
+    "add": "Add a new player",
+    "newTitle": "New player",
+    "create": "Add the player",
+    "noName": "No name",
+    "active": "Now",
+    "switch": "Switch player ({name})",
+    "switchHint": "Tap the circle at the top right to switch players.",
+    "deleteTitle": "Delete player",
+    "deleteMessage": "{name} and their game scores will be deleted. Drawn plays are not deleted.",
+    "deleted": "Player deleted. You can bring it back from the Backups section.",
+    "placeholderName": "Player {n}"
   },
   "backup": {
-    "title": "TODO",
-    "info": "TODO",
-    "persisted": "TODO",
-    "notPersisted": "TODO",
-    "download": "TODO",
-    "upload": "TODO",
-    "noNames": "TODO",
-    "autoTitle": "TODO",
-    "today": "TODO",
-    "prev": "TODO",
-    "safety": "TODO",
-    "counts": "TODO",
-    "restore": "TODO",
-    "restoreConfirm": "TODO",
-    "restored": "TODO",
-    "importOk": "TODO",
-    "importBad": "TODO"
+    "title": "Backups",
+    "info": "The app takes a backup by itself every day. It also takes a safety backup before anything is deleted.",
+    "persisted": "The browser will not delete this data by itself.",
+    "notPersisted": "Tip: on iPhone and iPad, add the app to your home screen. Safari can delete data from sites that haven't been opened for a long time.",
+    "download": "Download a backup file",
+    "upload": "Load from a backup file",
+    "noNames": "For privacy, names and jersey numbers are not written to the backup file. If you load it on another device, just type the names again.",
+    "autoTitle": "Automatic backups",
+    "today": "Today's backup",
+    "prev": "Previous day's backup",
+    "safety": "Backup before deleting",
+    "counts": "{profiles} players, {plays} drawn plays",
+    "restore": "Restore",
+    "restoreConfirm": "Replace the current data with this backup? The current state is also kept separately.",
+    "restored": "Backup restored.",
+    "importOk": "Backup loaded.",
+    "importBad": "This file is not a Basket Taktik backup."
   },
   "data": {
-    "restored": "TODO",
-    "dropped": "TODO",
-    "lost": "TODO",
-    "writeFailed": "TODO"
+    "restored": "Saved data could not be read, so it was restored from the last backup. The broken copy was kept separately.",
+    "dropped": "Some broken records were removed; the rest was kept.",
+    "lost": "Saved data could not be read and no backup was found. The broken copy was kept on the device.",
+    "writeFailed": "Could not save! The device storage may be full or a private tab may be open."
   },
   "games": {
-    "title": "TODO",
-    "lead": "TODO",
-    "best": "TODO",
-    "new": "TODO",
-    "start": "TODO",
-    "again": "TODO",
-    "back": "TODO",
-    "newRecord": "TODO",
-    "points": "TODO",
-    "shotN": "TODO",
-    "lives": "TODO",
-    "timeLeft": "TODO",
+    "title": "Mini-games",
+    "lead": "Play, learn, beat your record!",
+    "best": "Best: {n}",
+    "new": "New",
+    "start": "Start",
+    "again": "Play again",
+    "back": "Back to games",
+    "newRecord": "New record!",
+    "points": "Points: {n}",
+    "shotN": "{n} / {total}",
+    "lives": "{n} tries left",
+    "timeLeft": "Time: {n}",
     "sut": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "shoot": "TODO",
-      "in": "TODO",
-      "short": "TODO",
-      "long": "TODO",
+      "title": "Shot Master",
+      "desc": "Shoot while the power bar is green.",
+      "rules": "The bar on the left moves up and down. Press \"Shoot!\" while it is in the green zone. Longer shots need more power. You have 9 shots.",
+      "shoot": "Shoot!",
+      "in": "Basket!",
+      "short": "Too short!",
+      "long": "Too hard, it hit the backboard!",
       "kind": {
-        "close": "TODO",
-        "freeThrow": "TODO",
-        "three": "TODO"
+        "close": "Under the basket: {n} points",
+        "freeThrow": "Free throw: {n} points",
+        "three": "From the three-point line: {n} points"
       },
-      "result": "TODO"
+      "result": "You scored {n} points!"
     },
     "pas": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "hint": "TODO",
-      "good": "TODO",
-      "stolen": "TODO",
-      "score": "TODO",
-      "result": "TODO"
+      "title": "Passing Lane",
+      "desc": "Pass to a teammate the defense isn't covering.",
+      "rules": "You have the ball. Tap a teammate with no defender in front of them to pass. If a defender is in the lane, the ball gets stolen. You have 3 tries.",
+      "hint": "Tap a teammate with an open lane!",
+      "good": "Nice pass!",
+      "stolen": "The lane was closed and the ball was stolen!",
+      "score": "Passes: {n}",
+      "result": "{n} good passes!"
     },
     "slalom": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "hint": "TODO",
-      "hit": "TODO",
-      "score": "TODO",
-      "runs": "TODO",
-      "result": "TODO"
+      "title": "Dribble Slalom",
+      "desc": "Dribble to the basket without touching the defenders.",
+      "rules": "Drag your player with your finger or tap where you want to go. Reach the top basket without touching the defenders. How many times can you make it in 45 seconds?",
+      "hint": "Wait for the gap, then go fast!",
+      "hit": "Stolen! Try again from the start.",
+      "score": "You made it! Start again.",
+      "runs": "Arrivals: {n}",
+      "result": "You reached the basket {n} times!"
     },
     "ikiUc": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "question": "TODO",
-      "two": "TODO",
-      "three": "TODO",
-      "right": "TODO",
-      "wrong": "TODO",
-      "result": "TODO"
+      "title": "2 or 3?",
+      "desc": "How many points is this shot? Decide fast.",
+      "rules": "A player is standing somewhere on the court with the ball. Is a shot from here worth 2 or 3? Outside the three-point line is 3, inside is 2. You have 40 seconds.",
+      "question": "How many points is a shot from here?",
+      "two": "2 points",
+      "three": "3 points",
+      "right": "Correct!",
+      "wrong": "Wrong! Outside the line is 3, inside is 2.",
+      "result": "{n} correct answers!"
     },
     "hakem": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "wrong": "TODO",
-      "result": "TODO",
+      "title": "Be the Referee",
+      "desc": "Know the rules, make the right call.",
+      "rules": "Something happens on the court. You are the referee: pick the right call! There are 10 questions.",
+      "wrong": "Correct call: {call}",
+      "result": "{n} of your 10 calls were right!",
       "call": {
-        "travel": "TODO",
-        "double": "TODO",
-        "foul": "TODO",
-        "out": "TODO",
-        "threeSec": "TODO",
-        "ok": "TODO"
+        "travel": "Travelling",
+        "double": "Double dribble",
+        "foul": "Foul",
+        "out": "Out of bounds, other team's ball",
+        "threeSec": "Three seconds",
+        "ok": "No violation"
       },
       "q": {
         "steps3": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player caught the ball and took three steps without dribbling.",
+          "why": "After catching the ball you can take at most two steps. More is travelling."
         },
         "runNoDribble": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player tucked the ball and ran all the way to the basket without dribbling.",
+          "why": "When you run with the ball you must dribble. Running without dribbling is travelling."
         },
         "doubleStop": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player dribbled, stopped and held the ball with both hands, then started dribbling again.",
+          "why": "After holding the ball you can't dribble again: pass or shoot."
         },
         "twoHands": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player dribbled by bouncing the ball with both hands at the same time.",
+          "why": "The ball is dribbled with one hand. Dribbling with both hands at once is a double dribble."
         },
         "paint5s": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "An attacker without the ball waited 5 seconds in the opponent's paint.",
+          "why": "On offense you can stay in the paint for at most 3 seconds."
         },
         "paintLong": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "The center waited for the ball a long time without ever leaving the opponent's paint.",
+          "why": "Don't stay in the paint more than 3 seconds. Step out, then come back in."
         },
         "armHit": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A defender hit the shooter's arm.",
+          "why": "Hitting an opponent is a foul. If the shooter is fouled, they shoot free throws."
         },
         "push": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "While jumping for a rebound, a player pushed an opponent with both hands.",
+          "why": "Pushing is a foul. Get position for the rebound with your body, don't push with your hands."
         },
         "charge": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "The dribbler ran into a defender who was standing still in front of them.",
+          "why": "Running into a defender who already has position is an offensive foul."
         },
         "lineStep": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "The dribbler stepped on the sideline.",
+          "why": "The lines count as out of bounds. Stepping on the line gives the ball to the other team."
         },
         "ballOut": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A pass went past the baseline without touching anyone.",
+          "why": "If the ball goes out, the opponents of the team that touched it last get the ball."
         },
         "pivot": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player held the ball and turned on one foot without lifting it.",
+          "why": "This is a pivot. As long as one foot stays down, you can turn."
         },
         "walkDribble": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player dribbled with one hand while walking.",
+          "why": "While dribbling you can walk and run."
         },
         "armsUp": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A defender raised their arms and jumped in front of the shooter without touching them.",
+          "why": "Defending with your arms up and no contact is allowed."
         },
         "bounceStop": {
-          "text": "TODO",
-          "why": "TODO"
+          "text": "A player stopped dribbling, held the ball and passed to a teammate right away.",
+          "why": "Stopping, holding the ball and then passing is a correct move."
         }
       }
     },
     "drag": {
-      "aria": "TODO",
-      "how": "TODO",
-      "made": "TODO",
-      "miss": "TODO",
-      "howBehind": "TODO",
-      "ariaBehind": "TODO",
-      "power": "TODO",
-      "sideView": "TODO",
-      "short": "TODO",
-      "long": "TODO",
-      "howMeter": "TODO",
-      "shortMeter": "TODO",
-      "longMeter": "TODO"
+      "aria": "Shooting court: pull your finger back and release",
+      "how": "Put your finger on the screen, pull back and release. The more you pull, the harder you shoot.",
+      "made": "Basket!",
+      "miss": "Missed!",
+      "howBehind": "Put your finger on the screen and pull down. Release when the power bar on the right reaches the green zone!",
+      "ariaBehind": "Shooting court, facing the basket: pull your finger down and release",
+      "power": "Power",
+      "sideView": "Side view",
+      "short": "Too short! Pull a little more next time.",
+      "long": "Too long! Pull a little less next time.",
+      "howMeter": "Press and hold the screen: the bar fills and empties. Lift your finger when the arrow is in the green zone!",
+      "shortMeter": "Too short! Release a little later (with the bar fuller).",
+      "longMeter": "Too long! Release a little earlier."
     },
     "ladder": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "level": "TODO",
-      "result": "TODO",
+      "title": "Shot Ladder",
+      "desc": "Pull back like a slingshot, release, shoot at the basket. Each level is a bit harder.",
+      "rules": "Pull your finger back and release to throw the ball. Each make takes you up a level: the basket moves away and obstacles appear. You have 3 balls. The yellow line shows the ball's path.",
+      "level": "Level {n} / {total}",
+      "result": "You passed {n} levels!",
       "names": {
-        "turnike": "TODO",
-        "yay": "TODO",
-        "uzak": "TODO",
-        "duvar": "TODO",
-        "pencere": "TODO",
-        "anahtar": "TODO"
+        "turnike": "Warm up close!",
+        "yay": "Make a high arc.",
+        "uzak": "Try from far away!",
+        "duvar": "Over the wall!",
+        "pencere": "Don't hit the ceiling!",
+        "anahtar": "Hardest: post and ceiling!"
       }
     },
     "uclukYarisma": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "rackN": "TODO",
-      "money": "TODO",
-      "result": "TODO",
+      "title": "Three-Point Contest",
+      "desc": "5 racks, 25 balls, 70 seconds. The colored ball is worth 2!",
+      "rules": "There are five racks: left corner, left wing, top, right wing, right corner. Each rack has 5 balls; the last one is blue and worth 2. Hold the screen and the bar on the right fills and empties; release when the arrow is in the green zone to score! How many points can you get in 70 seconds?",
+      "rackN": "Rack {n}",
+      "money": "Colored ball: 2 points!",
+      "result": "You scored {n} points!",
       "spots": {
-        "solKose": "TODO",
-        "solKanat": "TODO",
-        "tepe": "TODO",
-        "sagKanat": "TODO",
-        "sagKose": "TODO"
+        "solKose": "left corner",
+        "solKanat": "left wing",
+        "tepe": "top",
+        "sagKanat": "right wing",
+        "sagKose": "right corner"
       },
       "view": {
-        "kose": "TODO",
-        "kanat": "TODO"
+        "kose": "From the corner the backboard doesn't help: shoot straight at the rim.",
+        "kanat": "From the wing and the top, the backboard can help."
       },
-      "mapAria": "TODO"
+      "mapAria": "Court map: where the racks are"
     },
     "dunk": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "how": "TODO",
-      "lives": "TODO",
-      "progress": "TODO",
-      "aria": "TODO",
-      "slam": "TODO",
-      "blocked": "TODO",
-      "result": "TODO"
+      "title": "Dunk Flight",
+      "desc": "Keep the ball away from the defenders' arms as you fly to the basket, then DUNK!",
+      "rules": "Last second and your team is down by 1. You're flying at the basket but the defenders are reaching for the ball! Slide your finger on the screen to keep the ball away from their arms. You have 4 lives: last 40 seconds and you throw down an amazing dunk.",
+      "how": "Slide your finger on the screen: the ball goes that way. Let go and the ball returns to the middle.",
+      "lives": "Lives left",
+      "progress": "To the dunk: {n}%",
+      "aria": "Dunk flight: keep the ball away from the defenders' arms",
+      "slam": "DUNK!",
+      "blocked": "The ball was taken!",
+      "result": "{n} points! (100 or more = you dunked)"
     },
-    "plus": "TODO",
+    "plus": "+{n}",
     "defend": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO"
+      "title": "You defend",
+      "desc": "Drag your defender to the right spot while the offense plays. You score points for your defense!",
+      "rules": "The offense plays by itself. You are a defender: drag yourself to the right spot with your finger. Every moment in the right spot earns points; a green ring means you are in the right place. Pick a flow and press \"You defend\"."
     },
     "dribble": {
-      "title": "TODO",
-      "desc": "TODO",
-      "rules": "TODO",
-      "left": "TODO",
-      "right": "TODO",
-      "perfect": "TODO",
-      "good": "TODO",
-      "miss": "TODO",
-      "combo": "TODO",
-      "multi": "TODO",
-      "aria": "TODO",
-      "result": "TODO",
+      "title": "Dribble Rhythm",
+      "desc": "Left hand, right hand, crossover, between the legs! Keep the beat.",
+      "rules": "Balls drop from the top. When a ball reaches the line, tap the hand on that side: a ball on the left means left hand, on the right means right hand. Right on time is \"Super!\", a bit early or late is \"Good!\". Hit them in a row and the multiplier grows. The rhythm keeps speeding up: 45 seconds!",
+      "left": "Left hand",
+      "right": "Right hand",
+      "perfect": "Super!",
+      "good": "Good!",
+      "miss": "Missed!",
+      "combo": "{n} streak",
+      "multi": "x{n}",
+      "aria": "Dribble rhythm: tap the right hand when the balls reach the line",
+      "result": "You scored {n} points!",
       "moves": {
-        "cross": "TODO",
-        "legs": "TODO",
-        "back": "TODO",
-        "speed": "TODO"
+        "cross": "Crossover!",
+        "legs": "Between the legs!",
+        "back": "Behind the back!",
+        "speed": "Speed up!"
       }
     },
     "thunder": {
-      "charged": "TODO",
-      "wait": "TODO"
+      "charged": "The ball is electric! Shoot now: 3 points!",
+      "wait": "Wait for the lightning… or shoot normally: 1 point."
     }
   },
   "sync": {
-    "title": "TODO",
-    "info": "TODO",
+    "title": "Sync between devices",
+    "info": "Players, scores and drawn plays stay the same on all your devices over the internet. It also works offline and syncs when you reconnect.",
     "status": {
-      "off": "TODO",
-      "syncing": "TODO",
-      "ok": "TODO",
-      "offline": "TODO",
-      "error": "TODO"
+      "off": "Sync off",
+      "syncing": "Syncing…",
+      "ok": "Synced",
+      "offline": "No internet, will sync when connected",
+      "error": "Couldn't reach the server, will try again"
     },
-    "codeLabel": "TODO",
-    "linkHint": "TODO",
-    "shareLink": "TODO",
-    "shareText": "TODO",
-    "now": "TODO",
-    "secretHint": "TODO",
-    "leave": "TODO",
-    "leaveConfirm": "TODO",
-    "start": "TODO",
-    "joinTitle": "TODO",
-    "joinText": "TODO",
-    "joinButton": "TODO",
-    "joining": "TODO",
-    "joinFail": "TODO",
-    "badCode": "TODO",
-    "haveFamily": "TODO",
-    "enterCode": "TODO",
-    "codePlaceholder": "TODO",
-    "codeExplain": "TODO",
-    "firstDevice": "TODO",
-    "serverBackups": "TODO",
-    "serverBackupsInfo": "TODO",
-    "serverRestoreConfirm": "TODO"
+    "codeLabel": "Family code:",
+    "linkHint": "Open this link once on another device (computer, tablet): the same players will show up there.",
+    "shareLink": "Send the family link",
+    "shareText": "Basket Taktik family link: open it to connect this device.",
+    "now": "Sync now",
+    "secretHint": "Share this link only with your family: anyone with the link can see and change the players.",
+    "leave": "Remove this device from the family",
+    "leaveConfirm": "This device will no longer sync. Data here and on the server will not be deleted. Continue?",
+    "start": "Start syncing",
+    "joinTitle": "Join the family",
+    "joinText": "This device will join the family with code {code}. Players on this device are not deleted; they merge with the family's players.",
+    "joinButton": "Connect",
+    "joining": "Connecting…",
+    "joinFail": "Couldn't connect. Check your internet connection and try again.",
+    "badCode": "This family code is invalid or sync is off in this version.",
+    "haveFamily": "I already created a player on another device",
+    "enterCode": "Family code (shown in Settings)",
+    "codePlaceholder": "ABCD-EFGH-JKLM",
+    "codeExplain": "The family code is a 12-letter key that keeps your players the same on all devices. It is created automatically when you make a player on the first device and shown in Settings. If this is your first device you don't have a code: create a player below.",
+    "firstDevice": "I don't have a code, this is my first device",
+    "serverBackups": "Server backups",
+    "serverBackupsInfo": "The server keeps your family's state every day (last 30 days). Going back to a backup returns all devices to that state.",
+    "serverRestoreConfirm": "Return players and drawn plays on all devices to this day's state? The current state is also kept on this device as a safety backup."
   },
   "like": {
-    "title": "TODO",
-    "titleNoName": "TODO",
-    "cardDesc": "TODO",
-    "intro": "TODO",
-    "locked": "TODO",
-    "replay": "TODO",
-    "chapterN": "TODO",
-    "goal": "TODO",
-    "powerUnlocked": "TODO",
-    "next": "TODO",
-    "map": "TODO",
-    "almost": "TODO",
-    "score": "TODO",
-    "champion": "TODO",
-    "buzzer": "TODO",
-    "tied": "TODO",
-    "ending": "TODO",
+    "title": "Like {name}",
+    "titleNoName": "Magic Shoes",
+    "cardDesc": "The story of the magic shoes · {done}/{total} chapters",
+    "intro": "After practice, {name} found a pair of glowing shoes in an old locker in the changing room. The shoes said just one thing: \"Like {name}\". Each chapter unlocks a new power!",
+    "locked": "Unlocks when you finish the previous chapter.",
+    "replay": "Again",
+    "chapterN": "Chapter {n}",
+    "goal": "Goal:",
+    "powerUnlocked": "New power unlocked!",
+    "next": "Next chapter",
+    "map": "Back to chapters",
+    "almost": "So close!",
+    "score": "You got {n}, the goal is {goal}. Try again!",
+    "champion": "CHAMPION!",
+    "buzzer": "Last second! Tries left: {n}",
+    "tied": "The score is tied",
+    "ending": "Basket! {name} made the team champions. But here is the real secret: the shoes only gave courage, you made every shot!",
     "ch": {
       "keskinGoz": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Sharp Eye",
+        "story": "First practice. Wearing the shoes, {name} started to see the ball's path like a yellow line!",
+        "goal": "Pass 3 levels in Shot Ladder.",
+        "power": "Sharp Eye: you can see the ball's path."
       },
       "simsekHiz": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Lightning Speed",
+        "story": "The shoes warmed up. {name} runs like the wind and the defenders can't keep up!",
+        "goal": "Reach the basket 3 times in the Slalom without touching the defenders.",
+        "power": "Lightning Speed: you run like the wind."
       },
       "ucanSmac": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Flying Dunk",
+        "story": "The coach can't believe it: {name} jumps almost up to the clouds!",
+        "goal": "Dodge the arms and dunk in Dunk Flight.",
+        "power": "Flying Dunk: you jump like a bird."
       },
       "uclukYagmuru": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Three-Point Rain",
+        "story": "The team is cheering for {name}. Now it's time to shoot from deep!",
+        "goal": "Score 8 points in the Three-Point Contest.",
+        "power": "Three-Point Rain: you hit from far away too."
       },
       "buyukMac": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "The Big Game",
+        "story": "The final! The score is tied, last seconds. The ball is in {name}'s hands. The whole arena holds its breath…",
+        "goal": "Make the last-second shot from the three-point line (3 tries).",
+        "power": "Champions!"
       }
     },
-    "celebratePower": "TODO"
+    "celebratePower": "New power!"
   },
   "positionSwitch": {
-    "label": "TODO"
+    "label": "Which number are you?"
   },
   "learn": {
-    "title": "TODO",
-    "lead": "TODO",
-    "progress": "TODO",
+    "title": "Learning path",
+    "lead": "In each lesson: watch the play, learn why, try it yourself, then answer \"What would you do?\".",
+    "progress": "{n} / {total} lessons done",
     "part": {
-      "watch": "TODO",
-      "why": "TODO",
-      "practice": "TODO",
-      "decide": "TODO"
+      "watch": "Watch",
+      "why": "Why?",
+      "practice": "Try it",
+      "decide": "Decide"
     },
-    "continue": "TODO",
-    "placePrompt": "TODO",
-    "whatWouldYouDo": "TODO",
-    "decisionAria": "TODO",
-    "thinkAgain": "TODO",
-    "gotIt": "TODO",
-    "lessonDone": "TODO",
-    "nextLesson": "TODO",
-    "backToPath": "TODO",
-    "videos": "TODO",
-    "videosHint": "TODO",
-    "langTr": "TODO",
-    "langEn": "TODO",
-    "plusLesson": "TODO"
+    "continue": "Continue",
+    "placePrompt": "You are number {n}: drag yourself to the right spot.",
+    "whatWouldYouDo": "What would you do?",
+    "decisionAria": "Picture of the situation",
+    "thinkAgain": "Think again!",
+    "gotIt": "Now you've got it!",
+    "lessonDone": "Lesson done!",
+    "nextLesson": "Next: {title}",
+    "backToPath": "Back to the learning path",
+    "videos": "Watch on video",
+    "videosHint": "Opens on YouTube. Watch videos with an adult.",
+    "langTr": "Turkish",
+    "langEn": "English",
+    "plusLesson": "+1"
   },
   "live": {
-    "title": "TODO",
-    "lead": "TODO",
-    "best": "TODO",
-    "watch": "TODO",
-    "defend": "TODO",
-    "defendNow": "TODO",
-    "watchIntro": "TODO",
-    "defendIntro": "TODO",
-    "defendHow": "TODO",
-    "hint": "TODO",
-    "courtAria": "TODO",
-    "and": "TODO",
+    "title": "Live watch",
+    "lead": "The offense plays by itself and the defense keeps adjusting. Watch first, then try it yourself with \"You defend\"!",
+    "best": "Your best defense: {n}%",
+    "watch": "Watch",
+    "defend": "You defend",
+    "defendNow": "Now you defend",
+    "watchIntro": "You are the defender guarding number {n} (glowing ring). Press Start: watch where your defender goes while the offense plays.",
+    "defendIntro": "You are the defender guarding number {n}. While the offense plays, drag your defender to the right spot with your finger. A green ring means you are in the right place!",
+    "defendHow": "Drag your defender: green is right, yellow is close, red is far.",
+    "hint": "Hint",
+    "courtAria": "Live court: the offense plays, the defense adjusts",
+    "and": " and",
     "ev": {
-      "start": "TODO",
-      "pass": "TODO",
-      "drive": "TODO",
-      "move": "TODO"
+      "start": "The offense starts, the ball is with number {n}.",
+      "pass": "{from} passed to number {to}.",
+      "drive": "Number {n} is driving to the basket!",
+      "move": "Number {n} is moving."
     },
-    "score": "TODO",
-    "great": "TODO",
-    "good": "TODO",
-    "tryAgain": "TODO",
-    "done": "TODO",
-    "ringGood": "TODO",
-    "ringOk": "TODO",
-    "ringBad": "TODO",
+    "score": "Time in the right spot: {n}%",
+    "great": "Super defense!",
+    "good": "Going well, try again!",
+    "tryAgain": "Watch first, then try again.",
+    "done": "The flow is over.",
+    "ringGood": "Right spot",
+    "ringOk": "Close",
+    "ringBad": "Far",
     "flows": {
       "tersCevir": {
-        "title": "TODO",
-        "desc": "TODO"
+        "title": "The ball swings to the other side",
+        "desc": "The ball goes right to left, then to the corner. The defense slides with the ball."
       },
       "kanatSurus": {
-        "title": "TODO",
-        "desc": "TODO"
+        "title": "Drive from the wing",
+        "desc": "When someone drives, who helps, and how do they recover?"
       },
       "pasKes": {
-        "title": "TODO",
-        "desc": "TODO"
+        "title": "Pass and cut",
+        "desc": "The passer cuts to the basket, so you must follow your player."
       },
       "pivotaPas": {
-        "title": "TODO",
-        "desc": "TODO"
+        "title": "Post entry",
+        "desc": "When the ball goes into the post the defense collapses, and when it comes out the defense opens up again."
       }
     },
-    "replay": "TODO",
-    "flowBest": "TODO"
+    "replay": "Play again",
+    "flowBest": "Your best in this flow: {n}%"
   },
   "tour": {
-    "title": "TODO",
-    "skip": "TODO",
-    "next": "TODO",
-    "prev": "TODO",
-    "finish": "TODO",
-    "pageN": "TODO",
+    "title": "Let's meet the positions",
+    "skip": "Skip",
+    "next": "Next",
+    "prev": "Back",
+    "finish": "Let me pick my position",
+    "pageN": "{n} / {total}",
     "intro": {
-      "title": "TODO",
-      "text": "TODO",
-      "hint": "TODO"
+      "title": "There are 5 of us on the court",
+      "text": "Each player has a number and a usual spot on the court. Numbers go from 1 to 5: 1 dribbles the most, 5 plays closest to the basket.",
+      "hint": "Each position lights up in turn. On the next pages we'll meet them one by one!"
     },
     "labels": {
-      "where": "TODO",
-      "does": "TODO",
-      "skills": "TODO",
-      "defense": "TODO",
-      "fact": "TODO",
-      "zone": "TODO"
+      "where": "Where on the court?",
+      "does": "What do they do?",
+      "skills": "What matters?",
+      "defense": "On defense",
+      "fact": "Did you know?",
+      "zone": "Colored area: where they usually play"
     },
     "pos": {
       "1": {
-        "name": "TODO",
-        "tagline": "TODO",
-        "where": "TODO",
-        "does1": "TODO",
-        "does2": "TODO",
-        "does3": "TODO",
-        "defense": "TODO",
-        "fact": "TODO"
+        "name": "Point guard",
+        "tagline": "The brain of the team",
+        "where": "At the top, outside the three-point line. They bring the ball up from the backcourt.",
+        "does1": "Brings the ball up and starts the offense.",
+        "does2": "Passes to whoever is open and runs the game.",
+        "does3": "Tells teammates where to go.",
+        "defense": "Tries to stop the opponent bringing the ball up.",
+        "fact": "The point guard is usually the player who passes and talks the most in a game."
       },
       "2": {
-        "name": "TODO",
-        "tagline": "TODO",
-        "where": "TODO",
-        "does1": "TODO",
-        "does2": "TODO",
-        "does3": "TODO",
-        "defense": "TODO",
-        "fact": "TODO"
+        "name": "Shooter",
+        "tagline": "The long-range scorer",
+        "where": "On the right wing and in the right corner.",
+        "does1": "Gets open on the wing and shoots.",
+        "does2": "If the ball doesn't come, cuts and tires out their defender.",
+        "does3": "Runs along the side on the fast break.",
+        "defense": "Makes it hard for their player to shoot, with an arm up.",
+        "fact": "A good shooter gets their feet ready before the catch, so they shoot quickly."
       },
       "3": {
-        "name": "TODO",
-        "tagline": "TODO",
-        "where": "TODO",
-        "does1": "TODO",
-        "does2": "TODO",
-        "does3": "TODO",
-        "defense": "TODO",
-        "fact": "TODO"
+        "name": "Wing",
+        "tagline": "Does a bit of everything",
+        "where": "On the left wing. Sometimes goes to the corner, sometimes to the basket.",
+        "does1": "Both shoots and drives to the basket.",
+        "does2": "Helps with rebounds.",
+        "does3": "On the fast break, runs along the side and cuts to the basket.",
+        "defense": "Can guard quick and tall opponents; very versatile.",
+        "fact": "Because the wing can do a bit of everything, they are the team's most flexible player."
       },
       "4": {
-        "name": "TODO",
-        "tagline": "TODO",
-        "where": "TODO",
-        "does1": "TODO",
-        "does2": "TODO",
-        "does3": "TODO",
-        "defense": "TODO",
-        "fact": "TODO"
+        "name": "Power forward",
+        "tagline": "The screen expert",
+        "where": "In the left corner and at the corner of the paint (the elbow).",
+        "does1": "Sets screens for teammates to get them open.",
+        "does2": "After the screen, pops out or rolls to the basket.",
+        "does3": "Grabs rebounds and shoots from mid-range.",
+        "defense": "Guards a tall opponent and boxes out.",
+        "fact": "A good screen is worth as much as a basket to the team: your teammate gets open!"
       },
       "5": {
-        "name": "TODO",
-        "tagline": "TODO",
-        "where": "TODO",
-        "does1": "TODO",
-        "does2": "TODO",
-        "does3": "TODO",
-        "defense": "TODO",
-        "fact": "TODO"
+        "name": "Center",
+        "tagline": "Guardian of the basket",
+        "where": "Next to the basket and in the paint.",
+        "does1": "Stands with their back to the basket and asks for the ball.",
+        "does2": "Scores right at the rim and grabs missed shots.",
+        "does3": "Sets screens and rolls to the basket.",
+        "defense": "Protects the basket, grabs rebounds, keeps their arms up.",
+        "fact": "The center is usually the player who gets the most rebounds in a game."
       }
     },
     "skills": {
-      "dribble": "TODO",
-      "pass": "TODO",
-      "shoot": "TODO",
-      "drive": "TODO",
-      "cut": "TODO",
-      "rebound": "TODO",
-      "screen": "TODO",
-      "defend": "TODO",
-      "talk": "TODO",
-      "post": "TODO",
-      "run": "TODO"
+      "dribble": "Dribbling",
+      "pass": "Passing",
+      "shoot": "Shooting",
+      "drive": "Driving",
+      "cut": "Cutting",
+      "rebound": "Rebounding",
+      "screen": "Screens",
+      "defend": "Defense",
+      "talk": "Talking",
+      "post": "At the rim",
+      "run": "Running"
     },
     "secret": {
-      "title": "TODO",
-      "text1": "TODO",
-      "text2": "TODO",
-      "text3": "TODO"
+      "title": "An important secret",
+      "text1": "At this age everyone learns every position. You can be the point guard today and the center tomorrow!",
+      "text2": "Be ready for wherever your coach puts you. A player who knows every position is never confused on the court.",
+      "text3": "The app will also show you a different position in each play."
     },
     "fit": {
-      "title": "TODO",
-      "question": "TODO",
-      "result": "TODO",
+      "title": "Which one might fit you?",
+      "question": "What do you like doing most?",
+      "result": "Maybe {pos} fits you! But keep learning them all.",
       "options": {
-        "dribble": "TODO",
-        "shoot": "TODO",
-        "drive": "TODO",
-        "screen": "TODO",
-        "rebound": "TODO"
+        "dribble": "Dribbling and passing to my teammates",
+        "shoot": "Shooting from far away",
+        "drive": "Running to the basket for layups",
+        "screen": "Setting screens to make space for teammates",
+        "rebound": "Grabbing missed shots"
       }
     },
-    "chooseTitle": "TODO",
-    "suggested": "TODO",
-    "again": "TODO",
-    "done": "TODO"
+    "chooseTitle": "Now pick your position",
+    "suggested": "Might fit you",
+    "again": "Meet the positions again",
+    "done": "Done"
   },
   "nba": {
-    "title": "TODO",
-    "pickTitle": "TODO",
-    "pickLead": "TODO",
-    "starLabel": "TODO",
-    "teamLabel": "TODO",
-    "legend": "TODO",
-    "now": "TODO",
-    "turkish": "TODO",
-    "later": "TODO",
-    "change": "TODO",
-    "save": "TODO",
-    "none": "TODO",
-    "from": "TODO",
-    "position": "TODO",
-    "jersey": "TODO",
-    "move": "TODO",
-    "facts": "TODO",
-    "videos": "TODO",
-    "videoNote": "TODO",
+    "title": "My star",
+    "pickTitle": "Your favorite star and team",
+    "pickLead": "Pick your favorite NBA player and team. You'll have a special corner for them in the app.",
+    "starLabel": "Your favorite star",
+    "teamLabel": "Your favorite team",
+    "legend": "Legend",
+    "now": "Today",
+    "turkish": "Turkish",
+    "later": "I'll choose later",
+    "change": "Change",
+    "save": "Save",
+    "none": "Not chosen yet",
+    "from": "Country: {c}",
+    "position": "Position: {n} – {pos}",
+    "jersey": "Jersey: {n}",
+    "move": "Signature move",
+    "facts": "Did you know?",
+    "videos": "Videos",
+    "videoNote": "Videos open on YouTube. Watch with an adult.",
     "video": {
-      "best": "TODO",
-      "move": "TODO",
-      "drill": "TODO",
-      "latest": "TODO",
-      "history": "TODO"
+      "best": "Best moves",
+      "move": "Signature move: {move}",
+      "drill": "Practice like them",
+      "latest": "Recent game highlights",
+      "history": "Greatest moments in history"
     },
-    "likeHim": "TODO",
-    "likeHimText": "TODO",
-    "tourLink": "TODO",
-    "quizLink": "TODO",
-    "teamCity": "TODO",
+    "likeHim": "Play like them",
+    "likeHimText": "{name} is a {pos}. Get to know this position and try it in the quiz.",
+    "tourLink": "Meet the position",
+    "quizLink": "Go to the quiz",
+    "teamCity": "City: {city}",
     "conf": {
-      "east": "TODO",
-      "west": "TODO"
+      "east": "Eastern Conference",
+      "west": "Western Conference"
     },
-    "teamStars": "TODO",
-    "teamPlayers": "TODO",
-    "legends": "TODO",
-    "yours": "TODO",
-    "chooseStarFirst": "TODO",
+    "teamStars": "This team's stars",
+    "teamPlayers": "Team players",
+    "legends": "Stars at this position",
+    "yours": "Your star",
+    "chooseStarFirst": "Pick a star first and we'll suggest their team.",
     "stars": {
       "magic": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "A 2.06 m tall point guard: nobody had seen such a tall number 1 before.",
+        "fact2": "Won 5 championships with the Lakers.",
+        "move": "No-look pass"
       },
       "curry": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "The player with the most three-pointers in NBA history.",
+        "fact2": "Won 4 championships with the Warriors.",
+        "move": "Very deep three"
       },
       "luka": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Slovenia",
+        "fact1": "Played for Real Madrid as a teenager and became a European champion.",
+        "fact2": "Became a star in Dallas and moved to the Lakers in 2025.",
+        "move": "Step-back shot"
       },
       "sga": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Canada",
+        "fact1": "In 2025 he was named the season's best player (MVP) and won the title with the Thunder.",
+        "fact2": "Fools his defender by changing speed again and again.",
+        "move": "Mid-range shot"
       },
       "jordan": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Won 6 titles with the Bulls and was the Finals' best player in all 6 Finals.",
+        "fact2": "In the dunk contest he jumped from the free-throw line and dunked.",
+        "move": "Fadeaway shot"
       },
       "kobe": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Played all 20 seasons with the Lakers and won 5 championships.",
+        "fact2": "Scored 81 points by himself in one game.",
+        "move": "Footwork and fadeaway"
       },
       "wade": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Won 3 championships with the Heat.",
+        "fact2": "Blocked lots of shots even though he was a guard.",
+        "move": "Euro step (stepping two ways)"
       },
       "edwards": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Was the first pick in the 2020 NBA draft.",
+        "fact2": "His nickname is \"Ant-Man\". He jumps really high.",
+        "move": "Powerful dunks"
       },
       "lebron": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "The highest scorer in NBA history.",
+        "fact2": "Won 4 championships with 3 different teams (Heat, Cavaliers, Lakers).",
+        "move": "Chase-down block"
       },
       "bird": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Won 3 championships with the Celtics and was MVP 3 years in a row.",
+        "fact2": "Won the three-point contest 3 times.",
+        "move": "Shooting and smart passes"
       },
       "tatum": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Won the 2024 title with the Celtics.",
+        "fact2": "Won Olympic gold with the USA twice.",
+        "move": "Jab step"
       },
       "hedo": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Turkey",
+        "fact1": "Won the NBA's Most Improved Player award in 2008 and reached the 2009 Finals with Orlando.",
+        "fact2": "Won the silver medal with Turkey at the 2010 World Championship.",
+        "move": "Last-second game winner"
       },
       "duncan": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "U.S. Virgin Islands",
+        "fact1": "Played all 19 seasons with the Spurs and won 5 championships.",
+        "fact2": "His nickname was \"The Big Fundamental\": he never did anything just to show off.",
+        "move": "Bank shot off the glass"
       },
       "dirk": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Germany",
+        "fact1": "Played all 21 seasons with the Mavericks.",
+        "fact2": "Led Dallas to the 2011 title and was the Finals' best player.",
+        "move": "One-legged fadeaway"
       },
       "giannis": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Greece",
+        "fact1": "Led the Bucks to the 2021 title and was named MVP twice.",
+        "fact2": "His nickname is \"The Greek Freak\". He crosses the whole court in three steps.",
+        "move": "Layups with huge strides"
       },
       "shaq": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "He was 2.16 m tall and won 4 championships.",
+        "fact2": "Broke the backboard twice with his dunks.",
+        "move": "Power dunk"
       },
       "hakeem": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Nigeria",
+        "fact1": "Won 2 championships with the Rockets.",
+        "fact2": "The player with the most blocks in NBA history.",
+        "move": "Dream Shake"
       },
       "kareem": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "USA",
+        "fact1": "Won 6 championships and was named MVP 6 times.",
+        "fact2": "Famous for his \"sky hook\" shot that nobody could block.",
+        "move": "Sky hook"
       },
       "jokic": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Serbia",
+        "fact1": "Three-time MVP who led the Nuggets to the 2023 title.",
+        "fact2": "A center, yet the best passer on his team.",
+        "move": "No-look pass"
       },
       "wemby": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "France",
+        "fact1": "2.24 m tall, but dribbles and shoots threes like a guard.",
+        "fact2": "Named Rookie of the Year in 2024.",
+        "move": "Blocks and long-range shooting"
       },
       "alperen": {
-        "from": "TODO",
-        "fact1": "TODO",
-        "fact2": "TODO",
-        "move": "TODO"
+        "from": "Turkey",
+        "fact1": "Named best player of the Turkish league while playing for Beşiktaş.",
+        "fact2": "Selected to the NBA All-Star Game from the Rockets in 2025.",
+        "move": "Passing and footwork as a center"
       }
     }
   },
   "progress": {
-    "title": "TODO",
-    "empty": "TODO",
-    "accuracy": "TODO",
-    "okOfN": "TODO",
-    "last7": "TODO",
-    "up": "TODO",
-    "down": "TODO",
-    "streak": "TODO",
-    "daysTotal": "TODO",
-    "lessons": "TODO",
-    "sessionsN": "TODO",
-    "nQ": "TODO",
-    "nShort": "TODO",
-    "weekly": "TODO",
-    "weeklyHint": "TODO",
-    "weeklyAria": "TODO",
-    "weekTitle": "TODO",
-    "barTitle": "TODO",
-    "byKind": "TODO",
+    "title": "Progress",
+    "empty": "{name} hasn't answered any questions yet. Progress will show up here as they do quizzes and finish lessons.",
+    "accuracy": "Accuracy",
+    "okOfN": "{ok} of {n} questions right",
+    "last7": "Last 7 days",
+    "up": "▲ up {n} points",
+    "down": "▼ down {n} points",
+    "streak": "Days in a row",
+    "daysTotal": "{n} days total",
+    "lessons": "Lessons done",
+    "sessionsN": "{n} sessions",
+    "nQ": "{n} question",
+    "nShort": "{n} questions",
+    "weekly": "Accuracy by week",
+    "weeklyHint": "Each column is a week. The number on top is that week's percent correct, the one below is how many questions were answered.",
+    "weeklyAria": "Accuracy chart for the last 8 weeks",
+    "weekTitle": "Week of {date}: {pct}%, {n} questions",
+    "barTitle": "{pct}%: {ok} of {n} questions right",
+    "byKind": "By question type",
     "kind": {
-      "off": "TODO",
-      "def": "TODO",
-      "karar": "TODO"
+      "off": "Finding the spot on offense",
+      "def": "Finding the spot on defense",
+      "karar": "Decision questions"
     },
-    "byPos": "TODO",
-    "byRole": "TODO",
-    "byRoleHint": "TODO",
-    "hardest": "TODO",
-    "noHard": "TODO",
-    "sessions": "TODO",
-    "lesson": "TODO",
-    "note": "TODO",
+    "byPos": "By position",
+    "byRole": "By defensive situation",
+    "byRoleHint": "Which defensive situations do they know well in the quiz?",
+    "hardest": "Topics they find hard",
+    "noHard": "No topic missed more than once. Great!",
+    "sessions": "Recent sessions",
+    "lesson": "Lesson",
+    "note": "First-try answers are counted. Data syncs between the family's devices; no ads, no tracking.",
     "label": {
-      "role": "TODO",
-      "situation": "TODO",
-      "play": "TODO",
-      "lessonPlace": "TODO",
-      "lessonDecision": "TODO"
+      "role": "Defense: {role}",
+      "situation": "{title} ({n})",
+      "play": "Play: {title}",
+      "lessonPlace": "Lesson: {title} (finding the spot)",
+      "lessonDecision": "Lesson: {title} (decision)"
     },
-    "see": "TODO"
+    "see": "See your progress"
   },
   "funder": {
-    "title": "TODO",
-    "cardDesc": "TODO",
-    "intro": "TODO",
-    "buzzer": "TODO",
-    "ending": "TODO",
+    "title": "Funderstruck: Space Match",
+    "cardDesc": "Nevin Burant and the aliens · {done}/{total} chapters",
+    "intro": "On a stormy night, while {name} was practicing with Nevin Burant's signed ball, lightning struck the ball! The next morning a spaceship appeared in the sky: the Zipzips from planet Potaris want a game to steal the skills of the world's best basketball players. Nevin Burant's power is now yours. You will save the team!",
+    "buzzer": "Galaxy final! Tries left: {n}",
+    "ending": "Basket! The Zipzips handed over the trophy and gave back the skills they stole. Nevin Burant signed his ball once more: \"It wasn't the lightning, you won it, {name}!\"",
     "ch": {
       "yildirim": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Lightning Strike",
+        "story": "The ball is full of electricity! {name}, first you must learn to control the lightning power. Shoot when the ball glows yellow!",
+        "goal": "Score 12 points with lightning shots.",
+        "power": "Lightning Hand: your electric shots are worth 3."
       },
       "uzayGemisi": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Dunk on the Spaceship",
+        "story": "The Zipzips grabbed the ball and ran to their ship! {name} jumps all the way to the ship while the aliens' long green arms reach for the ball…",
+        "goal": "Dodge the alien arms and dunk.",
+        "power": "Rocket Jump: the aliens can't hold you."
       },
       "sifirYercekimi": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Zero-Gravity Threes",
+        "story": "On Potaris the sky is purple and full of stars. The Zipzips want a three-point contest: five racks, twenty-five balls!",
+        "goal": "Score 10 points in the Space Three-Point Contest.",
+        "power": "Star Shooter: you hit even from far away."
       },
       "uzayliSlalom": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Alien Defense",
+        "story": "The Zipzips lined up on the court and keep switching places. {name}, dribble through them to the basket!",
+        "goal": "Reach the basket 3 times without touching the aliens.",
+        "power": "Comet Speed: nobody can catch you."
       },
       "galaksiFinali": {
-        "title": "TODO",
-        "story": "TODO",
-        "goal": "TODO",
-        "power": "TODO"
+        "title": "Galaxy Final",
+        "story": "The last game! The score is tied and Nevin Burant shouts from the sideline: \"You can do it, {name}!\" The last shot is yours…",
+        "goal": "Make the last-second three (3 tries).",
+        "power": "Galaxy Champion!"
       }
     }
   },
   "films": {
-    "title": "TODO",
-    "lead": "TODO",
+    "title": "Basketball films",
+    "lead": "50 basketball films from best to worst. Trailers open on YouTube; some films are for adults, check the age label.",
     "filter": {
-      "all": "TODO",
-      "family": "TODO",
-      "doc": "TODO"
+      "all": "All",
+      "family": "For families",
+      "doc": "Documentaries"
     },
     "rating": {
-      "family": "TODO",
-      "teen": "TODO",
-      "adult": "TODO"
+      "family": "Family",
+      "teen": "13+",
+      "adult": "18+"
     },
-    "doc": "TODO",
-    "trailer": "TODO",
-    "note": "TODO"
+    "doc": "Documentary",
+    "trailer": "Watch the trailer",
+    "note": "The ranking is based on critic and audience ratings, not an official list. Age labels follow US film ratings: Family (G/PG), 13+ (PG-13), 18+ (R). The trailer link opens a YouTube search; watch with an adult."
   },
   "match": {
-    "title": "TODO",
-    "lead": "TODO",
-    "prototype": "TODO",
+    "title": "Match Simulator",
+    "lead": "Control your own player: dribble, pass, shoot, defend. Your teammate and opponents play by themselves; the virtual coach guides you.",
+    "prototype": "Prototype: graphics are temporary drawings. Try the three views and tell us which you like.",
     "setup": {
-      "format": "TODO",
-      "difficulty": "TODO",
-      "coach": "TODO",
-      "view": "TODO",
-      "length": "TODO",
-      "mode": "TODO",
-      "control": "TODO",
-      "rules": "TODO"
+      "format": "Match",
+      "difficulty": "Difficulty",
+      "coach": "Virtual coach",
+      "view": "View",
+      "length": "Match length",
+      "mode": "Game type",
+      "control": "Controls",
+      "rules": "Rules"
     },
     "format": {
-      "1v1": "TODO",
-      "2v2": "TODO",
-      "3v3": "TODO"
+      "1v1": "1-on-1",
+      "2v2": "2-on-2",
+      "3v3": "3-on-3"
     },
     "diff": {
-      "easy": "TODO",
-      "normal": "TODO",
-      "hard": "TODO"
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
     },
     "coachLevel": {
-      "beginner": "TODO",
-      "intermediate": "TODO",
-      "advanced": "TODO",
-      "pro": "TODO"
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "pro": "Pro"
     },
     "coachLevelHint": {
-      "beginner": "TODO",
-      "intermediate": "TODO",
-      "advanced": "TODO",
-      "pro": "TODO"
+      "beginner": "The right spot is shown with a green ring, and the coach gives tips and praise often.",
+      "intermediate": "No ring; the coach gives tips less often.",
+      "advanced": "No help during the match; feedback at the end.",
+      "pro": "No help during the match; detailed decision feedback at the end."
     },
     "view": {
-      "A": "TODO",
-      "B": "TODO",
-      "C": "TODO"
+      "A": "A · Tactical",
+      "B": "B · Retro",
+      "C": "C · Modern"
     },
-    "start": "TODO",
-    "keys": "TODO",
-    "home": "TODO",
-    "away": "TODO",
-    "shotClock": "TODO",
+    "start": "Start the match",
+    "keys": "Keyboard: arrows/WASD move · hold and release Space or K to shoot · J or E pass (aim with arrows) · L or Q steal · Shift sprint · Z switch player · X call screen · C crossover.",
+    "home": "US",
+    "away": "THEM",
+    "shotClock": "Possession {n}",
     "status": {
-      "yourBall": "TODO",
-      "theirBall": "TODO",
-      "onBall": "TODO",
-      "offBall": "TODO",
-      "defense": "TODO",
-      "yourFreeThrow": "TODO",
-      "freeThrow": "TODO",
-      "inboundOurs": "TODO",
-      "inboundTheirs": "TODO"
+      "yourBall": "Your ball: start from the top.",
+      "theirBall": "Their ball: find your player.",
+      "onBall": "You have the ball: dribble, pass or shoot.",
+      "offBall": "Your teammate has the ball: get to open space or cut to the basket.",
+      "defense": "You are on defense: stay between your player and the basket.",
+      "yourFreeThrow": "Your free throw: press Shoot.",
+      "freeThrow": "Free throw. Wait in the lane and crash if it misses.",
+      "inboundOurs": "The ball is being inbounded: get open and ask for the pass.",
+      "inboundTheirs": "They are inbounding: find your player."
     },
     "controls": {
-      "stick": "TODO",
-      "shoot": "TODO",
-      "pass": "TODO",
-      "steal": "TODO",
-      "offBallHint": "TODO",
-      "defend": "TODO",
-      "sprint": "TODO",
-      "screen": "TODO",
-      "cross": "TODO",
-      "switch": "TODO"
+      "stick": "Movement joystick",
+      "shoot": "Shoot",
+      "pass": "Pass",
+      "steal": "Steal",
+      "offBallHint": "Defend with the stick or cut to the basket.",
+      "defend": "Defend",
+      "sprint": "Sprint",
+      "screen": "Screen",
+      "cross": "Crossover",
+      "switch": "Switch"
     },
-    "paused": "TODO",
-    "pause": "TODO",
-    "resume": "TODO",
-    "restart": "TODO",
-    "settings": "TODO",
-    "again": "TODO",
-    "toGames": "TODO",
-    "you": "TODO",
-    "mate": "TODO",
-    "rival": "TODO",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "settings": "Settings",
+    "again": "Play again",
+    "toGames": "Back to games",
+    "you": "You",
+    "mate": "Teammate",
+    "rival": "Opponent",
     "result": {
-      "win": "TODO",
-      "loss": "TODO",
-      "draw": "TODO"
+      "win": "You won!",
+      "loss": "The other team won this time",
+      "draw": "Tie"
     },
     "stats": {
-      "player": "TODO",
-      "pts": "TODO",
-      "fg": "TODO",
-      "ast": "TODO",
-      "reb": "TODO",
-      "stl": "TODO",
-      "tov": "TODO",
-      "ft": "TODO",
-      "pf": "TODO"
+      "player": "Player",
+      "pts": "Pts",
+      "fg": "FG",
+      "ast": "Ast",
+      "reb": "Reb",
+      "stl": "Steals",
+      "tov": "Turnovers",
+      "ft": "FT",
+      "pf": "Fouls"
     },
-    "teamPlay": "TODO",
+    "teamPlay": "Your team play (your player)",
     "metric": {
-      "openPasses": "TODO",
-      "moveAfterPass": "TODO",
-      "spacing": "TODO",
-      "defense": "TODO",
-      "shots": "TODO",
-      "helps": "TODO"
+      "openPasses": "Passes to an open teammate: {n}",
+      "moveAfterPass": "After passing you moved {moved} times and stood {stood} times",
+      "spacing": "Time with good spacing while a teammate had the ball: {n}%",
+      "defense": "Time in the right defensive spot: {n}%",
+      "shots": "Open shots: {open} · Contested shots: {contested}",
+      "helps": "Help defense: {n}"
     },
-    "metricNote": "TODO",
+    "metricNote": "These numbers only show your decisions in this game; they are not a measure of your real ability.",
     "coach": {
-      "name": "TODO",
-      "summaryTitle": "TODO",
+      "name": "Coach:",
+      "summaryTitle": "Coach's notes",
       "tips": {
-        "openTeammate": "TODO",
-        "dontHold": "TODO",
-        "moveAfterPass": "TODO",
-        "spacing": "TODO",
-        "getOpen": "TODO",
-        "findMan": "TODO",
-        "help": "TODO",
-        "betterShot": "TODO",
-        "betterShotPass": "TODO",
-        "turnover": "TODO",
-        "goodPass": "TODO",
-        "niceShot": "TODO",
-        "niceSteal": "TODO",
-        "niceRebound": "TODO",
-        "niceHelp": "TODO",
-        "shootNow": "TODO",
-        "whoToGuard": "TODO",
+        "openTeammate": "Your teammate is open. Think about passing!",
+        "dontHold": "You held the ball too long. Dribble, pass or shoot.",
+        "moveAfterPass": "Move after you pass: cut to the basket or go to open space.",
+        "spacing": "When your teammate has the ball, move away a little and make space.",
+        "getOpen": "Your defender is close. Cut or change direction to get open!",
+        "findMan": "Watch your player: stay between them and the basket.",
+        "help": "Your teammate got beaten: think about help defense!",
+        "betterShot": "You can find a better shot: get a bit closer or get open.",
+        "betterShotPass": "A defender was close and your teammate was open. A pass could have been a good choice too.",
+        "turnover": "Turnover, no problem. Check the passing lane, then get ready to defend.",
+        "goodPass": "Great pass! You got the assist.",
+        "niceShot": "Nice basket!",
+        "niceSteal": "Super steal!",
+        "niceRebound": "Good rebound!",
+        "niceHelp": "Great help defense!",
+        "shootNow": "You're open and close to the basket: shoot it!",
+        "whoToGuard": "You're on defense: guard the player shown with the yellow line.",
         "intercepted": "Your pass was picked off. Check the passing lane for defenders first.",
         "stolen": "The ball was stolen while dribbling. Use the hand away from the defender and shield it.",
         "outOfBounds": "The ball went out off you. Stay a little away from the lines.",
@@ -1410,70 +1413,70 @@
         "overHelp": "No help was needed and you left your player. Get back to your own player first."
       },
       "good": {
-        "openPasses": "TODO",
-        "moveAfterPass": "TODO",
-        "spacing": "TODO",
-        "defense": "TODO",
-        "help": "TODO",
-        "shotSelection": "TODO"
+        "openPasses": "You saw your open teammate and passed.",
+        "moveAfterPass": "You didn't stand still after passing, you moved.",
+        "spacing": "You kept good spacing while your teammate had the ball.",
+        "defense": "On defense you were in the right spot most of the time.",
+        "help": "You helped when your teammate got beaten.",
+        "shotSelection": "You took most of your shots when open."
       },
       "work": {
-        "moveAfterPass": "TODO",
-        "spacing": "TODO",
-        "defense": "TODO",
-        "shotSelection": "TODO"
+        "moveAfterPass": "Try moving after you pass: give and go!",
+        "spacing": "Don't move toward your teammate with the ball; leave space so the passing lane opens.",
+        "defense": "On defense, try to stay between your player and the basket.",
+        "shotSelection": "With a defender right on you, try a pass or a drive instead of a shot."
       },
-      "teachTitle": "TODO",
-      "retry": "TODO",
-      "continue": "TODO",
+      "teachTitle": "Coach stopped the game",
+      "retry": "Try again",
+      "continue": "Continue",
       "teach": {
-        "findMan": "TODO",
-        "moveAfterPass": "TODO",
-        "spacing": "TODO",
-        "help": "TODO",
+        "findMan": "You lost your player on defense. The yellow line shows who you guard: stay between them and the basket, an arm's length away. Try again!",
+        "moveAfterPass": "You passed and stood still. Move right after passing: cut to the basket (give and go) or go to open space. The green ring shows where you can go.",
+        "spacing": "You got too close to your teammate with the ball; one defender can guard you both. Go to the open spot with the green ring so the passing lane opens.",
+        "help": "Your teammate got beaten and the opponent is going to the basket. You are the nearest player: get in front of the basket and cut them off!",
         "overHelp": "No help was needed: your teammate was guarding the ball. When you left your player, they were open. Go back to the player on the yellow line and stay between them and the basket."
       }
     },
     "length": {
-      "short": "TODO",
-      "normal": "TODO"
+      "short": "Short (7 points · 2 min)",
+      "normal": "Normal (11 points · 4 min)"
     },
     "mode": {
-      "training": "TODO",
-      "free": "TODO"
+      "training": "Training match",
+      "free": "Free match"
     },
     "modeHint": {
-      "training": "TODO",
-      "free": "TODO"
+      "training": "You always control your own player; the coach watches and helps.",
+      "free": "On offense you control whoever has the ball; on defense, Switch moves you to the player nearest the ball."
     },
     "control": {
-      "easy": "TODO",
-      "advanced": "TODO"
+      "easy": "Easy",
+      "advanced": "Advanced"
     },
     "controlHint": {
-      "easy": "TODO",
-      "advanced": "TODO"
+      "easy": "Move with the joystick; big Shoot, Pass and Defend buttons. One tap is enough to shoot (for ages 6–8).",
+      "advanced": "Shot power (hold and release), pass in the joystick's direction, sprint, steal, switch player, call a screen and crossover."
     },
     "rules": {
-      "standard": "TODO",
-      "arcade": "TODO"
+      "standard": "Standard",
+      "arcade": "Arcade (no fouls)"
     },
-    "rulesNote": "TODO",
+    "rulesNote": "These are this game's simplified rules (half court, restart from the top after every change of possession); they are not official basketball rules.",
     "call": {
-      "shootingFoul": "TODO",
-      "foul": "TODO",
-      "out": "TODO",
-      "shotClock": "TODO"
+      "shootingFoul": "Whistle! Shooting foul: free throws.",
+      "foul": "Whistle! Foul: the ball is inbounded from the side.",
+      "out": "The ball went out of bounds!",
+      "shotClock": "Shot clock violation!"
     },
-    "getReady": "TODO",
+    "getReady": "Get ready!",
     "sound": {
-      "on": "TODO",
-      "off": "TODO",
-      "volume": "TODO",
-      "volumeAria": "TODO",
-      "mute": "TODO"
+      "on": "Sound on",
+      "off": "Sound off",
+      "volume": "Volume: {n}%",
+      "volumeAria": "Volume",
+      "mute": "Mute"
     },
-    "keysEasy": "TODO"
+    "keysEasy": "Keyboard: arrows/WASD move · Space shoot · J pass · L defend (steal)."
   },
   "academy": {
     "title": "Basketball Academy",

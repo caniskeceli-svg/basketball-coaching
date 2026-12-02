@@ -150,7 +150,10 @@
     "clear": "Bütün verileri sil",
     "clearConfirm": "Bütün oyuncular, skorlar, çizilen oyunlar ve otomatik yedekler silinecek. Önce yedek dosyası indirmen iyi olur.",
     "about": "Basket Taktik · MIT lisansı · Reklam ve takip yok.",
-    "clearWord": "SİL"
+    "clearWord": "SİL",
+    "language": "Dil",
+    "langTr": "Türkçe",
+    "langEn": "English"
   },
   "scenario": {
     "title": "Top kimde?",
