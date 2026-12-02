@@ -12,6 +12,7 @@ import u9 from './content/rookie/u9';
 import u10 from './content/rookie/u10';
 import u11 from './content/rookie/u11';
 import { rs1, rs2, rs3 } from './content/rising/a';
+import { rs4, rs5, rs6, rs7 } from './content/rising/b';
 import type { AcademyId, Lesson, LessonInfo } from './types';
 
 /** XP: zorluk ve süreye göre (oyun içi puan; gerçek beceri ölçüsü değildir). */
@@ -20,7 +21,7 @@ export const lessonXp = (l: Lesson) => 10 * l.diff + 2 * Math.min(l.min, 6);
 /** Eski dersleri ünitelerine, belirtilen dersten sonra yerleştirir. */
 function assemble(): LessonInfo[] {
   const byUnit = new Map<string, Lesson[]>();
-  for (const l of [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, rs1, rs2, rs3].flat()) {
+  for (const l of [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, rs1, rs2, rs3, rs4, rs5, rs6, rs7].flat()) {
     if (!byUnit.has(l.unit)) byUnit.set(l.unit, []);
     byUnit.get(l.unit)!.push(l);
   }
