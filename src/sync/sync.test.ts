@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mergeData, toRemote } from './merge';
-import { familyCode, formatCode, isValidCode, joinFamily, newFamilyCode, normalizeCode, syncNow } from './client';
+import { mergeData, sameRemote, toRemote } from './merge';
+import { familyCode, formatCode, isValidCode, joinFamily, leaveFamily, newFamilyCode, normalizeCode, syncNow } from './client';
 import * as store from '../state/store';
 import { BUILTIN_PLAYS } from '../plays';
 
@@ -71,31 +71,36 @@ describe('aile kodu', () => {
 
 describe('birleştirme', () => {
   const base = () => store.emptyData();
+  it('JSONB anahtar sırası aynı veriyi yeniden yazdırmaz', () => {
+    const d = toRemote(store.upsertProfile(base(), prof('Deneme')));
+    const other = { ...d, profiles: [Object.fromEntries(Object.entries(d.profiles[0]!).reverse()) as store.Profile] };
+    expect(sameRemote(d, other)).toBe(true);
+  });
   it('iki cihazın profilleri birleşir', () => {
-    const a = store.upsertProfile(base(), prof('Ayaz'), true, 10);
+    const a = store.upsertProfile(base(), prof('A Test Oyuncusu'), true, 10);
     const b = store.upsertProfile(base(), prof('Baba'), true, 20);
     const m = mergeData(a, toRemote(b));
-    expect(m.profiles.map((p) => p.name).sort()).toEqual(['Ayaz', 'Baba']);
+    expect(m.profiles.map((p) => p.name).sort()).toEqual(['A Test Oyuncusu', 'Baba']);
     expect(m.activeId).toBe(a.activeId); // etkin profil cihaza özel
   });
   it('aynı profilde en son değişiklik kazanır', () => {
-    const p = prof('Ayaz');
+    const p = prof('A Test Oyuncusu');
     const a = store.upsertProfile(base(), { ...p, position: 2 }, true, 10);
     const b = store.upsertProfile(base(), { ...p, position: 5 }, true, 20);
     expect(mergeData(a, toRemote(b)).profiles[0]!.position).toBe(5);
     expect(mergeData(b, toRemote(a)).profiles[0]!.position).toBe(5);
   });
   it('silinen profil geri gelmez; silindikten sonra değiştirilirse kalır', () => {
-    const p = prof('Ayaz');
+    const p = prof('A Test Oyuncusu');
     const a = store.upsertProfile(base(), p, true, 10);
     const deleted = store.removeProfile(a, p.id, 20);
     expect(mergeData(a, toRemote(deleted)).profiles).toHaveLength(0);
     expect(mergeData(deleted, toRemote(a)).profiles).toHaveLength(0);
-    const edited = store.upsertProfile(a, { ...p, name: 'Ayaz K.' }, true, 30);
-    expect(mergeData(deleted, toRemote(edited)).profiles[0]!.name).toBe('Ayaz K.');
+    const edited = store.upsertProfile(a, { ...p, name: 'A Test Oyuncusu K.' }, true, 30);
+    expect(mergeData(deleted, toRemote(edited)).profiles[0]!.name).toBe('A Test Oyuncusu K.');
   });
   it('skorlar asla düşmez', () => {
-    const p = prof('Ayaz');
+    const p = prof('A Test Oyuncusu');
     let a = store.upsertProfile(base(), p, true, 1);
     let b = structuredClone(a);
     a = store.recordGame(a, p.id, 'pas-yolu', 12);
@@ -116,12 +121,54 @@ describe('birleştirme', () => {
 });
 
 describe('iki cihaz arası eşitleme', () => {
+  it('bulunamayan aileye katılma reddedilir ve önceki bağlantı korunur', async () => {
+    const { f, rows } = fakeServer();
+    const previous = newFamilyCode();
+    use(phone);
+    phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code: previous, version: 1, lastSync: 0 }));
+    await expect(joinFamily(newFamilyCode(), f)).rejects.toThrow();
+    expect(familyCode()).toBe(previous);
+    expect(rows.size).toBe(0);
+  });
+
+  it('aileden ayrıldıktan sonra geciken yanıt bağlantıyı geri yüklemez', async () => {
+    use(phone);
+    const code = newFamilyCode();
+    phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code, version: 1, lastSync: 0 }));
+    let finish!: (res: Response) => void;
+    const f = vi.fn(() => new Promise<Response>((resolve) => { finish = resolve; })) as typeof fetch;
+    const job = syncNow(f);
+    leaveFamily();
+    finish({ ok: true, json: async () => ({ version: 1, data: toRemote(store.emptyData()) }) } as Response);
+    await job;
+    expect(familyCode()).toBeNull();
+  });
+
+  it('aile değişirken önceki aileden dönen veri yeni bağlantıya veya diske uygulanmaz', async () => {
+    const { f, rows } = fakeServer();
+    use(phone);
+    const old = newFamilyCode(), next = newFamilyCode();
+    const oldData = store.upsertProfile(store.emptyData(), prof('Önceki aile'));
+    const newData = store.upsertProfile(store.emptyData(), prof('Yeni aile'));
+    rows.set(next, { version: 1, data: toRemote(newData) });
+    phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code: old, version: 1, lastSync: 0 }));
+    let deliver!: (res: Response) => void;
+    const delayed = vi.fn(() => new Promise<Response>((resolve) => { deliver = resolve; })) as typeof fetch;
+    const previous = syncNow(delayed);
+    await joinFamily(next, f);
+    deliver({ ok: true, json: async () => ({ version: 1, data: toRemote(oldData) }) } as Response);
+    await previous;
+    expect(familyCode()).toBe(next);
+    expect(store.load().data.profiles.map((p) => p.name)).toEqual(['Yeni aile']);
+    expect(delayed).toHaveBeenCalledTimes(1);
+  });
+
   it('telefonda açılan profil bilgisayarda görünür ve ters yönde de çalışır', async () => {
     const { f, rows } = fakeServer();
     // Telefon: profil oluştur, aile başlat
     use(phone);
-    const ayaz = prof('Ayaz');
-    store.update((d) => store.upsertProfile(d, ayaz));
+    const sentetikOyuncu = prof('A Test Oyuncusu');
+    store.update((d) => store.upsertProfile(d, sentetikOyuncu));
     const code = newFamilyCode();
     phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code, version: 0, lastSync: 0 }));
     await syncNow(f);
@@ -131,7 +178,7 @@ describe('iki cihaz arası eşitleme', () => {
     use(laptop);
     await joinFamily(code, f);
     expect(familyCode()).toBe(code);
-    expect(store.load().data.profiles.map((p) => p.name)).toEqual(['Ayaz']);
+    expect(store.load().data.profiles.map((p) => p.name)).toEqual(['A Test Oyuncusu']);
 
     // Bilgisayarda Baba profili + skor
     const baba = prof('Baba');
@@ -142,8 +189,8 @@ describe('iki cihaz arası eşitleme', () => {
     use(phone);
     await syncNow(f);
     const d = store.load().data;
-    expect(d.profiles.map((p) => p.name).sort()).toEqual(['Ayaz', 'Baba']);
-    expect(d.activeId).toBe(ayaz.id);
+    expect(d.profiles.map((p) => p.name).sort()).toEqual(['A Test Oyuncusu', 'Baba']);
+    expect(d.activeId).toBe(sentetikOyuncu.id);
     expect(d.games[baba.id]!['hakem-ol']!.best).toBe(7);
   });
 
@@ -151,7 +198,7 @@ describe('iki cihaz arası eşitleme', () => {
     const { f, rows } = fakeServer();
     const code = newFamilyCode();
     use(phone);
-    store.update((d) => store.upsertProfile(d, prof('Ayaz')));
+    store.update((d) => store.upsertProfile(d, prof('A Test Oyuncusu')));
     phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code, version: 0, lastSync: 0 }));
     await syncNow(f);
     use(laptop);
@@ -165,51 +212,51 @@ describe('iki cihaz arası eşitleme', () => {
     store.update((d) => store.upsertProfile(d, prof('Baba')));
     await syncNow(f);
     const names = store.load().data.profiles.map((p) => p.name).sort();
-    expect(names).toEqual(['Ayaz', 'Baba', 'Dede']);
+    expect(names).toEqual(['A Test Oyuncusu', 'Baba', 'Dede']);
     const server = rows.get(code)!.data as store.AppData;
-    expect(server.profiles.map((p) => p.name).sort()).toEqual(['Ayaz', 'Baba', 'Dede']);
+    expect(server.profiles.map((p) => p.name).sort()).toEqual(['A Test Oyuncusu', 'Baba', 'Dede']);
   });
 
   it('katılan cihazdaki mevcut profiller de korunur', async () => {
     const { f } = fakeServer();
     const code = newFamilyCode();
     use(phone);
-    store.update((d) => store.upsertProfile(d, prof('Ayaz')));
+    store.update((d) => store.upsertProfile(d, prof('A Test Oyuncusu')));
     phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code, version: 0, lastSync: 0 }));
     await syncNow(f);
     use(laptop);
     store.update((d) => store.upsertProfile(d, prof('Baba')));
     await joinFamily(code, f);
-    expect(store.load().data.profiles.map((p) => p.name).sort()).toEqual(['Ayaz', 'Baba']);
+    expect(store.load().data.profiles.map((p) => p.name).sort()).toEqual(['A Test Oyuncusu', 'Baba']);
   });
 
   it('sunucuya ulaşılamazsa yerel veri bozulmaz', async () => {
     use(phone);
-    store.update((d) => store.upsertProfile(d, prof('Ayaz')));
+    store.update((d) => store.upsertProfile(d, prof('A Test Oyuncusu')));
     phone.setItem(store.PREFIX + 'sync.v1', JSON.stringify({ code: newFamilyCode(), version: 0, lastSync: 0 }));
     const broken = (async () => {
       throw new Error('ağ yok');
     }) as unknown as typeof fetch;
     await syncNow(broken);
-    expect(store.load().data.profiles[0]!.name).toBe('Ayaz');
+    expect(store.load().data.profiles[0]!.name).toBe('A Test Oyuncusu');
   });
 
   it('bir yedeğe dönüş öbür cihazlara da yayılır (sonradan eklenen silinir, yedekteki geri gelir)', () => {
-    const ayaz = prof('Ayaz');
+    const sentetikOyuncu = prof('A Test Oyuncusu');
     const baba = prof('Baba');
-    const backup = store.upsertProfile(store.emptyData(), ayaz, true, 10); // yedek: sadece Ayaz
-    const otherDevice = store.upsertProfile(store.removeProfile(backup, ayaz.id, 20), baba, true, 30); // sonra: Ayaz silindi, Baba eklendi
+    const backup = store.upsertProfile(store.emptyData(), sentetikOyuncu, true, 10); // yedek: sadece A Test Oyuncusu
+    const otherDevice = store.upsertProfile(store.removeProfile(backup, sentetikOyuncu.id, 20), baba, true, 30); // sonra: A Test Oyuncusu silindi, Baba eklendi
     const restored = store.replaceWith(otherDevice, backup, 40);
-    expect(restored.profiles.map((p) => p.name)).toEqual(['Ayaz']);
+    expect(restored.profiles.map((p) => p.name)).toEqual(['A Test Oyuncusu']);
     // öbür cihaz eşitlenince yedekteki hâle döner
     const synced = mergeData(otherDevice, toRemote(restored));
-    expect(synced.profiles.map((p) => p.name)).toEqual(['Ayaz']);
+    expect(synced.profiles.map((p) => p.name)).toEqual(['A Test Oyuncusu']);
   });
 });
 
 describe('öğrenme ilerlemesi', () => {
   it('cihazlar arası birleşir, geri gitmez, silinen profilinki gider', () => {
-    const p = prof('Ayaz');
+    const p = prof('A Test Oyuncusu');
     const a = store.markLesson(store.upsertProfile(store.emptyData(), p, true, 1), p.id, 'bosluk', 10);
     const b = store.markLesson(store.markLesson(structuredClone(a), p.id, 'v-kesme', 20), p.id, 'bosluk', 5);
     const m = mergeData(a, toRemote(b));

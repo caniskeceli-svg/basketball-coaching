@@ -112,10 +112,18 @@ export function App() {
     document.documentElement.dataset.theme = settings.theme;
     document.title = t('app.name');
   }, [settings.theme]);
-  useSyncEngine(profiles.length > 0);
+  useSyncEngine();
   // Aile linki: profil olmasa da (yeni cihaz) önce bunu göster.
   if (route[0] === 'aile' && route[1]) return <FamilyJoin code={route[1]} onJoined={() => { markPicked(); setNeedPick(false); }} />;
-  if (!profile) return <Onboarding />;
+  if (!profile) {
+    if (route[0] === 'p' && route[1]) return <SharedPlay payload={route[1]} />;
+    if (route[0] === 'ayarlar') return <><a className="btn" href={href()}>{t('common.back')}</a><Settings /></>;
+    return <>
+      {writeFailed && <p className="banner banner-warn" role="alert">{t('data.recovery')}</p>}
+      <Onboarding />
+      <div className="page center"><a className="btn" href={href('ayarlar')}>{t('backup.openSettings')}</a></div>
+    </>;
+  }
   // Paylaşım linkiyle gelindiyse soru sormadan aç.
   if (needPick && profiles.length > 1 && route[0] !== 'p') {
     return <WhoIsPlaying onDone={() => { markPicked(); setNeedPick(false); }} />;

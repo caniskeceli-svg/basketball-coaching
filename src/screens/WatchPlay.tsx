@@ -12,7 +12,8 @@ import { lt, t } from '../i18n';
 
 export function WatchPlay({ id }: { id: string }) {
   const [mine] = useMyPlays();
-  const play = findBuiltin(id) ?? mine.find((p) => p.id === id);
+  const builtin = findBuiltin(id);
+  const play = builtin ?? mine.find((p) => p.id === id);
   if (!play) {
     return (
       <div className="page">
@@ -36,7 +37,7 @@ export function WatchPlay({ id }: { id: string }) {
       <details className="card">
         <summary>{t('watch.more')}</summary>
         <h2>{t('share.title')}</h2>
-        <ShareButtons play={play} />
+        <ShareButtons play={play} personal={!builtin} />
         <div className="btn-row">
           {isMyPlayId(play.id) ? (
             <>

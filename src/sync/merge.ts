@@ -86,5 +86,10 @@ export function mergeData(local: AppData, remote: RemoteData): AppData {
   return { ...local, profiles, myPlays, games, progress, answers, stamps, deleted, activeId };
 }
 
-/** İki uzak veri aynı mı (gereksiz yazmayı önlemek için). */
-export const sameRemote = (a: RemoteData, b: RemoteData) => JSON.stringify(a) === JSON.stringify(b);
+/** JSONB nesne anahtarlarını farklı sırada döndürebilir. Dizilerde öğe sırası korunur. */
+export function sameRemote(a: RemoteData, b: RemoteData): boolean {
+  const ordered = (_key: string, value: unknown) => value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0))
+    : value;
+  return JSON.stringify(a, ordered) === JSON.stringify(b, ordered);
+}

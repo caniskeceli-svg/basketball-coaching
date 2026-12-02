@@ -1,3 +1,4 @@
+import { exportBackup, exportPublicPlays } from '../state/backup';
 import { describe, expect, it } from 'vitest';
 import { activeDays, cleanAnswers, hardest, lastTwoWeeks, MAX_ANSWERS, mergeAnswers, sessions, tally, weekly, type Answer } from './answers';
 import * as store from '../state/store';
@@ -46,14 +47,17 @@ describe('cevap istatistikleri', () => {
     expect(sessions(list)).toHaveLength(1);
   });
 
-  it('store: kaydet, profil silinince gider, yedekte ad yok ama cevaplar var, eşitlemede birleşir', () => {
+  it('cevaplar kişisel yedekte ve eşitlemede kalır, paylaşım dosyasına girmez, profil silinince kalkar', () => {
     let d = store.emptyData();
-    d = store.upsertProfile(d, { id: 'p1', name: 'Ayaz', jersey: '7', position: null, teamColor: 'red', theme: 'kid', quizScope: 'mine', favStar: null, favTeam: null, createdAt: 1 });
+    d = store.upsertProfile(d, { id: 'p1', name: 'A Test Oyuncusu', jersey: '7', position: null, teamColor: 'red', theme: 'kid', quizScope: 'mine', favStar: null, favTeam: null, createdAt: 1 });
     d = store.recordAnswer(d, 'p1', { s: 'quiz', k: 'def', p: 2, q: 'rol:onBall', ok: 1 }, now);
     expect(d.answers.p1).toHaveLength(1);
-    const backup = store.exportBackup(d);
-    expect(backup).not.toContain('Ayaz');
+    const backup = exportBackup(d);
+    expect(backup).toContain('A Test Oyuncusu');
     expect(JSON.parse(backup).answers.p1).toHaveLength(1);
+    const shared = exportPublicPlays(d.myPlays, (n) => 'Taktik ' + n);
+    expect(shared).not.toContain('A Test Oyuncusu');
+    expect(JSON.parse(shared)).not.toHaveProperty('answers');
     const other = store.recordAnswer(d, 'p1', { s: 'ders', k: 'karar', p: 1, q: 'ders:bosluk:karar1', ok: 0 }, now + 5);
     const merged = mergeData(d, toRemote(other));
     expect(merged.answers.p1).toHaveLength(2);

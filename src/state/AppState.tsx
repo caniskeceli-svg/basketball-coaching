@@ -41,16 +41,16 @@ function newProfile(p: ProfileInput, base?: Partial<Profile>): Profile {
   return { theme: 'kid', quizScope: 'mine', favStar: null, favTeam: null, ...base, ...p, id: base?.id ?? store.newId(), createdAt: base?.createdAt ?? Date.now() };
 }
 
-export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [initial] = useState(() => store.load());
+export function AppStateProvider({ children, initial }: { children: ReactNode; initial: store.LoadResult }) {
   const [data, setData] = useState<AppData>(initial.data);
-  const [writeFailed, setWriteFailed] = useState(false);
+  const [writeFailed, setWriteFailed] = useState(() => !store.lastWriteSucceeded());
 
   useEffect(() => {
-    // Eski veri taşındıysa ya da yedekten dönüldüyse yeni biçimde hemen kaydet.
-    if (initial.source === 'v1' || initial.source === 'backup' || initial.problems.includes('dropped')) store.update((d) => d);
     if (initial.data.profiles.length) void store.requestPersistence();
-    const refresh = () => setData(store.load().data);
+    const refresh = () => {
+      setData(store.load().data);
+      setWriteFailed(!store.lastWriteSucceeded());
+    };
     window.addEventListener(store.STORE_EVENT, refresh);
     window.addEventListener('storage', refresh);
     return () => {
@@ -83,7 +83,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       },
       switchProfile: (id) => mutate((d) => (d.profiles.some((p) => p.id === id) ? { ...d, activeId: id } : d)),
       deleteProfile: (id) => {
-        store.safetySnapshot('delete-profile');
+        if (!store.safetySnapshot('delete-profile')) {
+          setWriteFailed(true);
+          return;
+        }
         mutate((d) => store.removeProfile(d, id));
       },
       updateSettings: (s) =>

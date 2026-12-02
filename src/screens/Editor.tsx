@@ -250,7 +250,7 @@ export function Editor({ initial }: { initial: Play }) {
         </div>
         {saved && <p className="toast" role="status">{t('editor.saved')}</p>}
         <h2>{t('share.title')}</h2>
-        <ShareButtons play={play} />
+        <ShareButtons play={play} personal />
       </div>
     </div>
   );

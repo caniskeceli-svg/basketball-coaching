@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import type { Play } from '../plays/schema';
-import { buildShareUrl, redactName } from '../share/link';
-import { useAppState } from '../state/AppState';
+import { buildShareUrl } from '../share/link';
+import { publicPlay } from '../share/privacy';
 import { lt, t } from '../i18n';
 import { Icon } from './Icon';
+import { Modal } from './Modal';
+import { CourtView } from '../court/CourtView';
 
 /** Web Share API (telefonda WhatsApp dahil paylaşım menüsü), yoksa linki kopyalar. */
-export function ShareButtons({ play }: { play: Play }) {
-  const { profile } = useAppState();
+export function ShareButtons({ play, personal = false }: { play: Play; personal?: boolean }) {
+  const [preview, setPreview] = useState(false);
   const [msg, setMsg] = useState('');
-  const { play: safe, changed } = redactName(play, profile?.name, t('share.namePlaceholder'));
+  const safe = personal ? publicPlay(play, t('share.geometryTitle')) : play;
   const url = buildShareUrl(safe, window.location.href);
   const title = lt(safe.title);
 
@@ -33,8 +35,8 @@ export function ShareButtons({ play }: { play: Play }) {
     await copy();
   };
 
-  return (
-    <div className="share-box">
+  const controls = (
+    <>
       <div className="btn-row">
         <button className="btn btn-primary" onClick={share}>
           <Icon name="share" /> {t('share.share')}
@@ -46,8 +48,19 @@ export function ShareButtons({ play }: { play: Play }) {
           <Icon name="copy" /> {t('share.copy')}
         </button>
       </div>
-      {changed && <p className="hint">{t('share.nameRemoved')}</p>}
       {msg && <p className="toast" role="status">{msg}</p>}
+    </>
+  );
+  return (
+    <div className="share-box">
+      <button className="btn btn-big" onClick={() => { setMsg(''); setPreview(true); }}>{t('share.openPreview')}</button>
+      {preview && <Modal title={title} onClose={() => setPreview(false)}>
+        {personal && <p>{t('share.geometryOnly')}</p>}
+        <p className="hint">{t('share.audience')}</p>
+        <p>{t('share.stepCount', { n: safe.steps.length })}</p>
+        <div className="court-wrap"><CourtView court={safe.court} players={safe.steps[0]!.players} /></div>
+        {controls}
+      </Modal>}
     </div>
   );
 }

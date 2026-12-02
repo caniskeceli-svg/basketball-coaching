@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as store from '../state/store';
-import { familyCode, getStatus, isApplyingRemote, onStatus, startFamily, syncConfigured, syncNow, type SyncStatus } from './client';
+import { getStatus, isApplyingRemote, onStatus, syncConfigured, syncNow, type SyncStatus } from './client';
 
 const PERIOD_MS = 20_000;
 const DEBOUNCE_MS = 1_200;
@@ -8,14 +8,12 @@ const DEBOUNCE_MS = 1_200;
 /**
  * Uygulama açıkken eşitlemeyi yönetir: açılışta, yerel her değişiklikten kısa süre sonra,
  * sekmeye geri dönülünce, internet gelince ve 20 sn'de bir.
- * Profil varsa ve henüz aile kodu yoksa ilk cihaz olarak kendiliğinden aile başlatır.
+ * Yeni aileyi kullanıcı Ayarlar'dan başlatır. Mevcut bağlantılar otomatik eşitlenir.
  */
-export function useSyncEngine(hasProfiles: boolean) {
+export function useSyncEngine() {
   useEffect(() => {
-    if (!syncConfigured()) return;
-    if (hasProfiles && !familyCode()) startFamily();
-    else void syncNow();
-  }, [hasProfiles]);
+    if (syncConfigured()) void syncNow();
+  }, []);
 
   useEffect(() => {
     if (!syncConfigured()) return;

@@ -9,11 +9,19 @@ export function SyncCard() {
   const status = useSyncStatus();
   const [code, setCode] = useState(familyCode());
   const [msg, setMsg] = useState('');
+  const [starting, setStarting] = useState(false);
   const [backups, setBackups] = useState<ServerBackup[] | null>(null);
   useEffect(() => {
     if (code && status === 'ok') void listServerBackups().then(setBackups);
   }, [code, status]);
   if (!syncConfigured()) return null;
+  const create = async () => {
+    setStarting(true);
+    setMsg('');
+    try { setCode(await startFamily()); }
+    catch { setMsg(t('sync.joinFail')); }
+    finally { setStarting(false); }
+  };
   const link = code ? familyLink(window.location.href, code) : '';
   const copy = async () => {
     try {
@@ -81,12 +89,12 @@ export function SyncCard() {
               </ul>
             </>
           )}
-          <button className="btn btn-small" onClick={() => { if (window.confirm(t('sync.leaveConfirm'))) { leaveFamily(); setCode(null); } }}>
+          <button className="btn btn-small" onClick={() => { if (window.confirm(t('sync.leaveConfirm')) && leaveFamily()) { setCode(null); setBackups(null); } }}>
             {t('sync.leave')}
           </button>
         </>
       ) : (
-        <button className="btn btn-primary" onClick={() => setCode(startFamily())}>{t('sync.start')}</button>
+        <button className="btn btn-primary" disabled={starting} onClick={() => void create()}>{t('sync.start')}</button>
       )}
       {msg && <p className="toast" role="status">{msg}</p>}
     </section>

@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { formatCode, isValidCode, joinFamily, normalizeCode, syncConfigured } from '../sync/client';
+import { useEffect, useState } from 'react';
+import { cancelFamilyJoin, isValidCode, joinFamily, normalizeCode, syncConfigured } from '../sync/client';
 import { go } from '../lib/router';
 import { t } from '../i18n';
 
 /** #/aile/<kod>: bu cihazı aileye bağlar. Buradaki veriler silinmez, aileninkiyle birleşir. */
 export function FamilyJoin({ code, onJoined }: { code: string; onJoined?: () => void }) {
   const [state, setState] = useState<'ask' | 'busy' | 'fail'>('ask');
+  useEffect(() => cancelFamilyJoin, [code]);
   const valid = isValidCode(code) && syncConfigured();
   const join = async () => {
     setState('busy');
@@ -21,7 +22,7 @@ export function FamilyJoin({ code, onJoined }: { code: string; onJoined?: () => 
     <div className="page onboarding">
       <div className="hero">
         <h1>{t('sync.joinTitle')}</h1>
-        {valid ? <p>{t('sync.joinText', { code: formatCode(code) })}</p> : <p>{t('sync.badCode')}</p>}
+        {valid ? <p>{t('sync.joinData')}</p> : <p>{t('sync.badCode')}</p>}
       </div>
       {valid && (
         <button className="btn btn-primary btn-big" onClick={join} disabled={state === 'busy'}>

@@ -4,17 +4,16 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { AppStateProvider } from './state/AppState';
 import './styles/app.css';
-import { applyResetEpoch } from './state/store';
+import { initializeStore } from './state/store';
 import { registerSW } from 'virtual:pwa-register';
 
-// Toplu sıfırlama (bkz. RESET_EPOCH): React başlamadan önce, cihaz başına bir kez.
-applyResetEpoch();
+const initial = initializeStore();
 
 setLang(loadLang());
 document.documentElement.lang = loadLang();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppStateProvider>
+    <AppStateProvider initial={initial}>
       <App />
     </AppStateProvider>
   </StrictMode>,

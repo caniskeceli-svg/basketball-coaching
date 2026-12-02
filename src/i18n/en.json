@@ -331,7 +331,13 @@
     "preview": "Shared play",
     "save": "Save this play",
     "badTitle": "This link could not be opened",
-    "badText": "The link may be incomplete or broken. Ask the sender again."
+    "badText": "The link may be incomplete or broken. Ask the sender again.",
+    "geometryTitle": "Shared play",
+    "geometryNumber": "Play {n}",
+    "geometryOnly": "This link contains the formation and movement. Private names, descriptions and notes have been removed.",
+    "audience": "Anyone with this link can open or forward the play. Check that the formation is suitable for sharing.",
+    "stepCount": "{n} steps",
+    "openPreview": "Preview sharing"
   },
   "glossary": {
     "title": "Glossary",
@@ -512,13 +518,25 @@
     "restoreConfirm": "Replace the current data with this backup? The current state is also kept separately.",
     "restored": "Backup restored.",
     "importOk": "Backup loaded.",
-    "importBad": "This file is not a Basket Taktik backup."
+    "importBad": "This file is not a Basket Taktik backup.",
+    "privateTitle": "Personal data backup",
+    "privateHint": "This file includes profile names, jersey numbers, play text and activity history. Save it on your own device and keep it somewhere secure.",
+    "privateConfirm": "Download personal backup",
+    "publicTitle": "Shareable plays file",
+    "publicHint": "The file contains court diagrams, the ball and movement. Play text, profiles and progress are excluded. Review any formations that might identify a team.",
+    "publicPreview": "Preview {n} plays for sharing",
+    "publicDownload": "Download sharing file",
+    "restoreFileTitle": "Restore from file",
+    "restoreFileHint": "These records will merge with the data on this device. If family sync is active, the merged data will also sync to that family.",
+    "restoreFailed": "The restore could not be saved. Your existing data is safe.",
+    "openSettings": "Settings and backups"
   },
   "data": {
     "restored": "Saved data could not be read, so it was restored from the last backup. The broken copy was kept separately.",
     "dropped": "Some broken records were removed; the rest was kept.",
     "lost": "Saved data could not be read and no backup was found. The broken copy was kept on the device.",
-    "writeFailed": "Could not save! The device storage may be full or a private tab may be open."
+    "writeFailed": "Could not save! The device storage may be full or a private tab may be open.",
+    "recovery": "Device data could not be read or saved. Check your backups in Settings."
   },
   "games": {
     "title": "Mini-games",
@@ -770,6 +788,7 @@
     "start": "Start syncing",
     "joinTitle": "Join the family",
     "joinText": "This device will join the family with code {code}. Players on this device are not deleted; they merge with the family's players.",
+    "joinData": "Joining merges this device's profiles, plays and learning records with the new family's data. Continue only with a link from a family you trust.",
     "joinButton": "Connect",
     "joining": "Connecting…",
     "joinFail": "Couldn't connect. Check your internet connection and try again.",

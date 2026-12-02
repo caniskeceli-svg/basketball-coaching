@@ -331,7 +331,13 @@
     "preview": "Paylaşılan oyun",
     "save": "Bu oyunu kaydet",
     "badTitle": "Bu link açılamadı",
-    "badText": "Link eksik ya da bozuk olabilir. Gönderen kişiden yeniden iste."
+    "badText": "Link eksik ya da bozuk olabilir. Gönderen kişiden yeniden iste.",
+    "geometryTitle": "Paylaşılan taktik",
+    "geometryNumber": "Taktik {n}",
+    "geometryOnly": "Bu bağlantı dizilişi ve hareketi içerir. Özel adlar, açıklamalar ve notlar çıkarıldı.",
+    "audience": "Bağlantıyı alan herkes taktiği açabilir ve başkasına iletebilir. Dizilişi paylaşmaya uygun olduğundan emin ol.",
+    "stepCount": "{n} adım",
+    "openPreview": "Paylaşımı önizle"
   },
   "glossary": {
     "title": "Sözlük",
@@ -512,13 +518,25 @@
     "restoreConfirm": "Şu anki veriler bu yedekle değiştirilsin mi? Şu anki hâli de ayrıca saklanır.",
     "restored": "Yedek geri yüklendi.",
     "importOk": "Yedek yüklendi.",
-    "importBad": "Bu dosya bir Basket Taktik yedeği değil."
+    "importBad": "Bu dosya bir Basket Taktik yedeği değil.",
+    "privateTitle": "Kişisel veri yedeği",
+    "privateHint": "Bu dosya profil adlarını, forma numaralarını, çizimlerin metinlerini ve çalışma geçmişini içerir. Kendi cihazına sakla ve güvenli bir yerde tut.",
+    "privateConfirm": "Kişisel yedeği indir",
+    "publicTitle": "Paylaşılabilir taktik dosyası",
+    "publicHint": "Dosyada saha çizimleri, top ve hareketler yer alır. Çizim metinleri, profil bilgileri ve ilerleme paylaşılmaz. Dizilişin kendisi bir takımı tanıtabiliyorsa paylaşmadan önce kontrol et.",
+    "publicPreview": "{n} taktik için paylaşım önizlemesi",
+    "publicDownload": "Paylaşım dosyasını indir",
+    "restoreFileTitle": "Dosyadan geri yükle",
+    "restoreFileHint": "Bu kayıtlar cihazdaki verilerle birleştirilir. Çalışan aile eşitlemesi varsa birleştirilen veriler o aileye de eşitlenir.",
+    "restoreFailed": "Geri yükleme kaydedilemedi. Geçerli verilerin korunuyor.",
+    "openSettings": "Ayarlar ve yedekler"
   },
   "data": {
     "restored": "Kayıtlı veriler okunamadı, son yedekten geri yüklendi. Bozuk kopya ayrıca saklandı.",
     "dropped": "Bazı bozuk kayıtlar ayıklandı, geri kalanı korundu.",
     "lost": "Kayıtlı veriler okunamadı ve yedek bulunamadı. Bozuk kopya cihazda saklandı.",
-    "writeFailed": "Kaydedilemedi! Cihazın depolama alanı dolu ya da gizli sekme açık olabilir."
+    "writeFailed": "Kaydedilemedi! Cihazın depolama alanı dolu ya da gizli sekme açık olabilir.",
+    "recovery": "Cihaz verisi okunamadı veya kaydedilemedi. Yedeklerini Ayarlar'dan kontrol et."
   },
   "games": {
     "title": "Mini oyunlar",
@@ -770,6 +788,7 @@
     "start": "Eşitlemeyi başlat",
     "joinTitle": "Aileye katıl",
     "joinText": "Bu cihaz {code} koduyla aileye bağlanacak. Bu cihazdaki oyuncular silinmez, ailenin oyuncularıyla birleşir.",
+    "joinData": "Katılırsan bu cihazdaki profiller, taktikler ve öğrenme kayıtları yeni ailenin verisiyle birleştirilir. Sadece güvendiğin bir ailenin bağlantısıyla devam et.",
     "joinButton": "Bağla",
     "joining": "Bağlanıyor…",
     "joinFail": "Bağlanamadı. İnternet bağlantını kontrol edip tekrar dene.",

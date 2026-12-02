@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { answerId, cleanAnswers, mergeAnswers, MAX_ANSWERS, type Answer } from '../stats/answers';
+import { answerId, cleanAnswers, MAX_ANSWERS, type Answer } from '../stats/answers';
 import { playSchema, POSITIONS, type Play, type Position } from '../plays/schema';
 import { TEAM_COLOR_IDS, type TeamColorId, type ThemeId } from './theme';
 
@@ -9,7 +9,7 @@ import { TEAM_COLOR_IDS, type TeamColorId, type ThemeId } from './theme';
  * Veri kaybını önleyen kurallar:
  *  1. Okunamayan ya da bozuk veri ASLA üzerine yazılmaz: önce "karantina"ya kopyalanır.
  *  2. Bozuk kayıtlar tek tek ayıklanır; sağlam olanlar korunur.
- *  3. Her yazma "oku → değiştir → yaz" biçimindedir: başka sekmenin yazdığı kaybolmaz.
+ *  3. Her yazma en güncel kaydı temel alır. Okunamayan veri için güvenli kopya gerekir.
  *  4. Günlük otomatik yedek (bugün ve önceki gün) ve silmeden önce güvenlik yedeği alınır.
  *  5. Eski (v1, tek profilli) veri kayıpsız taşınır; eski anahtarlar silinmez.
  */
@@ -99,14 +99,16 @@ const setRaw = (k: string, v: string): boolean => {
 // ---------------------------------------------------------------------------
 // Okuma, ayıklama, taşıma
 
-export type LoadResult = { data: AppData; problems: string[]; source: 'v2' | 'v1' | 'backup' | 'empty' };
+export type LoadResult = { data: AppData; problems: string[]; source: 'v2' | 'v1' | 'backup' | 'empty'; writable: boolean };
+
+export const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** Ham nesneyi AppData'ya çevirir; bozuk kayıtları atar ama nedenlerini döndürür. */
 export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | null {
-  if (!raw || typeof raw !== 'object') return null;
-  const o = raw as Record<string, unknown>;
-  if (o.version !== 2) return null;
+  if (!isRecord(raw) || raw.version !== 2 || (!Array.isArray(raw.profiles) && !Array.isArray(raw.myPlays))) return null;
+  const o = raw;
   const dropped: unknown[] = [];
+  if (!Array.isArray(o.profiles) || !Array.isArray(o.myPlays)) dropped.push('collection');
   const profiles: Profile[] = [];
   for (const p of Array.isArray(o.profiles) ? o.profiles : []) {
     const r = profileSchema.safeParse(p);
@@ -116,24 +118,30 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
   const myPlays: Play[] = [];
   for (const p of Array.isArray(o.myPlays) ? o.myPlays : []) {
     const r = playSchema.safeParse(p);
-    if (r.success) myPlays.push(r.data);
+    if (r.success && !myPlays.some((x) => x.id === r.data.id)) myPlays.push(r.data);
     else dropped.push(p);
   }
-  const games: AppData['games'] = {};
-  if (o.games && typeof o.games === 'object') {
-    for (const [pid, g] of Object.entries(o.games as Record<string, unknown>)) {
-      if (!g || typeof g !== 'object') continue;
-      const out: Partial<Record<GameId, GameStats>> = {};
-      for (const gid of GAME_IDS) {
-        const r = gameStatsSchema.safeParse((g as Record<string, unknown>)[gid]);
-        if (r.success) out[gid] = r.data;
-      }
-      games[pid] = out;
-    }
-  }
   const activeId = typeof o.activeId === 'string' && profiles.some((p) => p.id === o.activeId) ? o.activeId : profiles[0]?.id ?? null;
-  const numMap = (v: unknown): Record<string, number> =>
-    v && typeof v === 'object' ? Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([, n]) => typeof n === 'number' && Number.isFinite(n))) as Record<string, number> : {};
+  function entries(v: unknown): [string, unknown][] {
+    if (v === undefined) return [];
+    if (!isRecord(v)) { dropped.push(v); return []; }
+    return Object.entries(v).filter(([key, value]) => {
+      if (!['__proto__', 'constructor', 'prototype'].includes(key)) return true;
+      dropped.push(value);
+      return false;
+    });
+  }
+  const numMap = (v: unknown): Record<string, number> => Object.fromEntries(entries(v).flatMap(([key, value]) => {
+    if (typeof value === 'number' && Number.isFinite(value)) return [[key, value]];
+    dropped.push(value);
+    return [];
+  }));
+  const games = Object.fromEntries(entries(o.games).map(([pid, g]) => [pid, Object.fromEntries(entries(g).flatMap(([id, stats]) => {
+    const r = gameStatsSchema.safeParse(stats);
+    if (GAME_IDS.includes(id as GameId) && r.success) return [[id, r.data]];
+    dropped.push(stats);
+    return [];
+  }))]));
   return {
     data: {
       version: 2,
@@ -141,14 +149,12 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
       activeId,
       myPlays,
       games,
-      progress:
-        o.progress && typeof o.progress === 'object'
-          ? Object.fromEntries(Object.entries(o.progress as Record<string, unknown>).map(([pid, m]) => [pid, numMap(m)]))
-          : {},
-      answers:
-        o.answers && typeof o.answers === 'object'
-          ? Object.fromEntries(Object.entries(o.answers as Record<string, unknown>).map(([pid, l]) => [pid, cleanAnswers(l)]))
-          : {},
+      progress: Object.fromEntries(entries(o.progress).map(([pid, m]) => [pid, numMap(m)])),
+      answers: Object.fromEntries(entries(o.answers).map(([pid, raw]) => {
+        const list = cleanAnswers(raw);
+        if (!Array.isArray(raw) || list.length !== raw.length) dropped.push(raw);
+        return [pid, list];
+      })),
       stamps: numMap(o.stamps),
       deleted: numMap(o.deleted),
       updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : 0,
@@ -171,10 +177,11 @@ export function migrateV1(): AppData | null {
       return null;
     }
   };
-  const p = parse(rawProfile) as Record<string, unknown> | null;
-  const s = (parse(getRaw('settings')) ?? {}) as Record<string, unknown>;
+  const p = parse(rawProfile);
+  const prefs = parse(getRaw('settings'));
+  const s = isRecord(prefs) ? prefs : {};
   const data = emptyData();
-  if (p && typeof p === 'object') {
+  if (isRecord(p)) {
     const prof = profileSchema.safeParse({
       id: newId(),
       name: p.name,
@@ -195,14 +202,22 @@ export function migrateV1(): AppData | null {
     const r = playSchema.safeParse(x);
     if (r.success) data.myPlays.push(r.data);
   }
-  return data;
+  return data.profiles.length || data.myPlays.length ? data : null;
 }
 
-const quarantined = new Set<string>();
-function quarantine(raw: string, why: string): void {
-  if (quarantined.has(raw)) return; // aynı bozuk veriyi bir kez saklamak yeter
-  quarantined.add(raw);
-  setRaw(CORRUPT_PREFIX + Date.now() + '-' + quarantined.size, JSON.stringify({ why, raw }));
+function quarantine(raw: string, why: string): boolean {
+  const content = JSON.stringify({ why, raw });
+  const s = ls();
+  try {
+    if (s && listCorrupt().some((k) => {
+      const entry = s.getItem(k);
+      try { return entry !== null && (JSON.parse(entry) as { raw?: string }).raw === raw; }
+      catch { return false; }
+    })) return true;
+  } catch {
+    return false;
+  }
+  return setRaw(newId(CORRUPT_PREFIX), content);
 }
 
 export function listCorrupt(): string[] {
@@ -222,18 +237,34 @@ function parseBackup(key: string): { date: string; data: AppData } | null {
   try {
     const b = JSON.parse(raw) as { date?: string; label?: string; raw?: string };
     const s = salvage(JSON.parse(b.raw ?? 'null'));
-    return s ? { date: b.date ?? '', data: s.data } : null;
+    return s && !s.dropped.length ? { date: b.date ?? '', data: s.data } : null;
   } catch {
     return null;
   }
 }
 
+function latestBackup(): AppData | undefined {
+  return [BACKUP_TODAY, BACKUP_PREV, BACKUP_SAFETY].map(parseBackup)
+    .filter((b) => b !== null).sort((a, b) => b.date.localeCompare(a.date))[0]?.data;
+}
+
 /** Veriyi okur. Hiçbir durumda depolamaya yazmaz (karantina hariç). */
 export function load(): LoadResult {
-  const raw = getRaw(DATA_KEY);
+  let raw: string | null;
+  try {
+    const s = ls();
+    if (!s) throw new Error('storage');
+    raw = s.getItem(PREFIX + DATA_KEY);
+  } catch {
+    return { data: emptyData(), problems: ['storage'], source: 'empty', writable: false };
+  }
   if (raw === null) {
+    const backup = latestBackup();
+    if (backup) return { data: backup, problems: ['restored'], source: 'backup', writable: true };
     const m = migrateV1();
-    return m ? { data: m, problems: [], source: 'v1' } : { data: emptyData(), problems: [], source: 'empty' };
+    if (m) return { data: m, problems: [], source: 'v1', writable: true };
+    const legacy = getRaw('profile') !== null || getRaw('myPlays') !== null;
+    return { data: emptyData(), problems: legacy ? ['lost'] : [], source: 'empty', writable: !legacy };
   }
   let parsed: unknown;
   try {
@@ -244,18 +275,16 @@ export function load(): LoadResult {
   const s = salvage(parsed);
   if (s) {
     if (s.dropped.length) {
-      quarantine(JSON.stringify(s.dropped), 'dropped-items');
-      return { data: s.data, problems: ['dropped'], source: 'v2' };
+      return { data: s.data, problems: ['dropped'], source: 'v2', writable: quarantine(raw, 'dropped-items') };
     }
-    return { data: s.data, problems: [], source: 'v2' };
+    return { data: s.data, problems: [], source: 'v2', writable: true };
   }
-  // Tamamen okunamadı: kopyasını sakla, yedekten dön.
-  quarantine(raw, 'unreadable');
-  for (const k of [BACKUP_TODAY, BACKUP_PREV, BACKUP_SAFETY]) {
-    const b = parseBackup(k);
-    if (b) return { data: b.data, problems: ['restored'], source: 'backup' };
-  }
-  return { data: emptyData(), problems: ['lost'], source: 'empty' };
+  // Daha yeni bir sürümün verisine eski uygulama üzerinden yazma.
+  const future = isRecord(parsed) && typeof parsed.version === 'number' && parsed.version > 2;
+  const copied = quarantine(raw, 'unreadable');
+  const backup = latestBackup();
+  if (backup) return { data: backup, problems: future ? ['unsupported'] : ['restored'], source: 'backup', writable: copied && !future };
+  return { data: emptyData(), problems: [future ? 'unsupported' : 'lost'], source: 'empty', writable: false };
 }
 
 // ---------------------------------------------------------------------------
@@ -273,7 +302,7 @@ function rotateDaily(prevRaw: string | null, now: number): void {
     curDate = '';
   }
   if (curDate === today(now)) return;
-  if (cur) setRaw(BACKUP_PREV, cur);
+  if (cur && !setRaw(BACKUP_PREV, cur)) return;
   setRaw(BACKUP_TODAY, JSON.stringify({ date: today(now), raw: prevRaw }));
 }
 
@@ -281,24 +310,40 @@ let lastWriteOk = true;
 export const lastWriteSucceeded = () => lastWriteOk;
 
 /**
- * Oku → değiştir → yaz. fn her zaman depolamadaki en güncel veriyle çağrılır,
- * böylece başka bir sekmenin yaptığı değişiklik ezilmez.
- * Veri okunamaz durumdaysa (karantinaya alındıysa) yedekten gelen veri temel alınır.
+ * Oku → değiştir → yaz. Onarılan veri ancak özgün kayıt güvenle kopyalandıysa yazılır.
+ * Başarısız yazma, kaydedilmiş son durumu döndürür.
  */
 export function update(fn: (d: AppData) => AppData, now = Date.now()): AppData {
+  return writeUpdate(fn, now);
+}
+
+function writeUpdate(fn: (d: AppData) => AppData, now: number, recover = false): AppData {
   const prevRaw = getRaw(DATA_KEY);
-  const cur = load().data;
-  const next: AppData = { ...fn(structuredClone(cur)), version: 2, updatedAt: now };
-  rotateDaily(prevRaw, now);
-  lastWriteOk = setRaw(DATA_KEY, JSON.stringify(next));
+  const cur = load();
+  const recoveryCopy = recover && !cur.writable && !cur.problems.includes('unsupported') && (prevRaw === null || quarantine(prevRaw, 'before-recovery'));
+  const next: AppData = { ...fn(structuredClone(cur.data)), version: 2, updatedAt: now };
+  lastWriteOk = (cur.writable || recoveryCopy) && setRaw(DATA_KEY, JSON.stringify(next));
+  if (lastWriteOk && cur.source === 'v2' && !cur.problems.length) rotateDaily(prevRaw, now);
   globalThis.dispatchEvent?.(new Event(STORE_EVENT));
-  return next;
+  return lastWriteOk ? next : cur.data;
 }
 
 /** Riskli bir işlemden (silme, geri yükleme) önce güvenlik yedeği. */
-export function safetySnapshot(label: string, now = Date.now()): void {
+export function safetySnapshot(label: string, now = Date.now()): boolean {
   const raw = getRaw(DATA_KEY);
-  if (raw) setRaw(BACKUP_SAFETY, JSON.stringify({ date: new Date(now).toISOString(), label, raw }));
+  if (raw === null) return true;
+  const current = load();
+  if (current.source !== 'v2' || current.problems.length) return quarantine(raw, 'before-recovery');
+  return setRaw(BACKUP_SAFETY, JSON.stringify({ date: new Date(now).toISOString(), label, raw }));
+}
+
+/** Kullanıcının doğruladığı yedek geri dönüşü için mevcut kaydı koruyarak yaz. */
+export function restoreData(fn: (d: AppData) => AppData, label: string, now = Date.now()): boolean {
+  const previousSafety = getRaw(BACKUP_SAFETY);
+  if (!safetySnapshot(label, now)) return false;
+  writeUpdate(fn, now, true);
+  if (!lastWriteOk && previousSafety !== null) setRaw(BACKUP_SAFETY, previousSafety);
+  return lastWriteOk;
 }
 
 export type BackupInfo = { key: 'today' | 'prev' | 'safety'; date: string; profiles: number; plays: number };
@@ -315,9 +360,7 @@ export function listBackups(): BackupInfo[] {
 export function restoreBackup(key: BackupInfo['key']): boolean {
   const b = parseBackup(key === 'today' ? BACKUP_TODAY : key === 'prev' ? BACKUP_PREV : BACKUP_SAFETY);
   if (!b) return false;
-  safetySnapshot('before-restore');
-  update((cur) => replaceWith(cur, b.data));
-  return true;
+  return restoreData((cur) => replaceWith(cur, b.data), 'before-restore');
 }
 
 /**
@@ -352,40 +395,18 @@ export function wipeEverything(): void {
   globalThis.dispatchEvent?.(new Event(STORE_EVENT));
 }
 
-/**
- * Tek seferlik sıfırlama: RESET_EPOCH değiştirilince her cihaz bir sonraki açılışta
- * eski bütün verilerini (aile kodu dahil) siler ve sıfırdan başlar. Her cihazda bir kez çalışır.
- * Yeni bir toplu sıfırlama gerekmedikçe bu değer DEĞİŞTİRİLMEZ.
- */
+/** Eski derlemeye geri dönüldüğünde 2026-11-30 sıfırlamasının yeniden tetiklenmesini önler. */
 export const RESET_EPOCH = '2026-11-30';
-/** Bu andan SONRA oluşturulan profiller sıfırlamadan etkilenmez (eski sürümde oluşturulmuş olsalar da). */
-export const RESET_AT = Date.parse('2026-11-30T09:06:00Z');
 const EPOCH_KEY = 'epoch';
 
-export function applyResetEpoch(): boolean {
-  const s = ls();
-  if (!s) return false;
-  if (getRaw(EPOCH_KEY) === RESET_EPOCH) return false;
-  let hadData = false;
-  for (let i = 0; i < s.length; i++) if (s.key(i)?.startsWith(PREFIX)) hadData = true;
-  const cur = getRaw(DATA_KEY);
-  let parsed: unknown = null;
-  try {
-    parsed = cur ? JSON.parse(cur) : null;
-  } catch {
-    parsed = null;
-  }
-  const fresh = salvage(parsed)?.data;
-  if (fresh && fresh.profiles.some((p) => p.createdAt >= RESET_AT)) {
-    // Sıfırlamadan sonra oluşturulmuş profil var: onu koru, sadece eskileri sil.
-    const old = fresh.profiles.filter((p) => p.createdAt < RESET_AT).map((p) => p.id);
-    if (old.length) update((d) => old.reduce((acc, id) => removeProfile(acc, id), d));
-    setRaw(EPOCH_KEY, RESET_EPOCH);
-    return old.length > 0;
-  }
-  if (hadData) wipeEverything();
-  setRaw(EPOCH_KEY, RESET_EPOCH);
-  return hadData;
+export function initializeStore(): LoadResult {
+  const epochSafe = getRaw(EPOCH_KEY) === RESET_EPOCH || setRaw(EPOCH_KEY, RESET_EPOCH);
+  const current = load();
+  lastWriteOk = epochSafe && current.writable;
+  if (!current.writable || (current.source !== 'v1' && current.source !== 'backup' && !current.problems.includes('dropped'))) return current;
+  const data = update((fresh) => fresh);
+  lastWriteOk = lastWriteOk && epochSafe;
+  return { ...current, data };
 }
 
 // ---------------------------------------------------------------------------
@@ -475,65 +496,6 @@ export function recordGame(d: AppData, profileId: string, game: GameId, score: n
   const prev = d.games[profileId]?.[game];
   const stats: GameStats = { best: Math.max(prev?.best ?? 0, score), played: (prev?.played ?? 0) + 1, last: now };
   return { ...d, games: { ...d.games, [profileId]: { ...d.games[profileId], [game]: stats } } };
-}
-
-// ---------------------------------------------------------------------------
-// Yedek dosyası (dışa/içe aktarma). Çocuğun adı ve forma numarası dosyaya GİRMEZ.
-
-export const BACKUP_FORMAT = 'basket-taktik-yedek';
-
-export function exportBackup(d: AppData, now = Date.now()): string {
-  return JSON.stringify({
-    format: BACKUP_FORMAT,
-    version: 2,
-    exportedAt: new Date(now).toISOString(),
-    profiles: d.profiles.map(({ name: _n, jersey: _j, ...rest }) => rest),
-    myPlays: d.myPlays,
-    games: d.games,
-    progress: d.progress,
-    answers: d.answers,
-  });
-}
-
-/** Yedek dosyasını mevcut veriyle birleştirir. Var olan profillerin adları korunur. */
-export function importBackup(d: AppData, json: string, placeholderName: (i: number) => string): AppData | null {
-  let o: Record<string, unknown>;
-  try {
-    o = JSON.parse(json) as Record<string, unknown>;
-  } catch {
-    return null;
-  }
-  if (o.format !== BACKUP_FORMAT) return null;
-  let next = { ...d, profiles: [...d.profiles], myPlays: [...d.myPlays], games: { ...d.games }, progress: { ...d.progress }, answers: { ...d.answers } };
-  const inAnswers = salvage({ version: 2, answers: o.answers })?.data.answers ?? {};
-  for (const [pid, l] of Object.entries(inAnswers)) next.answers[pid] = mergeAnswers(next.answers[pid], l);
-  const inProgress = salvage({ version: 2, progress: o.progress })?.data.progress ?? {};
-  for (const [pid, m] of Object.entries(inProgress)) {
-    const cur = { ...next.progress[pid] };
-    for (const [k, v] of Object.entries(m)) cur[k] = Math.max(cur[k] ?? 0, v);
-    next.progress[pid] = cur;
-  }
-  let n = 0;
-  for (const raw of Array.isArray(o.profiles) ? o.profiles : []) {
-    const existing = next.profiles.find((p) => p.id === (raw as { id?: string }).id);
-    const r = profileSchema.safeParse({ ...(raw as object), name: existing?.name ?? placeholderName(++n), jersey: existing?.jersey ?? '' });
-    if (r.success) next = upsertProfile(next, r.data, false);
-  }
-  for (const raw of Array.isArray(o.myPlays) ? o.myPlays : []) {
-    const r = playSchema.safeParse(raw);
-    if (r.success) next = upsertPlay(next, r.data);
-  }
-  const sal = salvage({ version: 2, profiles: [], games: o.games });
-  for (const [pid, g] of Object.entries(sal?.data.games ?? {})) {
-    const merged = { ...next.games[pid] };
-    for (const [gid, st] of Object.entries(g) as [GameId, GameStats][]) {
-      const cur = merged[gid];
-      merged[gid] = cur ? { best: Math.max(cur.best, st.best), played: Math.max(cur.played, st.played), last: Math.max(cur.last, st.last) } : st;
-    }
-    next.games[pid] = merged;
-  }
-  if (!next.activeId) next.activeId = next.profiles[0]?.id ?? null;
-  return next;
 }
 
 /** Tarayıcıdan verileri kendiliğinden silmemesini ister (destekleniyorsa). */

@@ -3,8 +3,10 @@ import { ProfileForm } from '../components/ProfileForm';
 import { ConfirmTyped } from '../components/ConfirmTyped';
 import { Avatar } from '../components/Avatar';
 import { SyncCard } from '../components/SyncCard';
+import { Modal } from '../components/Modal';
 import { useAppState } from '../state/AppState';
 import * as store from '../state/store';
+import { exportBackup, exportPublicPlays, MAX_BACKUP_BYTES, mergeBackupFile, parseBackupFile, type BackupFile } from '../state/backup';
 import { LANGS, getLang, saveLang, t } from '../i18n';
 
 function downloadText(filename: string, text: string) {
@@ -24,6 +26,7 @@ export function Settings() {
   const [confirm, setConfirm] = useState<null | { kind: 'profile'; id: string; name: string } | { kind: 'wipe' }>(null);
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [backups, setBackups] = useState(() => store.listBackups());
+  const [backupDialog, setBackupDialog] = useState<'private' | 'public' | BackupFile | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -37,15 +40,23 @@ export function Settings() {
   };
 
   const onImport = async (file: File) => {
-    const text = await file.text();
-    store.safetySnapshot('before-import');
-    let ok = false;
-    store.update((d) => {
-      const merged = store.importBackup(d, text, (i) => t('profiles.placeholderName', { n: i }));
-      ok = !!merged;
-      return merged ?? d;
-    });
-    flash(ok ? t('backup.importOk') : t('backup.importBad'));
+    try {
+      const parsed = file.size <= MAX_BACKUP_BYTES ? parseBackupFile(await file.text()) : null;
+      if (parsed) { setBackupDialog(parsed); return; }
+    } catch { /* Okunamayan dosyalar aynı geri bildirimle gösterilir. */ }
+    flash(t('backup.importBad'));
+  };
+
+  const confirmBackup = () => {
+    const date = new Date().toISOString().slice(0, 10);
+    const current = store.load().data;
+    if (backupDialog === 'private') downloadText(`basket-taktik-kisisel-${date}.json`, exportBackup(current));
+    else if (backupDialog === 'public') downloadText(`basket-taktik-taktikler-${date}.json`, exportPublicPlays(current.myPlays, (n) => t('share.geometryNumber', { n })));
+    else if (backupDialog) {
+      const ok = store.restoreData((d) => mergeBackupFile(d, backupDialog, (n) => t('profiles.placeholderName', { n })), 'before-import');
+      flash(t(ok ? 'backup.importOk' : 'backup.restoreFailed'));
+    }
+    setBackupDialog(null);
   };
 
   return (
@@ -111,13 +122,13 @@ export function Settings() {
         <p className="hint">{t('backup.info')}</p>
         <p className={persisted ? 'toast' : 'hint'}>{persisted ? t('backup.persisted') : t('backup.notPersisted')}</p>
         <div className="btn-row">
-          <button className="btn btn-primary" onClick={() => downloadText(`basket-taktik-yedek-${new Date().toISOString().slice(0, 10)}.json`, store.exportBackup(store.load().data))}>
-            {t('backup.download')}
+          <button className="btn btn-primary" disabled={!data.profiles.length && !data.myPlays.length} onClick={() => setBackupDialog('private')}>
+            {t('backup.privateTitle')}
           </button>
-          <button className="btn" onClick={() => fileRef.current?.click()}>{t('backup.upload')}</button>
+          <button className="btn" onClick={() => fileRef.current?.click()}>{t('backup.restoreFileTitle')}</button>
+          <button className="btn" disabled={!data.myPlays.length} onClick={() => setBackupDialog('public')}>{t('backup.publicTitle')}</button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); e.target.value = ''; }} />
         </div>
-        <p className="hint">{t('backup.noNames')}</p>
         {backups.length > 0 && (
           <>
             <h3>{t('backup.autoTitle')}</h3>
@@ -150,6 +161,17 @@ export function Settings() {
         <button className="btn btn-danger" onClick={() => setConfirm({ kind: 'wipe' })}>{t('settings.clear')}</button>
       </section>
       <p className="hint center">{t('settings.about')}</p>
+
+      {backupDialog && (
+        <Modal title={t(backupDialog === 'private' ? 'backup.privateTitle' : backupDialog === 'public' ? 'backup.publicTitle' : 'backup.restoreFileTitle')} onClose={() => setBackupDialog(null)}>
+          <p>{t(backupDialog === 'private' ? 'backup.privateHint' : backupDialog === 'public' ? 'backup.publicHint' : 'backup.restoreFileHint')}</p>
+          {backupDialog === 'public' && <p>{t('backup.publicPreview', { n: data.myPlays.length })}</p>}
+          {typeof backupDialog === 'object' && <p>{t('backup.counts', { profiles: backupDialog.profiles.length, plays: backupDialog.myPlays.length })}</p>}
+          <button className="btn btn-primary btn-big" onClick={confirmBackup}>
+            {t(backupDialog === 'private' ? 'backup.privateConfirm' : backupDialog === 'public' ? 'backup.publicDownload' : 'backup.restore')}
+          </button>
+        </Modal>
+      )}
 
       {confirm?.kind === 'profile' && (
         <ConfirmTyped
