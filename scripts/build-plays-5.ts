@@ -53,8 +53,8 @@ build('63-skip-pass', { id: 'skip-pass', academy: 'allstar', title: T('Skip pas:
     D5: R(['Yardımdan dönerken köşeye uzun yol var: erken dön.', 'Recovering from help, the corner is far: start back early.']),
   },
 }, [
-  { o: { O1: p(7.5, 9.2), O2: p(12.9, 6.4), O3: p(2.1, 6.4), O4: p(10.3, 2.4), O5: p(0.9, 1.6) }, ball: 'O1', text: T('Top tepede; 5 sol köşede.', 'The ball is at the top; 5 is in the left corner.') },
-  { o: { O2: p(13.6, 4.6) }, auto: false, d: { D1: p(9.4, 7.4), D2: p(12.6, 5.4), D3: p(6.0, 5.8), D4: p(10.4, 3.4), D5: p(4.2, 2.6) }, ball: 'O2', arrows: [pass('O1', 'O2'), cut('O2')], text: T('Top sağa gider; bütün savunma sağa kayar, 5\'in savunmacısı boyalıda.', 'The ball goes right; the whole defense shifts and 5\'s defender is in the paint.'), focus: { D5: T('Yardımdasın ama köşe çok uzak.', 'You are in help, but the corner is far away.') } },
+  { o: { O1: p(7.5, 9.2), O2: p(12.9, 6.4), O3: p(2.1, 6.4), O4: p(11.4, 1.0), O5: p(0.9, 1.6) }, ball: 'O1', text: T('Top tepede; 5 sol köşede.', 'The ball is at the top; 5 is in the left corner.') },
+  { o: { O2: p(13.6, 4.6) }, auto: false, d: { D1: p(9.4, 7.4), D2: p(12.6, 5.4), D3: p(6.0, 5.8), D4: p(10.4, 2.0), D5: p(5.4, 4.0) }, ball: 'O2', arrows: [pass('O1', 'O2'), cut('O2')], text: T('Top sağa gider; bütün savunma sağa kayar, 5\'in savunmacısı boyalıda.', 'The ball goes right; the whole defense shifts and 5\'s defender is in the paint.'), focus: { D5: T('Yardımdasın ama köşe çok uzak.', 'You are in help, but the corner is far away.') } },
   { ball: 'O5', arrows: [pass('O2', 'O5')], text: T('2 bir oyuncuyu atlayıp sol köşeye uzun pas atar.', '2 skips a player with a long pass to the left corner.'), focus: { '5': T('Hazır yakala, savunmacın koşarak geliyor.', 'Catch ready; your defender is sprinting over.') } },
   { d: { D5: p(2.0, 2.4) }, auto: false, ball: 'O5', arrows: [cut('D5')], text: T('Savunmacı uzaktan koşarak gelir; 5 ya şut atar ya da yanından sürer.', 'The defender sprints from far away; 5 shoots or drives past.') },
 ]);
@@ -84,7 +84,7 @@ build('65-pick-pop', { id: 'pick-pop', academy: 'allstar', title: T('Pick and po
 }, [
   { o: { O1: p(7.5, 9.6), O2: p(12.9, 6.4), O3: p(2.1, 6.4), O4: p(9.4, 5.4), O5: p(4.8, 2.6) }, ball: 'O1', text: T('Top tepede; 4 dirsek altında.', 'The ball is at the top; 4 is below the elbow.') },
   { o: { O4: p(8.4, 8.8) }, auto: false, d: { D1: p(7.4, 8.6), D4: p(9.0, 7.6), D2: p(11.6, 5.6), D3: p(3.4, 5.6), D5: p(5.4, 3.2) }, ball: 'O1', arrows: [screen('O4')], text: T('4 gelip 1\'in savunmacısına perde kurar.', '4 comes up and screens 1\'s defender.') },
-  { o: { O1: p(5.0, 7.2), O4: p(10.2, 8.4) }, auto: false, d: { D1: p(7.6, 8.4), D4: p(5.8, 6.6), D2: p(11.4, 5.8), D3: p(3.2, 5.6), D5: p(5.4, 3.4) }, ball: 'O1', arrows: [dribble('O1'), cut('O4')], text: T('1 sola sürer; 4\'ün savunmacısı topa çıkar, 4 dışarı açılır.', '1 drives left; 4\'s defender steps up to the ball and 4 pops out.'), focus: { '4': T('Açıl, ayakların hazır.', 'Pop out, feet ready.') } },
+  { o: { O1: p(5.0, 7.2), O4: p(10.2, 8.4) }, auto: false, d: { D1: p(7.8, 9.4), D4: p(5.6, 6.2), D2: p(11.4, 5.8), D3: p(3.2, 5.6), D5: p(5.4, 3.4) }, ball: 'O1', arrows: [dribble('O1'), cut('O4')], text: T('1 sola sürer; 4\'ün savunmacısı topa çıkar, 4 dışarı açılır.', '1 drives left; 4\'s defender steps up to the ball and 4 pops out.'), focus: { '4': T('Açıl, ayakların hazır.', 'Pop out, feet ready.') } },
   { ball: 'O4', arrows: [pass('O1', 'O4')], text: T('1 açılan 4\'e verir: boş şut.', '1 hits 4 on the pop: open shot.') },
 ]);
 

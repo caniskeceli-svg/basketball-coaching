@@ -54,6 +54,19 @@ export const UNITS: Unit[] = [
   { id: 'rs9', academy: 'rising', icon: '↩️', title: T('Top çıkarma ve baskıdan kurtulma', 'Inbounds and beating pressure'), question: T('Baskı altında top nasıl güvenle oyuna girer?', 'How does the ball get in safely under pressure?') },
   { id: 'rs10', academy: 'rising', icon: '📋', title: T('Basit set oyunları', 'Simple set plays'), question: T('Takımın oyununda benim görevim ne?', 'What is my job in the team\'s play?') },
   { id: 'rs11', academy: 'rising', icon: '🧠', title: T('Oyunu okumak', 'Reading the game'), question: T('Topu almadan önce ne görmeliyim?', 'What should I see before I get the ball?') },
+  // All-Star (11–12): takım sistemleri, perdeler, takım savunması ve oyun yönetimi.
+  { id: 'as1', academy: 'allstar', icon: '⚖️', title: T('Kurallar ve sportmenlik', 'Rules and sportsmanship'), question: T('Hangi temas serbest, hangi davranış faul?', 'Which contact is legal and which behavior is a foul?') },
+  { id: 'as2', academy: 'allstar', icon: '🔁', title: T('Top dolaşımı ve pas', 'Ball movement and passing'), question: T('Topu savunmadan hızlı nasıl dolaştırırız?', 'How do we move the ball faster than the defense?') },
+  { id: 'as3', academy: 'allstar', icon: '🧩', title: T('Hücum dizilişleri', 'Offensive systems'), question: T('4-out, 5-out ve motion\'da yerim neresi?', 'Where is my spot in 4-out, 5-out and motion?') },
+  { id: 'as4', academy: 'allstar', icon: '🧱', title: T('Topsuz perdeler', 'Off-ball screens'), question: T('Perdeyi nasıl kurar, nasıl kullanırım?', 'How do I set and use screens away from the ball?') },
+  { id: 'as5', academy: 'allstar', icon: '🤝', title: T('Pick and roll ailesi', 'The pick-and-roll family'), question: T('Perdeden sonra hangi seçeneği seçerim?', 'Which option do I take after the screen?') },
+  { id: 'as6', academy: 'allstar', icon: '🔄', title: T('Takım savunması ve rotasyon', 'Team defense and rotation'), question: T('Arkadaşım yardıma gidince kimi alırım?', 'When my teammate helps, whom do I take?') },
+  { id: 'as7', academy: 'allstar', icon: '🛡️', title: T('Perde savunması', 'Defending screens'), question: T('Hedge, drop, switch: hangisi ne zaman?', 'Hedge, drop, switch: which one when?') },
+  { id: 'as8', academy: 'allstar', icon: '🧊', title: T('Alan savunması ve pres', 'Zone defense and the press'), question: T('Alana ve prese karşı ne yaparız?', 'What do we do against zones and presses?') },
+  { id: 'as9', academy: 'allstar', icon: '📥', title: T('Top oyuna sokma setleri', 'Inbound sets'), question: T('Çizgi dışından sayıya nasıl gideriz?', 'How do we score from out of bounds?') },
+  { id: 'as10', academy: 'allstar', icon: '⚡', title: T('Geçiş oyunu', 'Transition play'), question: T('Geçişte ne zaman koşar, ne zaman dururuz?', 'When do we run and when do we pull up in transition?') },
+  { id: 'as11', academy: 'allstar', icon: '⏱️', title: T('Oyun yönetimi', 'Game management'), question: T('Skor ve süreye göre nasıl oynarız?', 'How do we play by the score and the clock?') },
+  { id: 'as12', academy: 'allstar', icon: '💪', title: T('Beden, zihin ve liderlik', 'Body, mind and leadership'), question: T('Hazır, sakin ve lider bir oyuncu nasıl olurum?', 'How do I become a ready, calm leader on the court?') },
 ];
 
 /**
