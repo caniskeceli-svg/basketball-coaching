@@ -73,7 +73,7 @@ export const LEGACY_EN: Record<string, string> = {
   'Kanatta beklerim': 'Wait on the wing',
   'Boş kalan yeri doldurunca boşluk korunur ve topu geri verecek biri olur.': 'Filling the empty spot keeps the spacing and gives the ball somewhere to go back to.',
   // serbest-atis-biz
-  'Son serbest atış ribaunda açıksa potaya en yakın yerler savunmanındır, hücumun uzunları ikinci yerlere geçer. Ribaund yerindekiler top elden çıkınca boyalıya girebilir. Atıcı çemberi ya da basketi, diğerleri atışın bitmesini bekler.': 'When the final free throw can be rebounded, the closest spots belong to the defenders and the offensive bigs take the second spots. Players in rebound spots can enter on release. The shooter waits for the rim or a basket, and the others wait until the attempt ends.',
+  'Son serbest atış ribaunda açıksa potaya en yakın yerler savunmanındır, hücumun uzunları ikinci yerlere geçer. Ribaund yerindekiler top elden çıkınca boyalıya girebilir, atıcı çemberi ya da basketi ve diğerleri atışın bitmesini bekler.': 'When the final free throw can be rebounded, the closest spots belong to the defenders and the offensive bigs take the second spots. Players in rebound spots can enter on release. The shooter waits for the rim or a basket, and the others wait until the attempt ends.',
   'Serbest atışı biz atıyoruz. Sen uzunsun, nerede durursun?': 'We are shooting the free throw. You are a big. Where do you stand?',
   'Boyalının yanında ikinci yerde': 'In the second spot along the lane',
   'Potanın dibinde, birinci yerde': 'Right under the basket, in the first spot',
@@ -85,7 +85,7 @@ export const LEGACY_EN: Record<string, string> = {
   'Hakem düdük çalınca': 'When the referee blows the whistle',
   'Ribaund yerindekiler topun elden çıkmasını bekler. Atıcıysa çizgiyi geçmeden çember temasını veya basketi bekler.': 'Players in rebound spots wait for release. The shooter waits for a rim touch or a basket before crossing the line.',
   // serbest-atis-rakip
-  'Son atış ribaunda açıksa ve rakip atıyorsa potaya en yakın yerler bizimdir. Ribaund yerindeysen top elden çıkınca rakibini kapat. Dışarıdaysan atış bitene kadar serbest atış çizgisinin uzantısı ve üç sayı çizgisinin gerisinde kal.': 'When the opposing shooter takes a final attempt that can be rebounded, the nearest spots are ours. In a rebound spot, box out on release. Outside the spots, stay behind the extended free-throw line and three-point line until the attempt ends.',
+  'Son atış ribaunda açıksa ve rakip atıyorsa potaya en yakın yerler bizimdir. Ribaund yerindeysen top elden çıkınca rakibini kapat, dışarıdaysan atış bitene kadar serbest atış çizgisinin uzantısı ve üç sayı çizgisinin gerisinde kal.': 'When the opposing shooter takes a final attempt that can be rebounded, the nearest spots are ours. In a rebound spot, box out on release. Outside the spots, stay behind the extended free-throw line and three-point line until the attempt ends.',
   'Rakip atış yapacak. Sen birinci yerdesin, top elden çıkınca ne yaparsın?': 'The opponent is about to shoot. You are in the first spot. What do you do when the ball is released?',
   'Yanımdaki rakibin önüne geçip onu kapatırım': 'Step in front of the opponent beside me and box them out',
   'Topa bakıp beklerim': 'Watch the ball and wait',

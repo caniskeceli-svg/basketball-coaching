@@ -22,7 +22,7 @@ npm run build      # tip denetimi ve üretim derlemesi (dist/)
 npm run preview    # üretim derlemesini yerelde aç
 ```
 
-GitHub Actions Node.js 22 kullanır. [Test stratejisi](docs/TEST_STRATEGY.md), aile eşitlemesi kapalı güvenli derleme ve Playwright adımlarını içerir.
+Yerel kurulum ve GitHub Actions için Node.js 22 seçimi `.nvmrc` dosyasındadır. [Test stratejisi](docs/TEST_STRATEGY.md), aile eşitlemesi kapalı güvenli derleme ve Playwright adımlarını içerir.
 
 ### Yayınlama (GitHub Pages)
 
@@ -38,7 +38,7 @@ GitHub Actions Node.js 22 kullanır. [Test stratejisi](docs/TEST_STRATEGY.md), a
 
 1. `src/plays/` altına sıradaki numarayla bir JSON dosyası ekle, örneğin `81-yeni-oyun.json`. Dosya adına göre sıralanır.
 2. Biçim aşağıda. `npm test` şemayı ve içerik kurallarını denetler: adım sayısı, cümle sayısı, üst üste binen oyuncular, pas zinciri, top sürenin topa sahip olması vb.
-3. Bütün adımları gözle kontrol etmek için: `npx -y vite-node scripts/contact-sheet.tsx sayfa.html`. Bu komut her adımı tek bir HTML sayfasında çizer.
+3. Tüm adımları tek HTML sayfasında görmek için `npm run plays:sheet -- sayfa.html` komutunu kullan.
 
 Kendi oyununu uygulamadaki **Çiz** ekranında çizip paylaşarak da ekleyebilirsin.
 

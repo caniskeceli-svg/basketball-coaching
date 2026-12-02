@@ -103,13 +103,17 @@ export const as5 = unit('allstar', 'as5', [
   {
     id: 'as-pnr-perspektif', cat: 'iq', diff: 3, min: 6, tags: ['pnr', 'reading', 'help'], plays: ['pick-pop'],
     title: tx('Aynı perde, dört göz', 'One screen, four sets of eyes'),
-    goal: tx('Aynı pick and roll anını top süren, perdeci, köşedeki oyuncu ve perdecinin savunmacısı gözünden değerlendirir.', 'Judges the same pick and roll moment through the eyes of the handler, the screener, the corner player and the screener\'s defender.'),
+    goal: tx('Aynı perde anını top süren, perdeci, ters kanat ve perdecinin savunmacısı gözünden değerlendirir.', 'Reads the same screen through the ball handler, screener, weak-side wing and screener’s defender.'),
     blocks: [
       learn('Bir pick and roll\'da herkesin görevi farklıdır. Aynı anı dört oyuncunun gözünden düşün: kim ne görüyor, kim nereye gidiyor?', 'In a pick and roll everyone has a different job. Look at the same moment through four players\' eyes: who sees what, and who goes where?'),
       { t: 'persp', scene: step('pick-pop', 2),
         asks: [
           { you: 'O1', q: tx('Top sende, perdeden çıktın. 4\'ün savunmacısı sana geldi. Ne yaparsın?', 'You have the ball off the screen. 4\'s defender came to you. What do you do?'), options: [ok('Açılan 4\'e pas', 'Pass to 4 on the pop', 'Savunmacısı sende: 4 boş.', 'Their defender is on you: 4 is open.'), no('İki savunmacının arasından sürüş', 'Drive between the two defenders', 'Aradan geçmek top kaybettirir.', 'Splitting them loses the ball.')] },
           { you: 'O4', q: tx('Perdecisin, savunmacın topa çıktı. Ne yaparsın?', 'You screened and your defender stepped up. What do you do?'), options: [ok('Dışarı açılıp şuta hazırlanırım', 'Pop out and get ready to shoot', 'Savunmacın uzakta.', 'Your defender is far away.'), no('Top sürene yaklaşırım', 'Move closer to the ball handler', 'Aynı yere gidince alan daralır.', 'Moving to the same spot shrinks the space.')] },
+          { you: 'O2', q: tx('Ters kanattasın. 4 dışarı açılıyor, X2 seni izliyor. Boşluğu nasıl korursun?', 'You are on the weak-side wing. 4 pops out and X2 watches you. How do you preserve spacing?'), options: [
+            { ...ok('Kanatta geniş kalıp pas açısını korurum', 'Stay wide on the wing and keep a passing angle', 'Kanatta kalınca X2 hem seni hem 4’ü aynı anda kapatamaz.', 'Staying wide makes it harder for X2 to cover both you and 4.'), id: 'stay-wide' },
+            { ...no('4’ün yanına koşarım', 'Run to stand beside 4', 'Aynı yerde durunca X2 iki pas seçeneğini birlikte kapatabilir.', 'Standing together lets X2 cover both passing options.'), id: 'crowd-screener' },
+          ] },
           { you: 'D4', q: tx('4\'ün savunmacısısın ve topa çıktın. 4 açılıyor. Ne yaparsın?', 'You guard 4 and stepped up to the ball. 4 is popping. What do you do?'), options: [ok('1\'in savunmacısı yetişince hızla 4\'e dönerim', 'Sprint back to 4 once 1\'s defender recovers', 'Uzun dönüş: erken başlamalısın.', 'A long recovery: you must start early.'), no('Topta kalırım', 'Stay on the ball', '4 boş şut atar.', '4 gets an open shot.')] },
         ], assess: true },
     ],

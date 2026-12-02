@@ -9,7 +9,7 @@
 | 1b | Retro sanat yönü denemesi, ses, kolay/gelişmiş kontrol, tarayıcıda yatay düzen, kurallar ve CI | Prototip iyileştirmeleri hazır. Nihai sanat kararı ve gerçek cihaz kontrolü açık. |
 | 2A | Ortak ders motoru, Rookie, gelişim ve içerik doğrulama | Kaynak ve otomasyonla doğrulandı |
 | 2B | Rising Star, All-Star, IQ Merkezi, çoklu perspektif ve Taktik Laboratuvarı | Kaynak ve otomasyonla doğrulandı. Eğitim ve gerçek cihaz incelemesi açık. |
-| 2B.1 | Mevcut ürünün veri bütünlüğü, eğitim kalitesi, performans, erişilebilirlik ve yayın hazırlığı | Kullanıcı 2026-12-02'de onayladı. Dört alt teslim aşağıda. |
+| 2B.1 | Mevcut ürünün veri bütünlüğü, eğitim kalitesi, performans, erişilebilirlik ve yayın hazırlığı | Yerel teslim. Aile erişimi P0 açık, canlı yayın NO-GO. [Teslim raporu](RELEASE_PHASE_2B_1.md) |
 | 2C | Pro ve Elite, All-Star dengesi, akademi ve eğitim deneyiminin tamamlanması | Onay bekliyor |
 | 3 | Game Center ve Game SDK | Planlandı |
 | 4 | Gelişmiş maç motoru | Planlandı |
@@ -24,7 +24,7 @@
 - **C — Performans ve deneyim.** Rota ve içerik yükleme, PWA, erişilebilirlik ve mobil/masaüstü kontrolleri.
 - **D — Yayın hazırlığı.** Regresyon, önceki sürümden geçiş/geri dönüş, CI ve yayına geçiş kararı. Açık P0 varken canlı yayın için NO-GO.
 
-Faz 2B.1, 315 ders, 80 taktik ve 52 senaryonun kalitesine odaklanır. Faz 2C içerik üretimi ayrı onaya tabidir.
+Faz 2B.1, 315 ders, 80 taktik ve 52 senaryonun kalitesine odaklanır. Sonraki görev aile erişiminin ayrı test projesinde doğrulanması ve yayın ön koşullarının yeniden değerlendirilmesidir. Faz 2C içerik üretimi ayrı onaya tabidir. [Güvenlik planı](SECURITY_AND_PRIVACY.md)
 
 ## Faz 2C — Akademi
 

@@ -23,21 +23,18 @@ test('bir dersi baştan sona bitir: ilerleme ve yıldız kaydedilir', async ({ p
   const errs = collectErrors(page);
   await onboard(page);
   await page.goto('./#/ogren/r-mini-kurallar');
-  for (let i = 0; i < 15; i++) {
-    if (await page.locator('.lesson-review').count()) break;
-    const fb = page.locator('.feedback button');
-    if (await fb.count()) { await fb.first().click(); continue; }
+  for (let i = 0; i < 2; i++) await page.locator('.learn-card .btn-primary').click();
+  for (const [correctText, wrongText] of [
+    ['Ligden lige değişir, koça soralım', 'Evet, her yerde aynıdır'],
+    ['Oyunun basit kuralı, resmî kural değil', 'Resmî basketbol kuralı'],
+  ]) {
     const choices = page.locator('.choice:not([disabled])');
-    if (await choices.count()) {
-      const correct = choices.getByText(/Ligden lige değişir|Oyunun basit kuralı/);
-      const order = await choices.allTextContents();
-      const wrong = choices.getByText(/Evet, her yerde aynıdır|^Resmî basketbol kuralı$/);
-      await wrong.click();
-      expect(await choices.allTextContents()).toEqual(order);
-      await correct.click();
-      continue;
-    }
-    await page.getByRole('button', { name: 'Devam' }).first().click();
+    await expect(choices).toHaveCount(2);
+    const order = await choices.allTextContents();
+    await page.getByRole('button', { name: wrongText, exact: true }).click();
+    expect(await choices.allTextContents()).toEqual(order);
+    await page.getByRole('button', { name: correctText, exact: true }).click();
+    await page.locator('.feedback button').click();
   }
   await expect(page.locator('.lesson-review')).toBeVisible();
   await page.goto('./#/ogren/a/rookie');
@@ -104,8 +101,14 @@ test('All-Star dersi: çoklu perspektif sorusu açılır', async ({ page }) => {
   const errs = collectErrors(page);
   await onboard(page);
   await page.goto('./#/ogren/as-pnr-perspektif');
-  for (let i = 0; i < 6 && !(await page.locator('.choice').count()); i++) await page.getByRole('button', { name: 'Devam' }).first().click();
-  await expect(page.locator('.choice').first()).toBeVisible();
+  await page.locator('.learn-card .btn-primary').click();
+  for (const correct of [
+    "Açılan 4'e pas", 'Dışarı açılıp şuta hazırlanırım', 'Kanatta geniş kalıp pas açısını korurum', "1'in savunmacısı yetişince hızla 4'e dönerim",
+  ]) {
+    await page.getByRole('button', { name: correct, exact: true }).click();
+    await page.locator('.feedback button').click();
+  }
+  await expect(page.locator('.lesson-review')).toBeVisible();
   expect(errs).toEqual([]);
 });
 

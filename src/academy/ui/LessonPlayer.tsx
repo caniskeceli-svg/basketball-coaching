@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Celebration } from '../../components/Celebration';
+import { Loading } from '../../components/Loading';
 import { useAppState } from '../../state/AppState';
 import { answerId } from '../../stats/answers';
 import { go, href } from '../../lib/router';
@@ -9,9 +10,10 @@ import { CATEGORIES, UNITS } from '../academies';
 import { findSource } from '../sources';
 import { favKey, isFav, qKey, starsFor, starsOf } from '../progress';
 import { isQuestion, phaseOf, PHASES, type Block, type LessonInfo, type Phase } from '../types';
-import {
-  ChoiceBlock, PerspBlock, DrawBlock, DrillBlock, GameBlock, GuidedBlock, LearnBlock, OrderBlock, PassBlock, PlaceBlock, ScenarioBlock, WatchBlock, ZoneBlock, type Outcome,
-} from './blocks';
+import type { Outcome } from './blocks';
+import { LearnBlock } from './LearnBlock';
+
+const InteractiveBlock = lazy(() => import('./blocks').then((m) => ({ default: m.InteractiveBlock })));
 
 const ORDER: Record<Phase, number> = { learn: 0, watch: 1, decide: 2, practice: 3, assess: 4, review: 5 };
 
@@ -156,22 +158,10 @@ function LessonRun({ lesson }: { lesson: LessonInfo }) {
 }
 
 export function BlockView({ b, seed, onAnswer, onNext }: { b: Block; seed: number; onAnswer: (o: Outcome) => void; onNext: () => void }) {
-  const p = { onAnswer, onNext };
-  switch (b.t) {
-    case 'learn': return <LearnBlock b={b} {...p} />;
-    case 'watch': return <WatchBlock b={b} seed={seed} {...p} />;
-    case 'choice': return <ChoiceBlock b={b} seed={seed} {...p} />;
-    case 'persp': return <PerspBlock b={b} seed={seed} {...p} />;
-    case 'order': return <OrderBlock b={b} seed={seed} {...p} />;
-    case 'zone': return <ZoneBlock b={b} {...p} />;
-    case 'pass': return <PassBlock b={b} {...p} />;
-    case 'place': return <PlaceBlock b={b} seed={seed} {...p} />;
-    case 'draw': return <DrawBlock b={b} {...p} />;
-    case 'guided': return <GuidedBlock b={b} {...p} />;
-    case 'scenario': return <ScenarioBlock b={b} {...p} />;
-    case 'drill': return <DrillBlock b={b} {...p} />;
-    case 'game': return <GameBlock b={b} {...p} />;
-  }
+  if (b.t === 'learn') return <LearnBlock b={b} onNext={onNext} />;
+  return <Suspense fallback={<Loading />}>
+    <InteractiveBlock b={b} seed={seed} onAnswer={onAnswer} onNext={onNext} />
+  </Suspense>;
 }
 
 export { isQuestion };

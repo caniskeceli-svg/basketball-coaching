@@ -1,6 +1,6 @@
 # Mimari
 
-Basket Taktik, React 18, TypeScript, Vite ve Workbox ile derlenen bir istemci PWA'sıdır. `src/main.tsx` depolama açılışını, dili, React kökünü ve service worker'ı başlatır. `src/App.tsx` hash rotalarını ve profil akışını, `src/nav.ts` ana gezinmeyi yönetir. GitHub Pages alt yolu Vite'da repo adından türetilir.
+Basket Taktik, React 18, TypeScript, Vite ve Workbox ile derlenen bir istemci PWA’sıdır. `src/main.tsx` veriyi güvenli açar, dili seçer ve React’i başlatır. `src/App.tsx` hash rotalarını ve profil akışını, `src/nav.ts` ana gezinmeyi yönetir. GitHub Pages alt yolu Vite’da repo adından türetilir.
 
 ## Modüller
 
@@ -24,11 +24,13 @@ Basket Taktik, React 18, TypeScript, Vite ve Workbox ile derlenen bir istemci PW
 - Taktik şeması `src/plays/schema.ts`. `roles` ve `focusNote` İzle ile IQ'da hücum/savunma perspektiflerini besler. Eski metinler `plays.en.json` ile eşleştirilir, yeni metinler `{ tr, en }` taşır. `anim/timeline.ts` adım sonu geometrisini korur. Taktik Lab sonucu `branch.ts` ve adam adama yerleşiminden türetilir.
 - `src/academy/content/kit.ts` dersleri ünite, akademi ve inceleme bilgisiyle kurar. `content/rookie/legacy.ts` eski dersleri kimliklerini koruyarak birleştirir. Ders oynatıcı blokları öğren, izle, karar, uygula, değerlendir ve tekrar sırasına yerleştirir. `validate.ts` yerel referansları ve geometriyi denetler. İlerleme, yıldız, favori, son çalışma ve hedefler `data.v2` içindeki profil verisinden okunur. Cevap anahtarı, ders ve blok kimliğine bağlıdır. [Akademi Müfredatı](ACADEMY_CURRICULUM.md) içerik envanterini açıklar.
 - `src/match/engine/` React ve renderere bağlanmadan `MatchState` üzerinde çalışır. `src/match/controls.tsx` klavye ve dokunmayı aynı `Input` tipine dönüştürür. `#/mac` ve senaryolar, sabit adımları tarayıcı kare döngüsünde tüketir. A için SVG, B ve C için Canvas 2D kullanılır. B çizimleri `pixelSprites.ts` ile önbelleğe alınır. Web Audio sesleri `match/sound.ts` üretir. [Maç motoru tasarımı](GAME_ENGINE_DESIGN.md) kurallar ve koç ayrıntılarını verir.
-- Başlangıç paketi, `App.tsx` ekran import'ları, akademi kayıtları ve `plays/index.ts` içindeki eager glob nedeniyle içerik ve maç çizimlerini ilk açılışa dahil eder. İlk yükleme boyutunu [geliştirme durumundan](DEVELOPMENT_STATUS.md) takip et. İçerik büyüdükçe veri ve rota yükleme değişikliklerinde Workbox precache kapsamını ve daha önce açılmış cihazı ölç.
+- Ana sayfa ilk pakette. Akademi, maç, editör, İzle ve diğer ekranlar rota açıldığında yüklenir. Salt metinle başlayan ders, saha veya etkileşim açılana kadar taktik ve oynatıcı bağımlılıklarını yüklemez. Maç senaryosunun çalıştırıcısı kendi sınırında yüklenir. Akademi araması iki dilde başlık, kazanım ve etiket dizinini bir kez kurar.
+- Rookie, Rising ve All-Star içeriği derlemede üç dosyaya ayrılır. Mevcut ortak katalog ve ilerleme hesapları akademiye gelindiğinde üç dosyayı da yükler. İzle, Quiz ve taktik kullanan ders etkileşimleri 80 taktiğin ortak dizinini açar. Ünite ya da taktik kimliği başına bağımsız yüklemeye geçmek için önce küçük bir metadata dizini ve eski kayıtlarla çalışan bir içerik çözümleyicisi gerekir. [Ölçümler](RELEASE_PHASE_2B_1.md)
+- Workbox, bölünmüş JavaScript, CSS, HTML ve yerel görselleri önceden önbelleğe alır. `PwaUpdateNotice` bekleyen sürümü duyurur, kullanıcı onayında etkinleştirir ve periyodik ağ kontrol hatasını yutar. İçerik ve kullanıcı verisi farklı depolarda tutulur. Yükleme ve güncelleme tarayıcı desteğine bağlıdır.
 
 ## Taktik yardımcıları
 
-`npx -y vite-node scripts/contact-sheet.tsx out.html` tüm adımları tek HTML dosyasında çizer. `vite-node` repo bağımlılığı değildir. `npm run plays:sheet` mevcut haliyle yerel `vite-node` kurulumuna bağımlıdır. Üreticiler aşağıdaki JSON aralıklarına yazar. Betikleri yalnızca bu içerikleri yenileme görevi kapsamında çalıştır.
+`npm run plays:sheet -- out.html` tüm adımları tek HTML dosyasında çizer. `npm run academy:report -- rapor.md` katalog doğrulamasını üretir. İkisi de kilitli Vite sürümüyle çalışır. Üreticiler aşağıdaki JSON aralıklarına yazar. Betikleri yalnızca bu içerikleri yenileme görevi kapsamında çalıştır.
 
 | Betik | Aralık |
 |---|---|

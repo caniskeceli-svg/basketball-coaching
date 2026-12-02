@@ -406,7 +406,7 @@
         "id": "serbest-atis-biz",
         "title": "Serbest atış: biz atarken",
         "play": "serbest-atis-biz",
-        "why": "Son serbest atış ribaunda açıksa potaya en yakın yerler savunmanındır, hücumun uzunları ikinci yerlere geçer. Ribaund yerindekiler top elden çıkınca boyalıya girebilir. Atıcı çemberi ya da basketi, diğerleri atışın bitmesini bekler.",
+        "why": "Son serbest atış ribaunda açıksa potaya en yakın yerler savunmanındır, hücumun uzunları ikinci yerlere geçer. Ribaund yerindekiler top elden çıkınca boyalıya girebilir, atıcı çemberi ya da basketi ve diğerleri atışın bitmesini bekler.",
         "decisions": [
           {
             "play": "serbest-atis-biz",
@@ -460,7 +460,7 @@
         "id": "serbest-atis-rakip",
         "title": "Serbest atış: rakip atarken",
         "play": "serbest-atis-rakip",
-        "why": "Son atış ribaunda açıksa ve rakip atıyorsa potaya en yakın yerler bizimdir. Ribaund yerindeysen top elden çıkınca rakibini kapat. Dışarıdaysan atış bitene kadar serbest atış çizgisinin uzantısı ve üç sayı çizgisinin gerisinde kal.",
+        "why": "Son atış ribaunda açıksa ve rakip atıyorsa potaya en yakın yerler bizimdir. Ribaund yerindeysen top elden çıkınca rakibini kapat, dışarıdaysan atış bitene kadar serbest atış çizgisinin uzantısı ve üç sayı çizgisinin gerisinde kal.",
         "practice": {
           "kind": "place",
           "steps": [

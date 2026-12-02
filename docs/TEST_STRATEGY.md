@@ -14,11 +14,11 @@ Son koşumun sayıları ve ortamı [Geliştirme Durumu](DEVELOPMENT_STATUS.md) v
 | Tarayıcı | `npm run test:e2e`. Playwright, üretim önizlemesinde Pixel 5 emülasyonu ve 1280 px masaüstü. Cihaza özel tekrarlar yapılandırmada atlanır. |
 | Bağımlılıklar | `npm audit` ve gerekirse `npm audit --omit=dev`. Tarih, kapsam ve sonuç birlikte kaydedilir. |
 
-Bileşen düzeyinde ayrı bir React DOM test paketi yoktur. Otomatik PWA kurulum, gerçek mobil tarayıcı/işletim sistemi, uzman antrenör, gerçek çok sekmeli çakışma ve test veritabanı erişim politikası kapsamları geliştirme adaylarıdır.
+Bileşen düzeyinde ayrı React DOM test paketi kullanılmaz. Yerel Chrome, service worker etkinleşmesi, bekleyen güncelleme, eski sürümle ileri/geçiş ve çevrimdışı rotaları çalıştırır. Gerçek iOS/Android kurulumu, gerçek cihaz ses çıkışı, uzman antrenör, çakışan sekme yazımları ve sunucu erişim politikaları kendi doğrulamalarını gerektirir.
 
 ## Yerel koşum
 
-`npm ci` ile kilitli bağımlılıkları kur. GitHub Actions Node.js 22 kullanır. Kurulu Chromium türevinin yolu `PW_CHROMIUM` ile verilebilir. Aksi durumda `npx playwright install chromium` çalıştırılır. `vite-node` paket bağımlılığı değildir. Akademi raporu bunu `npx -y vite-node` ile çağırır.
+`npm ci` ile kilitli bağımlılıkları kur. `.nvmrc` Node.js 22’yi gösterir ve GitHub Actions aynı dosyayı okur. Kurulu Chromium türevinin yolu `PW_CHROMIUM` ile verilebilir. Aksi durumda `npx playwright install chromium` çalıştırılır. Akademi ve taktik raporları kilitli Vite sürümünü kullanır.
 
 Sentetik, temiz tarayıcı profili kullan. Vite üretim kipinde izlenen üretim yapılandırmasını okur. Yerel derleme ve önizlemede iki Supabase değişkenini boş değerle geç ve pakette üretim değerlerinin bulunmadığını doğrula. PowerShell 7.5 ve üstünde aşağıdaki komutlar boş değerleri süreç ortamına aktarır.
 
@@ -46,7 +46,9 @@ Kabukta boş ortam değişkeni korunuyorsa doğrulamaya devam et. POSIX kabuğun
 - `e2e/match.spec.ts` görünüm geçişi, klavye/dokunmatik girdi, yatay düzen, ses ayarı ve maç sonunu kapsar. Maç durumu yalnız temiz test bağlamında `localStorage['basket-taktik.debug']='1'` ile açılır. Bazı testler başlangıç veya bitiş koşulunu durum üzerinden kurar. Ses tercihi testi ses çıktısının işitildiğini ölçmez.
 - `src/match/engine/match.test.ts` deterministik koşum, skor, süre, oyuncu davranışı ve koç için otomatik kontroller içerir. `src/match/scenario/scenario.test.ts` her senaryoda botun altı tohumdan en az birinde ana veya alternatif başarıya ulaştığını denetler. İnsan, varsayılan dışı rol ve her alternatif hedef için ayrıca test gerekir. Yeni bir başarı koşulu türü eklendiğinde bota karşılık gelen davranış eklenmezse "oynanabilir" testi başarısız olur; ayrıca hiçbir şey yapmayan girişin hücum senaryolarını çözmediği denetlenir.
 - `src/state/store.test.ts` v1 göçü, bozuk veri, karantina, yedek, eski/yeni profil ve sıfırlama davranışını sınar. `src/sync/sync.test.ts` bellek ve sahte sunucu yanıtı kullanır. SQL/RLS ve gerçek çoklu sekme yarışları ayrı doğrulama konusudur.
+- `e2e/accessibility.spec.ts` modal açılış ve geri dönüş odağını, klavyeyle konumlandırmayı, sahaya dokunmayı ve 360 × 640 ile 640 × 360 düzenini sınar. `academy.spec.ts` seçenek sırası, ipucu, yeni başlatma ve derse dönüş akışlarını çalıştırır.
+- Aynı koşullarda ölçüm ve SW geçişi için eski eşitlemesiz `dist` kopyasını ayır. Yeni eşitlemesiz derlemeden sonra `node scripts/verify-release.mjs <eski-dist> dist test-results/release-2b1` çalıştır. Temiz, sentetik Chrome profilleri kullanılır ve ağ döngüsel yerel adrese sınırlandırılır. Sonuçlar, ölçüm JSON’u ve dikey/yatay/masaüstü/tablet ekranları çıktı klasöründedir.
 
 ## CI
 
-`ci.yml` feature push, PR ve elle çalıştırmada tip, lint, Vitest, build ve Playwright çalıştırır. `deploy.yml` test ve derlemeyi yapar, Pages yayın işi yalnız koşula uyan `main` çalışmasında gider. CI kaydını değişikliklerin ait olduğu commit ile eşleştir. Başarısız, atlanan, yeniden denenen ve ortam yüzünden koşulamayan kontrolleri teslimde ayrı belirt.
+`ci.yml` feature push, PR ve elle çalıştırmada tip, lint, Vitest, build ve Playwright çalıştırır. Test işinde Supabase yapılandırması boş değerle geçilir. `deploy.yml` test ve derlemeyi yapar, Pages yayını koşula uyan `main` çalışmasına bağlıdır. CI sonucunu değişikliklerin ait olduğu commit ile eşleştir.

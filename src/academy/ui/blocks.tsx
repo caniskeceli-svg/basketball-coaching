@@ -5,11 +5,12 @@ import { PlayPlayer } from '../../components/PlayPlayer';
 import { PlaceQuestion } from '../../components/PlaceQuestion';
 import { CourtPositionControls } from '../../components/CourtPositionControls';
 import { Loading } from '../../components/Loading';
+import { Speak } from './LearnBlock';
 import { GUIDED } from '../../engine/scenarioTasks';
 import { findBuiltin } from '../../plays';
 import { dist, distToSegment, makeRng, type Point } from '../../lib/geom';
 import { href } from '../../lib/router';
-import { getLang, lt, t, tDyn } from '../../i18n';
+import { lt, t, tDyn } from '../../i18n';
 import { isOffense, type OffenseId, type PlayerId, type PlayerPositions } from '../../plays/schema';
 import { findScenario } from '../../match/scenario/scenarios';
 import { inZone, zoneSample } from '../zones';
@@ -28,26 +29,21 @@ const ScenarioRun = lazy(() => import('./ScenarioRun').then((m) => ({ default: m
 export type Outcome = { ok: boolean; hint?: boolean; retryOk?: boolean; m?: number; evidence?: Answer['e'] };
 export type BlockProps = { onAnswer: (o: Outcome) => void; onNext: () => void };
 
-/** Sesli anlatım: tarayıcının konuşma sentezi (çevrimdışı da çalışabilir; yoksa düğme gizlenir). */
-export function Speak({ text }: { text: Tx }) {
-  const ok = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  if (!ok) return null;
-  const say = () => {
-    try {
-      const u = new SpeechSynthesisUtterance(lt(text));
-      u.lang = getLang() === 'tr' ? 'tr-TR' : 'en-US';
-      u.rate = 0.95;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* konuşma desteklenmiyor */
-    }
-  };
-  return (
-    <button type="button" className="btn btn-small speak-btn" onClick={say} aria-label={t('academy.speak')}>
-      🔊 {t('academy.listen')}
-    </button>
-  );
+export function InteractiveBlock({ b, seed, ...p }: { b: Exclude<Block, { t: 'learn' }>; seed: number } & BlockProps) {
+  switch (b.t) {
+    case 'watch': return <WatchBlock b={b} seed={seed} {...p} />;
+    case 'choice': return <ChoiceBlock b={b} seed={seed} {...p} />;
+    case 'persp': return <PerspBlock b={b} seed={seed} {...p} />;
+    case 'order': return <OrderBlock b={b} seed={seed} {...p} />;
+    case 'zone': return <ZoneBlock b={b} {...p} />;
+    case 'pass': return <PassBlock b={b} {...p} />;
+    case 'place': return <PlaceBlock b={b} seed={seed} {...p} />;
+    case 'draw': return <DrawBlock b={b} {...p} />;
+    case 'guided': return <GuidedBlock b={b} {...p} />;
+    case 'scenario': return <ScenarioBlock b={b} {...p} />;
+    case 'drill': return <DrillBlock b={b} {...p} />;
+    case 'game': return <GameBlock b={b} {...p} />;
+  }
 }
 
 function withBall(players: PlayerPositions, ball: Point | null, holder: PlayerId | null): Point | null {
@@ -55,7 +51,7 @@ function withBall(players: PlayerPositions, ball: Point | null, holder: PlayerId
   return ball;
 }
 
-function SceneCourt({ scene, you, children, ...rest }: { scene: Scene; you?: PlayerId; children?: ReactNode } & Partial<React.ComponentProps<typeof CourtView>>) {
+export function SceneCourt({ scene, you, children, ...rest }: { scene: Scene; you?: PlayerId; children?: ReactNode } & Partial<React.ComponentProps<typeof CourtView>>) {
   const f = sceneFrame(scene);
   if (!f) return null;
   const players = rest.players ?? f.players;
@@ -74,21 +70,6 @@ function Feedback({ ok, why, onNext, extra }: { ok: boolean; why: Tx; onNext: ()
       <p>{lt(why)}</p>
       {extra}
       <button className="btn btn-primary btn-big" autoFocus onClick={onNext}>{t('learn.continue')}</button>
-    </div>
-  );
-}
-
-// ——— LEARN ——————————————————————————————————————————————
-
-export function LearnBlock({ b, onNext }: { b: Extract<Block, { t: 'learn' }> } & BlockProps) {
-  return (
-    <div className="why-card learn-card">
-      {b.scene && <SceneCourt scene={b.scene} you={b.you} />}
-      <p>{lt(b.text)}</p>
-      <div className="btn-row">
-        <Speak text={b.text} />
-        <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>
-      </div>
     </div>
   );
 }

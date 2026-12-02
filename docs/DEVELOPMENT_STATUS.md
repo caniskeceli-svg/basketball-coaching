@@ -1,5 +1,17 @@
 # Geliştirme Durumu
 
+## 2026-12-02 · Codex · Faz 2B.1 yerel teslimi
+
+Başlangıç commit’i `9c82f78`, dal `claude/basket-taktik-app-kme8nv`. Uzak dalın son okuması `9c82f78`, uzak `main` `7d6f69a`. Veri güvenliği, öğrenme, performans ve yayın doğrulaması yerel commit’lerde.
+
+- İşaretçisiz v1 güvenle taşındı. Kişisel kurtarma yedeği, serbest metinsiz taktik paylaşımı ve istek yarışlarında güvenli aile istemcisi uygulandı.
+- 315 ders, 80 taktik ve 52 senaryo doğrulandı. 67 dersin bireysel incelemesi ve 42 uygulama eklentisi kaydedildi. FIBA 2026 maddeleri, seçenek sırası ve ayırt edilebilir beceri kanıtları güncellendi.
+- Ana sayfada JS gzip aktarımı 467,34 kB’den 141,92 kB’ye indi. İlk içerik görünümü aynı Chrome testinde 332 ms’den 220 ms’ye indi. İlk akademi, ders ve maç rota sürelerinde yükleme maliyeti var.
+- 746 Vitest ve 33 Playwright senaryosu geçti. Beş cihaza özel Playwright atlaması var. TypeScript, lint, derleme, içerik ve taktik raporu geçti. İki bağımlılık taramasında toplam 0 bulgu. Chrome’da v1 göçü, eski → yeni PWA, onaylı güncelleme, çevrimdışı ders tamamlama ve yeni → eski geri dönüş geçti.
+- **Canlı yayın NO-GO.** Sunucu aile erişimi P0 açık. Gerçek cihaz, uzman incelemesi ve bu commit’lerin GitHub Actions sonucu bekleniyor. [Teslim raporu](RELEASE_PHASE_2B_1.md) · [Devir kaydı](HANDOVER.md)
+
+## Tarihsel kayıtlar
+
 ## 2026-12-02 — Claude Code: araçlar arası protokol entegrasyonu
 
 Temel commit `97c6985` (Codex'in ortak altyapısı, kullanıcı tarafından feature dalına gönderilmiş). Yalnızca belge değişikliği: doğal dil komut kataloğu, oturum sonu otomatik kayıt, çapraz denetim ve GitHub Desktop adımları [AI_WORKFLOW](AI_WORKFLOW.md)'a; zorunlu alanlı devam promptu [AI_PROMPTS](AI_PROMPTS.md)'a eklendi; [CLAUDE](../CLAUDE.md), [AGENTS](../AGENTS.md) ve [PROJECT_RULES](../PROJECT_RULES.md) bu belgelere bağlandı; [HANDOVER](HANDOVER.md) hazır devam promptlarıyla güncellendi. Uygulama kodu, testler, kilit dosyası, canlı site ve Supabase değişmedi; bu yüzden test zinciri yeniden koşulmadı (son gerçek sonuçlar aşağıdaki Codex kaydında). Faz durumu değişmedi: Faz 2B tamam, Faz 2C onay bekliyor.

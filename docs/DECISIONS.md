@@ -26,6 +26,38 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 **Yeniden değerlendirme** Çalışma ortamları aynı klasörü paylaşmaya başlarsa veya üçüncü bir araç eklenirse niyet tablosu ve senkronizasyon adımları güncellenir.
 
+## 2026-12-02 — Açılış göçü, kurtarma ve paylaşım
+
+**Durum** Yerel uygulamada kabul edildi.
+
+**Bağlam** Eski açılış işaretçisi yokken göçten önce silme yapılabiliyordu. Bir paylaşım dosyası çocuk adı taşıyan taktik metnini içerebiliyordu.
+
+**Karar** v2, geçerli yedek ve v1 güvenli okunur. Açılış mevcut veriyi silmez. Emniyet kopyası alınamazsa onarım terk edilir. Uyumluluk işaretçisi önceki sürüm için korunur. Kişisel kurtarma dosyası tam kaydedilmiş uygulama verisini taşır. Paylaşım özetinde geometri ve genel başlık bulunur.
+
+**Gerekçe** Geri yükleme ve başka kişilerle taktik paylaşma farklı kullanım amaçlarıdır. Birleşik dışa aktarma iki ihtiyacı da güvensiz bırakıyordu.
+
+**Yeniden değerlendirme** Depolama teknolojisi veya dosya biçimi değiştiğinde, eski uygulama ile ileri ve geri geçiş ve kota testleri tekrarlanır. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+
+## 2026-12-02 — Aile erişimi yayın önkoşulu
+
+**Durum** Açık P0. Canlı yayın NO-GO.
+
+**Karar** Yerel istemci bağlantı geçişlerini izole eder. Yeni üyelik, iptal/yenileme, oran sınırı ve yedek saklama tasarımı ayrı test projesinde doğrulanır. Sunucuya erişim ve geçiş ayrı onaya bağlıdır.
+
+**Gerekçe** Uzun ömürlü taşıyıcı kodu istemciden iptal etmek, aile kaydına sunucu erişimini kesmez.
+
+**Yeniden değerlendirme** İki aile, iptal, istek yarışları, pasif saklama ve eski cihaz göçü staging’de geçtiğinde. [Geçiş planı](SECURITY_AND_PRIVACY.md#ayrı-aile-erişim-kararı-ve-geçiş-planı)
+
+## 2026-12-02 — Öğrenme kanıtı ve PWA yüklemesi
+
+**Durum** Yerel uygulamada kabul edildi.
+
+**Karar** Seçenekler soru kimliğinden bağımsız tohumla sıralanır ve seçimin kimliğiyle değerlendirilir. İlerleme kayıtları korunur. Beceri ölçüsü yardımsız, farklı kanıtlara dayanır. Yeni PWA sürümü bekleme durumunda duyurulur, kullanıcı başlatınca devreye girer. Çevrimdışı erişim için yerel içerik paketleri kurulumda önbelleğe alınır.
+
+**Gerekçe** Çocuğun soru konumunu ezberlemesi yerine karar üretmesi ve güncelleme anını seçebilmesi amaçlanır.
+
+**Yeniden değerlendirme** Yeni soru türleri ve akademi büyümesi bağlamında kanıt çeşitliliği, ilk rota, içerik boyutu ve tarayıcı depolama bütçesi izlenir. [Ders incelemesi](LESSON_QUALITY_REVIEW.md) · [Mimari](ARCHITECTURE.md)
+
 ## README'den aktarılan tarihsel kararlar
 
 Bu bölüm eski geliştirme adımlarının gerekçelerini korur. Ardışık kararlar önceki uygulamanın yerini almış olabilir. Geçerli kapsamı [geliştirme durumu](DEVELOPMENT_STATUS.md), [mimari](ARCHITECTURE.md), [test stratejisi](TEST_STRATEGY.md) ve kaynak koddan doğrula.
