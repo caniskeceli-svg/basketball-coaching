@@ -59,10 +59,10 @@ export function t(key: TKey, params?: Record<string, string | number>): string {
 export const tDyn = (key: string, params?: Record<string, string | number>): string => t(key as TKey, params);
 
 /** Oyun verisindeki metni seçili dile çözer. Düz metin Türkçe kabul edilir. */
-export function lt(text: LocalizedText | undefined): string {
+export function lt(text: LocalizedText | undefined, lang = current): string {
   if (text === undefined) return '';
   if (typeof text === 'string') return text;
-  return text[current] || text[DEFAULT_LANG] || Object.values(text)[0] || '';
+  return text[lang] || text[DEFAULT_LANG] || Object.values(text)[0] || '';
 }
 
 export function allKeys(obj: unknown, prefix = ''): string[] {

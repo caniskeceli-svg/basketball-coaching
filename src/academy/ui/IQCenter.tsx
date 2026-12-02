@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAppState } from '../../state/AppState';
 import { href } from '../../lib/router';
-import { makeRng } from '../../lib/geom';
+import { makeRng, shuffle } from '../../lib/geom';
 import { lt, t, tDyn } from '../../i18n';
 import { BUILTIN_PLAYS } from '../../plays';
 import { LESSONS } from '../index';
@@ -43,23 +43,21 @@ export function questionPool(filter: (b: Block, tags: SkillTag[], cat: string) =
 export function tacticItems(rng: () => number, n: number): QItem[] {
   const plays = BUILTIN_PLAYS.filter((p) => p.steps.length >= 3);
   const out: QItem[] = [];
-  const used = new Set<string>();
-  while (out.length < n && used.size < plays.length) {
-    const p = plays[Math.floor(rng() * plays.length)]!;
-    if (used.has(p.id)) continue;
-    used.add(p.id);
-    const others = plays.filter((x) => x.id !== p.id && x.category === p.category).sort(() => rng() - 0.5).slice(0, 2);
+  for (const p of shuffle(rng, plays)) {
+    if (out.length >= n) break;
+    const others = shuffle(rng, plays.filter((x) => x.id !== p.id && x.category === p.category)).slice(0, 2);
     if (others.length < 2) continue;
-    const opts = [p, ...others].sort(() => rng() - 0.5);
-    const title = (x: typeof p) => lt(x.title);
+    const opts = [p, ...others];
+    const title = (x: typeof p) => ({ tr: lt(x.title, 'tr'), en: lt(x.title, 'en') });
+    const summary = { tr: lt(p.summary, 'tr'), en: lt(p.summary, 'en') };
     const b: Block = {
       t: 'choice',
       q: { tr: 'Bu hangi taktik?', en: 'Which play is this?' },
       scene: { play: p.id, step: Math.min(p.steps.length - 1, 2) },
       options: opts.map((o) =>
         o.id === p.id
-          ? { text: { tr: title(o), en: title(o) }, ok: true as const, why: { tr: lt(p.summary), en: lt(p.summary) } }
-          : { text: { tr: title(o), en: title(o) }, why: { tr: `Bu "${title(p)}": ${lt(p.summary)}`, en: `This is "${title(p)}": ${lt(p.summary)}` } },
+          ? { id: o.id, text: title(o), ok: true as const, why: summary }
+          : { id: o.id, text: title(o), why: { tr: `Bu "${title(p).tr}": ${summary.tr}`, en: `This is "${title(p).en}": ${summary.en}` } },
       ),
     };
     out.push({ lesson: 'taktik-' + p.id, block: 0, b });
@@ -67,7 +65,7 @@ export function tacticItems(rng: () => number, n: number): QItem[] {
   return out;
 }
 
-const pick = <T,>(rng: () => number, arr: T[], n: number) => [...arr].sort(() => rng() - 0.5).slice(0, n);
+const pick = <T,>(rng: () => number, arr: T[], n: number) => shuffle(rng, arr).slice(0, n);
 
 export function itemsFor(mode: IqMode, rng: () => number, answers: Parameters<typeof reviewItems>[0], day: number): QItem[] {
   switch (mode) {

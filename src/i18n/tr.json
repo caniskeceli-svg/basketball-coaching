@@ -614,7 +614,7 @@
       "q": {
         "steps3": {
           "text": "Oyuncu topu tuttu ve hiç sürmeden üç adım attı.",
-          "why": "Topu tutunca en fazla iki adım atabilirsin. Fazlası adımlamadır."
+          "why": "Hareket halindeyken topu kontrol ettikten sonra şut veya pas için en çok iki adım kullanabilirsin. Dururken pivot kuralları uygulanır."
         },
         "runNoDribble": {
           "text": "Oyuncu topu kucağına aldı ve sürmeden potaya kadar koştu.",

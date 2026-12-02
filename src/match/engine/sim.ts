@@ -657,8 +657,10 @@ function updateBall(s: MatchState, input: Input) {
     }
     if (f >= 1) {
       const r = byId(s, b.to);
-      if (dist(r.pos, b.end) < CATCH_RADIUS) grab(s, r);
-      else s.ball = { kind: 'loose', vel: scale(unit(sub(b.end, b.start)), 2.5), since: s.time };
+      if (dist(r.pos, b.end) < CATCH_RADIUS) {
+        s.events.push({ kind: 'passCaught', from: b.from, to: r.id, startedAt: b.t0, at: s.time, start: b.start, end: { ...r.pos } });
+        grab(s, r);
+      } else s.ball = { kind: 'loose', vel: scale(unit(sub(b.end, b.start)), 2.5), since: s.time };
     }
     return;
   }

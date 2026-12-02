@@ -14,13 +14,15 @@ import { findScenario } from '../../match/scenario';
 import { inZone, zoneSample } from '../zones';
 import { placeQuestion, sceneFrame } from '../scene';
 import type { Block, Option, Scene, Tx } from '../types';
+import { choiceOrder, initialSequence, matchesChoices } from '../choices';
 import { simulate, type Action } from '../branch';
 import type { Play } from '../../plays/schema';
 import { ScenarioRun } from './ScenarioRun';
 import { GAMES } from '../../games/registry';
+import type { Answer } from '../../stats/answers';
 
 /** Bir sorunun sonucu: ilk denemede doğru mu, ipucu kullanıldı mı, sonradan doğru bulundu mu. */
-export type Outcome = { ok: boolean; hint?: boolean; retryOk?: boolean; m?: number };
+export type Outcome = { ok: boolean; hint?: boolean; retryOk?: boolean; m?: number; evidence?: Answer['e'] };
 export type BlockProps = { onAnswer: (o: Outcome) => void; onNext: () => void };
 
 /** Sesli anlatım: tarayıcının konuşma sentezi (çevrimdışı da çalışabilir; yoksa düğme gizlenir). */
@@ -110,22 +112,25 @@ export function BranchView({ scene, act, you }: { scene: Scene; act: Action[]; y
   );
 }
 
-function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q: Tx; options: Option[]; multi?: boolean; hint?: Tx; scene?: Scene; you?: PlayerId } & BlockProps) {
-  const [picked, setPicked] = useState<number[]>([]);
+function Options({ q, options, multi, onAnswer, onNext, hint, scene, you, seed }: { q: Tx; options: Option[]; multi?: boolean; hint?: Tx; scene?: Scene; you?: PlayerId; seed: number } & BlockProps) {
+  const [choices] = useState(() => choiceOrder(options, seed));
+  const [picked, setPicked] = useState<string[]>([]);
   // Gösterilen dal: son seçilen (ya da keşif modunda dokunulan) seçeneğin sonucu.
-  const [shown, setShown] = useState<number | null>(null);
+  const [shown, setShown] = useState<string | null>(null);
   const [tries, setTries] = useState(0);
   const [done, setDone] = useState(false);
   const [showHint, setShowHint] = useState(false);
-  const [lastWrong, setLastWrong] = useState<number[]>([]);
-  const correct = options.map((o, i) => (o.ok ? i : -1)).filter((i) => i >= 0);
-  const check = (sel: number[]) => {
-    const ok = sel.length === correct.length && sel.every((i) => correct.includes(i));
+  const [lastWrong, setLastWrong] = useState<string[]>([]);
+  const correct = choices.filter((o) => o.ok);
+  const correctIds = correct.map((o) => o.id);
+  const shownChoice = choices.find((o) => o.id === shown);
+  const check = (sel: string[]) => {
+    const ok = matchesChoices(sel, correctIds);
     if (tries === 0) onAnswer({ ok, hint: showHint });
     else if (ok) onAnswer({ ok: true, retryOk: true });
     setTries(tries + 1);
     if (ok) setDone(true);
-    else setLastWrong(sel.filter((i) => !correct.includes(i)).concat(correct.filter((i) => !sel.includes(i) && multi)));
+    else setLastWrong(sel.filter((id) => !correctIds.includes(id)).concat(correctIds.filter((id) => !sel.includes(id) && multi)));
   };
   return (
     <div className="player decision">
@@ -136,18 +141,18 @@ function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q:
         <Speak text={q} />
       </div>
       <div className="choice-list">
-        {options.map((o, i) => {
-          const sel = picked.includes(i);
+        {choices.map((o) => {
+          const sel = picked.includes(o.id);
           const cls = done ? (o.ok ? ' right' : sel ? ' wrong' : '') : sel ? ' selected' : '';
           return (
-            <button key={i} className={`btn btn-big choice${cls}${done && o.act ? ' explore' : ''}`} disabled={done && !(o.act && scene)} aria-pressed={sel}
+            <button key={o.id} className={`btn btn-big choice${cls}${done && o.act ? ' explore' : ''}`} disabled={done && !(o.act && scene)} aria-pressed={sel}
               onClick={() => {
-                if (o.act && scene) setShown(i);
+                if (o.act && scene) setShown(o.id);
                 if (done) return; // keşif: sonucu gör, puanı değiştirme
-                if (multi) setPicked(sel ? picked.filter((x) => x !== i) : [...picked, i]);
+                if (multi) setPicked(sel ? picked.filter((x) => x !== o.id) : [...picked, o.id]);
                 else {
-                  setPicked([i]);
-                  check([i]);
+                  setPicked([o.id]);
+                  check([o.id]);
                 }
               }}>
               {lt(o.text)}
@@ -155,9 +160,9 @@ function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q:
           );
         })}
       </div>
-      {shown !== null && scene && options[shown]?.act && (
+      {scene && shownChoice?.act && (
         <>
-          <BranchView key={shown} scene={scene} act={options[shown]!.act!} you={you} />
+          <BranchView key={shownChoice.id} scene={scene} act={shownChoice.act} you={you} />
           <div className="btn-row">
             <button className="btn btn-small" onClick={() => setShown(null)}>{t('academy.branch.reset')}</button>
             {done && <span className="hint">{t('academy.branch.explore')}</span>}
@@ -170,42 +175,42 @@ function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q:
       {!done && lastWrong.length > 0 && (
         <div className="feedback bad" role="status">
           <b>{t('learn.thinkAgain')}</b>
-          {lastWrong.slice(0, 2).map((i) => <p key={i}>{lt(options[i]!.why)}</p>)}
+          {lastWrong.slice(0, 2).map((id) => <p key={id}>{lt(choices.find((o) => o.id === id)!.why)}</p>)}
         </div>
       )}
       {done && (
-        <Feedback ok={tries === 1} why={options[correct[0]!]!.why} onNext={onNext}
-          extra={multi && correct.length > 1 ? correct.slice(1).map((i) => <p key={i}>{lt(options[i]!.why)}</p>) : null} />
+        <Feedback ok={tries === 1} why={correct[0]!.why} onNext={onNext}
+          extra={multi && correct.length > 1 ? correct.slice(1).map((o) => <p key={o.id}>{lt(o.why)}</p>) : null} />
       )}
     </div>
   );
 }
 
 /** Çoklu perspektif: aynı sahne, sırayla farklı oyuncular. Hepsi ilk denemede doğruysa doğru sayılır. */
-export function PerspBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'persp' }> } & BlockProps) {
+export function PerspBlock({ b, seed, onAnswer, onNext }: { b: Extract<Block, { t: 'persp' }>; seed: number } & BlockProps) {
   const [k, setK] = useState(0);
-  const [allOk, setAllOk] = useState(true);
+  const [evidence, setEvidence] = useState<NonNullable<Answer['e']>>([]);
   const a = b.asks[k]!;
   return (
     <div className="persp">
       <p className="persp-head"><span className="step-num">{t('academy.perspN', { n: k + 1, total: b.asks.length })}</span> <b>{t('academy.perspYou', { n: a.you.slice(1), side: t(a.you.startsWith('D') ? 'academy.perspDef' : 'academy.perspOff') })}</b></p>
-      <Options key={k} q={a.q} options={a.options} scene={b.scene} you={a.you}
+      <Options key={k} q={a.q} options={a.options} scene={b.scene} you={a.you} seed={seed + k}
         onAnswer={(o) => {
           if (o.retryOk) return;
-          const ok = allOk && o.ok;
-          setAllOk(ok);
-          if (k === b.asks.length - 1) onAnswer({ ok });
+          const next = [...evidence, { kind: 'perspective' as const, key: `${a.you}-${k}`, ok: o.ok ? 1 as const : 0 as const }];
+          setEvidence(next);
+          if (k === b.asks.length - 1) onAnswer({ ok: next.every((p) => p.ok === 1), evidence: next });
         }}
         onNext={() => (k + 1 < b.asks.length ? setK(k + 1) : onNext())} />
     </div>
   );
 }
 
-export const ChoiceBlock = ({ b, ...p }: { b: Extract<Block, { t: 'choice' }> } & BlockProps) => <Options q={b.q} options={b.options} multi={b.multi} hint={b.hint} scene={b.scene} you={b.you} {...p} />;
+export const ChoiceBlock = ({ b, ...p }: { b: Extract<Block, { t: 'choice' }>; seed: number } & BlockProps) => <Options q={b.q} options={b.options} multi={b.multi} hint={b.hint} scene={b.scene} you={b.you} {...p} />;
 
 // ——— WATCH (karar noktalı) ——————————————————————————————————
 
-export function WatchBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'watch' }> } & BlockProps) {
+export function WatchBlock({ b, seed, onAnswer, onNext }: { b: Extract<Block, { t: 'watch' }>; seed: number } & BlockProps) {
   const play = findBuiltin(b.play)!;
   const [paused, setPaused] = useState(false);
   const [answered, setAnswered] = useState(!b.pause);
@@ -215,7 +220,7 @@ export function WatchBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'wa
       {!paused || answered ? (
         <PlayPlayer play={play} stopAt={b.pause && !answered ? b.pause.step : undefined} onStop={() => setPaused(true)} />
       ) : (
-        <Options q={b.pause!.q} options={b.pause!.options} scene={{ play: b.play, step: b.pause!.step }} you={b.you} onAnswer={onAnswer} onNext={() => setAnswered(true)} />
+        <Options q={b.pause!.q} options={b.pause!.options} scene={{ play: b.play, step: b.pause!.step }} you={b.you} seed={seed} onAnswer={onAnswer} onNext={() => setAnswered(true)} />
       )}
       {answered && <button className="btn btn-primary btn-big lesson-next" onClick={onNext}>{t('learn.continue')}</button>}
       {b.pause && !answered && !paused && <p className="hint">{t('academy.watchPause')}</p>}
@@ -225,15 +230,8 @@ export function WatchBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'wa
 
 // ——— ORDER ——————————————————————————————————————————————
 
-export function OrderBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'order' }> } & BlockProps) {
-  const start = useMemo(() => {
-    const idx = b.items.map((_, i) => i);
-    const rng = makeRng(b.items.length * 7919 + b.items[0]!.tr.length);
-    for (let k = 0; k < 20 && idx.every((v, i) => v === i); k++) idx.sort(() => rng() - 0.5);
-    if (idx.every((v, i) => v === i)) idx.reverse();
-    return idx;
-  }, [b]);
-  const [order, setOrder] = useState(start);
+export function OrderBlock({ b, seed, onAnswer, onNext }: { b: Extract<Block, { t: 'order' }>; seed: number } & BlockProps) {
+  const [order, setOrder] = useState(() => initialSequence(b.items.length, seed));
   const [tries, setTries] = useState(0);
   const [done, setDone] = useState(false);
   const move = (i: number, d: -1 | 1) => {
@@ -407,7 +405,10 @@ export function GuidedBlock({ b, onNext }: { b: Extract<Block, { t: 'guided' }> 
 
 export function ScenarioBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'scenario' }> } & BlockProps) {
   const sc = findScenario(b.id)!;
-  return <ScenarioRun sc={sc} embedded onFirstResult={(ok) => onAnswer({ ok })} onDone={onNext} />;
+  return <ScenarioRun sc={sc} embedded onAttempt={(result, role, hint, retry) => {
+    const ok = result.kind !== 'fail';
+    if (!retry || ok) onAnswer({ ok, hint, retryOk: retry && ok, evidence: [{ kind: 'scenario', key: role, ok: result.kind === 'success' ? 1 : 0 }] });
+  }} onDone={onNext} />;
 }
 
 export function DrillBlock({ b, onNext }: { b: Extract<Block, { t: 'drill' }> } & BlockProps) {

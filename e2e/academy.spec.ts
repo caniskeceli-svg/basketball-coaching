@@ -27,8 +27,16 @@ test('bir dersi baştan sona bitir: ilerleme ve yıldız kaydedilir', async ({ p
     if (await page.locator('.lesson-review').count()) break;
     const fb = page.locator('.feedback button');
     if (await fb.count()) { await fb.first().click(); continue; }
-    const choice = page.locator('.choice:not([disabled])');
-    if (await choice.count()) { await choice.first().click(); continue; }
+    const choices = page.locator('.choice:not([disabled])');
+    if (await choices.count()) {
+      const correct = choices.getByText(/Ligden lige değişir|Oyunun basit kuralı/);
+      const order = await choices.allTextContents();
+      const wrong = choices.getByText(/Evet, her yerde aynıdır|^Resmî basketbol kuralı$/);
+      await wrong.click();
+      expect(await choices.allTextContents()).toEqual(order);
+      await correct.click();
+      continue;
+    }
     await page.getByRole('button', { name: 'Devam' }).first().click();
   }
   await expect(page.locator('.lesson-review')).toBeVisible();
@@ -50,6 +58,34 @@ test('maç motoru senaryosu açılır, oynanır ve sonuç verir', async ({ page 
   await page.keyboard.up('Space');
   await expect(page.locator('.match-overlay.teach')).toBeVisible({ timeout: 12000 });
   await expect(page.getByRole('button', { name: 'Baştan başla' })).toBeVisible();
+  expect(errs).toEqual([]);
+});
+
+test('ders senaryosu ipucu, yeniden başlatma ve derse dönüş', async ({ page }) => {
+  const errs = collectErrors(page);
+  await onboard(page);
+  await page.goto('./#/ogren/rs-yakalama-hazirlik');
+  await page.getByRole('button', { name: 'Devam', exact: true }).click();
+  const scenario = page.locator('.scenario-run');
+  await scenario.getByRole('button', { name: 'Başla', exact: true }).click();
+  const hint = scenario.getByRole('button', { name: 'İpucu', exact: true });
+  await hint.click();
+  await expect(hint).toHaveAttribute('aria-pressed', 'true');
+  await scenario.locator('.match-stage').click();
+  await page.keyboard.down('Space');
+  await page.waitForTimeout(700);
+  await page.keyboard.up('Space');
+  const result = scenario.getByRole('dialog');
+  await expect(result).toBeVisible({ timeout: 12000 });
+  await expect.poll(() => page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('basket-taktik.data.v2') ?? '{}');
+    return Object.values(data.answers ?? {}).flat().some((a) => typeof a === 'object' && a !== null && 'q' in a && a.q === 'ak:rs-yakalama-hazirlik:2:h');
+  })).toBe(true);
+  await result.getByRole('button', { name: 'Baştan başla' }).click();
+  await scenario.getByRole('button', { name: 'Başla', exact: true }).click();
+  await expect(hint).toHaveAttribute('aria-pressed', 'false');
+  await scenario.locator('.match-toolbar').getByRole('button', { name: 'Atla', exact: true }).click();
+  await expect(page.locator('.choice').first()).toBeVisible();
   expect(errs).toEqual([]);
 });
 

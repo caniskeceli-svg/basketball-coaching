@@ -29,6 +29,8 @@ export const answerSchema = z.object({
   g: z.string().max(40).optional(),
   /** Sürükleme sorularında hedefe uzaklık (desimetre). */
   m: z.number().int().min(0).max(400).optional(),
+  /** Aynı cevabın oyuncu perspektifi veya senaryo rolü bazındaki kanıtı. */
+  e: z.array(z.object({ kind: z.enum(['perspective', 'scenario']), key: z.string().min(1).max(40), ok: z.union([z.literal(0), z.literal(1)]) })).max(8).optional(),
 });
 export type Answer = z.infer<typeof answerSchema>;
 

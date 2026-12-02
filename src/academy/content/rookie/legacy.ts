@@ -85,6 +85,7 @@ export const LEGACY_LESSONS: LegacyLesson[] = OLD.map((o): LegacyLesson => {
   return {
     id: o.id, academy: 'rookie', unit: m.unit, cat: m.cat, title: m.title, goal: m.goal, diff: m.diff, min: 5, tags: m.tags,
     plays: [o.play], blocks, recap: m.recap, v: 2, src: m.src ?? ['app-team'], review: 'internal', after: m.after,
+    ...(o.id.startsWith('serbest-atis-') ? { ruleArticles: '44.2.3–44.2.6' } : {}),
     ...(o.videos.length ? { videos: o.videos } : {}),
   };
 });

@@ -17,6 +17,7 @@ import { rs8, rs9, rs10, rs11 } from './content/rising/c';
 import { as1, as2, as3, as4 } from './content/allstar/a';
 import { as5, as6, as7, as8 } from './content/allstar/b';
 import { as9, as10, as11, as12 } from './content/allstar/c';
+import { PRACTICE } from './content/practice';
 import type { AcademyId, Lesson, LessonInfo } from './types';
 
 /** XP: zorluk ve süreye göre (oyun içi puan; gerçek beceri ölçüsü değildir). */
@@ -42,7 +43,8 @@ function assemble(): LessonInfo[] {
     for (const l of byUnit.get(u.id) ?? []) {
       const n = (perAcademy.get(l.academy) ?? 0) + 1;
       perAcademy.set(l.academy, n);
-      out.push({ ...l, order: n, xp: lessonXp(l) });
+      const practice = PRACTICE[l.id];
+      out.push({ ...l, ...(practice ? { blocks: [...l.blocks, ...practice], v: Math.max(l.v, 2) } : {}), order: n, xp: lessonXp(l) });
     }
   return out;
 }

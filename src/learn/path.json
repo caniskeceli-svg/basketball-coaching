@@ -406,7 +406,7 @@
         "id": "serbest-atis-biz",
         "title": "Serbest atış: biz atarken",
         "play": "serbest-atis-biz",
-        "why": "Potaya en yakın yerler rakibindir, bizim uzunlar ikinci yerlerde durur. Top atıcının elinden çıkınca herkes içeri girebilir.",
+        "why": "Son serbest atış ribaunda açıksa potaya en yakın yerler savunmanındır, hücumun uzunları ikinci yerlere geçer. Ribaund yerindekiler top elden çıkınca boyalıya girebilir. Atıcı çemberi ya da basketi, diğerleri atışın bitmesini bekler.",
         "decisions": [
           {
             "play": "serbest-atis-biz",
@@ -431,7 +431,7 @@
             "play": "serbest-atis-biz",
             "step": 0,
             "you": "O5",
-            "question": "Ne zaman boyalının içine girebilirsin?",
+            "question": "Ribaund yerindesin. Son atışta ne zaman boyalıya girebilirsin?",
             "options": [
               {
                 "text": "Top atıcının elinden çıkınca",
@@ -444,7 +444,7 @@
                 "text": "Hakem düdük çalınca"
               }
             ],
-            "why": "Top elden çıkmadan boyalıya basarsan hakem atışı iptal edebilir ya da topu rakibe verir."
+            "why": "Ribaund yerindekiler topun elden çıkmasını bekler. Atıcıysa çizgiyi geçmeden çember temasını veya basketi bekler."
           }
         ],
         "videos": [
@@ -460,7 +460,7 @@
         "id": "serbest-atis-rakip",
         "title": "Serbest atış: rakip atarken",
         "play": "serbest-atis-rakip",
-        "why": "Rakip atarken potaya en yakın yerler bizimdir. Atış kaçarsa yanındaki rakibin önüne geç; biri de atıcıyı kapatır.",
+        "why": "Son atış ribaunda açıksa ve rakip atıyorsa potaya en yakın yerler bizimdir. Ribaund yerindeysen top elden çıkınca rakibini kapat. Dışarıdaysan atış bitene kadar serbest atış çizgisinin uzantısı ve üç sayı çizgisinin gerisinde kal.",
         "practice": {
           "kind": "place",
           "steps": [
@@ -492,7 +492,7 @@
             "play": "serbest-atis-rakip",
             "step": 0,
             "you": "D1",
-            "question": "Sen atıcının arkasındasın. Atış kaçarsa ne yaparsın?",
+            "question": "Ribaund yerinin dışındasın. Son atış çembere değip kaçtı. Şimdi ne yaparsın?",
             "options": [
               {
                 "text": "Atıcının önüne geçip onu da kapatırım",

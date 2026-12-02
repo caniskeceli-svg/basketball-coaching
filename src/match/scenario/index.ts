@@ -3,12 +3,12 @@ import { dist, type Point } from '../../lib/geom';
 import { laneClearance, nearestOpponentDist, defenseSpot } from '../engine/ai';
 import { BASKET } from '../engine/court';
 import { createMatch, setHuman, setupInbound, shoot, step } from '../engine/sim';
-import type { Difficulty, Format, Input, MatchState, Player, PlayerId, TeamId } from '../engine/types';
+import type { Difficulty, Format, GameEvent, Input, MatchState, Player, PlayerId, TeamId } from '../engine/types';
 
 /**
  * Senaryo motoru: maç motorunu kısa, tek bir davranışı öğreten durumlarla başlatır ve
  * her karede başarı/başarısızlık koşullarını denetler. Saf TypeScript (test edilebilir).
- * Kullanıcı hep h1'dir. Senaryolarda faul kuralı kapalıdır (arcade): odak tek davranıştır.
+ * Kullanıcı senaryonun izin verdiği oyuncuyu kontrol eder. Senaryolarda faul kuralı kapalıdır (arcade).
  */
 export type Cond =
   /** Kullanıcının pası boştaki arkadaşa ulaştı (atıldığı anda pas yolu ve alıcı açıktı). */
@@ -102,17 +102,18 @@ export type ScenarioMem = {
   user: PlayerId;
   t0: number;
   ev: number;
-  pass: { to: PlayerId; open: boolean; at: number; len: number } | null;
-  passes: number;
+  pass: { open: boolean; at: number; drove: boolean; screener: PlayerId | null } | null;
+  catches: Extract<GameEvent, { kind: 'passCaught' }>[];
+  scores: Extract<GameEvent, { kind: 'score' }>[];
+  openLengths: number[];
   teamPasses: number;
-  lastPassAt: number;
+  lastPass: Extract<GameEvent, { kind: 'passCaught' }> | null;
   hadBall: PlayerId | null;
   drove: boolean;
-  screened: boolean;
+  screener: PlayerId | null;
   spaced: number;
-  reach: number;
+  reach: Map<Cond, number>;
   helps0: number;
-  moved0: number;
   def0: { good: number; total: number };
   shotSeen: number;
   helpAt: number;
@@ -188,8 +189,9 @@ export function startScenario(sc: MatchScenario, seed = 1, userId?: PlayerId): {
   }
   s.events = [];
   const mem: ScenarioMem = {
-    user: uid, t0: s.time, ev: 0, pass: null, passes: 0, teamPasses: 0, lastPassAt: -99, hadBall: holder(s)?.id ?? null, drove: false, screened: false, spaced: 0, reach: 0,
-    helps0: s.metrics.helps, moved0: s.metrics.movedAfterPass, def0: { good: s.metrics.defenseGood, total: s.metrics.defenseTotal }, shotSeen: -1,
+    user: uid, t0: s.time, ev: 0, pass: null, catches: [], scores: [], openLengths: [], teamPasses: 0, lastPass: null,
+    hadBall: holder(s)?.id ?? null, drove: false, screener: null, spaced: 0, reach: new Map(),
+    helps0: s.metrics.helps, def0: { good: s.metrics.defenseGood, total: s.metrics.defenseTotal }, shotSeen: -1,
     helpAt: -99, manCatchAt: -99, nearMan: 0, defFrames: 0, sides: new Set(), touched: false, flags: new Set(),
   };
   return { s, mem };
@@ -213,14 +215,36 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
   for (; mem.ev < s.events.length; mem.ev++) {
     const e = s.events[mem.ev]!;
     if (e.kind === 'score') {
-      if (e.team === 'home') {
-        f.add('scoreTeam');
-        if (mine(e.by)) f.add('scoreUser');
-        if (e.at - mem.t0 <= 99) f.add('scoreAt:' + Math.ceil(e.at - mem.t0));
-        // Son hücum: atış anı (top havadayken geçen süre ~1 sn; sayının yazıldığı an ölçülür).
-        f.add('scoreAfter:' + Math.floor(e.at - mem.t0));
-        f.add('scorePts:' + e.points);
-      } else f.add('oppScore');
+      if (e.team === 'home') mem.scores.push(e);
+      else f.add('oppScore');
+    } else if (e.kind === 'passCaught') {
+      if (home(e.from)) {
+        mem.teamPasses++;
+        for (const { x } of [e.start, e.end]) {
+          if (x < 5.5) mem.sides.add('L');
+          if (x > 9.5) mem.sides.add('R');
+        }
+        if (mine(e.from) || mine(e.to)) mem.touched = true;
+        if (mine(e.from)) {
+          mem.lastPass = e;
+          const pass = mem.pass;
+          if (pass?.at === e.startedAt && pass.open) {
+            f.add('passOpen');
+            mem.openLengths.push(dist(e.start, e.end));
+            if (dist(e.end, BASKET) < 3.2) f.add('feedPost');
+            if (pass.drove) f.add('driveKick');
+            if (pass.screener) f.add('screenThen');
+            if (pass.screener === e.to) f.add('screenPass');
+          }
+        }
+        if (mine(e.to)) {
+          mem.catches.push(e);
+          if (mem.lastPass?.to === e.from && e.at - mem.lastPass.at <= 4) f.add('giveGo');
+        }
+      } else if (e.to === me.matchup && sc.offense === 'away') {
+        f.add('manCatch');
+        mem.manCatchAt = e.at;
+      }
     } else if (e.kind === 'steal') {
       if (home(e.by)) {
         f.add('stop');
@@ -234,7 +258,7 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
         f.add(mine(e.by) ? 'reboundUser' : 'reboundTeam');
         if (sc.offense === 'away') f.add('stop');
       } else f.add('oppRebound');
-    } else if (e.kind === 'screen' && mine(e.for)) mem.screened = true;
+    } else if (e.kind === 'screen' && mine(e.for)) mem.screener = e.by;
     else if (e.kind === 'outOfBounds') {
       if (e.team === 'away' && sc.offense === 'home') {
         f.add('turnover');
@@ -248,49 +272,29 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     }
   }
   // Pas: atıldığı an açık mıydı?
-  if (s.ball.kind === 'pass' && (!mem.pass || mem.pass.at !== s.ball.t0) && home(s.ball.from)) {
+  if (s.ball.kind === 'pass' && mem.pass?.at !== s.ball.t0 && mine(s.ball.from)) {
     const from = byId(s, s.ball.from);
     const to = byId(s, s.ball.to);
-    mem.pass = { to: to.id, open: laneClearance(s, from, to) >= 1.0 && nearestOpponentDist(s, to) >= 1.5, at: s.ball.t0, len: dist(from.pos, to.pos) };
-    if (mine(from.id)) mem.lastPassAt = s.time;
-    if (!mine(from.id)) mem.pass = { ...mem.pass, open: false, len: -1 };
+    mem.pass = {
+      open: laneClearance(s, from, to) >= 1.0 && nearestOpponentDist(s, to) >= 1.5,
+      at: s.ball.t0, drove: mem.drove, screener: mem.screener,
+    };
   }
   const h = holder(s);
   if (h && h.id !== mem.hadBall) {
-    if (h.team === 'home' && mem.hadBall && home(mem.hadBall)) mem.teamPasses++;
-    if (mem.pass && h.id === mem.pass.to && mem.pass.len >= 0) {
-      mem.passes++;
-      if (mem.pass.open) {
-        f.add('passOpen');
-        if (mem.pass.len >= 8) f.add('long:' + Math.floor(mem.pass.len));
-        if (dist(h.pos, BASKET) < 3.2) f.add('feedPost');
-        if (mem.drove) f.add('driveKick');
-        if (mem.screened) f.add('screenThen');
-        const screener = s.players.find((p) => p.screen && p.screen.for === mem.user);
-        if (mem.screened && (h.screen || screener === h || (h.action.kind === 'screen' && s.time - h.action.at < 3))) f.add('screenPass');
-      }
+    mem.drove = false;
+    if (h.team === 'away') {
+      mem.teamPasses = 0;
+      mem.lastPass = null;
+      mem.screener = null;
+      mem.sides.clear();
+      mem.touched = false;
     }
-    if (mine(h.id)) {
-      f.add('catch');
-      // Destek: kısa (≤ 6 m) bir pasla aldı.
-      if (mem.pass && mem.pass.to === h.id && dist(byId(s, s.lastPass?.from ?? h.id).pos, me.pos) <= 6.5) f.add('catchShort');
-      if (dist(me.pos, BASKET) < 3.2) f.add('catchNear');
-      if (s.time - mem.lastPassAt < 4) f.add('giveGo');
-    }
-    if (h.team === 'away' && h.id === me.matchup && sc.offense === 'away') {
-      f.add('manCatch');
-      mem.manCatchAt = s.time;
-    }
-    if (h.team === 'home' && mem.pass?.to !== h.id) mem.pass = null;
     mem.hadBall = h.id;
   }
-  if (h?.team === 'home') {
-    if (h.pos.x < 5.5) mem.sides.add('L');
-    else if (h.pos.x > 9.5) mem.sides.add('R');
-    if (mine(h.id)) mem.touched = true;
-  }
+  if (mem.lastPass && s.time - mem.lastPass.startedAt <= 2 && dist(me.pos, mem.lastPass.start) > 1.6) f.add('movedAfterPass');
   if (h && mine(h.id) && dist(me.pos, BASKET) < 4.5) mem.drove = true;
-  if (h && mine(h.id) && mem.screened && dist(me.pos, BASKET) < 4) f.add('screenThen');
+  if (h && mine(h.id) && mem.screener && dist(me.pos, BASKET) < 4) f.add('screenThen');
   // Şut
   if (s.ball.kind === 'shot' && mine(s.ball.shooter) && mem.shotSeen !== s.ball.t0) {
     mem.shotSeen = s.ball.t0;
@@ -302,7 +306,8 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     const mates = s.players.filter((p) => p.team === 'home' && !mine(p.id));
     const near = Math.min(...mates.map((m) => dist(m.pos, me.pos)));
     const inPaint = Math.abs(me.pos.x - 7.5) < 2.45 && me.pos.y < 5.8;
-    if (near >= 3.5 && !inPaint) mem.spaced += dt;
+    const afterPass = sc.success.some((c) => c.k === 'all' && c.of.some((part) => part.k === 'movedAfterPass'));
+    if (near >= 3.5 && !inPaint && (!afterPass || mem.lastPass)) mem.spaced += dt;
   }
   // Savunma: yardım, dönüş, closeout
   if (sc.offense === 'away') {
@@ -314,54 +319,50 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     if (mem.manCatchAt > 0 && s.time - mem.manCatchAt <= 1.6 && dist(me.pos, man.pos) < 1.6) f.add('closeout');
   }
   const allConds = (list: Cond[]): Cond[] => list.flatMap((c) => (c.k === 'all' ? allConds(c.of) : [c]));
-  for (const c of allConds(sc.success.concat(sc.alt ?? []))) if (c.k === 'reach') mem.reach = dist(me.pos, c.at) <= c.r ? mem.reach + dt : 0;
+  for (const c of new Set(allConds(sc.success.concat(sc.alt ?? [])))) {
+    if (c.k === 'reach') mem.reach.set(c, dist(me.pos, c.at) <= c.r ? (mem.reach.get(c) ?? 0) + dt : 0);
+  }
 
+  const elapsed = s.time - mem.t0;
+  const expired = elapsed >= sc.seconds;
   const has = (c: Cond): boolean => {
     switch (c.k) {
       case 'passOpen': return f.has('passOpen');
-      case 'catch': return c.near ? f.has('catchNear') : c.short ? f.has('catchShort') : f.has('catch');
+      case 'catch': return mem.catches.some((e) => (c.near === undefined || dist(e.end, BASKET) < c.near) && (!c.short || dist(e.start, e.end) <= 6.5));
       case 'score':
-        return f.has(c.by === 'user' ? 'scoreUser' : 'scoreTeam')
-          && (!c.within || [...f].some((x) => x.startsWith('scoreAt:') && Number(x.slice(8)) <= c.within!))
-          && (!c.after || [...f].some((x) => x.startsWith('scoreAfter:') && Number(x.slice(11)) >= c.after!))
-          && (!c.pts || [...f].some((x) => x.startsWith('scorePts:') && Number(x.slice(9)) >= c.pts!));
-      case 'keep': return false; // süre sonunda değerlendirilir
+        return mem.scores.some((e) => (c.by === 'team' || mine(e.by))
+          && e.at - mem.t0 <= (c.within ?? sc.seconds)
+          && e.at - mem.t0 >= (c.after ?? 0)
+          && (c.pts === undefined || e.points === c.pts));
+      case 'keep': return expired && s.possession === sc.offense && !f.has('turnover') && !f.has('oppRebound');
       case 'rebound': return f.has(c.by === 'user' ? 'reboundUser' : 'reboundTeam') || (c.by === 'team' && f.has('reboundUser'));
       case 'openShot': return f.has('openShot');
       case 'screenThen': return f.has('screenThen');
       case 'screenPass': return f.has('screenPass');
       case 'driveKick': return f.has('driveKick');
       case 'driveTo': return !!h && mine(h.id) && dist(me.pos, c.at) <= c.r;
-      case 'movedAfterPass': return s.metrics.movedAfterPass > mem.moved0;
+      case 'movedAfterPass': return f.has('movedAfterPass');
       case 'giveGo': return f.has('giveGo');
       case 'teamPasses': return mem.teamPasses >= c.n && !f.has('turnover');
-      case 'longPass': return [...f].some((x) => x.startsWith('long:') && Number(x.slice(5)) >= c.min);
+      case 'longPass': return mem.openLengths.some((len) => len >= c.min);
       case 'feedPost': return f.has('feedPost');
       case 'swing': return mem.sides.has('L') && mem.sides.has('R') && mem.touched;
       case 'spaced': return mem.spaced >= c.secs;
-      case 'reach': return mem.reach >= c.secs;
+      case 'reach': return (mem.reach.get(c) ?? 0) >= c.secs;
       case 'helped': return s.metrics.helps > mem.helps0;
       case 'recovered': return f.has('recovered');
       case 'closeout': return f.has('closeout');
       case 'stealUser': return f.has('stealUser');
       case 'stop': return f.has('stop') && !f.has('oppScore');
-      case 'denyCatch':
-      case 'hold': return false; // süre sonunda değerlendirilir
+      case 'denyCatch': return expired && !f.has('manCatch') && mem.defFrames > 0 && mem.nearMan / mem.defFrames >= 0.7;
+      case 'hold': return expired && (c.min === undefined || defendRatio(s, mem) >= c.min);
       case 'all': return c.of.every(has);
     }
   };
   for (const c of sc.fail) if (f.has(c.k)) return { kind: 'fail', reason: c.k, detail: failDetail(c.k, f) };
   for (const c of sc.success) if (has(c)) return { kind: 'success', reason: c.k };
   for (const c of sc.alt ?? []) if (has(c)) return { kind: 'alt', reason: c.k };
-  if (s.time - mem.t0 >= sc.seconds) {
-    const ratio = defendRatio(s, mem);
-    for (const [list, kind] of [[sc.success, 'success'], [sc.alt ?? [], 'alt']] as const) {
-      for (const c of list) {
-        if (c.k === 'hold' && (c.min === undefined || ratio >= c.min)) return { kind, reason: 'hold' };
-        if (c.k === 'keep' && s.possession === sc.offense && !f.has('turnover') && !f.has('oppRebound')) return { kind, reason: 'keep' };
-        if (c.k === 'denyCatch' && !f.has('manCatch') && mem.defFrames > 0 && mem.nearMan / mem.defFrames >= 0.7) return { kind, reason: 'denyCatch' };
-      }
-    }
+  if (expired) {
     return { kind: 'fail', reason: 'timeout', detail: sc.offense === 'away' ? 'timeoutDefense' : 'timeout' };
   }
   return null;

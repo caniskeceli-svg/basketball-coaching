@@ -1,15 +1,7 @@
-import { add, clamp, dist, distToSegment, lerpPt, scale, sub, unit, type Point } from '../lib/geom';
+import { add, clamp, dist, distToSegment, lerpPt, scale, shuffle, sub, unit, type Point } from '../lib/geom';
 import { BASKET, COURT, MIDLINE_X, THREE_STRAIGHT_END_Y } from '../court/dimensions';
 
 type Rng = () => number;
-const shuffle = <T,>(rng: Rng, a: readonly T[]): T[] => {
-  const out = [...a];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [out[i], out[j]] = [out[j]!, out[i]!];
-  }
-  return out;
-};
 
 // ---------------------------------------------------------------------------
 // Şut Ustası: güç çubuğu yeşil bölgedeyken bas.

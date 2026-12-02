@@ -11,6 +11,7 @@ import { sceneFrame, type SceneFrame } from './scene';
 import { SOURCES } from './sources';
 import { ACADEMY_IDS, CATEGORY_IDS, phaseOf, SKILL_TAGS, ZONE_IDS, type Block, type Lesson, type Option, type Scene, type Tx } from './types';
 import { laneThreat, simulate } from './branch';
+import { choiceId } from './choices';
 
 /**
  * İçerik doğrulama. Bir ders "gerçek" sayılmak için: anlatım + en az bir etkileşim + en az bir
@@ -159,13 +160,14 @@ function checkBranches(opts: Option[], scene: Scene | undefined, e: (m: string) 
   }
 }
 
-function checkOptions(opts: { ok?: true; why: Tx; text: Tx }[], multi: boolean, e: (m: string) => void) {
+function checkOptions(opts: Option[], multi: boolean, e: (m: string) => void) {
   if (opts.length < 2) e('en az 2 seçenek olmalı');
   const n = opts.filter((o) => o.ok).length;
   if (n === 0) e('doğru seçenek yok');
   if (!multi && n !== 1) e(`tek doğru beklenirken ${n} doğru var (multi değil)`);
   if (multi && n === opts.length) e('bütün seçenekler doğru: soru ayırt etmiyor');
-  if (new Set(opts.map((o) => o.text.tr)).size !== opts.length) e('aynı seçenek iki kez');
+  if (new Set(opts.map(choiceId)).size !== opts.length) e('seçenek kimliği benzersiz olmalı');
+  if (new Set(opts.map((o) => o.text.tr)).size !== opts.length || new Set(opts.map((o) => o.text.en)).size !== opts.length) e('aynı seçenek iki kez');
   for (const o of opts) if (o.why.tr.length < 15) e(`açıklama çok kısa: "${o.text.tr}"`);
 }
 

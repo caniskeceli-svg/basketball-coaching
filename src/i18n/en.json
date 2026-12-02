@@ -614,7 +614,7 @@
       "q": {
         "steps3": {
           "text": "A player caught the ball and took three steps without dribbling.",
-          "why": "After catching the ball you can take at most two steps. More is travelling."
+          "why": "On the move you may use up to two steps to pass or shoot after gaining control. When standing, the pivot rules apply."
         },
         "runNoDribble": {
           "text": "A player tucked the ball and ran all the way to the basket without dribbling.",

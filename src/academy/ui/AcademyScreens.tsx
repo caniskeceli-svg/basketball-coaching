@@ -380,20 +380,17 @@ export function QuestionSession({ items, src, title, backHref, timed }: { items:
   const { recordAnswer, profile } = useAppState();
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
+  const [seed] = useState(() => Date.now() % 1e9);
   const session = useMemo(() => (src === 'ak' ? 'rev' : 'iq') + answerId(), [src]);
   const [left, setLeft] = useState(timed ?? 0);
   const [answered, setAnswered] = useState(false);
   const cur = items[i];
   useTimer(!!timed && !!cur && !answered, () => {
-    setLeft((x) => {
-      if (x <= 1) {
-        if (cur) recordAnswer({ s: src === 'ak' ? 'ders' : 'quiz', k: 'karar', p: profile?.position ?? 0, q: G.qKey(src, cur.lesson, cur.block), ok: 0, g: session });
-        setAnswered(false);
-        setI((n) => n + 1);
-        return timed ?? 0;
-      }
-      return x - 1;
-    });
+    if (left > 1) { setLeft(left - 1); return; }
+    if (cur) recordAnswer({ s: src === 'ak' ? 'ders' : 'quiz', k: 'karar', p: profile?.position ?? 0, q: G.qKey(src, cur.lesson, cur.block), ok: 0, g: session });
+    setAnswered(false);
+    setI((n) => n + 1);
+    setLeft(timed ?? 0);
   });
   if (!cur)
     return (
@@ -413,11 +410,11 @@ export function QuestionSession({ items, src, title, backHref, timed }: { items:
         <h1>{title}</h1>
       </div>
       <p className="lesson-meta"><span>{t('iq.qOf', { n: i + 1, total: items.length })}</span>{timed ? <span className={left <= 5 ? 'timer low' : 'timer'}>⏱ {left}</span> : null}<span>{lt(findLesson(cur.lesson)?.title ?? { tr: '', en: '' })}</span></p>
-      <BlockView key={i} b={cur.b} seed={Date.now() % 1e9 + i}
+      <BlockView key={i} b={cur.b} seed={seed + i}
         onAnswer={(o) => {
           setAnswered(true);
-          if (!o.retryOk) setScore((s) => s + (o.ok ? 1 : 0));
-          recordAnswer({ s: src === 'ak' ? 'ders' : 'quiz', k: cur.b.t === 'place' ? ('defense' in cur.b.from ? 'def' : 'off') : 'karar', p: profile?.position ?? 0, q: G.qKey(src, cur.lesson, cur.block, o.retryOk ? 'r' : undefined), ok: o.ok ? 1 : 0, g: session });
+          if (!o.retryOk) setScore((s) => s + (o.ok && !o.hint ? 1 : 0));
+          recordAnswer({ s: src === 'ak' ? 'ders' : 'quiz', k: cur.b.t === 'place' ? ('defense' in cur.b.from ? 'def' : 'off') : 'karar', p: profile?.position ?? 0, q: G.qKey(src, cur.lesson, cur.block, o.retryOk ? 'r' : o.hint ? 'h' : undefined), ok: o.ok ? 1 : 0, g: session, e: o.evidence });
         }}
         onNext={() => {
           setAnswered(false);

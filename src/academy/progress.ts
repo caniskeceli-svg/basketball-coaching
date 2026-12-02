@@ -69,24 +69,44 @@ export type Mastery = { tag: SkillTag; n: number; ok: number; rate: number; stat
 /** En az bu kadar ilk deneme cevabı olmadan bir beceri hakkında hüküm verilmez. */
 export const MIN_EVIDENCE = 4;
 
+function firstAttempts(answers: Answer[]) {
+  return answers.flatMap((answer) => {
+    const question = parseQ(answer.q);
+    return question && !question.flag ? [{ answer, question, key: `${question.lesson}:${question.block}` }] : [];
+  }).sort((a, b) => a.answer.t - b.answer.t || a.answer.i.localeCompare(b.answer.i));
+}
+
 export function mastery(answers: Answer[], recent = 60): Mastery[] {
-  const by = new Map<SkillTag, { n: number; ok: number }>();
-  // Her (ders, blok) için en son ilk-deneme cevabı; kavram başına son `recent` cevap.
-  const list = academyAnswers(answers).filter((a) => !a.q.endsWith(':r'));
-  const perTag = new Map<SkillTag, Answer[]>();
-  for (const a of list) {
-    const l = findLesson(parseQ(a.q)!.lesson);
-    for (const t of l?.tags ?? []) perTag.set(t, [...(perTag.get(t) ?? []), a]);
+  const attempts = firstAttempts(answers);
+  const detailed = new Set(attempts.filter(({ answer }) => answer.e?.length).map(({ key }) => key));
+  const perTag = new Map<SkillTag, Map<string, 0 | 1>>();
+  for (const { answer, question, key } of attempts) {
+    const lesson = findLesson(question.lesson);
+    if (!lesson) continue;
+    const block = lesson.blocks[question.block];
+    const scenario = block?.t === 'scenario' ? block.id : undefined;
+    const layout = block?.t === 'place' && 'play' in block.from ? `yer:${block.from.play}:${block.from.step}`
+      : block?.t === 'place' && 'situation' in block.from ? `yer:${block.from.situation}` : key;
+    const marks = answer.e?.length ? answer.e.map((m) => ({
+      key: m.kind === 'scenario' && scenario ? `senaryo:${scenario}:${m.key}` : `${key}:${m.kind}:${m.key}`,
+      ok: m.ok,
+    })) : detailed.has(key) ? [] : [{ key: scenario ? `senaryo:${scenario}:h1` : layout, ok: answer.ok }];
+    for (const tag of lesson.tags) {
+      const recentByItem = perTag.get(tag) ?? new Map<string, 0 | 1>();
+      for (const mark of marks) {
+        recentByItem.delete(mark.key);
+        recentByItem.set(mark.key, mark.ok);
+      }
+      perTag.set(tag, recentByItem);
+    }
   }
-  for (const [t, arr] of perTag) {
-    const last = arr.slice(-recent);
-    by.set(t, { n: last.length, ok: last.filter((a) => a.ok).length });
-  }
-  return [...by.entries()].map(([tag, x]) => {
-    const rate = x.n ? x.ok / x.n : 0;
-    const wrong = x.n - x.ok;
-    const status: Mastery['status'] = x.n < MIN_EVIDENCE ? 'unknown' : rate >= 0.8 ? 'strong' : rate < 0.55 && wrong >= 2 ? 'weak' : 'ok';
-    return { tag, ...x, rate, status };
+  return [...perTag.entries()].map(([tag, evidence]) => {
+    const items = [...evidence.values()].slice(-recent);
+    const n = items.length;
+    const ok = items.filter(Boolean).length;
+    const rate = n ? ok / n : 0;
+    const status: Mastery['status'] = n < MIN_EVIDENCE ? 'unknown' : rate >= 0.8 ? 'strong' : rate < 0.55 && n - ok >= 2 ? 'weak' : 'ok';
+    return { tag, n, ok, rate, status };
   });
 }
 
@@ -96,16 +116,16 @@ export type Mistake = { lesson: string; block: number; at: number; times: number
 
 /** İlk denemede yanlış yapılan ve sonra (başka bir oturumda) ilk denemede doğru yapılmamış sorular. */
 export function mistakes(answers: Answer[]): Mistake[] {
-  const m = new Map<string, Mistake & { fixed: boolean }>();
-  for (const a of academyAnswers(answers)) {
+  const m = new Map<string, Mistake & { fixed: boolean; session?: string }>();
+  for (const a of academyAnswers(answers).sort((x, y) => x.t - y.t)) {
     const q = parseQ(a.q)!;
-    if (q.flag === 'r') continue;
+    if (q.flag === 'r' || (q.flag === 'h' && a.ok)) continue;
     const k = `${q.lesson}:${q.block}`;
     const cur = m.get(k);
-    if (!a.ok) m.set(k, { lesson: q.lesson, block: q.block, at: a.t, times: (cur?.times ?? 0) + 1, fixed: false });
-    else if (cur && !cur.fixed && a.t > cur.at) cur.fixed = true;
+    if (!a.ok) m.set(k, { lesson: q.lesson, block: q.block, at: a.t, times: (cur?.times ?? 0) + 1, fixed: false, session: a.g });
+    else if (cur && !cur.fixed && a.t > cur.at && (!cur.session || cur.session !== a.g)) cur.fixed = true;
   }
-  return [...m.values()].filter((x) => !x.fixed && findLesson(x.lesson)).map(({ fixed: _f, ...x }) => x).sort((a, b) => b.at - a.at);
+  return [...m.values()].filter((x) => !x.fixed && findLesson(x.lesson)).map(({ fixed: _f, session: _s, ...x }) => x).sort((a, b) => b.at - a.at);
 }
 
 const DAY = 86400000;
@@ -115,26 +135,30 @@ export const INTERVALS = [1, 3, 7, 16, 35];
 /** Bir dersin tekrar zamanı: tamamlanmış derslerde, son oturumların başarısına göre. */
 export function reviewDue(p: ProgressMap, answers: Answer[], now: number): { lesson: LessonInfo; due: number; box: number }[] {
   const sessions = new Map<string, { t: number; n: number; ok: number }[]>();
-  const bySession = new Map<string, { lesson: string; t: number; n: number; ok: number }>();
-  for (const a of academyAnswers(answers)) {
-    const q = parseQ(a.q)!;
-    if (q.flag === 'r') continue;
-    const k = (a.g ?? a.i) + '|' + q.lesson;
-    const s = bySession.get(k) ?? { lesson: q.lesson, t: a.t, n: 0, ok: 0 };
-    s.n++;
-    s.ok += a.ok;
-    s.t = Math.max(s.t, a.t);
-    bySession.set(k, s);
+  const bySession = new Map<string, { lesson: string; t: number; items: Map<string, 0 | 1> }>();
+  for (const { answer, question, key } of firstAttempts(answers)) {
+    if (question.src !== 'ak') continue;
+    const group = (answer.g ?? answer.i) + '|' + question.lesson;
+    const session = bySession.get(group) ?? { lesson: question.lesson, t: answer.t, items: new Map() };
+    if (!session.items.has(key)) {
+      session.items.set(key, answer.ok);
+      session.t = answer.t;
+    }
+    bySession.set(group, session);
   }
-  for (const s of bySession.values()) sessions.set(s.lesson, [...(sessions.get(s.lesson) ?? []), s]);
+  for (const s of bySession.values()) sessions.set(s.lesson, [...(sessions.get(s.lesson) ?? []), { t: s.t, n: s.items.size, ok: [...s.items.values()].filter(Boolean).length }]);
   const out: { lesson: LessonInfo; due: number; box: number }[] = [];
   for (const l of LESSONS) {
     if (!isDone(p, l.id)) continue;
     const list = (sessions.get(l.id) ?? []).sort((a, b) => a.t - b.t);
     let box = 0;
-    for (const s of list) box = s.ok / s.n >= 0.8 ? Math.min(INTERVALS.length - 1, box + 1) : 0;
-    const last = Math.max(p[l.id]!, list.at(-1)?.t ?? 0);
-    out.push({ lesson: l, due: last + INTERVALS[box]! * DAY, box });
+    let due = p[l.id]! + DAY;
+    list.forEach((s, i) => {
+      if (i > 0 && s.t < due) return;
+      box = s.ok / s.n >= 0.8 ? Math.min(INTERVALS.length - 1, box + 1) : 0;
+      due = s.t + INTERVALS[box]! * DAY;
+    });
+    out.push({ lesson: l, due, box });
   }
   return out.filter((x) => x.due <= now).sort((a, b) => a.due - b.due);
 }
@@ -255,9 +279,14 @@ export function dailyGoal(p: ProgressMap): number {
   return best;
 }
 
-/** Uygulama içi Basketbol IQ puanı (0–100): son 80 ilk-deneme cevabının ağırlıklı doğruluğu. En az 10 cevap gerekir. */
+/** Uygulama içi Basketbol IQ puanı (0–100): son 80 farklı sorunun yardımsız ilk denemesi. */
 export function iqScore(answers: Answer[]): number | null {
-  const list = academyAnswers(answers).filter((a) => !a.q.endsWith(':r')).slice(-80);
+  const distinct = new Map<string, Answer>();
+  for (const { answer, key } of firstAttempts(answers)) {
+    distinct.delete(key);
+    distinct.set(key, answer);
+  }
+  const list = [...distinct.values()].slice(-80);
   if (list.length < 10) return null;
   let w = 0;
   let s = 0;

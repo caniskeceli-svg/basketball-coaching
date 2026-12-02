@@ -45,7 +45,7 @@ export type Scene =
  * act: seçeneğin sahadaki sonucu (branch.ts hesaplar, animasyonla gösterilir).
  * risky: riskli ama her zaman kötü sonuçlanmayan karar; doğrulama sonucu zorlamaz.
  */
-export type Option = { text: Tx; ok?: true; why: Tx; act?: Action[]; risky?: true };
+export type Option = { id?: string; text: Tx; ok?: true; why: Tx; act?: Action[]; risky?: true };
 
 /** Ders blokları. Her blok bir öğrenme aşamasına düşer (phaseOf). */
 export type Block =
@@ -135,6 +135,8 @@ export type Lesson = {
   v: number;
   /** Kaynaklar (sources.ts kimlikleri). */
   src: string[];
+  /** Geçerli FIBA kural kitabında bu derste kullanılan maddeler. */
+  ruleArticles?: string;
   review: ReviewStatus;
   /** Fiziksel antrenmanlarda: önerilen en küçük yaş ve not. */
   minAge?: number;

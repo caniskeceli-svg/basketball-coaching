@@ -3,12 +3,12 @@ import { learn, no, ok, step, tx, unit } from '../kit';
 /** Ünite 9 — Top oyuna nasıl sokulur? */
 export default unit('rookie', 'r9', [
   {
-    id: 'r-bes-saniye', cat: 'inbound', diff: 1, min: 3, tags: ['inbound', 'rules'],
+    id: 'r-bes-saniye', cat: 'inbound', diff: 1, min: 3, tags: ['inbound', 'rules'], ruleArticles: '17.2.10, 17.3.1', v: 2,
     title: tx('Top çıkarırken 5 saniye', 'Five seconds to inbound'),
     goal: tx('Top çıkaranın topu 5 saniye içinde oyuna sokması gerektiğini bilir.', 'Knows the inbounder must pass the ball in within five seconds.'),
     blocks: [
-      learn('Topu dışarıdan oyuna sokan oyuncunun 5 saniyesi vardır. İçeridekiler hızla boşa çıkmalı.', 'The player inbounding the ball has five seconds. Teammates inside must get open quickly.'),
-      learn('Top sokulurken içerideki oyuncu topu kendisi tutamaz; pas mutlaka sahadaki bir oyuncuya gider.', 'The inbounder cannot step in with the ball; the pass must go to a player on the court.'),
+      learn('FIBA’da top kullanıma hazır olduğunda 5 saniye başlar. Bu süre içinde topu elinden çıkar. Sahadaki arkadaşların hızla boşa çıksın.', 'In FIBA, the five seconds start when the ball is at your disposal. Release it within that time. Your on-court teammates should get open quickly.'),
+      learn('Topu elinde tutarken saha içine basma veya top başka bir oyuncuya dokunmadan topa tekrar dokunma.', 'Stay outside the court while holding the ball and wait for it to touch another player before touching it again.'),
       { t: 'choice', q: tx('Top çıkarıyorsun, herkes kapalı ve 4 saniye oldu. En iyi seçenek?', 'You are inbounding, everyone is covered and four seconds have passed. Best option?'),
         options: [ok('En az riskli arkadaşa hemen pas', 'Pass right away to the least risky teammate', '5 saniye dolarsa top zaten rakibe geçer.', 'If five seconds pass, the ball goes to the other team anyway.'), no('Beklemeye devam ederim', 'Keep waiting', 'Süre dolar ve top rakibe geçer.', 'Time runs out and the ball goes to the other team.')], assess: true },
       { t: 'choice', q: tx('Arkadaşın top çıkarıyor. İçerideki oyuncular ne yapmalı?', 'A teammate is inbounding. What should the players inside do?'),

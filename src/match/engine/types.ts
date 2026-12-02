@@ -113,6 +113,7 @@ export type CoachTip = { key: string; at: number; tone: 'tip' | 'praise' };
 
 export type GameEvent =
   | { kind: 'score'; team: TeamId; points: number; by: PlayerId; assist: PlayerId | null; at: number }
+  | { kind: 'passCaught'; from: PlayerId; to: PlayerId; startedAt: number; at: number; start: Point; end: Point }
   | { kind: 'miss'; by: PlayerId; at: number }
   /** pass: true → pas arası (top havadayken kapıldı); yoksa top sürerken çalındı. */
   | { kind: 'steal'; by: PlayerId; from: PlayerId; at: number; pass?: boolean }

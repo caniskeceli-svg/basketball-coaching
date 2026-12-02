@@ -30,8 +30,8 @@ const ROOKIE_SCENARIOS: MatchScenario[] = [
     success: [{ k: 'catch' }], fail: [{ k: 'turnover' }],
   },
   {
-    id: 'bosluk', format: '3v3', seconds: 12, offense: 'home', ball: 'h2', opp: 'normal',
-    start: { h2: TOP, h1: P(8.8, 8.2), h3: RW, a2: P(7.5, 7.9), a1: P(8.8, 7.0), a3: P(11.9, 5.6) },
+    id: 'bosluk', format: '3v3', seconds: 12, offense: 'home', ball: 'h2', opp: 'easy', anchors: ['h2', 'h3'],
+    start: { h2: TOP, h1: P(6.2, 8.8), h3: RW, a2: P(7.5, 6.8), a1: P(6.0, 6.0), a3: P(11.9, 5.6) },
     title: T('Boşlukta kal', 'Keep your spacing'), goal: T('Topa yığılma: arkadaşlarından uzak, boş bir dış noktada dur.', 'Don\'t crowd: stand in an open outside spot away from teammates.'),
     coach: { start: T('Arkadaşının dibindesin! Boş bir dış noktaya git.', 'You\'re right next to your teammate! Go to an open outside spot.'), hint: T('Sol kanat bomboş.', 'The left wing is empty.'), success: T('Güzel boşluk! Savunma iki kişiyi birden tutamaz.', 'Nice spacing! One defender can\'t guard two.') },
     success: [{ k: 'spaced', secs: 2.5 }], alt: [{ k: 'catch' }], fail: [{ k: 'turnover' }],
@@ -189,8 +189,8 @@ export const RISING_SCENARIOS: MatchScenario[] = [
     success: [{ k: 'catch', short: true }], fail: [{ k: 'turnover' }],
   },
   {
-    id: 'rs-ucgen-pas', academy: 'rising', format: '3v3', seconds: 14, offense: 'home', ball: 'h1', opp: 'normal',
-    start: { h1: TOP, a1: P(7.5, 8.0), h2: RW, a2: P(11.8, 5.8), h3: RC, a3: P(13.0, 2.6) },
+    id: 'rs-ucgen-pas', academy: 'rising', format: '3v3', seconds: 14, offense: 'home', ball: 'h1', opp: 'easy', anchors: ['h2', 'h3'],
+    start: { h1: TOP, a1: P(6.0, 7.4), h2: RW, a2: P(9.8, 5.2), h3: RC, a3: P(10.4, 2.1) },
     title: T('Pas üçgeni: üç pas', 'Passing triangle: three passes'), goal: T('Takım olarak top kaybetmeden üç pas yapın.', 'As a team, make three passes without losing the ball.'),
     coach: { start: T('Tepe, kanat, köşe: üçgeni kullan, topu döndür.', 'Top, wing, corner: use the triangle and move the ball.'), hint: T('Pas verince yeniden açıl ki top geri gelsin.', 'After passing, get open again so the ball comes back.'), success: T('Üç pas, sıfır kayıp!', 'Three passes, zero turnovers!') },
     success: [{ k: 'teamPasses', n: 3 }], alt: [{ k: 'score', by: 'team' }], fail: [{ k: 'turnover' }],

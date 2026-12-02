@@ -73,8 +73,8 @@ function LessonRun({ lesson }: { lesson: LessonInfo }) {
   const record = (blockIdx: number, b: Block, o: Outcome) => {
     const flag = o.retryOk ? 'r' : o.hint ? 'h' : undefined;
     const q = qKey('ak', lesson.id, blockIdx, flag);
-    recordAnswer({ s: 'ders', k: kindOf(b, lesson), p: profile?.position ?? 0, q, ok: o.ok ? 1 : 0, g: session, ...(o.m !== undefined ? { m: Math.min(400, Math.round(o.m * 10)) } : {}) });
-    if (!o.retryOk) setResults((r) => [...r.filter((x) => x.block !== blockIdx), { block: blockIdx, ok: o.ok, q }]);
+    recordAnswer({ s: 'ders', k: kindOf(b, lesson), p: profile?.position ?? 0, q, ok: o.ok ? 1 : 0, g: session, e: o.evidence, ...(o.m !== undefined ? { m: Math.min(400, Math.round(o.m * 10)) } : {}) });
+    if (!o.retryOk) setResults((r) => [...r.filter((x) => x.block !== blockIdx), { block: blockIdx, ok: o.ok && !o.hint, q }]);
   };
   const next = () => setPos((p) => p + 1);
   const after = nextLessonOf(lesson.id);
@@ -122,7 +122,15 @@ function LessonRun({ lesson }: { lesson: LessonInfo }) {
           )}
           <details className="lesson-sources">
             <summary>{t('academy.sources')}</summary>
-            <ul>{lesson.src.map((s) => <li key={s}>{findSource(s) ? lt(findSource(s)!.name) : s}</li>)}</ul>
+            <ul>{lesson.src.map((id) => {
+              const source = findSource(id);
+              const name = source ? lt(source.name) : id;
+              const articles = id === 'fiba-rules' && lesson.ruleArticles ? ' · ' + lesson.ruleArticles : '';
+              return <li key={id}>
+                {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{name}</a> : name}{articles}
+                {source?.note && <p>{lt(source.note)}</p>}
+              </li>;
+            })}</ul>
             <p className="hint">{t('academy.reviewStatus.internal')}</p>
           </details>
           <div className="btn-row">
@@ -151,10 +159,10 @@ export function BlockView({ b, seed, onAnswer, onNext }: { b: Block; seed: numbe
   const p = { onAnswer, onNext };
   switch (b.t) {
     case 'learn': return <LearnBlock b={b} {...p} />;
-    case 'watch': return <WatchBlock b={b} {...p} />;
-    case 'choice': return <ChoiceBlock b={b} {...p} />;
-    case 'persp': return <PerspBlock b={b} {...p} />;
-    case 'order': return <OrderBlock b={b} {...p} />;
+    case 'watch': return <WatchBlock b={b} seed={seed} {...p} />;
+    case 'choice': return <ChoiceBlock b={b} seed={seed} {...p} />;
+    case 'persp': return <PerspBlock b={b} seed={seed} {...p} />;
+    case 'order': return <OrderBlock b={b} seed={seed} {...p} />;
     case 'zone': return <ZoneBlock b={b} {...p} />;
     case 'pass': return <PassBlock b={b} {...p} />;
     case 'place': return <PlaceBlock b={b} seed={seed} {...p} />;

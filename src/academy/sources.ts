@@ -4,26 +4,42 @@ import type { Tx } from './types';
  * Ders kaynakları. Bir dersin kaynağı, konunun genel dayanağıdır; ders metni o kaynaktan
  * kelime kelime alınmış değildir. Hiçbir ders uzman onaylı değildir (review: 'internal').
  */
-export type Source = { id: string; name: Tx; kind: 'rules' | 'coaching' | 'app'; note?: Tx };
+export type Source = { id: string; name: Tx; kind: 'rules' | 'coaching' | 'app'; note?: Tx; url?: string };
 
 export const SOURCES: Source[] = [
   {
     id: 'fiba-rules',
     kind: 'rules',
-    name: { tr: 'FIBA Resmî Basketbol Kuralları (2024)', en: 'FIBA Official Basketball Rules (2024)' },
-    note: { tr: 'Resmî kurallar. Okul, kulüp ve yaş liglerinde değişebilir.', en: 'Official rules. School, club and age leagues may differ.' },
+    name: { tr: 'FIBA Resmî Basketbol Kuralları 2026 v1.1', en: 'FIBA Official Basketball Rules 2026 v1.1' },
+    url: 'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf',
+    note: { tr: '1 Ekim 2026’dan itibaren geçerli 5’e 5 kuralları. Kendi liginin talimatını kontrol et.', en: 'Five-on-five rules effective 1 October 2026. Check your competition’s regulations.' },
   },
   {
     id: 'fiba-mini',
     kind: 'rules',
-    name: { tr: 'FIBA Mini-Basketbol kuralları', en: 'FIBA Mini-Basketball rules' },
+    name: { tr: 'FIBA Mini-Basketbol kılavuzu', en: 'FIBA Mini-Basketball guide' },
+    url: 'https://about.fiba.basketball/en/services/resource-hub/downloads',
     note: { tr: 'Küçük yaşlar için uyarlanmış kurallar (alçak pota, küçük top). Ülkeden ülkeye değişir.', en: 'Rules adapted for young ages (lower basket, smaller ball). Vary by country.' },
   },
   {
     id: 'youth-guidelines',
     kind: 'coaching',
     name: { tr: 'Jr. NBA / USA Basketball çocuk basketbolu kılavuzları', en: 'Jr. NBA / USA Basketball youth guidelines' },
+    url: 'https://youthguidelines.nba.com/',
     note: { tr: 'Yaşa uygun oyun ve antrenman önerileri için genel dayanak.', en: 'General basis for age-appropriate play and practice.' },
+  },
+  {
+    id: 'tbf-minikler',
+    kind: 'rules',
+    name: { tr: 'TBF Minikler Şenliği oyun kuralları', en: 'Turkish Basketball Federation mini-basketball festival rules' },
+    url: 'https://www.tbf.org.tr/minikler-senligi/oyun-kurallari',
+    note: { tr: 'Türkiye’deki organizasyon örneği. Sezonuna ve ligine ait talimatı koçuna sor.', en: 'An example from Türkiye. Ask your coach for your league’s current season rules.' },
+  },
+  {
+    id: 'tbf-fiba-2026',
+    kind: 'rules',
+    name: { tr: 'TBF 2026 FIBA kural değişiklikleri', en: 'Turkish Basketball Federation summary of the 2026 FIBA changes' },
+    url: 'https://tbf.org.tr/ligler/16848/haber/fiba-resmi-basketbol-kurallarindaki-degisiklikleri-yayimladi-2026-07-23',
   },
   {
     id: 'player-dev',
