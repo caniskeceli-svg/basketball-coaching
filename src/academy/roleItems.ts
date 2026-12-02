@@ -2,7 +2,7 @@ import { BUILTIN_PLAYS } from '../plays';
 import type { PlayerId } from '../plays/schema';
 import { lt } from '../i18n';
 import type { Block } from './types';
-import type { QItem } from './ui/AcademyScreens';
+import type { QItem } from './ui/QuestionSession';
 import { shuffle } from '../lib/geom';
 
 /**

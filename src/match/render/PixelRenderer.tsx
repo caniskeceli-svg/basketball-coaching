@@ -237,6 +237,8 @@ function ball(ctx: CanvasRenderingContext2D, s: MatchState, trail: { x: number; 
   });
   const x = Math.round(b.x) - 3;
   const y = Math.round(b.y) - 6;
+  px(ctx, x, y - 1, 7, 9, '#fff7ed');
+  px(ctx, x - 1, y, 9, 7, '#fff7ed');
   px(ctx, x + 1, y, 5, 7, '#0e0c18');
   px(ctx, x, y + 1, 7, 5, '#0e0c18');
   px(ctx, x + 1, y + 1, 5, 5, '#f97316');
@@ -340,9 +342,14 @@ export function PixelRenderer({ state, tick, homeColor }: RendererProps) {
       ctx.fillRect(Math.round(f.x - sw / 2), Math.round(f.y) - 1, sw, 3);
       // Seçim işareti: kontrol ettiğin oyuncunun ayağında halka + başının üstünde ok
       if (p.human && p.team === 'home') {
-        const pulse = Math.floor(s.time * 3) % 2;
-        ctx.fillStyle = '#facc15';
-        for (let a = 0; a < 20; a++) ctx.fillRect(Math.round(f.x + Math.cos((a / 20) * Math.PI * 2) * (8 + pulse)), Math.round(f.y + Math.sin((a / 20) * Math.PI * 2) * (3 + pulse * 0.5)), 1, 1);
+        ctx.beginPath();
+        ctx.ellipse(Math.round(f.x), Math.round(f.y), 10, 4, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = '#171322';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.strokeStyle = '#ffea70';
+        ctx.lineWidth = 2;
+        ctx.stroke();
       }
       // Pas seçeneği: açık arkadaşın ayağında yeşil, riskli olanda kırmızı ok
       const opt = s.passOptions.find((o) => o.to === p.id);
@@ -356,10 +363,12 @@ export function PixelRenderer({ state, tick, homeColor }: RendererProps) {
       const sprite = characterSprite(lookOf(p, i, homeColor), dirOf(p.facing.x, p.facing.y), pose, frame);
       ctx.drawImage(sprite, Math.round(f.x - SPRITE_W / 2), Math.round(f.y - FOOT_Y - jump));
       if (p.human && p.team === 'home') {
-        const by = Math.round(f.y - FOOT_Y - jump - 6 - (Math.floor(s.time * 4) % 2));
-        px(ctx, f.x - 3, by, 7, 1, '#facc15');
-        px(ctx, f.x - 2, by + 1, 5, 1, '#facc15');
-        px(ctx, f.x - 1, by + 2, 3, 1, '#facc15');
+        const by = Math.round(f.y - FOOT_Y - jump - 9);
+        px(ctx, f.x - 5, by - 1, 11, 4, '#171322');
+        px(ctx, f.x - 3, by + 3, 7, 2, '#171322');
+        px(ctx, f.x - 4, by, 9, 2, '#ffea70');
+        px(ctx, f.x - 3, by + 2, 7, 1, '#ffea70');
+        px(ctx, f.x - 1, by + 3, 3, 1, '#ffea70');
       }
       if (holder === p) {
         ball(ctx, s, trail.current);

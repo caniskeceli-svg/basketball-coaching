@@ -183,11 +183,20 @@ main { flex: 1; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .ctrl-speed { border-radius: 26px; padding: 0 14px; font-weight: 900; }
 
 /* Modal */
-.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
-.modal { background: var(--surface); width: 100%; max-width: 560px; max-height: 88dvh; overflow: auto; border-radius: 22px 22px 0 0; padding: 8px 16px 24px; }
-@media (min-width: 640px) { .modal-backdrop { align-items: center; } .modal { border-radius: 22px; } }
+.modal::backdrop { background: rgba(0, 0, 0, 0.45); }
+.modal { position: fixed; inset: auto 0 0; margin: 0 auto; color: var(--text); background: var(--surface); width: 100%; max-width: 560px; max-height: 88dvh; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 22px 22px 0 0; padding: 8px 16px max(24px, env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .modal { inset: 0; height: fit-content; margin: auto; border-radius: 22px; } }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }
 .modal-head h2 { margin: 0; }
+.pwa-update { display: flex; gap: 10px; align-items: center; justify-content: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.court-position-controls, .court-answer-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.court-position-controls { margin: 6px 0; }
+.court-position-controls .btn { min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 1.2rem; }
+.court-answer-tools { align-items: center; margin-top: 6px; }
+.editor-position { margin-top: 8px; }
+.editor-position summary { padding: 9px; cursor: pointer; }
+.court-cursor { fill: none; stroke: var(--primary); stroke-width: 0.12; stroke-dasharray: 0.18 0.1; }
 .legend-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .legend-list li { display: flex; align-items: center; gap: 12px; }
 .legend-list svg { flex-shrink: 0; }
@@ -578,7 +587,6 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .match-stats tr.away td { color: var(--muted); }
 .match-metrics { padding-left: 18px; }
 .feedback.mid { background: #fef3c7; color: #78350f; }
-@media (min-width: 900px) { .match-layout .match-stage { width: min(100%, 600px); justify-self: center; } }
 @media (hover: none) { .match-keys { display: none; } }
 .match-canvas.tactical { max-height: 62vh; }
 
@@ -635,16 +643,23 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
   .match-clock small { display: none; }
   .match-status { display: none; }
   .match-toolbar { margin: 4px 0 0; }
-  .match-toolbar .btn-small { min-height: 34px; padding: 0 10px; font-size: 0.8rem; }
-  .match-layout { grid-template-columns: auto 1fr auto; grid-template-areas: 'left stage right'; gap: 8px; }
-  .match-layout .match-stage { height: calc(100vh - 84px); max-width: none; display: flex; justify-content: center; background: transparent; }
+  .match-toolbar .btn-small { min-height: 40px; padding: 0 10px; font-size: 0.8rem; }
+  .match-layout { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'left stage right'; gap: 8px; }
+  .match-layout .match-stage { height: calc(100dvh - 92px); max-width: none; display: flex; justify-content: center; background: transparent; }
   .match-layout .match-canvas { height: 100%; width: auto; max-width: 100%; }
   .match-layout .match-canvas.tactical { max-height: none; }
   .match-stick { width: 120px; height: 120px; }
   .match-btns.easy { max-width: 200px; grid-template-columns: 1fr; }
   .match-btns.easy .match-btn.big:only-child { grid-column: auto; }
   .match-btns.advanced { max-width: 190px; }
-  .match-keys, .match-actions { display: none; }
+  .match-keys { display: none; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 710px) {
+  .match-layout .match-stage { height: calc(100dvh - 130px); }
+}
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  .match-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'stage'; }
+  .match-layout .match-stage { height: auto; width: min(100%, 510px, max(270px, calc(100dvh - 260px))); justify-self: center; }
 }
 /* Koç balonu B ve C'de üstte (tribün tarafı) dursun ki oyuncuları kapatmasın; A'da altta (pota üstte). */
 .match-stage.view-B .coach-tip, .match-stage.view-C .coach-tip { top: 8px; bottom: auto; }

@@ -8,7 +8,7 @@ import { LESSONS } from '../index';
 import * as G from '../progress';
 import { isQuestion, type Block, type SkillTag } from '../types';
 import { roleItems } from '../roleItems';
-import { QuestionSession, reviewItems, type QItem } from './AcademyScreens';
+import { QuestionSession, reviewItems, type QItem } from './QuestionSession';
 
 /**
  * Basketbol IQ Merkezi: ders sorularından ve taktiklerden oluşan alıştırmalar.

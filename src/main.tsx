@@ -5,7 +5,6 @@ import { App } from './App';
 import { AppStateProvider } from './state/AppState';
 import './styles/app.css';
 import { initializeStore } from './state/store';
-import { registerSW } from 'virtual:pwa-register';
 
 const initial = initializeStore();
 
@@ -18,11 +17,3 @@ createRoot(document.getElementById('root')!).render(
     </AppStateProvider>
   </StrictMode>,
 );
-
-// Yeni sürüm yayınlanınca uygulama kendini güncellesin: açılışta ve açık kaldıkça 15 dakikada bir kontrol.
-registerSW({
-  immediate: true,
-  onRegisteredSW(_url, reg) {
-    if (reg) window.setInterval(() => void reg.update(), 15 * 60 * 1000);
-  },
-});

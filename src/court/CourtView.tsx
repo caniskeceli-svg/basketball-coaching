@@ -131,7 +131,7 @@ export function CourtView(props: CourtViewProps) {
   };
 
   const onDown = (e: RPointerEvent<SVGSVGElement>) => {
-    if (!interactive) return;
+    if (!interactive || gesture.current || !e.isPrimary || e.button !== 0) return;
     const c = toCourt(e);
     if (!c) return;
     const hit = Math.max(r * 1.3, MIN_TOUCH_PX / c.scale);
@@ -168,7 +168,7 @@ export function CourtView(props: CourtViewProps) {
     const g = gesture.current;
     if (!g || g.pointerId !== e.pointerId) return;
     gesture.current = null;
-    if (g.dragging) props.onDragEnd?.(g.id, g.last);
+    if (g.dragging) props.onDragEnd?.(g.id, toCourt(e)?.p ?? g.last);
     else props.onPlayerTap?.(g.id);
   };
 
@@ -190,7 +190,7 @@ export function CourtView(props: CourtViewProps) {
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
-      onPointerCancel={onUp}
+      onPointerCancel={(e) => { if (gesture.current?.pointerId === e.pointerId) gesture.current = null; }}
     >
       <rect x={vb.x} y={vb.y} width={vb.w} height={vb.h} fill={pal.outside} />
       <CourtMarkings court={court} pal={pal} />

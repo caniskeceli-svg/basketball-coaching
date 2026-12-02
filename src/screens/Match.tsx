@@ -104,12 +104,11 @@ function MatchRun({ setup, onSetup, onExit, onRestart }: { setup: Setup; onSetup
   const { profile } = useAppState();
   const homeColor = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
   // Maç durumu bir ref'te: görünüm değişince sıfırlanmaz (bütün görünümler aynı durumu okur).
-  const state = useRef<MatchState>(
-    createMatch({
+  const [initialMatch] = useState(() => createMatch({
       format: setup.format, difficulty: setup.difficulty, coach: setup.coach, rules: setup.rules,
       switching: setup.mode === 'free', ...LENGTH_CFG[setup.length], seed: Date.now() % 1e9,
-    }),
-  );
+    }));
+  const state = useRef(initialMatch);
   const [tick, setTick] = useState(0);
   const [paused, setPaused] = useState(false);
   const [intro, setIntro] = useState(3);
@@ -117,7 +116,8 @@ function MatchRun({ setup, onSetup, onExit, onRestart }: { setup: Setup; onSetup
   const [soundPrefs, setSoundPrefs] = useState<SoundPrefs>(loadSoundPrefs);
   const [showSound, setShowSound] = useState(false);
   const input = useMatchInput(!paused, setup.control);
-  const sound = useRef(new MatchSound());
+  const [soundEngine] = useState(() => new MatchSound());
+  const sound = useRef(soundEngine);
   const acc = useRef(0);
   const snaps = useRef<Snapshot[]>([]);
   const s = state.current;
@@ -267,6 +267,8 @@ function MatchRun({ setup, onSetup, onExit, onRestart }: { setup: Setup; onSetup
         </div>
         <button className="btn btn-small" aria-pressed={showSound} onClick={() => setShowSound(!showSound)}>{soundPrefs.muted ? t('match.sound.off') : t('match.sound.on')}</button>
         {!ended && <button className="btn btn-small" onClick={() => setPaused(!paused)}>{t(paused ? 'match.resume' : 'match.pause')}</button>}
+        {!ended && <button className="btn btn-small" onClick={onRestart}>{t('match.restart')}</button>}
+        {!ended && <button className="btn btn-small" onClick={onExit}>{t('match.settings')}</button>}
       </div>
       {showSound && (
         <div className="sound-panel card">
@@ -280,14 +282,7 @@ function MatchRun({ setup, onSetup, onExit, onRestart }: { setup: Setup; onSetup
           </label>
         </div>
       )}
-      {!ended ? (
-        <div className="btn-row match-actions">
-          <button className="btn" onClick={onRestart}>{t('match.restart')}</button>
-          <button className="btn" onClick={onExit}>{t('match.settings')}</button>
-        </div>
-      ) : (
-        <MatchEnd s={s} onRestart={onRestart} onExit={onExit} />
-      )}
+      {ended && <MatchEnd s={s} onRestart={onRestart} onExit={onExit} />}
       <p className="hint match-keys">{t(setup.control === 'easy' ? 'match.keysEasy' : 'match.keys')}</p>
     </div>
   );

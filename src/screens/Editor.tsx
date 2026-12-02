@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CourtView, type ArrowDraw } from '../court/CourtView';
 import { buildTimeline, finalFrame } from '../anim/timeline';
 import { PlayPlayer } from '../components/PlayPlayer';
+import { CourtPositionControls } from '../components/CourtPositionControls';
 import { ShareButtons } from '../components/ShareButtons';
 import { Icon } from '../components/Icon';
 import * as ops from '../editor/ops';
@@ -34,6 +35,7 @@ export function Editor({ initial }: { initial: Play }) {
   const [tool, setTool] = useState<Tool>('move');
   const [drag, setDrag] = useState<{ id: PlayerId; p: Point } | null>(null);
   const [passer, setPasser] = useState<PlayerId | null>(null);
+  const [picked, setPicked] = useState<PlayerId | null>(null);
   const [preview, setPreview] = useState(false);
   const [saved, setSaved] = useState(false);
   const play = hist.present;
@@ -75,6 +77,8 @@ export function Editor({ initial }: { initial: Play }) {
   }
 
   const ids = PLAYER_IDS.filter((id) => step.players[id]);
+  const selected = picked && step.players[picked] ? picked : null;
+  const canMove = tool !== 'pass' && tool !== 'ball';
   const toolDisabled = (tl: Tool) => i === 0 && NEEDS_PREV.includes(tl);
 
   const onDragMove = (id: PlayerId, p: Point) => setDrag({ id, p });
@@ -96,7 +100,7 @@ export function Editor({ initial }: { initial: Play }) {
         commit(ops.addPass(play, i, passer, id));
         setPasser(null);
       }
-    }
+    } else if (canMove) setPicked(id);
   };
 
   const save = () => {
@@ -158,15 +162,26 @@ export function Editor({ initial }: { initial: Play }) {
             players={frame.players}
             ball={frame.ball}
             arrows={arrows}
-            highlightId={hl}
+            highlightId={selected ?? hl}
             labels={labels}
             interactiveIds={ids}
             onPlayerTap={onTap}
+            onCourtTap={canMove && selected ? (point) => onDragEnd(selected, point) : undefined}
             onDragMove={onDragMove}
             onDragEnd={onDragEnd}
             ariaLabel={t('editor.courtAria')}
           />
         </div>
+        <details className="editor-position">
+          <summary>{t('editor.playerControls')}</summary>
+          <div className="court-answer-tools" role="group" aria-label={t('editor.playerControls')}>
+            {ids.map((id) => <button type="button" key={id} className="btn" aria-pressed={canMove ? selected === id : tool === 'pass' ? passer === id : step.ball === id}
+              onClick={() => onTap(id)}>
+              {t(isOffense(id) ? 'court.playerNumber' : 'court.defenderNumber', { n: id.slice(1) })}
+            </button>)}
+          </div>
+          {selected && canMove && <CourtPositionControls court={play.court} current={step.players[selected]!} onMove={(point) => onDragEnd(selected, point)} />}
+        </details>
         <div className="step-bar">
           <button className="icon-btn" onClick={() => setStepIdx(Math.max(0, i - 1))} disabled={i === 0} aria-label={t('watch.prev')}>
             <Icon name="left" />

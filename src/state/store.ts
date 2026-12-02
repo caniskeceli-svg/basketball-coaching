@@ -320,7 +320,8 @@ export function update(fn: (d: AppData) => AppData, now = Date.now()): AppData {
 function writeUpdate(fn: (d: AppData) => AppData, now: number, recover = false): AppData {
   const prevRaw = getRaw(DATA_KEY);
   const cur = load();
-  const recoveryCopy = recover && !cur.writable && !cur.problems.includes('unsupported') && (prevRaw === null || quarantine(prevRaw, 'before-recovery'));
+  const recoveryCopy = recover && !cur.writable && !cur.problems.includes('unsupported') && !cur.problems.includes('storage')
+    && (prevRaw === null || quarantine(prevRaw, 'before-recovery'));
   const next: AppData = { ...fn(structuredClone(cur.data)), version: 2, updatedAt: now };
   lastWriteOk = (cur.writable || recoveryCopy) && setRaw(DATA_KEY, JSON.stringify(next));
   if (lastWriteOk && cur.source === 'v2' && !cur.problems.length) rotateDaily(prevRaw, now);

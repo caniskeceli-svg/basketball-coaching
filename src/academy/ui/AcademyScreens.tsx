@@ -1,14 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { useAppState } from '../../state/AppState';
-import { answerId } from '../../stats/answers';
 import { href } from '../../lib/router';
 import { lt, t, tDyn } from '../../i18n';
-import { ACADEMIES, CATEGORIES, PLANNED, PLANNED_UNITS, findAcademy } from '../academies';
-import { LESSONS, findLesson, lessonsOfUnit, unitsOf } from '../index';
+import { ACADEMIES, CATEGORIES, PLANNED, PLANNED_UNITS, UNITS, findAcademy } from '../academies';
+import { LESSONS, lessonsOfUnit, unitsOf } from '../index';
 import * as G from '../progress';
-import { CATEGORY_IDS, isQuestion, type AcademyId, type Block, type CategoryId, type LessonInfo } from '../types';
-import { BlockView } from './LessonPlayer';
-import { SCENARIOS } from '../../match/scenario';
+import { CATEGORY_IDS, type AcademyId, type CategoryId, type LessonInfo } from '../types';
+import { SCENARIOS } from '../../match/scenario/scenarios';
+
+const SEARCH = LESSONS.map((lesson) => ({
+  lesson,
+  tr: [lesson.title.tr, lesson.goal.tr, ...lesson.tags].join(' ').toLocaleLowerCase('tr'),
+  en: [lesson.title.en, lesson.goal.en, ...lesson.tags].join(' ').toLocaleLowerCase('en'),
+}));
 
 function useLearner() {
   const { data, profile } = useAppState();
@@ -251,6 +255,7 @@ function Certificate({ academy }: { academy: AcademyId }) {
 export function LessonList({ filter, arg }: { filter: string; arg?: string }) {
   const { p, answers } = useLearner();
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const now = Date.now();
   let title = '';
   let list: LessonInfo[] = [];
@@ -275,8 +280,10 @@ export function LessonList({ filter, arg }: { filter: string; arg?: string }) {
     list = G.reviewDue(p, answers, now).map((d) => d.lesson);
   } else if (filter === 'ara') {
     title = t('academy.search');
-    const q = query.trim().toLocaleLowerCase('tr');
-    list = q.length < 2 ? [] : LESSONS.filter((l) => [l.title.tr, l.title.en, l.goal.tr, l.goal.en, ...l.tags].join(' ').toLocaleLowerCase('tr').includes(q));
+    const q = deferredQuery.trim();
+    const tr = q.toLocaleLowerCase('tr');
+    const en = q.toLocaleLowerCase('en');
+    list = q.length < 2 ? [] : SEARCH.filter((item) => item.tr.includes(tr) || item.en.includes(en)).map((item) => item.lesson);
   } else if (filter === 'rozet') return <Badges />;
   else if (filter === 'senaryo') return <ScenarioList />;
   return (
@@ -312,7 +319,7 @@ function Badges() {
         {list.map((b) => (
           <li key={b.id} className={b.earned ? 'earned' : ''}>
             <span aria-hidden="true">{b.icon}</span>
-            <small>{b.id.startsWith('unite:') ? lt(unitsOf('rookie').find((u) => 'unite:' + u.id === b.id)!.title) : b.id.startsWith('akademi:') ? lt(findAcademy(b.id.slice(8))!.title) : tDyn(`academy.badge.${b.id}`)}</small>
+            <small>{b.id.startsWith('unite:') ? lt(UNITS.find((u) => 'unite:' + u.id === b.id)?.title) : b.id.startsWith('akademi:') ? lt(findAcademy(b.id.slice(8))!.title) : tDyn(`academy.badge.${b.id}`)}</small>
           </li>
         ))}
       </ul>
@@ -351,96 +358,4 @@ function ScenarioList() {
       </ol>
     </div>
   );
-}
-
-/** Hata tekrarı ve IQ oturumları için soru listesi: (ders, blok) çiftleri. */
-export type QItem = { lesson: string; block: number; b: Block };
-
-/** Hata kütüphanesinden tekrar listesi: aynı soru + aynı kavramdan başka bir soru (farklı pozisyon). */
-export function reviewItems(answers: ReturnType<typeof useLearner>['answers'], limit = 8): QItem[] {
-  const out: QItem[] = [];
-  for (const m of G.mistakes(answers)) {
-    const l = findLesson(m.lesson);
-    const b = l?.blocks[m.block];
-    if (!l || !b) continue;
-    out.push({ lesson: l.id, block: m.block, b });
-    // Aynı kavram, başka durum: aynı etiketli başka bir dersten bir soru.
-    const other = LESSONS.find((x) => x.id !== l.id && x.tags.some((tg) => l.tags.includes(tg)) && x.blocks.some((bb) => isQuestion(bb) && bb.t !== 'watch' && !out.some((o) => o.lesson === x.id)));
-    if (other) {
-      const k = other.blocks.findIndex((bb) => isQuestion(bb) && bb.t !== 'watch');
-      out.push({ lesson: other.id, block: k, b: other.blocks[k]! });
-    }
-    if (out.length >= limit) break;
-  }
-  return out.slice(0, limit);
-}
-
-/** Soru oturumu (hata tekrarı, IQ merkezi): her soruyu sırayla gösterir ve kaydeder. */
-export function QuestionSession({ items, src, title, backHref, timed }: { items: QItem[]; src: 'ak' | 'iq'; title: string; backHref: string; timed?: number }) {
-  const { recordAnswer, profile } = useAppState();
-  const [i, setI] = useState(0);
-  const [score, setScore] = useState(0);
-  const [seed] = useState(() => Date.now() % 1e9);
-  const session = useMemo(() => (src === 'ak' ? 'rev' : 'iq') + answerId(), [src]);
-  const [left, setLeft] = useState(timed ?? 0);
-  const [answered, setAnswered] = useState(false);
-  const cur = items[i];
-  useTimer(!!timed && !!cur && !answered, () => {
-    if (left > 1) { setLeft(left - 1); return; }
-    if (cur) recordAnswer({ s: src === 'ak' ? 'ders' : 'quiz', k: 'karar', p: profile?.position ?? 0, q: G.qKey(src, cur.lesson, cur.block), ok: 0, g: session });
-    setAnswered(false);
-    setI((n) => n + 1);
-    setLeft(timed ?? 0);
-  });
-  if (!cur)
-    return (
-      <div className="page">
-        <div className="card center story-card">
-          <p className="big-score">{t('iq.done', { n: score, total: items.length })}</p>
-          <a className="btn btn-primary btn-big" href={backHref}>{t('common.back')}</a>
-        </div>
-      </div>
-    );
-  return (
-    <div className="page page-player">
-      <div className="title-row">
-        <a className="icon-btn" href={backHref} aria-label={t('common.back')}>
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-        </a>
-        <h1>{title}</h1>
-      </div>
-      <p className="lesson-meta"><span>{t('iq.qOf', { n: i + 1, total: items.length })}</span>{timed ? <span className={left <= 5 ? 'timer low' : 'timer'}>⏱ {left}</span> : null}<span>{lt(findLesson(cur.lesson)?.title ?? { tr: '', en: '' })}</span></p>
-      <BlockView key={i} b={cur.b} seed={seed + i}
-        onAnswer={(o) => {
-          setAnswered(true);
-          if (!o.retryOk) setScore((s) => s + (o.ok && !o.hint ? 1 : 0));
-          recordAnswer({ s: src === 'ak' ? 'ders' : 'quiz', k: cur.b.t === 'place' ? ('defense' in cur.b.from ? 'def' : 'off') : 'karar', p: profile?.position ?? 0, q: G.qKey(src, cur.lesson, cur.block, o.retryOk ? 'r' : o.hint ? 'h' : undefined), ok: o.ok ? 1 : 0, g: session, e: o.evidence });
-        }}
-        onNext={() => {
-          setAnswered(false);
-          setLeft(timed ?? 0);
-          setI(i + 1);
-        }} />
-    </div>
-  );
-}
-
-function useTimer(on: boolean, tick: () => void) {
-  useEffect(() => {
-    if (!on) return;
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  });
-}
-
-/** #/ogren/tekrar: hata kütüphanesi tekrarı */
-export function MistakeReview() {
-  const { answers } = useLearner();
-  // Oturum başında bir kez kurulur (cevaplar kaydedildikçe liste değişmesin).
-  const [items] = useState(() => reviewItems(answers));
-  if (!items.length)
-    return (
-      <div className="page"><div className="card center story-card"><p className="big-score">{t('academy.noMistakes')}</p><a className="btn btn-primary btn-big" href={href('ogren')}>{t('common.back')}</a></div></div>
-    );
-  return <QuestionSession items={items} src="ak" title={t('academy.fixTitle')} backHref={href('ogren')} />;
 }

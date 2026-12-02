@@ -1,38 +1,49 @@
-import { TacticsLab } from './screens/TacticsLab';
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { useAppState } from './state/AppState';
 import { useRoute, href } from './lib/router';
-import { Onboarding } from './screens/Onboarding';
 import { Home } from './screens/Home';
-import { WatchList } from './screens/WatchList';
-import { WatchPlay } from './screens/WatchPlay';
-import { Settings } from './screens/Settings';
-import { Scenario } from './screens/Scenario';
-import { Quiz } from './screens/Quiz';
-import { EditorRoute } from './screens/EditorHome';
-import { SharedPlay } from './screens/SharedPlay';
-import { Glossary } from './screens/Glossary';
-import { GameScreen, GamesList, DefendGames } from './screens/Games';
-import { FunderChapter, FunderMap, LikeChapter, LikeMap } from './screens/LikeStory';
-import { AcademyHome, AcademyMap, LessonList, MistakeReview } from './academy/ui/AcademyScreens';
-import { LessonScreen } from './academy/ui/LessonPlayer';
-import { IQCenter } from './academy/ui/IQCenter';
-import { ScenarioPage } from './academy/ui/ScenarioPage';
-import { PositionsScreen } from './screens/PositionsScreen';
-import { MyStar } from './screens/MyStar';
-import { Progress } from './screens/Progress';
-import { Films } from './screens/Films';
-import { Match } from './screens/Match';
-import { WhoIsPlaying } from './screens/WhoIsPlaying';
 import { ProfilePicker } from './components/ProfilePicker';
 import { Avatar } from './components/Avatar';
 import { Modal } from './components/Modal';
-import { FamilyJoin } from './screens/FamilyJoin';
 import { useSyncEngine } from './sync/useSync';
 import { Legend } from './components/Legend';
 import { Icon } from './components/Icon';
 import { NAV } from './nav';
 import { t } from './i18n';
+import { Loading } from './components/Loading';
+import { PwaUpdateNotice } from './components/PwaUpdateNotice';
+
+const TacticsLab = lazy(() => import('./screens/TacticsLab').then((m) => ({ default: m.TacticsLab })));
+const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })));
+const WatchList = lazy(() => import('./screens/WatchList').then((m) => ({ default: m.WatchList })));
+const WatchPlay = lazy(() => import('./screens/WatchPlay').then((m) => ({ default: m.WatchPlay })));
+const Settings = lazy(() => import('./screens/Settings').then((m) => ({ default: m.Settings })));
+const Scenario = lazy(() => import('./screens/Scenario').then((m) => ({ default: m.Scenario })));
+const Quiz = lazy(() => import('./screens/Quiz').then((m) => ({ default: m.Quiz })));
+const EditorRoute = lazy(() => import('./screens/EditorHome').then((m) => ({ default: m.EditorRoute })));
+const SharedPlay = lazy(() => import('./screens/SharedPlay').then((m) => ({ default: m.SharedPlay })));
+const Glossary = lazy(() => import('./screens/Glossary').then((m) => ({ default: m.Glossary })));
+const GameScreen = lazy(() => import('./screens/Games').then((m) => ({ default: m.GameScreen })));
+const GamesList = lazy(() => import('./screens/Games').then((m) => ({ default: m.GamesList })));
+const DefendGames = lazy(() => import('./screens/Games').then((m) => ({ default: m.DefendGames })));
+const FunderChapter = lazy(() => import('./screens/LikeStory').then((m) => ({ default: m.FunderChapter })));
+const FunderMap = lazy(() => import('./screens/LikeStory').then((m) => ({ default: m.FunderMap })));
+const LikeChapter = lazy(() => import('./screens/LikeStory').then((m) => ({ default: m.LikeChapter })));
+const LikeMap = lazy(() => import('./screens/LikeStory').then((m) => ({ default: m.LikeMap })));
+const AcademyHome = lazy(() => import('./academy/ui/AcademyScreens').then((m) => ({ default: m.AcademyHome })));
+const AcademyMap = lazy(() => import('./academy/ui/AcademyScreens').then((m) => ({ default: m.AcademyMap })));
+const LessonList = lazy(() => import('./academy/ui/AcademyScreens').then((m) => ({ default: m.LessonList })));
+const MistakeReview = lazy(() => import('./academy/ui/QuestionSession').then((m) => ({ default: m.MistakeReview })));
+const LessonScreen = lazy(() => import('./academy/ui/LessonPlayer').then((m) => ({ default: m.LessonScreen })));
+const IQCenter = lazy(() => import('./academy/ui/IQCenter').then((m) => ({ default: m.IQCenter })));
+const ScenarioPage = lazy(() => import('./academy/ui/ScenarioPage').then((m) => ({ default: m.ScenarioPage })));
+const PositionsScreen = lazy(() => import('./screens/PositionsScreen').then((m) => ({ default: m.PositionsScreen })));
+const MyStar = lazy(() => import('./screens/MyStar').then((m) => ({ default: m.MyStar })));
+const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })));
+const Films = lazy(() => import('./screens/Films').then((m) => ({ default: m.Films })));
+const Match = lazy(() => import('./screens/Match').then((m) => ({ default: m.Match })));
+const WhoIsPlaying = lazy(() => import('./screens/WhoIsPlaying').then((m) => ({ default: m.WhoIsPlaying })));
+const FamilyJoin = lazy(() => import('./screens/FamilyJoin').then((m) => ({ default: m.FamilyJoin })));
 
 function screenFor(route: string[]): ReactNode {
   const [a, b, c] = route;
@@ -101,6 +112,13 @@ const markPicked = () => {
 };
 
 export function App() {
+  return <>
+    <PwaUpdateNotice />
+    <Suspense fallback={<Loading />}><AppRoutes /></Suspense>
+  </>;
+}
+
+function AppRoutes() {
   const { profile, profiles, settings, problems, writeFailed } = useAppState();
   const route = useRoute();
   const [legend, setLegend] = useState(false);
@@ -154,7 +172,7 @@ export function App() {
         </div>
       )}
       {writeFailed && <div className="banner banner-warn" role="alert">{t('data.writeFailed')}</div>}
-      <main>{screenFor(route)}</main>
+      <main><Suspense fallback={<Loading />}>{screenFor(route)}</Suspense></main>
       <nav className="bottomnav">
         <a href={href()} className={route.length === 0 ? 'active' : ''} aria-current={route.length === 0 ? 'page' : undefined}>
           <Icon name="home" />

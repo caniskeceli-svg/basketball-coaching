@@ -10,11 +10,22 @@ const base = process.env.BASE_PATH ?? `/${repoName}/`;
 
 export default defineConfig({
   base,
+  build: {
+    rollupOptions: {
+      output: {
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          const academy = /\/src\/academy\/content\/(rookie|rising|allstar)\//.exec(id)?.[1];
+          if (academy) return 'lessons-' + academy;
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: null, // main.tsx kendisi kaydeder (düzenli güncelleme kontrolü için)
+      registerType: 'prompt',
+      injectRegister: null, // PwaUpdateNotice düzenli kontrol yapar ve güncellemeyi kullanıcı başlatır.
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'Basket Taktik',
@@ -24,7 +35,7 @@ export default defineConfig({
         start_url: '.',
         scope: '.',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         theme_color: '#f97316',
         background_color: '#fff7ed',
         icons: [

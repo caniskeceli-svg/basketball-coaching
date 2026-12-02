@@ -1,25 +1,28 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CourtView } from '../../court/CourtView';
 import { ANIM } from '../../anim/timeline';
 import { PlayPlayer } from '../../components/PlayPlayer';
 import { PlaceQuestion } from '../../components/PlaceQuestion';
-import { GuidedRun } from '../../screens/Scenario';
+import { CourtPositionControls } from '../../components/CourtPositionControls';
+import { Loading } from '../../components/Loading';
 import { GUIDED } from '../../engine/scenarioTasks';
 import { findBuiltin } from '../../plays';
 import { dist, distToSegment, makeRng, type Point } from '../../lib/geom';
 import { href } from '../../lib/router';
 import { getLang, lt, t, tDyn } from '../../i18n';
 import { isOffense, type OffenseId, type PlayerId, type PlayerPositions } from '../../plays/schema';
-import { findScenario } from '../../match/scenario';
+import { findScenario } from '../../match/scenario/scenarios';
 import { inZone, zoneSample } from '../zones';
 import { placeQuestion, sceneFrame } from '../scene';
 import type { Block, Option, Scene, Tx } from '../types';
 import { choiceOrder, initialSequence, matchesChoices } from '../choices';
 import { simulate, type Action } from '../branch';
 import type { Play } from '../../plays/schema';
-import { ScenarioRun } from './ScenarioRun';
 import { GAMES } from '../../games/registry';
 import type { Answer } from '../../stats/answers';
+
+const GuidedRun = lazy(() => import('../../screens/Scenario').then((m) => ({ default: m.GuidedRun })));
+const ScenarioRun = lazy(() => import('./ScenarioRun').then((m) => ({ default: m.ScenarioRun })));
 
 /** Bir sorunun sonucu: ilk denemede doğru mu, ipucu kullanıldı mı, sonradan doğru bulundu mu. */
 export type Outcome = { ok: boolean; hint?: boolean; retryOk?: boolean; m?: number; evidence?: Answer['e'] };
@@ -70,7 +73,7 @@ function Feedback({ ok, why, onNext, extra }: { ok: boolean; why: Tx; onNext: ()
       <b>{ok ? t('quiz.correct') : t('learn.gotIt')}</b>
       <p>{lt(why)}</p>
       {extra}
-      <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>
+      <button className="btn btn-primary btn-big" autoFocus onClick={onNext}>{t('learn.continue')}</button>
     </div>
   );
 }
@@ -275,12 +278,14 @@ export function OrderBlock({ b, seed, onAnswer, onNext }: { b: Extract<Block, { 
 // ——— ZONE ——————————————————————————————————————————————
 
 export function ZoneBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'zone' }> } & BlockProps) {
+  const [cursor, setCursor] = useState<Point | null>(null);
   const [tap, setTap] = useState<Point | null>(null);
   const [tries, setTries] = useState(0);
   const [done, setDone] = useState(false);
   const f = b.scene ? sceneFrame(b.scene) : null;
   const ballX = f?.ball?.x ?? 7.5;
   const court = b.court ?? f?.court ?? 'half';
+  const current = cursor ?? { x: 7.5, y: court === 'full' ? 14 : 7 };
   const onTap = (p: Point) => {
     if (done) return;
     setTap(p);
@@ -294,6 +299,7 @@ export function ZoneBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'zon
   const overlay = (
     <g pointerEvents="none">
       {tap && <circle cx={tap.x} cy={tap.y} r={0.45} className={done ? 'tap-ok' : 'tap-bad'} />}
+      {!done && cursor && <circle cx={cursor.x} cy={cursor.y} r={0.34} className="court-cursor" />}
       {!done && tries >= 2 && <circle cx={sample.x} cy={sample.y} r={0.7} className="tap-hint" />}
     </g>
   );
@@ -303,6 +309,10 @@ export function ZoneBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'zon
       <div className="court-wrap lesson-court">
         <CourtView court={court} players={f?.players ?? {}} ball={f ? withBall(f.players, f.ball, f.holder) : null} onCourtTap={onTap} overlay={overlay} ariaLabel={lt(b.q)} />
       </div>
+      {!done && <div className="court-answer-tools">
+        <CourtPositionControls court={court} current={current} onMove={setCursor} />
+        <button type="button" className="btn" disabled={!cursor} onClick={() => onTap(current)}>{t('quiz.check')}</button>
+      </div>}
       {!done && tries > 0 && <p className="game-msg bad">{t('academy.zoneWrong')}</p>}
       {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
     </div>
@@ -335,6 +345,9 @@ export function PassBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'pas
       <div className="court-wrap lesson-court">
         <CourtView court={f.court} players={f.players} ball={withBall(f.players, f.ball, f.holder)} highlightId={b.you} interactiveIds={mates} onPlayerTap={tapPlayer} overlay={overlay} youLabel={false} ariaLabel={lt(b.q)} />
       </div>
+      {!done && <div className="court-answer-tools" role="group" aria-label={t('academy.passHint')}>
+        {mates.map((id) => <button type="button" key={id} className="btn" onClick={() => tapPlayer(id)}>{t('court.playerNumber', { n: id.slice(1) })}</button>)}
+      </div>}
       {picked && <BranchView key={picked + tries} scene={b.scene} act={[{ do: 'pass', from: b.you as OffenseId, to: picked as OffenseId }]} you={b.you} />}
       {!done && picked && <p className="game-msg bad">{b.wrong?.[picked] ? lt(b.wrong[picked]!) : t('academy.passWrong')}</p>}
       {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
@@ -356,23 +369,32 @@ export function DrawBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'dra
   const f = sceneFrame(b.scene)!;
   const start = f.players[b.you]!;
   const [path, setPath] = useState<Point[]>([start]);
+  const pathRef = useRef<Point[]>([start]);
   const [tries, setTries] = useState(0);
   const [done, setDone] = useState(false);
   const [why, setWhy] = useState<'far' | 'through' | null>(null);
   const cur = path[path.length - 1]!;
   const players = { ...f.players, [b.you]: cur };
-  const finish = () => {
-    const end = path[path.length - 1]!;
+  const setRoute = (points: Point[]) => {
+    pathRef.current = points;
+    setPath(points);
+  };
+  const addPoint = (point: Point) => {
+    const points = pathRef.current;
+    if (dist(points[points.length - 1]!, point) > 0.25) setRoute([...points, point]);
+  };
+  const finish = (route: Point[]) => {
+    const end = route[route.length - 1]!;
     const avoid = b.avoid ? f.players[b.avoid] : null;
-    const through = !!avoid && path.some((p, i) => i > 0 && distToSegment(avoid, path[i - 1]!, p) < 0.7);
+    const through = !!avoid && route.some((p, i) => i > 0 && distToSegment(avoid, route[i - 1]!, p) < 0.7);
     const ok = dist(end, b.to) <= (b.radius ?? 1.5) && !through;
     if (tries === 0) onAnswer({ ok });
     else if (ok) onAnswer({ ok: true, retryOk: true });
     setTries(tries + 1);
-    if (ok) setDone(true);
+    if (ok) { setRoute(route); setDone(true); }
     else {
       setWhy(through ? 'through' : 'far');
-      setPath([start]);
+      setRoute([start]);
     }
   };
   const overlay = (
@@ -386,10 +408,16 @@ export function DrawBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'dra
       <div className="step-text"><p><b>{lt(b.q)}</b></p><span className="hint">{t('academy.drawHint')}</span></div>
       <div className="court-wrap lesson-court">
         <CourtView court={f.court} players={players} ball={withBall(players, f.ball, f.holder)} highlightId={b.you} interactiveIds={done ? [] : [b.you]}
-          onDragStart={() => setPath([start])}
-          onDragMove={(_, p) => setPath((ps) => (dist(ps[ps.length - 1]!, p) > 0.25 ? [...ps, p] : ps))}
-          onDragEnd={finish} overlay={overlay} ariaLabel={lt(b.q)} />
+          onDragStart={() => setRoute([start])}
+          onDragMove={(_, point) => addPoint(point)}
+          onDragEnd={(_, point) => finish([...pathRef.current, point])}
+          onCourtTap={done ? undefined : addPoint} overlay={overlay} ariaLabel={lt(b.q)} />
       </div>
+      {!done && <div className="court-answer-tools">
+        <CourtPositionControls court={f.court} current={cur} onMove={addPoint} />
+        <button type="button" className="btn" disabled={path.length < 2} onClick={() => finish(path)}>{t('quiz.check')}</button>
+        <button type="button" className="btn" disabled={path.length < 2} onClick={() => setRoute([start])}>{t('court.clearRoute')}</button>
+      </div>}
       {!done && why && <p className="game-msg bad">{t(why === 'through' ? 'academy.drawThrough' : 'academy.drawFar')}</p>}
       {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
     </div>
@@ -400,15 +428,15 @@ export function DrawBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'dra
 
 export function GuidedBlock({ b, onNext }: { b: Extract<Block, { t: 'guided' }> } & BlockProps) {
   const g = GUIDED.find((x) => x.id === b.id)!;
-  return <GuidedRun sc={g} embedded onDone={onNext} />;
+  return <Suspense fallback={<Loading />}><GuidedRun sc={g} embedded onDone={onNext} /></Suspense>;
 }
 
 export function ScenarioBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'scenario' }> } & BlockProps) {
   const sc = findScenario(b.id)!;
-  return <ScenarioRun sc={sc} embedded onAttempt={(result, role, hint, retry) => {
+  return <Suspense fallback={<Loading />}><ScenarioRun sc={sc} embedded onAttempt={(result, role, hint, retry) => {
     const ok = result.kind !== 'fail';
     if (!retry || ok) onAnswer({ ok, hint, retryOk: retry && ok, evidence: [{ kind: 'scenario', key: role, ok: result.kind === 'success' ? 1 : 0 }] });
-  }} onDone={onNext} />;
+  }} onDone={onNext} /></Suspense>;
 }
 
 export function DrillBlock({ b, onNext }: { b: Extract<Block, { t: 'drill' }> } & BlockProps) {

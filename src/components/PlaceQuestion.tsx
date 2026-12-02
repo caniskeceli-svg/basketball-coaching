@@ -6,6 +6,7 @@ import { highlightFor } from '../state/AppState';
 import { dist, type Point } from '../lib/geom';
 import type { PlayerId, PlayerPositions } from '../plays/schema';
 import { lt, t } from '../i18n';
+import { CourtPositionControls } from './CourtPositionControls';
 
 /** "Doğru yere sürükle" tek soru: öğrenme yolunun "Kendin dene" adımı. */
 export function PlaceQuestion({ q, onNext, nextLabel, onAnswer }: { q: Question; onNext: (correct: boolean) => void; nextLabel: string; onAnswer?: (ok: boolean, distM: number) => void }) {
@@ -34,10 +35,14 @@ export function PlaceQuestion({ q, onNext, nextLabel, onAnswer }: { q: Question;
           interactiveIds={answer === null ? [q.playerId] : []}
           onDragMove={move}
           onDragEnd={move}
+          onCourtTap={answer === null ? setPos : undefined}
           ariaLabel={t('quiz.courtAria')}
         />
       </div>
       {answer === null ? (
+        <>
+        <p className="hint">{t('court.placeControls')}</p>
+        <CourtPositionControls court={q.court} current={current} onMove={setPos} />
         <button
           className="btn btn-primary btn-big"
           onClick={() => {
@@ -49,12 +54,13 @@ export function PlaceQuestion({ q, onNext, nextLabel, onAnswer }: { q: Question;
         >
           {t('quiz.check')}
         </button>
+        </>
       ) : (
         <div className={`feedback ${answer ? 'ok' : 'bad'}`} role="status">
           <b>{answer ? t('quiz.correct') : t('quiz.wrong')}</b>
           {q.kind === 'offense' && <p>{lt(q.explanation)}</p>}
           {!answer && <p className="hint">{t('quiz.ghostHint')}</p>}
-          <button className="btn btn-primary btn-big" onClick={() => onNext(answer)}>{nextLabel}</button>
+          <button className="btn btn-primary btn-big" autoFocus onClick={() => onNext(answer)}>{nextLabel}</button>
         </div>
       )}
     </div>

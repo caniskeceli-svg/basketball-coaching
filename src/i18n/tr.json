@@ -3,6 +3,9 @@
     "name": "Basket Taktik"
   },
   "common": {
+    "loading": "Yükleniyor…",
+    "updateReady": "Yeni sürüm hazır.",
+    "updateAction": "Güncelle",
     "close": "Kapat",
     "back": "Geri",
     "save": "Kaydet",
@@ -90,6 +93,16 @@
     "pres-geri-donus": "Pres ve geri dönüş"
   },
   "court": {
+    "movePosition": "Saha konumunu değiştir",
+    "moveLeft": "Sola git",
+    "moveUp": "Yukarı git",
+    "moveDown": "Aşağı git",
+    "moveRight": "Sağa git",
+    "coordinates": "Soldan {x} metre, üstten {y} metre",
+    "placeControls": "Sahada bir noktaya dokun veya ok düğmelerini kullan.",
+    "clearRoute": "Yolu temizle",
+    "playerNumber": "{n} numaralı oyuncu",
+    "defenderNumber": "{n} numaralı savunmacı",
     "aria": "Basketbol sahası",
     "half": "Yarım saha",
     "full": "Tam saha"
@@ -262,6 +275,7 @@
     "plusScore": "{n} / 10"
   },
   "editor": {
+    "playerControls": "Oyuncuyu seç",
     "homeTitle": "Oyun çiz",
     "continueDraft": "Taslağa devam et: {title}",
     "untitled": "Yeni oyunum",

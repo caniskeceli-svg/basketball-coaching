@@ -3,6 +3,9 @@
     "name": "Basket Taktik"
   },
   "common": {
+    "loading": "Loading…",
+    "updateReady": "An update is ready.",
+    "updateAction": "Update",
     "close": "Close",
     "back": "Back",
     "save": "Save",
@@ -90,6 +93,16 @@
     "pres-geri-donus": "Press and getting back"
   },
   "court": {
+    "movePosition": "Move the court position",
+    "moveLeft": "Move left",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "moveRight": "Move right",
+    "coordinates": "{x} metres from the left, {y} metres from the top",
+    "placeControls": "Tap a spot on the court or use the arrow buttons.",
+    "clearRoute": "Clear route",
+    "playerNumber": "Player {n}",
+    "defenderNumber": "Defender {n}",
     "aria": "Basketball court",
     "half": "Half court",
     "full": "Full court"
@@ -262,6 +275,7 @@
     "plusScore": "{n} / 10"
   },
   "editor": {
+    "playerControls": "Select a player",
     "homeTitle": "Draw a play",
     "continueDraft": "Continue the draft: {title}",
     "untitled": "My new play",

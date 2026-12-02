@@ -1,6 +1,6 @@
 /**
  * Akademi içerik raporu: doğrulama sonucu, akademi başına gerçek ders sayısı ve ders listesi (Markdown).
- * Kullanım: npx vite-node scripts/academy-report.ts [çıktı.md]
+ * Kullanım: npm run academy:report -- [çıktı.md]
  */
 import { writeFileSync } from 'node:fs';
 import { LESSONS, UNITS } from '../src/academy';

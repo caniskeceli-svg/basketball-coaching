@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Celebration } from '../components/Celebration';
+import { CourtPositionControls } from '../components/CourtPositionControls';
 import { CourtView } from '../court/CourtView';
 import { ANIM } from '../anim/timeline';
 import { BUILTIN_PLAYS } from '../plays';
@@ -125,19 +126,24 @@ export function Quiz() {
             interactiveIds={answered === null ? [q.playerId] : []}
             onDragMove={move}
             onDragEnd={move}
+            onCourtTap={answered === null ? setPos : undefined}
             ariaLabel={t('quiz.courtAria')}
           />
         </div>
         {answered === null ? (
+          <>
+          <p className="hint">{t('court.placeControls')}</p>
+          <CourtPositionControls court={q.court} current={current} onMove={setPos} />
           <button className="btn btn-primary btn-big" onClick={check} disabled={!pos}>
             {t('quiz.check')}
           </button>
+          </>
         ) : (
           <div className={`feedback ${answered ? 'ok' : 'bad'}`} role="status">
             <b>{answered ? t('quiz.correct') : t('quiz.wrong')}</b>
             <p>{explanation}</p>
             {!answered && <p className="hint">{t('quiz.ghostHint')}</p>}
-            <button className="btn btn-primary btn-big" onClick={next}>
+            <button className="btn btn-primary btn-big" autoFocus onClick={next}>
               {i + 1 < questions.length ? t('quiz.next') : t('quiz.finish')}
             </button>
           </div>

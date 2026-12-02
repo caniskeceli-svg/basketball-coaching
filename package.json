@@ -12,11 +12,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "i18n:sync": "node scripts/sync-en.mjs",
-    "plays:sheet": "vite-node scripts/contact-sheet.tsx",
+    "plays:sheet": "node scripts/run-ts.mjs scripts/contact-sheet.tsx",
     "lint": "eslint . --max-warnings 0",
     "test:e2e": "playwright test",
     "check": "tsc --noEmit && eslint . --max-warnings 0 && vitest run",
-    "academy:report": "npx -y vite-node scripts/academy-report.ts"
+    "academy:report": "node scripts/run-ts.mjs scripts/academy-report.ts"
   },
   "dependencies": {
     "lz-string": "^1.5.0",
