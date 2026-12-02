@@ -31,6 +31,7 @@ export function WatchPlay({ id }: { id: string }) {
         <PlayFavButton id={play.id} />
       </div>
       <PlayPlayer play={play} />
+      <a className="btn btn-lab" href={href('izle', 'lab', play.id)}>🧪 {t('lab.open')}</a>
       <RelatedLessons playId={play.id} />
       <details className="card">
         <summary>{t('watch.more')}</summary>

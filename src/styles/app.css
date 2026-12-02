@@ -768,3 +768,29 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .branch-good { border-color: var(--good); }
 .branch-bad { border-color: var(--bad); }
 .choice.explore { opacity: 0.85; }
+
+/* Taktik izleme: perspektif ve görev paneli */
+.side-switch { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; font-weight: 800; margin: 4px 0; }
+.side-switch button { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 2px solid var(--border); background: var(--surface); font-weight: 800; cursor: pointer; }
+.side-switch button.on { background: #facc15; border-color: #ca8a04; color: #1f2937; }
+.role-panel { margin: 6px 0; padding: 8px 12px; border: 2px solid #facc15; border-radius: 12px; background: var(--surface); }
+.role-panel summary { font-weight: 900; cursor: pointer; min-height: 32px; }
+.role-panel dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; }
+.role-panel dt { font-weight: 800; color: var(--muted, #64748b); }
+.role-panel dd { margin: 0; }
+@media (max-width: 420px) { .role-panel dl { grid-template-columns: 1fr; } .role-panel dd { margin-bottom: 4px; } }
+
+/* Taktik Laboratuvarı */
+.btn-lab { display: block; text-align: center; margin: 8px 0; }
+.lab-modes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 6px 0; }
+.lab-modes button { min-height: 48px; padding: 0 12px; border-radius: 24px; border: 2px solid var(--border); background: var(--surface); font-weight: 800; cursor: pointer; }
+.lab-modes button.on { background: #facc15; border-color: #ca8a04; color: #1f2937; }
+.lab-lane { stroke-width: 0.12; stroke-dasharray: 0.4 0.3; }
+.lab-lane.open { stroke: #16a34a; }
+.lab-lane.closed { stroke: #dc2626; }
+.lab-queue { margin: 4px 0; padding-left: 22px; font-weight: 700; }
+.lab-outcomes { margin: 6px 0; padding-left: 20px; }
+.lab-outcomes .v-good { color: #15803d; }
+.lab-outcomes .v-bad { color: #b91c1c; }
+.lab-step { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.lab-step select { min-height: 44px; }

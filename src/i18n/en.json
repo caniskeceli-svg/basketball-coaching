@@ -124,7 +124,16 @@
     "related": "Lessons that teach this play",
     "countN": "{n} play animations",
     "search": "Search plays",
-    "searchPlaceholder": "e.g. give and go, screen, defense"
+    "searchPlaceholder": "e.g. give and go, screen, defense",
+    "side": "Whose eyes?",
+    "sideOffense": "Offense",
+    "sideDefense": "Defense",
+    "roleTitle": "Your job",
+    "roleFollow": "Who to follow",
+    "roleMove": "Where to go",
+    "roleReceive": "When to get the ball",
+    "roleDecide": "Which decision",
+    "roleNone": "No separate job is written for this player. Players with jobs: {list}."
   },
   "legend": {
     "title": "Legend",
@@ -1734,5 +1743,47 @@
       "hatalar": "Topics you missed, in new situations.",
       "sureli": "20 seconds per question (optional)."
     }
+  },
+  "lab": {
+    "title": "Tactics Lab",
+    "open": "Try it in the Tactics Lab",
+    "intro": "Move players, give the ball, line up passes and runs, then start.",
+    "courtAria": "Tactics lab court",
+    "mode": "What do you want to do?",
+    "modes": {
+      "move": "Move",
+      "ball": "Ball",
+      "pass": "Pass",
+      "run": "Run/drive",
+      "shoot": "Shoot"
+    },
+    "help": {
+      "move": "Drag any player (offense or defense) to change the starting spot.",
+      "ball": "Tap the attacker who should have the ball.",
+      "pass": "Tap the teammate the ball goes to; several passes are added in order.",
+      "run": "Tap an attacker, then the spot to go to. If they have the ball, it is a drive.",
+      "shoot": "Tap the player holding the ball (after queued passes) to add a shot."
+    },
+    "pickTarget": "Now tap where {id} should go.",
+    "lanesLegend": "Lines: green = passing lane open, red = a defender is in the way.",
+    "defense": "Defense",
+    "def": {
+      "manual": "Manual",
+      "man": "Man-to-man (rule engine)",
+      "none": "No defense"
+    },
+    "q": {
+      "pass": "{a} → {b} pass",
+      "shoot": "{a} shoots",
+      "drive": "{a} drives",
+      "move": "{a} runs"
+    },
+    "run": "Start",
+    "undo": "Remove last step",
+    "reset": "Reset",
+    "edit": "Back to editing",
+    "fromStep": "Starting setup:",
+    "startState": "Start.",
+    "honest": "Results are what the app's rule engine computes (passing lane, help on the drive, defender distance on the shot, spacing). It is not a full game simulation."
   }
 }

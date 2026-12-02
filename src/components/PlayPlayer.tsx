@@ -41,6 +41,10 @@ export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight 
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [showSpace, setShowSpace] = useState(false);
   const [myPos, setMyPos] = useEffectivePosition(profile?.position ?? null, play.id);
+  // Perspektif: hücum ya da savunma oyuncusunun gözünden (savunmacıları olan oyunlarda).
+  const hasDefense = play.steps.some((s) => !!s.players.D1);
+  const [side, setSide] = useState<'offense' | 'defense'>(play.team);
+  useEffect(() => setSide(play.team), [play]);
 
   useEffect(() => {
     setIdx(0);
@@ -107,8 +111,10 @@ export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight 
       /* konuşma desteklenmiyor */
     }
   };
-  const hl = highlight ?? highlightFor({ position: myPos }, play.team);
-  const focus = step.focusNote?.[String(myPos) as '1'];
+  const view = hasDefense ? side : 'offense';
+  const hl = highlight ?? highlightFor({ position: myPos }, view);
+  const focus = view === 'offense' ? step.focusNote?.[String(myPos) as '1'] : step.focusNote?.[`D${myPos}` as 'D1'];
+  const role = hl ? play.roles?.[hl] : undefined;
 
   return (
     <div className="player">
@@ -123,7 +129,17 @@ export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight 
           ariaLabel={t('watch.courtAria', { step: idx + 1, total: steps.length })}
         />
       </div>
-      {!compact && <PositionSwitcher value={myPos} onChange={setMyPos} />}
+      {!compact && hasDefense && !highlight && (
+        <div className="side-switch" role="radiogroup" aria-label={t('watch.side')}>
+          <span>{t('watch.side')}</span>
+          {(['offense', 'defense'] as const).map((s) => (
+            <button key={s} role="radio" aria-checked={view === s} className={view === s ? 'on' : ''} onClick={() => setSide(s)}>
+              {s === 'offense' ? t('watch.sideOffense') : t('watch.sideDefense')}
+            </button>
+          ))}
+        </div>
+      )}
+      {!compact && !highlight && <PositionSwitcher value={myPos} onChange={setMyPos} />}
       <div className="step-dots" role="tablist" aria-label={t('watch.steps')}>
         {steps.map((_, i) => (
           <button key={i} role="tab" aria-selected={i === idx} className={i === idx ? 'on' : i < idx ? 'done' : ''} onClick={() => goTo(i, i > 0)} aria-label={t('watch.stepN', { n: i + 1 })} />
@@ -138,6 +154,20 @@ export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight 
           </p>
         )}
       </div>
+      {!compact && play.roles && hl && (
+        <details className="role-panel" open>
+          <summary>{t('watch.roleTitle')} · {hl.startsWith('D') ? t('watch.sideDefense') : t('watch.sideOffense')} {hl.slice(1)}</summary>
+          {role ? (
+            <dl>
+              <dt>{t('watch.roleTitle')}</dt><dd>{lt(role.task)}</dd>
+              {role.follow && <><dt>{t('watch.roleFollow')}</dt><dd>{lt(role.follow)}</dd></>}
+              {role.move && <><dt>{t('watch.roleMove')}</dt><dd>{lt(role.move)}</dd></>}
+              {role.receive && <><dt>{t('watch.roleReceive')}</dt><dd>{lt(role.receive)}</dd></>}
+              {role.decide && <><dt>{t('watch.roleDecide')}</dt><dd>{lt(role.decide)}</dd></>}
+            </dl>
+          ) : <p className="hint">{t('watch.roleNone', { list: Object.keys(play.roles).map((k) => (k.startsWith('D') ? t('watch.sideDefense') : t('watch.sideOffense')) + ' ' + k.slice(1)).join(', ') })}</p>}
+        </details>
+      )}
       <div className="controls">
         <button className="ctrl" onClick={() => goTo(Math.max(0, idx - 1), false)} disabled={idx === 0} aria-label={t('watch.prev')}>
           <Icon name="prev" size={28} />

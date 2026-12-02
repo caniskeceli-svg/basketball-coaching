@@ -124,7 +124,16 @@
     "related": "Bu taktiği öğreten dersler",
     "countN": "{n} taktik animasyonu",
     "search": "Taktik ara",
-    "searchPlaceholder": "ör. ver-kaç, perde, savunma"
+    "searchPlaceholder": "ör. ver-kaç, perde, savunma",
+    "side": "Kimin gözünden?",
+    "sideOffense": "Hücum",
+    "sideDefense": "Savunma",
+    "roleTitle": "Senin görevin",
+    "roleFollow": "Kimi takip",
+    "roleMove": "Nereye",
+    "roleReceive": "Ne zaman pas al",
+    "roleDecide": "Hangi karar",
+    "roleNone": "Bu oyuncu için ayrı görev yazılmadı. Görevi yazılan oyuncular: {list}."
   },
   "legend": {
     "title": "Lejant",
@@ -1734,5 +1743,47 @@
       "hatalar": "Yanlış yaptığın konular, farklı durumlarla.",
       "sureli": "Her soruya 20 saniye (isteğe bağlı)."
     }
+  },
+  "lab": {
+    "title": "Taktik Laboratuvarı",
+    "open": "Taktik Laboratuvarı'nda dene",
+    "intro": "Oyuncuları taşı, topu ver, pas ve koşu sırası kur, sonra başlat.",
+    "courtAria": "Taktik laboratuvarı sahası",
+    "mode": "Ne yapmak istiyorsun?",
+    "modes": {
+      "move": "Taşı",
+      "ball": "Top",
+      "pass": "Pas",
+      "run": "Koşu/sürüş",
+      "shoot": "Şut"
+    },
+    "help": {
+      "move": "Bir oyuncuyu (hücum ya da savunma) sürükleyip başlangıç yerini değiştir.",
+      "ball": "Topu vermek istediğin hücumcuya dokun.",
+      "pass": "Topun gideceği arkadaşa dokun; birden fazla pas sırayla eklenir.",
+      "run": "Önce bir hücumcuya, sonra gideceği yere dokun. Top ondaysa sürüş olur.",
+      "shoot": "Topu (sıradaki paslardan sonra) tutan oyuncuya dokun: şut eklenir."
+    },
+    "pickTarget": "Şimdi {id} numaranın gideceği yere dokun.",
+    "lanesLegend": "Çizgiler: yeşil = pas yolu açık, kırmızı = yolda savunmacı var.",
+    "defense": "Savunma",
+    "def": {
+      "manual": "Elle",
+      "man": "Adam adama (kural motoru)",
+      "none": "Savunma yok"
+    },
+    "q": {
+      "pass": "{a} → {b} pas",
+      "shoot": "{a} şut",
+      "drive": "{a} sürüş",
+      "move": "{a} koşu"
+    },
+    "run": "Başlat",
+    "undo": "Son adımı sil",
+    "reset": "Sıfırla",
+    "edit": "Düzenlemeye dön",
+    "fromStep": "Başlangıç dizilişi:",
+    "startState": "Başlangıç.",
+    "honest": "Sonuçlar uygulamanın kural motorunun hesapladıklarıdır (pas yolu, sürüş yolundaki yardım, şuttaki savunmacı mesafesi, boşluk). Gerçek bir maç simülasyonu değildir."
   }
 }

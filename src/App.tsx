@@ -1,3 +1,4 @@
+import { TacticsLab } from './screens/TacticsLab';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useAppState } from './state/AppState';
 import { useRoute, href } from './lib/router';
@@ -48,6 +49,7 @@ function screenFor(route: string[]): ReactNode {
     case 'iq':
       return <IQCenter key={b ?? ''} mode={b} />;
     case 'izle':
+      if (b === 'lab') return <TacticsLab key={c} id={c ?? ''} />;
       return b ? <WatchPlay id={b} /> : <WatchList />;
     case 'senaryo':
       return <Scenario sub={b} sub2={c} />;
