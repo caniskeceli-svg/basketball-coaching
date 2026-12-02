@@ -48,19 +48,34 @@ test('klavye: hareket ve pas', async ({ page }, info) => {
 test('dokunmatik: joystick basılıyken Pas düğmesi de çalışır (çoklu dokunma)', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobil', 'dokunmatik test telefonda');
   await startMatch(page);
+  // Deterministik kurulum: bu test GİRDİ katmanını sınar, yapay zekâyı değil. Savunmacılar top çalamaz /
+  // pas arası yapamaz; aksi halde rastgele top kaybı sonrası yeniden başlama hızları değiştirir (eski
+  // kararsızlığın bir nedeni). Diğer neden: tam yükte kareler yavaşlar, bu yüzden bekleme süresi kareye göre.
+  await page.evaluate(() => {
+    const m = (window as unknown as { __basketMatch: { current: { players: { team: string; stealCooldown: number; skill: { defense: number } }[] } } }).__basketMatch.current;
+    for (const p of m.players) if (p.team === 'away') {
+      p.stealCooldown = 999;
+      p.skill.defense = 0;
+    }
+  });
   const stick = page.locator('.match-stick');
   const box = (await stick.boundingBox())!;
   const cx = box.x + box.width / 2;
   const cy = box.y + box.height / 2;
   await stick.dispatchEvent('pointerdown', { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: cx, clientY: cy });
   await stick.dispatchEvent('pointermove', { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: cx + 40, clientY: cy });
-  await page.waitForTimeout(300);
+  // Joystick girdisi oyuncuya ulaşana kadar bekle (sabit süre yerine durum).
+  await expect.poll(async () => page.evaluate(() => (window as unknown as { __basketMatch: { current: { players: { id: string; vel: { x: number } }[] } } }).__basketMatch.current.players.find((p) => p.id === 'h1')!.vel.x), { timeout: 15000 }).toBeGreaterThan(1);
+  expect((await dbg(page)).holder).toBe('h1');
   // İkinci parmak: joystick bırakılmadan Pas.
   await page.locator('.match-btn.pass').dispatchEvent('pointerdown', { pointerId: 12, pointerType: 'touch', isPrimary: false });
-  await expect.poll(async () => (await dbg(page)).holder !== 'h1', { timeout: 3000 }).toBe(true);
-  // Joystick hâlâ basılı: oyuncu hareket ediyor olmalı.
+  await expect.poll(async () => (await dbg(page)).holder !== 'h1', { timeout: 15000 }).toBe(true);
+  const after = await dbg(page);
+  expect(after.phase).toBe('live'); // top kaybı / yeniden başlama olmadı
+  // Joystick hâlâ basılı: oyuncu hâlâ sağa hareket ediyor olmalı.
   const vx = await page.evaluate(() => (window as unknown as { __basketMatch: { current: { players: { id: string; vel: { x: number } }[] } } }).__basketMatch.current.players.find((p) => p.id === 'h1')!.vel.x);
   expect(vx).toBeGreaterThan(1);
+  // Pas düğmesi top elden çıkınca kaybolur (tek seferlik girdi, takılı kalmaz); yalnızca joystick bırakılır.
   await stick.dispatchEvent('pointerup', { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: cx + 40, clientY: cy });
 });
 
