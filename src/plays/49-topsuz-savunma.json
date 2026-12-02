@@ -1,0 +1,276 @@
+{
+  "id": "topsuz-savunma",
+  "title": {
+    "tr": "Topsuz oyuncuyu savunmak",
+    "en": "Guarding a player without the ball"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Top–sen–adam üçgeni: adamın kat edince topla arasına gir, sonra yeniden aç.",
+    "en": "The ball–you–man triangle: when your player cuts, step between them and the ball, then open up again."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 2
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede. 3'ün savunmacısı top–ben–adam üçgeninde.",
+        "en": "The ball is at the top. 3's defender is in the ball–you–man triangle."
+      },
+      "focusNote": {
+        "D3": {
+          "tr": "Hem topu hem 3'ü gör.",
+          "en": "See both the ball and 3."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 6,
+          "y": 4.2
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 6.6,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 2
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "3 topa doğru kat eder; savunmacısı topla 3'ün arasına girer.",
+        "en": "3 cuts toward the ball; the defender steps between 3 and the ball."
+      },
+      "focusNote": {
+        "D3": {
+          "tr": "Pas yoluna gir, elin yolda.",
+          "en": "Step into the lane, hand in the path."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 12.8,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 10.8,
+          "y": 3.4
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 2
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 1.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "3 karşı köşeye geçer; savunmacı yeniden üçgene, potaya yakın açılır.",
+        "en": "3 runs to the far corner; the defender opens up into the triangle again, near the basket."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 12.8,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.6,
+          "y": 7
+        },
+        "D2": {
+          "x": 12,
+          "y": 6
+        },
+        "D3": {
+          "x": 12.6,
+          "y": 3
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "Top 2'ye gidince 3 artık bir pas uzakta: savunmacı yaklaşıp pas yolunu kapatır.",
+        "en": "When the ball goes to 2, 3 is one pass away: the defender closes in and denies."
+      }
+    }
+  ],
+  "roles": {
+    "D3": {
+      "task": {
+        "tr": "Adamın kat ederken pas yolunda kal, sonra üçgene dön.",
+        "en": "When your player cuts, stay in the passing lane, then go back to the triangle."
+      },
+      "follow": {
+        "tr": "3 numarayı.",
+        "en": "Number 3."
+      },
+      "decide": {
+        "tr": "Adamın topun tarafına geçerse pas yolunu kapat.",
+        "en": "If your player moves to the ball side, deny the lane."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Topa baskı: pas zor olsun.",
+        "en": "Pressure the ball: make the pass hard."
+      }
+    }
+  },
+  "academy": "rising"
+}

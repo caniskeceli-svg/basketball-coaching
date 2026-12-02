@@ -14,7 +14,7 @@ export type Cond =
   /** Kullanıcının pası boştaki arkadaşa ulaştı (atıldığı anda pas yolu ve alıcı açıktı). */
   | { k: 'passOpen' }
   /** Kullanıcı pas aldı (isteğe bağlı: potaya şu kadar yakınken). */
-  | { k: 'catch'; near?: number }
+  | { k: 'catch'; near?: number; short?: true }
   /** Kullanıcı ya da takımı sayı attı (isteğe bağlı: senaryonun ilk `within` saniyesinde). */
   | { k: 'score'; by: 'user' | 'team'; within?: number }
   /** Ribaund: kullanıcı / takım. */
@@ -113,6 +113,9 @@ export type ScenarioMem = {
   shotSeen: number;
   helpAt: number;
   manCatchAt: number;
+  /** Savunmada adamına 3 m'den yakın geçen kare / toplam kare (pas yolu savunması için). */
+  nearMan: number;
+  defFrames: number;
   sides: Set<'L' | 'R'>;
   touched: boolean;
   flags: Set<string>;
@@ -181,7 +184,7 @@ export function startScenario(sc: MatchScenario, seed = 1, userId?: PlayerId): {
   const mem: ScenarioMem = {
     user: uid, t0: s.time, ev: 0, pass: null, passes: 0, teamPasses: 0, lastPassAt: -99, hadBall: holder(s)?.id ?? null, drove: false, screened: false, spaced: 0, reach: 0,
     helps0: s.metrics.helps, moved0: s.metrics.movedAfterPass, def0: { good: s.metrics.defenseGood, total: s.metrics.defenseTotal }, shotSeen: -1,
-    helpAt: -99, manCatchAt: -99, sides: new Set(), touched: false, flags: new Set(),
+    helpAt: -99, manCatchAt: -99, nearMan: 0, defFrames: 0, sides: new Set(), touched: false, flags: new Set(),
   };
   return { s, mem };
 }
@@ -260,6 +263,8 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     }
     if (mine(h.id)) {
       f.add('catch');
+      // Destek: kısa (≤ 6 m) bir pasla aldı.
+      if (mem.pass && mem.pass.to === h.id && dist(byId(s, s.lastPass?.from ?? h.id).pos, me.pos) <= 6.5) f.add('catchShort');
       if (dist(me.pos, BASKET) < 3.2) f.add('catchNear');
       if (s.time - mem.lastPassAt < 4) f.add('giveGo');
     }
@@ -294,6 +299,8 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
   if (sc.offense === 'away') {
     if (s.metrics.helps > mem.helps0 && mem.helpAt < 0) mem.helpAt = s.time;
     const man = byId(s, me.matchup);
+    mem.defFrames++;
+    if (dist(me.pos, man.pos) < 3) mem.nearMan++;
     if (mem.helpAt > 0 && s.time - mem.helpAt <= 2.5 && dist(me.pos, defenseSpot(s, me)) < 1.6 && dist(me.pos, man.pos) < 3) f.add('recovered');
     if (mem.manCatchAt > 0 && s.time - mem.manCatchAt <= 1.6 && dist(me.pos, man.pos) < 1.6) f.add('closeout');
   }
@@ -303,7 +310,7 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
   const has = (c: Cond): boolean => {
     switch (c.k) {
       case 'passOpen': return f.has('passOpen');
-      case 'catch': return c.near ? f.has('catchNear') : f.has('catch');
+      case 'catch': return c.near ? f.has('catchNear') : c.short ? f.has('catchShort') : f.has('catch');
       case 'score': return f.has(c.by === 'user' ? 'scoreUser' : 'scoreTeam') && (!c.within || [...f].some((x) => x.startsWith('scoreAt:') && Number(x.slice(8)) <= c.within!));
       case 'rebound': return f.has(c.by === 'user' ? 'reboundUser' : 'reboundTeam') || (c.by === 'team' && f.has('reboundUser'));
       case 'openShot': return f.has('openShot');
@@ -337,7 +344,7 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     for (const [list, kind] of [[sc.success, 'success'], [sc.alt ?? [], 'alt']] as const) {
       for (const c of list) {
         if (c.k === 'hold' && (c.min === undefined || ratio >= c.min)) return { kind, reason: 'hold' };
-        if (c.k === 'denyCatch' && !f.has('manCatch') && ratio >= 0.4) return { kind, reason: 'denyCatch' };
+        if (c.k === 'denyCatch' && !f.has('manCatch') && mem.defFrames > 0 && mem.nearMan / mem.defFrames >= 0.7) return { kind, reason: 'denyCatch' };
       }
     }
     return { kind: 'fail', reason: 'timeout', detail: sc.offense === 'away' ? 'timeoutDefense' : 'timeout' };

@@ -1,0 +1,297 @@
+{
+  "id": "basket-cut",
+  "title": {
+    "tr": "Basket cut: önden kat",
+    "en": "Basket cut: the front cut"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Pas verince savunmacın topa dönerse önünden potaya kat et.",
+    "en": "After passing, if your defender turns to the ball, cut in front of them to the basket."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Üç dış oyuncu, iki uzun dipte. Top tepede 1'de.",
+        "en": "Three outside players, two bigs low. The ball is with 1 at the top."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 2.8
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "1 sağ kanada pas verir. Savunmacısı başını çevirip topa bakar.",
+        "en": "1 passes to the right wing. Their defender turns their head to watch the ball."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Savunmacın topa baktı: şimdi!",
+          "en": "Your defender looked at the ball: now!"
+        },
+        "D1": {
+          "tr": "Topa bakma, adamınla birlikte kay.",
+          "en": "Don't watch the ball, slide with your player."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.6,
+          "y": 3.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 5.2
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 2.8
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "1 savunmacısının önünden, top tarafından potaya kat eder. Buna basket cut denir.",
+        "en": "1 cuts in front of the defender, on the ball side, to the basket. This is a basket cut."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Önünden geç, elini göster!",
+          "en": "Go in front and show your hand!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.6,
+          "y": 3.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8,
+          "y": 2.4
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        }
+      ],
+      "text": {
+        "tr": "2 kat eden 1'e pas verir; 1 potanın dibinde.",
+        "en": "2 passes to 1 on the cut; 1 is right under the basket."
+      },
+      "focusNote": {
+        "2": {
+          "tr": "Kat edene hemen ver.",
+          "en": "Hit the cutter right away."
+        }
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Pas ver ve savunmacını oku: topa dönerse önünden kat et.",
+        "en": "Pass and read your defender: if they turn to the ball, cut in front."
+      },
+      "move": {
+        "tr": "Savunmacının top tarafından, potaya düz.",
+        "en": "Straight to the basket on your defender's ball side."
+      },
+      "receive": {
+        "tr": "Potanın dibinde, elin hedef gibi.",
+        "en": "Under the basket, hand up as a target."
+      }
+    },
+    "O2": {
+      "task": {
+        "tr": "Topu al, kat edeni gör ve geri ver.",
+        "en": "Catch, see the cutter and give it back."
+      },
+      "decide": {
+        "tr": "Kat eden boşsa hemen pas; kapalıysa topu tut.",
+        "en": "If the cutter is open, pass right away; if not, hold it."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Pas gidince topa değil adamına kay: kat yolunu kapat.",
+        "en": "When the ball moves, slide toward the ball with your player: block the cut."
+      },
+      "decide": {
+        "tr": "Topa dönüp bakarsan adamın önünden geçer.",
+        "en": "If you turn to watch the ball, your player cuts in front of you."
+      }
+    }
+  },
+  "academy": "rising"
+}

@@ -1,0 +1,196 @@
+{
+  "id": "vucut-yonu",
+  "title": {
+    "tr": "Savunmacının vücut yönünü oku",
+    "en": "Read the defender's body"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Savunmacı bir tarafı kapatıyorsa açık taraf diğeridir: ayaklarına bak, o yöne git.",
+    "en": "If the defender is shading one side, the other side is open: look at their feet and go that way."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 6.2
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.4
+        },
+        "D4": {
+          "x": 1.6,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.7
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": {
+        "tr": "3 kanatta topu aldı. Savunmacısı ortaya doğru dönük duruyor.",
+        "en": "3 caught on the wing. The defender is turned toward the middle."
+      },
+      "focusNote": {
+        "3": {
+          "tr": "Ayaklarına bak: ortayı kapatıyor.",
+          "en": "Look at the feet: they are taking away the middle."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3.6,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 3.4
+        },
+        "D4": {
+          "x": 1.6,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.7
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "3 açık taraftan, dip çizgiden sürer; savunmacı geç kalır.",
+        "en": "3 drives the open side, the baseline; the defender is late."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 6,
+          "y": 1.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 8
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 3.4
+        },
+        "D4": {
+          "x": 1.6,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.7
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O3"
+        }
+      ],
+      "text": {
+        "tr": "Savunmacının kapattığı yöne değil, açık bıraktığı yöne gitmek kolay sayı demek.",
+        "en": "Going where the defender leaves room, not where they block, means an easy basket."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "Topu al, savunmacının ayaklarına bak: ortayı kapatıyorsa dipten git.",
+        "en": "Catch, look at the defender's feet: if they shade the middle, go baseline."
+      }
+    }
+  },
+  "academy": "rising"
+}

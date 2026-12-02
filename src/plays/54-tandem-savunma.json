@@ -1,0 +1,229 @@
+{
+  "id": "tandem-savunma",
+  "title": {
+    "tr": "3'e 2 savunması: önde-arkada",
+    "en": "Defending 3-on-2: the tandem"
+  },
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İki savunmacı üst üste: öndeki topu durdurur, arkadaki ilk pası alır, öndeki potaya döner.",
+    "en": "Two defenders in tandem: the top one stops the ball, the back one takes the first pass, the top one drops to the basket."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 15
+        },
+        "O2": {
+          "x": 12.5,
+          "y": 15.5
+        },
+        "O3": {
+          "x": 2.5,
+          "y": 15.5
+        },
+        "O4": {
+          "x": 5,
+          "y": 24
+        },
+        "O5": {
+          "x": 10,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "D2": {
+          "x": 11,
+          "y": 21
+        },
+        "D3": {
+          "x": 4,
+          "y": 20.5
+        },
+        "D4": {
+          "x": 6,
+          "y": 23
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Üç hücumcu geliyor, iki savunmacı geri döndü. Önde biri, arkada biri.",
+        "en": "Three attackers are coming and two defenders got back. One on top, one in back."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.4
+        },
+        "O2": {
+          "x": 12.4,
+          "y": 8
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 8
+        },
+        "O4": {
+          "x": 5,
+          "y": 24
+        },
+        "O5": {
+          "x": 10,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "D2": {
+          "x": 11,
+          "y": 21
+        },
+        "D3": {
+          "x": 4,
+          "y": 20.5
+        },
+        "D4": {
+          "x": 6,
+          "y": 23
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": {
+        "tr": "Öndeki savunmacı topu yavaşlatır; arkadaki pota önünde bekler.",
+        "en": "The top defender slows the ball; the back one waits in front of the basket."
+      },
+      "focusNote": {
+        "D1": {
+          "tr": "Topu durdur, sürüşü kanada it.",
+          "en": "Stop the ball, push the drive wide."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.4
+        },
+        "O2": {
+          "x": 12,
+          "y": 5.6
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 8
+        },
+        "O4": {
+          "x": 5,
+          "y": 24
+        },
+        "O5": {
+          "x": 10,
+          "y": 25
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 3.6
+        },
+        "D2": {
+          "x": 11,
+          "y": 21
+        },
+        "D3": {
+          "x": 4,
+          "y": 20.5
+        },
+        "D4": {
+          "x": 6,
+          "y": 23
+        },
+        "D5": {
+          "x": 11,
+          "y": 4.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "Pas kanada gider: arkadaki savunmacı ona çıkar, öndeki potaya geri koşar.",
+        "en": "The pass goes to the wing: the back defender takes it, the top one drops to the basket."
+      },
+      "focusNote": {
+        "D1": {
+          "tr": "Potaya koş, karşı tarafı kapat.",
+          "en": "Run to the basket, cover the far side."
+        },
+        "D5": {
+          "tr": "İlk pası alana sen çık.",
+          "en": "You take the first pass."
+        }
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "Önde dur: topu yavaşlat, sürüşü kanada it.",
+        "en": "Stay on top: slow the ball, push the drive to the wing."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Arkada, pota önünde: ilk pası alan oyuncuya çık.",
+        "en": "Stay back in front of the basket: take the first pass receiver."
+      }
+    }
+  },
+  "academy": "rising"
+}

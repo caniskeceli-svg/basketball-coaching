@@ -1,0 +1,217 @@
+{
+  "id": "dip-yardim",
+  "title": {
+    "tr": "Dip çizgi sürüşüne yardım",
+    "en": "Helping on a baseline drive"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Dip çizgiden sürüşte en yakın uzun yardım eder; bir başkası onun adamına kayar.",
+    "en": "On a baseline drive the nearest big helps; another defender slides to the helper's player."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 10,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.2,
+          "y": 4.8
+        },
+        "D3": {
+          "x": 4,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 1.9,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9,
+          "y": 2.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [],
+      "text": {
+        "tr": "Top sol köşede 4'te. 4 dip çizgiden sürmeye hazırlanıyor.",
+        "en": "The ball is with 4 in the left corner, ready to drive the baseline."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 0.9
+        },
+        "O5": {
+          "x": 10,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.8,
+          "y": 6.6
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 4.6
+        },
+        "D3": {
+          "x": 7.6,
+          "y": 2.8
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 1.8
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 1.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "4 dipten sürer. 5'in savunmacısı önüne çıkar; 3'ün savunmacısı boyalıya, 5'e kayar.",
+        "en": "4 drives the baseline. 5's defender steps in front; 3's defender sinks to the paint toward 5."
+      },
+      "focusNote": {
+        "D3": {
+          "tr": "5 boş kaldı: kay!",
+          "en": "5 is open: slide!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 0.9
+        },
+        "O5": {
+          "x": 10,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 7
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 2
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 2.2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "4 dışarıya 3'e açar; 3'ün savunmacısı hızla döner, 5'in savunmacısı adamına geçer.",
+        "en": "4 kicks it to 3; 3's defender recovers fast and 5's defender gets back to 5."
+      }
+    }
+  ],
+  "roles": {
+    "D5": {
+      "task": {
+        "tr": "Sürüşün önüne dip çizgide çık.",
+        "en": "Step in front of the drive on the baseline."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "5'in adamı boş kaldı: boyalıya kay, pası kes.",
+        "en": "5's player is open: sink to the paint and cut off the pass."
+      },
+      "decide": {
+        "tr": "Önce pota, sonra uzak şutçu.",
+        "en": "First the basket, then the far shooter."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Kanadı yardım tarafından gözle, gerekirse koş.",
+        "en": "Watch the wing from the help side; run if needed."
+      }
+    }
+  },
+  "academy": "rising"
+}

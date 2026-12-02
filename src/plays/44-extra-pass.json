@@ -1,0 +1,267 @@
+{
+  "id": "extra-pass",
+  "title": {
+    "tr": "Ekstra pas: iyi şuttan daha iyi şuta",
+    "en": "The extra pass: from a good shot to a great one"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Savunmacı sana koşarak geliyorsa bir pas daha: yanındaki arkadaş daha boş.",
+    "en": "If a defender is running at you, make one more pass: your teammate next to you is more open."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 10,
+          "y": 5.3
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top 1'de. 2 sağ kanatta, 4 sağ köşede.",
+        "en": "The ball is with 1. 2 is on the right wing, 4 in the right corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.2,
+          "y": 5
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.6,
+          "y": 6
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 4.6
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 12.6,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "1 içeri sürer; 2'nin savunmacısı yardıma girer.",
+        "en": "1 drives; 2's defender helps inside."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.2,
+          "y": 5
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.6,
+          "y": 6
+        },
+        "D2": {
+          "x": 12,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 12.6,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        }
+      ],
+      "text": {
+        "tr": "1 kanada verir; savunmacı koşarak 2'ye döner.",
+        "en": "1 kicks it to the wing; the defender sprints back to 2."
+      },
+      "focusNote": {
+        "2": {
+          "tr": "Savunmacın geliyor: köşeye bak!",
+          "en": "Your defender is coming: look to the corner!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.2,
+          "y": 5
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.6,
+          "y": 6
+        },
+        "D2": {
+          "x": 12,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 13.2,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 2.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": {
+        "tr": "2 bir pas daha verir: 4 köşede tamamen boş. Ekstra pas iyi şutu harika şut yapar.",
+        "en": "2 makes one more pass: 4 is wide open in the corner. The extra pass turns a good shot into a great one."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Topu al, koşarak gelen savunmacıyı gör, köşeye ekstra pas ver.",
+        "en": "Catch, see the defender rushing at you, make the extra pass to the corner."
+      },
+      "decide": {
+        "tr": "Savunmacı uzaksa at; koşarak geliyorsa pas.",
+        "en": "Defender far: shoot. Defender rushing: pass."
+      }
+    },
+    "O4": {
+      "task": {
+        "tr": "Köşede hazır bekle: ekstra pas sana gelir.",
+        "en": "Wait ready in the corner: the extra pass comes to you."
+      }
+    }
+  },
+  "academy": "rising"
+}

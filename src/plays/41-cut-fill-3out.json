@@ -1,0 +1,344 @@
+{
+  "id": "cut-fill-3out",
+  "title": {
+    "tr": "3-out: kat et ve doldur",
+    "en": "3-out: cut and fill"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Üç dış oyuncu: pas veren kat eder, diğer ikisi bir yer kayar, kat eden boş köşeye çıkar.",
+    "en": "Three outside players: the passer cuts, the other two shift one spot, the cutter fills the empty spot."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "3-out dizilişi: tepe, iki kanat; iki uzun blokta.",
+        "en": "The 3-out set: top and two wings; two bigs on the blocks."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 2.8
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "1 sağ kanada pas verir.",
+        "en": "1 passes to the right wing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 3.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 5.6,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 4.6
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 5.8,
+          "y": 7.6
+        },
+        "D4": {
+          "x": 5,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": {
+        "tr": "1 potaya kat eder; 3 boşalan tepeye doğru kayar.",
+        "en": "1 cuts to the basket; 3 slides toward the empty top."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Kat et, pas gelmezse çık.",
+          "en": "Cut; if no pass, go out."
+        },
+        "3": {
+          "tr": "Tepe boşaldı: kay!",
+          "en": "The top is empty: slide!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 2.2,
+          "y": 6.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 5.6,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 3.6,
+          "y": 7
+        },
+        "D2": {
+          "x": 10,
+          "y": 6.4
+        },
+        "D3": {
+          "x": 5.9,
+          "y": 7.8
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 3.3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "1 pas gelmeyince sol kanada çıkar; top tepeye, 3'e döner.",
+        "en": "No pass, so 1 fills the left wing; the ball swings to 3 at the top."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Boş kanadı doldur.",
+          "en": "Fill the empty wing."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 2.2,
+          "y": 6.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 5.6,
+          "y": 8.8
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 2.9,
+          "y": 5.9
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.5
+        },
+        "D3": {
+          "x": 4.6,
+          "y": 7.7
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O1"
+        }
+      ],
+      "text": {
+        "tr": "Top öbür kanada geçti; herkes yeniden yerinde. Zincir sürer.",
+        "en": "The ball reaches the other wing; everyone is back in place. The chain goes on."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Pas ver, kat et, boş kanada çık.",
+        "en": "Pass, cut, fill the empty wing."
+      },
+      "move": {
+        "tr": "Tepe → pota → sol kanat.",
+        "en": "Top → basket → left wing."
+      }
+    },
+    "O3": {
+      "task": {
+        "tr": "Tepe boşalınca oraya kay.",
+        "en": "When the top empties, slide there."
+      },
+      "receive": {
+        "tr": "Tepeye gelince topu iste: geri pas sana gelir.",
+        "en": "At the top, ask for the ball: the swing pass comes to you."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Adamın tepeye kayarsa onunla git; topa bir pas uzakta pas yolunu kapat.",
+        "en": "If your player slides to the top, go with them; one pass away, deny the lane."
+      }
+    }
+  },
+  "academy": "rising"
+}

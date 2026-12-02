@@ -1,0 +1,204 @@
+{
+  "id": "pas-zamanlama",
+  "title": {
+    "tr": "Pas zamanlaması: arkadaşın nereye gidecek?",
+    "en": "Pass timing: where is your teammate going?"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Pası arkadaşının olduğu yere değil, gideceği yere ver: kat edenin önüne.",
+    "en": "Pass to where your teammate is going, not where they are: in front of the cutter."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top 1'de. 3 kanattan kat etmeye hazırlanıyor.",
+        "en": "The ball is with 1. 3 is about to cut from the wing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.6,
+          "y": 4.6
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 4
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": {
+        "tr": "3 hızla potaya kat ediyor.",
+        "en": "3 cuts hard to the basket."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Nereye gidiyor? Önüne at.",
+          "en": "Where are they going? Lead them."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 6.4,
+          "y": 2.8
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 7.3
+        },
+        "D2": {
+          "x": 11.5,
+          "y": 5.5
+        },
+        "D3": {
+          "x": 7.1,
+          "y": 2.1
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "1 pası 3'ün bir adım önüne atar; 3 koşarken yakalar ve potaya gider.",
+        "en": "1 throws a step ahead of 3; 3 catches on the move and goes to the basket."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Kat edenin hızını gör, topu bir adım önüne at.",
+        "en": "See the cutter's speed, throw the ball a step ahead."
+      }
+    },
+    "O3": {
+      "task": {
+        "tr": "Kat ederken elini göster, topu koşarken yakala.",
+        "en": "Show your hand on the cut, catch on the move."
+      }
+    }
+  },
+  "academy": "rising"
+}

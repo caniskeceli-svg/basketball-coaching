@@ -1,0 +1,278 @@
+{
+  "id": "drive-dish",
+  "title": {
+    "tr": "Sür ve pivota ver (drive and dish)",
+    "en": "Drive and dish to the big"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Sürüşte pivotun savunmacısı yardıma çıkarsa topu pota dibindeki pivota bırak.",
+    "en": "If the center's defender steps up on your drive, drop the ball to the center under the basket."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 5.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 4.9,
+          "y": 2.8
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 7.9
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 4.9
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 1.6,
+          "y": 2.7
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 2.5
+        }
+      },
+      "ball": "O3",
+      "arrows": [],
+      "text": {
+        "tr": "Top sol kanatta 3'te. 5 sol blokta.",
+        "en": "The ball is with 3 on the left wing. 5 is on the left block."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.2,
+          "y": 1.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 9.2,
+          "y": 1.4
+        },
+        "D1": {
+          "x": 7,
+          "y": 7
+        },
+        "D2": {
+          "x": 11,
+          "y": 5
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 2.4
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 1.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "3 dip çizgiden sürer; 5'in savunmacısı önüne çıkar. 5 potanın öbür yanına kayar.",
+        "en": "3 drives the baseline; 5's defender steps up. 5 slides to the other side of the basket."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Öbür yana kay, ellerini aşağıda tut.",
+          "en": "Slide across, hands low."
+        },
+        "D5": {
+          "tr": "Sürene çıktın: pivotun arkanda kaldı.",
+          "en": "You stepped up: your center is behind you."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.2,
+          "y": 1.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 9.2,
+          "y": 1.4
+        },
+        "D1": {
+          "x": 7,
+          "y": 7
+        },
+        "D2": {
+          "x": 11,
+          "y": 5
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 2.4
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 1.8
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "3 topu yerden 5'e bırakır.",
+        "en": "3 drops a bounce pass to 5."
+      },
+      "focusNote": {
+        "3": {
+          "tr": "Uzun geldi: aşağıdan ver.",
+          "en": "The big came: pass it low."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.2,
+          "y": 1.4
+        },
+        "O4": {
+          "x": 0.8,
+          "y": 1.4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7,
+          "y": 7
+        },
+        "D2": {
+          "x": 11,
+          "y": 5
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 2.4
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 5.6,
+          "y": 1.8
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "5 pota dibinden atar. Yardıma gelenin adamı her zaman bir seçenektir.",
+        "en": "5 scores at the rim. The helper's player is always an option."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "Dip çizgiden sür; uzun savunmacı çıkarsa pivota bırak.",
+        "en": "Drive the baseline; if the big defender steps up, drop it to the center."
+      },
+      "decide": {
+        "tr": "Kimse gelmezse turnike, uzun gelirse pas.",
+        "en": "Nobody comes: layup. The big comes: pass."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "Sürüş gelince potanın öbür yanına kay, ellerin aşağıda hazır.",
+        "en": "When the drive comes, slide to the other side of the basket, hands low and ready."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Sürene çıkarsan pivotun boş kalır: kararını hızlı ver ve geri dön.",
+        "en": "If you step up to the driver your center is open: decide fast and recover."
+      }
+    }
+  },
+  "academy": "rising"
+}

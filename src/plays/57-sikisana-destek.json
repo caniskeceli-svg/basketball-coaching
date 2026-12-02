@@ -1,0 +1,203 @@
+{
+  "id": "sikisana-destek",
+  "title": {
+    "tr": "Sıkışan arkadaşa destek",
+    "en": "Supporting a trapped teammate"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Arkadaşın sıkışınca yanına değil, 4–5 adım uzağa, görüş açısına gel.",
+    "en": "When a teammate is trapped, don't go next to them: come 4–5 steps away, into their line of sight."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.4
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "D2": {
+          "x": 13,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": {
+        "tr": "2 kanatta sıkıştı; savunmacı yapışık, pas yolu yok.",
+        "en": "2 is trapped on the wing; the defender is tight and there is no lane."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.2,
+          "y": 8
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.8,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 13,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "1 yanına değil, çapraz yukarıya, 4–5 adım uzağa gelir ve elini gösterir.",
+        "en": "1 comes diagonally up, 4–5 steps away, not next to 2, and shows a hand."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Görüş açısına gel, yapışma.",
+          "en": "Get in their line of sight, don't crowd."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.2,
+          "y": 8
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 10.7,
+          "y": 7.1
+        },
+        "D2": {
+          "x": 12.5,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 6.3
+        },
+        "D4": {
+          "x": 6.8,
+          "y": 4.4
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        }
+      ],
+      "text": {
+        "tr": "2 pivot yapıp 1'e verir. Top kurtuldu, hücum devam ediyor.",
+        "en": "2 pivots and passes to 1. The ball is safe and the offense goes on."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Sıkışan 2'ye kısa, açık bir pas yolu yarat: yanına değil, çaprazına.",
+        "en": "Give trapped 2 a short open lane: not beside them, diagonal to them."
+      }
+    },
+    "O2": {
+      "task": {
+        "tr": "Topu koru, pivot yap, destek gelince ver.",
+        "en": "Protect the ball, pivot, pass when support arrives."
+      }
+    }
+  },
+  "academy": "rising"
+}

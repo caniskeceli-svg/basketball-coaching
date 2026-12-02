@@ -1,0 +1,259 @@
+{
+  "id": "perde-zamanlama",
+  "title": {
+    "tr": "Perdeyi kullanmak: yavaş başla, hızlı çık",
+    "en": "Using a screen: start slow, come off fast"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Perdeden önce savunmacını ters yöne götür, perde kurulunca hızla çık.",
+    "en": "Before the screen, take your defender the other way; once it is set, come off fast."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.8,
+          "y": 4.8
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.3,
+          "y": 4.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top 1'de. 3 sol kanatta, 4 dirsek altında.",
+        "en": "The ball is with 1. 3 is on the left wing, 4 below the elbow."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 3.4
+        },
+        "O4": {
+          "x": 4.8,
+          "y": 4.8
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 4.5,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 5.3,
+          "y": 4.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": {
+        "tr": "3 önce yavaşça potaya iner; savunmacısı da iner.",
+        "en": "3 first walks slowly toward the basket; the defender follows."
+      },
+      "focusNote": {
+        "3": {
+          "tr": "Yavaş in: savunmacını götür.",
+          "en": "Go down slowly: take your defender with you."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 3.4,
+          "y": 3.4
+        },
+        "O4": {
+          "x": 3.8,
+          "y": 5
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 4.5,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 5,
+          "y": 5.7
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "4 savunmacının yanına perde kurar ve durur.",
+        "en": "4 sets the screen next to the defender and stops."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.4,
+          "y": 8.4
+        },
+        "O4": {
+          "x": 3.8,
+          "y": 5
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 10,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 4.8,
+          "y": 7.5
+        },
+        "D4": {
+          "x": 4.3,
+          "y": 6
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "3 perdeye omuz omuza hızla çıkar ve topu alır. Yavaş-hızlı fark yaratır.",
+        "en": "3 bursts off the screen shoulder to shoulder and catches. Slow-then-fast makes the difference."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "Önce potaya yürü (savunmacını hazırla), perde kurulunca hızla tepeye çık.",
+        "en": "First walk toward the basket to set up your defender; when the screen is set, burst to the top."
+      }
+    },
+    "O4": {
+      "task": {
+        "tr": "Perdeyi kur ve dur: hareketli perde fauldür.",
+        "en": "Set the screen and stop: a moving screen is a foul."
+      }
+    }
+  },
+  "academy": "rising"
+}

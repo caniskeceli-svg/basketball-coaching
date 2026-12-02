@@ -5,7 +5,10 @@
  */
 import { writeFileSync } from 'node:fs';
 import { placeManToMan } from '../src/engine/manToMan';
-import { DEFENSE_IDS, OFFENSE_IDS, playSchema, type Arrow, type OffenseId, type DefenseId, type PlayerId, type Play } from '../src/plays/schema';
+import { DEFENSE_IDS, OFFENSE_IDS, playSchema, type Arrow, type OffenseId, type DefenseId, type PlayerId, type Play, type LocalizedText } from '../src/plays/schema';
+
+/** İki dilli metin. */
+export const T = (tr: string, en: string): LocalizedText => ({ tr, en });
 
 export type P = { x: number; y: number };
 export const p = (x: number, y: number): P => ({ x, y });
@@ -19,8 +22,8 @@ export type StepDef = {
   auto?: boolean;
   ball: PlayerId | P | null;
   arrows?: Arrow[];
-  text: string;
-  focus?: Partial<Record<'1' | '2' | '3' | '4' | '5', string>>;
+  text: LocalizedText;
+  focus?: Partial<Record<'1' | '2' | '3' | '4' | '5' | 'D1' | 'D2' | 'D3' | 'D4' | 'D5', LocalizedText>>;
 };
 
 export type Meta = Omit<Play, 'steps' | 'team'> & { team?: Play['team']; defense: 'auto' | 'manual' | 'none' };

@@ -1,0 +1,263 @@
+{
+  "id": "trailer",
+  "title": {
+    "tr": "Geriden gelen uzun (trailer)",
+    "en": "The trailing big"
+  },
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Hızlı hücum bitmeden geriden gelen uzun tepede topu alır, ters tarafa çevirir.",
+    "en": "Before the break is over, the trailing big catches at the top and swings it."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 9,
+          "y": 13
+        },
+        "O2": {
+          "x": 13,
+          "y": 9
+        },
+        "O3": {
+          "x": 2,
+          "y": 9
+        },
+        "O4": {
+          "x": 5,
+          "y": 18
+        },
+        "O5": {
+          "x": 8,
+          "y": 21
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 10.6
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 7
+        },
+        "D4": {
+          "x": 6,
+          "y": 5
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Hızlı hücum: üç koşucu önde, savunma geri döndü.",
+        "en": "Fast break: three runners ahead, the defense got back."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.4,
+          "y": 8
+        },
+        "O2": {
+          "x": 13,
+          "y": 9
+        },
+        "O3": {
+          "x": 2,
+          "y": 9
+        },
+        "O4": {
+          "x": 5,
+          "y": 18
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 11.4
+        },
+        "D1": {
+          "x": 10.6,
+          "y": 7
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 7
+        },
+        "D4": {
+          "x": 6,
+          "y": 5
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 3
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "1 kanada sürer; 5 geriden koşup tepeye gelir.",
+        "en": "1 dribbles to the wing; 5 trails and comes to the top."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Tepeye gel, ellerini göster.",
+          "en": "Come to the top, show your hands."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.4,
+          "y": 8
+        },
+        "O2": {
+          "x": 13,
+          "y": 9
+        },
+        "O3": {
+          "x": 2,
+          "y": 9
+        },
+        "O4": {
+          "x": 5,
+          "y": 18
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 11.4
+        },
+        "D1": {
+          "x": 10.6,
+          "y": 7
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 7
+        },
+        "D4": {
+          "x": 6,
+          "y": 5
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 3
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "1 geriye, 5'e verir.",
+        "en": "1 passes back to 5."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.4,
+          "y": 8
+        },
+        "O2": {
+          "x": 13,
+          "y": 9
+        },
+        "O3": {
+          "x": 2,
+          "y": 9
+        },
+        "O4": {
+          "x": 5,
+          "y": 18
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 11.4
+        },
+        "D1": {
+          "x": 10.6,
+          "y": 7
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 7
+        },
+        "D3": {
+          "x": 4.2,
+          "y": 6.6
+        },
+        "D4": {
+          "x": 6,
+          "y": 5
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "5 topu hemen ters kanada çevirir; savunma yeni yerleşirken 3 boş kalır.",
+        "en": "5 swings it straight to the far wing; 3 is open while the defense is still setting up."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Ribauddan sonra geriden koş, tepeye gel, topu ters tarafa çevir.",
+        "en": "After the rebound, trail the play, come to the top and swing the ball."
+      },
+      "receive": {
+        "tr": "Öndeki üç kişi kapanınca.",
+        "en": "When the three runners ahead are covered."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Sürüş yoksa topu geriye, trailer'a ver.",
+        "en": "If there is no drive, pass back to the trailer."
+      }
+    }
+  },
+  "academy": "rising"
+}

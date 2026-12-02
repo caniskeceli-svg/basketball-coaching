@@ -1,0 +1,264 @@
+{
+  "id": "penetrate-kick",
+  "title": {
+    "tr": "Penetre et ve dışarı aç",
+    "en": "Penetrate and kick"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Ortadan sürüş savunmayı içeri çeker; dışarıda bekleyen kanat boşalır.",
+    "en": "A drive through the middle pulls the defense inside; the wing waiting outside gets open."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede 1'de; iki kanat ve iki uzun yerinde.",
+        "en": "The ball is with 1 at the top; both wings and both bigs are set."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 5.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 6.4
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 4.8,
+          "y": 5
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 3
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "1 ortadan potaya sürer; kanat savunmacıları içeri çöker.",
+        "en": "1 drives down the middle; the wing defenders collapse inside."
+      },
+      "focusNote": {
+        "D3": {
+          "tr": "Fazla çöktün, kanat boş!",
+          "en": "You sank too far, the wing is open!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 5.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 6.4
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 4.8,
+          "y": 5
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "1 sol kanattaki 3'e açar.",
+        "en": "1 kicks it to 3 on the left wing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 5.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 6.4
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "3 ya şut atar ya da koşarak gelen savunmacının yanından sürer.",
+        "en": "3 either shoots or drives past the defender running at them."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Ortadan sür, iki savunmacıyı kendine çek, dışarı ver.",
+        "en": "Drive the middle, pull two defenders, kick it out."
+      }
+    },
+    "O3": {
+      "task": {
+        "tr": "Kanatta kal, sürüşte ellerini hazırla.",
+        "en": "Stay on the wing, get your hands ready on the drive."
+      },
+      "receive": {
+        "tr": "Senin savunmacın içeri çökünce.",
+        "en": "When your defender collapses inside."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "İçeri çökersen kanadı kaybedersin: yarım adım yardım, sonra dön.",
+        "en": "If you collapse fully you lose the wing: half-step help, then recover."
+      }
+    }
+  },
+  "academy": "rising"
+}

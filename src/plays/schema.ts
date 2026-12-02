@@ -57,8 +57,23 @@ export type Players = z.infer<typeof playersSchema>;
 export type PlayerPositions = Partial<Record<PlayerId, { x: number; y: number }>>;
 
 export const focusNoteSchema = z
-  .object({ '1': localizedTextSchema, '2': localizedTextSchema, '3': localizedTextSchema, '4': localizedTextSchema, '5': localizedTextSchema })
+  .object({
+    '1': localizedTextSchema, '2': localizedTextSchema, '3': localizedTextSchema, '4': localizedTextSchema, '5': localizedTextSchema,
+    /** Savunmacı perspektifi (Faz 2B): D1–D5'in bu adımdaki görevi. */
+    D1: localizedTextSchema, D2: localizedTextSchema, D3: localizedTextSchema, D4: localizedTextSchema, D5: localizedTextSchema,
+  })
   .partial();
+
+/** Oyuncu perspektifi: oyun boyunca bu oyuncunun görevi ("Senin görevin…"). */
+export const roleSchema = z.object({
+  task: localizedTextSchema,
+  /** Kimi takip etmeli, nereye hareket etmeli, hangi durumda pas almalı / hangi savunma kararını vermeli. */
+  follow: localizedTextSchema.optional(),
+  move: localizedTextSchema.optional(),
+  receive: localizedTextSchema.optional(),
+  decide: localizedTextSchema.optional(),
+});
+export type Role = z.infer<typeof roleSchema>;
 
 export const stepSchema = z.object({
   /** Bu adımın SONUNDA oyuncuların yeri (metre). Savunmacılar isteğe bağlı: yoksa çizilmez. */
@@ -84,6 +99,10 @@ export const playSchema = z
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     summary: localizedTextSchema,
     steps: z.array(stepSchema).min(1).max(20),
+    /** Perspektif: oyuncu başına görev açıklamaları (O1–O5, D1–D5). */
+    roles: z.partialRecord(playerIdSchema, roleSchema).optional(),
+    /** Faz 2B: bu taktiği öğreten akademi (müfredat bağlantısı). */
+    academy: z.enum(['rookie', 'rising', 'allstar']).optional(),
   })
   .superRefine((p, ctx) => {
     if (p.court === 'half') {

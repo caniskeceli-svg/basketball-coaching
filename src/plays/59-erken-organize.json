@@ -1,0 +1,203 @@
+{
+  "id": "erken-organize",
+  "title": {
+    "tr": "Hızlı hücum yoksa organize ol",
+    "en": "No fast break? Get organized"
+  },
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Savunma geri döndüyse zorlamayız: herkes yerine geçer, hücum düzenli başlar.",
+    "en": "If the defense is back, we don't force it: everyone goes to their spot and the offense starts in order."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 15
+        },
+        "O2": {
+          "x": 12,
+          "y": 13
+        },
+        "O3": {
+          "x": 3,
+          "y": 13
+        },
+        "O4": {
+          "x": 5,
+          "y": 19
+        },
+        "O5": {
+          "x": 9,
+          "y": 20
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "D2": {
+          "x": 11,
+          "y": 7
+        },
+        "D3": {
+          "x": 4,
+          "y": 7
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 4
+        },
+        "D5": {
+          "x": 9,
+          "y": 3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top bizde ama beş savunmacı da geri dönmüş.",
+        "en": "We have the ball but all five defenders are back."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "1 tepede durur; herkes yerine geçer. Acele edip sıkışık şut atmayız.",
+        "en": "1 pulls up at the top; everyone goes to their spot. We don't rush into a contested shot."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 2,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "Hücum düzenli başlar: ilk pas kanada.",
+        "en": "The offense starts in order: first pass to the wing."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Sayıca üstünlük yoksa dur, tepede bekle, herkesin yerine gitmesini izle.",
+        "en": "No advantage? Pull up, wait at the top and watch everyone get to their spots."
+      }
+    }
+  },
+  "academy": "rising"
+}

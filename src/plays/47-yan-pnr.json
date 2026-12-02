@@ -1,0 +1,290 @@
+{
+  "id": "yan-pnr",
+  "title": {
+    "tr": "Kanattan pick and roll",
+    "en": "Pick and roll from the wing"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Kanatta iki kişilik oyun: perde, ortaya sürüş, potaya dönen perdeciye pas.",
+    "en": "A two-player game on the wing: screen, drive to the middle, pass to the rolling screener."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 2.4,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 1,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 7.3,
+          "y": 3.5
+        },
+        "D4": {
+          "x": 13.3,
+          "y": 2.8
+        },
+        "D5": {
+          "x": 8.1,
+          "y": 2.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": {
+        "tr": "Top sağ kanatta 2'de; 4 köşede, 5 dirsek altında.",
+        "en": "The ball is with 2 on the right wing; 4 in the corner, 5 below the elbow."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 2.4,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 1,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 11.6,
+          "y": 7.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 7.3,
+          "y": 3.5
+        },
+        "D4": {
+          "x": 13.3,
+          "y": 2.8
+        },
+        "D5": {
+          "x": 11.8,
+          "y": 6.8
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "5 gelip 2'nin savunmacısının üst tarafına perde kurar.",
+        "en": "5 sets a screen on the top side of 2's defender."
+      },
+      "focusNote": {
+        "2": {
+          "tr": "Bekle, savunmacını perdeye götür.",
+          "en": "Wait, lead your defender into the screen."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 2.4,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 9,
+          "y": 6.2
+        },
+        "O3": {
+          "x": 1,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 4.2,
+          "y": 6.6
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 3
+        },
+        "D4": {
+          "x": 13,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 5.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "2 ortaya sürer; 5'in savunmacısı topa çıkar, 5 potaya döner.",
+        "en": "2 drives to the middle; 5's defender steps up, 5 rolls to the basket."
+      },
+      "focusNote": {
+        "D5": {
+          "tr": "Topa çıktın: şimdi 5'e dönmelisin.",
+          "en": "You stepped up: now get back to 5."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 2.4,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 9,
+          "y": 6.2
+        },
+        "O3": {
+          "x": 1,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 5.1,
+          "y": 4.9
+        },
+        "D2": {
+          "x": 9.1,
+          "y": 4.5
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 1.4
+        },
+        "D4": {
+          "x": 12.5,
+          "y": 2
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 2.4
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "2 dönen 5'e verir. Köşedeki 4 yerinde kaldığı için yol açık.",
+        "en": "2 passes to 5 on the roll. The lane is open because 4 stayed in the corner."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Perde gelene kadar bekle; savunmacını perdeye çarptır, ortaya sür.",
+        "en": "Wait for the screen; run your defender into it and drive to the middle."
+      },
+      "decide": {
+        "tr": "Uzun savunmacı sana gelirse dönen 5'e ver.",
+        "en": "If the big defender comes to you, pass to 5 on the roll."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "2'nin savunmacısının üst tarafına perde kur, sonra potaya dön.",
+        "en": "Set the screen on the top side of 2's defender, then roll."
+      },
+      "receive": {
+        "tr": "Dönerken, kendi savunmacın topa çıkınca.",
+        "en": "On the roll, once your defender steps up to the ball."
+      }
+    },
+    "O4": {
+      "task": {
+        "tr": "Köşede kal: alanı daraltma.",
+        "en": "Stay in the corner: don't shrink the space."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Perdenin üstünden geç, adamını ortada bırakma.",
+        "en": "Go over the screen, don't give up the middle."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Topa kısa çık, sonra hemen adamına dön.",
+        "en": "Step up briefly to the ball, then get back to your player."
+      }
+    }
+  },
+  "academy": "rising"
+}

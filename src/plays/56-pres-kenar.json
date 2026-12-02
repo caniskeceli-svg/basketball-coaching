@@ -1,0 +1,273 @@
+{
+  "id": "pres-kenar",
+  "title": {
+    "tr": "Pres kırma: kenar ve geri pas",
+    "en": "Breaking the press: sideline and reverse"
+  },
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Kenarda sıkışınca geri pas: topu sokan oyuncu arkada güvenlik olur, top ters tarafa geçer.",
+    "en": "When trapped on the side, pass back: the inbounder becomes the safety and the ball goes to the other side."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 12,
+          "y": 24
+        },
+        "O2": {
+          "x": 3,
+          "y": 22
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 17
+        },
+        "O4": {
+          "x": 9,
+          "y": 28.6
+        },
+        "O5": {
+          "x": 4,
+          "y": 12
+        },
+        "D1": {
+          "x": 12,
+          "y": 22.8
+        },
+        "D2": {
+          "x": 3.8,
+          "y": 21
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 16
+        },
+        "D4": {
+          "x": 9,
+          "y": 27
+        },
+        "D5": {
+          "x": 5,
+          "y": 10
+        }
+      },
+      "ball": "O4",
+      "arrows": [],
+      "text": {
+        "tr": "Rakip tam saha pres yapıyor. 4 topu dip çizgiden sokacak.",
+        "en": "They are pressing full court. 4 will inbound from the baseline."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.4,
+          "y": 21
+        },
+        "O2": {
+          "x": 3,
+          "y": 22
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 17
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 26
+        },
+        "O5": {
+          "x": 4,
+          "y": 12
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 20
+        },
+        "D2": {
+          "x": 3.8,
+          "y": 21
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 16
+        },
+        "D4": {
+          "x": 13,
+          "y": 22.6
+        },
+        "D5": {
+          "x": 5,
+          "y": 10
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": {
+        "tr": "1 kenarda topu alır; iki savunmacı onu kenara sıkıştırır.",
+        "en": "1 catches on the sideline; two defenders trap them against it."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Sıkıştın: başını kaldır.",
+          "en": "You are trapped: look up."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.4,
+          "y": 21
+        },
+        "O2": {
+          "x": 3,
+          "y": 22
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 17
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 26
+        },
+        "O5": {
+          "x": 4,
+          "y": 12
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 20
+        },
+        "D2": {
+          "x": 3.8,
+          "y": 21
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 16
+        },
+        "D4": {
+          "x": 13,
+          "y": 22.6
+        },
+        "D5": {
+          "x": 5,
+          "y": 10
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "1 arkadaki güvenlik oyuncusu 4'e geri verir.",
+        "en": "1 passes back to 4, the safety."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.4,
+          "y": 21
+        },
+        "O2": {
+          "x": 2.4,
+          "y": 19
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 17
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 26
+        },
+        "O5": {
+          "x": 4,
+          "y": 12
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 20
+        },
+        "D2": {
+          "x": 3.8,
+          "y": 21
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 16
+        },
+        "D4": {
+          "x": 13,
+          "y": 22.6
+        },
+        "D5": {
+          "x": 5,
+          "y": 10
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "4 topu ters kenara, 2'ye çevirir: o taraf boş, pres kırıldı.",
+        "en": "4 swings it to the other side, to 2: that side is open and the press is broken."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "Topu sokunca arkada kal: güvenlik pası sensin.",
+        "en": "After inbounding, stay behind: you are the safety pass."
+      },
+      "receive": {
+        "tr": "Top kenarda sıkışınca.",
+        "en": "When the ball gets trapped on the side."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Kenarda iki savunmacı gelince başını kaldır, geriye ver.",
+        "en": "When two defenders trap you on the side, look up and pass back."
+      }
+    }
+  },
+  "academy": "rising"
+}

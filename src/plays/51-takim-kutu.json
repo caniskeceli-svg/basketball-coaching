@@ -1,0 +1,285 @@
+{
+  "id": "takim-kutu",
+  "title": {
+    "tr": "Takımca ribaund kapatma",
+    "en": "Team box out"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Şut gidince beş savunmacı da adamını bulur ve kapatır; topu en yakın oyuncu alır.",
+    "en": "When a shot goes up, all five defenders find and box out their players; the nearest one grabs the ball."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 2
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "1 tepeden şut atmaya hazırlanıyor.",
+        "en": "1 is getting ready to shoot from the top."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 11.2,
+          "y": 5.2
+        },
+        "D3": {
+          "x": 3.8,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 1.8
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2.2
+        }
+      },
+      "ball": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "arrows": [],
+      "text": {
+        "tr": "Şut havada! Her savunmacı önce adamına döner.",
+        "en": "The shot is up! Every defender turns to their player first."
+      },
+      "focusNote": {
+        "D1": {
+          "tr": "Şutçunun önüne geç.",
+          "en": "Get in front of the shooter."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7
+        },
+        "O2": {
+          "x": 12.2,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.8,
+          "y": 4.6
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 3.4
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 3.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 3.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 3.8
+        },
+        "D4": {
+          "x": 5.6,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 2.4
+        }
+      },
+      "ball": {
+        "x": 8.4,
+        "y": 2.6
+      },
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "Beşi de sırtını adamına yasladı; hücumcular potaya ulaşamıyor.",
+        "en": "All five put their backs on their players; the attackers can't reach the basket."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7
+        },
+        "O2": {
+          "x": 12.2,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.8,
+          "y": 4.6
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 3.4
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 3.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 6
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 3.8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 3.8
+        },
+        "D4": {
+          "x": 5.6,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 2.4
+        }
+      },
+      "ball": "D5",
+      "arrows": [],
+      "text": {
+        "tr": "Top yere düşmeden 5'in savunmacısı kapar. Ribaund takım işidir.",
+        "en": "5's defender grabs it before it hits the floor. Rebounding is a team job."
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "Şutu atanı kapat: şutçular kendi şutlarının peşinden gider.",
+        "en": "Box out the shooter: shooters chase their own miss."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Pivotu potanın önünden uzaklaştır, sonra topa git.",
+        "en": "Push the center away from the front of the basket, then go for the ball."
+      }
+    }
+  },
+  "academy": "rising"
+}

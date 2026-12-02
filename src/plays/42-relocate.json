@@ -1,0 +1,272 @@
+{
+  "id": "relocate",
+  "title": {
+    "tr": "Sürüşte yer değiştir (relocation)",
+    "en": "Relocate on the drive"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Arkadaşın sürerken savunmacın sana bakmayı bırakır: görüş açısına kay, boş kal.",
+    "en": "When a teammate drives, your defender stops watching you: slide into the passer's view and stay open."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 9.8,
+          "y": 8.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9.5,
+          "y": 7.5
+        },
+        "D2": {
+          "x": 11.5,
+          "y": 6.8
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 6.2
+        },
+        "D4": {
+          "x": 6.1,
+          "y": 3
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top sağ tepede 1'de. 2 sağ kanatta.",
+        "en": "The ball is with 1 at the right slot. 2 is on the right wing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": 4.4
+        },
+        "O2": {
+          "x": 14,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 9,
+          "y": 5.6
+        },
+        "D2": {
+          "x": 11,
+          "y": 4
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 5
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 2.8
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": {
+        "tr": "1 içeri sürer. 2'nin savunmacısı yardıma döner; 2 köşeye kayar.",
+        "en": "1 drives inside. 2's defender turns to help; 2 slides to the corner."
+      },
+      "focusNote": {
+        "2": {
+          "tr": "Savunmacın döndü: köşeye kay!",
+          "en": "Your defender turned: slide to the corner!"
+        },
+        "D2": {
+          "tr": "Yardım ederken adamını gözünden kaçırma.",
+          "en": "While helping, keep your player in sight."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": 4.4
+        },
+        "O2": {
+          "x": 14,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 10.1,
+          "y": 4.1
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.3
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 1.4
+        },
+        "D5": {
+          "x": 11.1,
+          "y": 2.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "1 köşede boş kalan 2'ye verir: yer değiştirmek boşluk yarattı.",
+        "en": "1 passes to 2, open in the corner: relocating created the space."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": 4.4
+        },
+        "O2": {
+          "x": 14,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 4.7,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 10.1,
+          "y": 4.1
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 1.4
+        },
+        "D5": {
+          "x": 11.1,
+          "y": 2.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D2"
+        }
+      ],
+      "text": {
+        "tr": "Savunmacı geç kalır; 2 rahat şut atar.",
+        "en": "The defender is late; 2 gets an easy shot."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Sürüşte kanattan köşeye kay, ellerin hazır.",
+        "en": "On the drive, slide from the wing to the corner with your hands ready."
+      },
+      "receive": {
+        "tr": "Savunmacın yardıma gidince.",
+        "en": "When your defender goes to help."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Sürüş yolunu kullan; yardım gelince boş kalan arkadaşa ver.",
+        "en": "Use the driving lane; when help comes, pass to the open teammate."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Yardım et ama adamının yer değiştirdiğini gör: hemen dön.",
+        "en": "Help, but see your player relocating: recover right away."
+      }
+    }
+  },
+  "academy": "rising"
+}

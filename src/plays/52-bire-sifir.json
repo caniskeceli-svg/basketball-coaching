@@ -1,0 +1,216 @@
+{
+  "id": "bire-sifir",
+  "title": {
+    "tr": "Hızlı hücum 1'e 0: en hızlı yol",
+    "en": "Fast break 1-on-0: the fastest route"
+  },
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 1,
+  "summary": {
+    "tr": "Top çalındı, önün boş: en az sektirme, düz çizgi, kontrollü turnike.",
+    "en": "You stole the ball and nobody is ahead: few dribbles, a straight line, a controlled layup."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 15
+        },
+        "O2": {
+          "x": 11,
+          "y": 17
+        },
+        "O3": {
+          "x": 3,
+          "y": 18
+        },
+        "O4": {
+          "x": 6,
+          "y": 21
+        },
+        "O5": {
+          "x": 9,
+          "y": 22
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 16.4
+        },
+        "D2": {
+          "x": 12,
+          "y": 18.6
+        },
+        "D3": {
+          "x": 4.2,
+          "y": 19.4
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 22.6
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 23.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "1 orta sahada topu çaldı. Önünde kimse yok!",
+        "en": "1 stole the ball at half court. Nobody is ahead!"
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Önün boş: git!",
+          "en": "The way is clear: go!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.2,
+          "y": 7
+        },
+        "O2": {
+          "x": 11,
+          "y": 17
+        },
+        "O3": {
+          "x": 3,
+          "y": 18
+        },
+        "O4": {
+          "x": 6,
+          "y": 21
+        },
+        "O5": {
+          "x": 9,
+          "y": 22
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 11
+        },
+        "D2": {
+          "x": 11,
+          "y": 13
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 14
+        },
+        "D4": {
+          "x": 6.4,
+          "y": 17
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 18
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "Uzun sektirmelerle düz bir çizgide potaya sürer.",
+        "en": "Long dribbles in a straight line to the basket."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 2.4
+        },
+        "O2": {
+          "x": 11,
+          "y": 17
+        },
+        "O3": {
+          "x": 3,
+          "y": 18
+        },
+        "O4": {
+          "x": 6,
+          "y": 21
+        },
+        "O5": {
+          "x": 9,
+          "y": 22
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11,
+          "y": 13
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 14
+        },
+        "D4": {
+          "x": 6.4,
+          "y": 17
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 18
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "Son adımlarda yavaşlar, dengeli turnike atar. Hızlı ama kontrollü.",
+        "en": "Slows on the last steps and makes a balanced layup. Fast but under control."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Uzun sektirmelerle düz git, son adımlarda yavaşla, turnike.",
+        "en": "Go straight with long dribbles, slow down on the last steps, lay it in."
+      }
+    }
+  },
+  "academy": "rising"
+}

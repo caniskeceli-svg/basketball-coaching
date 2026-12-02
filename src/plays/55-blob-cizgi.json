@@ -1,0 +1,272 @@
+{
+  "id": "blob-cizgi",
+  "title": {
+    "tr": "Dip çizgiden: çizgi dizilişi",
+    "en": "Baseline out of bounds: line set"
+  },
+  "category": "cizgi-disi",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Dört oyuncu serbest atış hattında yan yana; işaretle dağılır, en yakın köşe ve pota açılır.",
+    "en": "Four players line up along the lane; on a signal they scatter to open the corner and the basket."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": -0.6
+        },
+        "O2": {
+          "x": 6.6,
+          "y": 5.6
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 8.4,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 5.7,
+          "y": 5.6
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 0.5
+        },
+        "D2": {
+          "x": 7.1,
+          "y": 3.6
+        },
+        "D3": {
+          "x": 7.9,
+          "y": 4
+        },
+        "D4": {
+          "x": 8.5,
+          "y": 3.9
+        },
+        "D5": {
+          "x": 6.6,
+          "y": 3.1
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Dip çizgiden top çıkarma. Dört oyuncu serbest atış çizgisinde yan yana.",
+        "en": "A baseline inbound. Four players stand side by side at the free-throw line."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": -0.6
+        },
+        "O2": {
+          "x": 13.8,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O4": {
+          "x": 1.2,
+          "y": 1.8
+        },
+        "O5": {
+          "x": 6.2,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 0.5
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 1
+        },
+        "D3": {
+          "x": 7.7,
+          "y": 7.9
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 1
+        },
+        "D5": {
+          "x": 6.9,
+          "y": 1
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "İşaretle dağılırlar: 5 potaya, 2 sağ köşeye, 4 sol köşeye, 3 tepeye.",
+        "en": "On the signal they scatter: 5 to the basket, 2 to the right corner, 4 to the left corner, 3 to the top."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Potaya dön, elini göster.",
+          "en": "Spin to the basket, show your hand."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.4,
+          "y": -0.6
+        },
+        "O2": {
+          "x": 13.8,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O4": {
+          "x": 1.2,
+          "y": 1.8
+        },
+        "O5": {
+          "x": 6.2,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 9,
+          "y": 0.8
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D4": {
+          "x": 2.2,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 6.8,
+          "y": 3.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "5 kapalıysa top sağ köşeye, 2'ye gider.",
+        "en": "If 5 is covered, the ball goes to 2 in the right corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.4,
+          "y": 2.6
+        },
+        "O2": {
+          "x": 13.8,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O4": {
+          "x": 1.2,
+          "y": 1.8
+        },
+        "O5": {
+          "x": 6.2,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 9,
+          "y": 0.8
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D4": {
+          "x": 2.2,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 6.8,
+          "y": 3.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "Topu sokan 1 hemen sahaya girer; boşluk korunur.",
+        "en": "The inbounder, 1, steps in right away; spacing stays intact."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Topu sok: önce potaya kat edeni, sonra köşeyi, en son tepeyi gör.",
+        "en": "Inbound: look first to the cutter, then the corner, last the top."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "İşaretle potaya dön, elini göster.",
+        "en": "On the signal, spin to the basket and show your hand."
+      }
+    },
+    "O2": {
+      "task": {
+        "tr": "Köşeye koş: güvenli seçenek sensin.",
+        "en": "Run to the corner: you are the safe option."
+      }
+    }
+  },
+  "academy": "rising"
+}

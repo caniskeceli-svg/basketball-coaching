@@ -8,7 +8,8 @@ import { playSchema, type Play } from '../plays/schema';
 const APP = 'https://ornek.github.io/basketball-coaching/';
 /** Beklenen: sayılar desimetreye yuvarlanır, iki dilli metinler şu anki dile ({tr,en} → tek metin) iner. */
 const isTx = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v) && 'tr' in (v as object) && Object.values(v as object).every((x) => typeof x === 'string');
-const round = (play: Play) => JSON.parse(JSON.stringify(play, (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : isTx(v) ? lt(v as LocalizedText) : v)));
+/** Paylaşım linki perspektif bilgilerini (roles, academy) taşımaz: oynatma için gerekmez. */
+const round = ({ roles: _r, academy: _a, ...play }: Play) => JSON.parse(JSON.stringify(play, (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : isTx(v) ? lt(v as LocalizedText) : v)));
 
 /** Büyük bir oyun: 8 adım, 10 oyuncu, her adımda 4 ok, uzun metinler. */
 function bigPlay(): Play {
