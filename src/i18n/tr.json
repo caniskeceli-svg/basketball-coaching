@@ -1400,7 +1400,14 @@
         "niceRebound": "İyi ribaund!",
         "niceHelp": "Çok iyi yardım savunması!",
         "shootNow": "Boştasın ve potaya yakınsın: şut zamanı!",
-        "whoToGuard": "Savunmadasın: sarı çizgiyle gösterilen oyuncuyu tut."
+        "whoToGuard": "Savunmadasın: sarı çizgiyle gösterilen oyuncuyu tut.",
+        "intercepted": "Pasın arada kapıldı. Pas yolunda savunmacı var mı, önce bak.",
+        "stolen": "Top sürerken çalındı. Topu savunmacıdan uzak elinle sür, vücudunla koru.",
+        "outOfBounds": "Top senden saha dışına çıktı. Çizgilerden biraz uzak kal.",
+        "shotClock": "Hücum süresi doldu. Süre azalınca en iyi şutu ya da pası ara.",
+        "riskyPass": "Bu pas riskliydi: pas yolunda savunmacı vardı. Bu sefer şanslıydın!",
+        "cloggedLane": "Arkadaşın potaya sürerken boyalıdasın; yolunu kapatıyorsun. Kenara ya da köşeye kay.",
+        "overHelp": "Yardım gerekmiyordu ve adamını bıraktın. Önce kendi oyuncuna dön."
       },
       "good": {
         "openPasses": "Boştaki arkadaşını görüp pas verdin.",
@@ -1423,7 +1430,8 @@
         "findMan": "Savunmada adamını kaybettin. Sarı çizgi tuttuğun oyuncuyu gösteriyor: onunla pota arasında, ona bir kol boyu yakın dur. Tekrar dene!",
         "moveAfterPass": "Pas verdin ve durdun. Pas verince hemen hareket et: potaya kat et (ver-kaç) ya da boş bir yere git. Yeşil halka gidebileceğin yeri gösteriyor.",
         "spacing": "Topu tutan arkadaşına çok yaklaştın; ikinizi bir savunmacı tutabilir. Yeşil halkadaki boş yere git ki pas yolu açılsın.",
-        "help": "Takım arkadaşın geçildi ve rakip potaya gidiyor. En yakın oyuncu sensin: potanın önüne geç, yolunu kes!"
+        "help": "Takım arkadaşın geçildi ve rakip potaya gidiyor. En yakın oyuncu sensin: potanın önüne geç, yolunu kes!",
+        "overHelp": "Yardım gerekmiyordu: arkadaşın topu süreni tutuyordu. Sen adamını bırakınca o boş kaldı. Sarı çizgideki oyuncuna dön ve onunla pota arasında dur."
       }
     },
     "length": {
@@ -1633,7 +1641,23 @@
     },
     "scenariosLead": "Maç motorunda kısa durumlar: her biri tek bir basketbol davranışını öğretir.",
     "fixTitle": "Hata tekrarı",
-    "noMistakes": "Düzeltilecek hata yok. Harika!"
+    "noMistakes": "Düzeltilecek hata yok. Harika!",
+    "fail": {
+      "intercepted": "Pasın arada kapıldı: pas yolunda bir savunmacı vardı.",
+      "stolen": "Top sürerken çalındı.",
+      "teamTurnover": "Takım arkadaşın topu kaybetti.",
+      "outOfBounds": "Top saha dışına çıktı.",
+      "shotClock": "Hücum süresi doldu.",
+      "contestedShot": "Savunmacı dibindeyken şut attın.",
+      "oppScore": "Rakip sayı attı.",
+      "oppRebound": "Ribaundu rakip aldı.",
+      "manCatch": "Tuttuğun oyuncu pası aldı.",
+      "timeout": "Süre doldu, hedefe ulaşamadın.",
+      "timeoutDefense": "Süre doldu ama savunmada doğru yerde yeterince kalamadın."
+    },
+    "pickRole": "Kimi oynamak istersin?",
+    "roleN": "{n} numara",
+    "coachAdvice": "Öneri:"
   },
   "iq": {
     "title": "Basketbol IQ Merkezi",

@@ -1400,7 +1400,14 @@
         "niceRebound": "TODO",
         "niceHelp": "TODO",
         "shootNow": "TODO",
-        "whoToGuard": "TODO"
+        "whoToGuard": "TODO",
+        "intercepted": "Your pass was picked off. Check the passing lane for defenders first.",
+        "stolen": "The ball was stolen while dribbling. Use the hand away from the defender and shield it.",
+        "outOfBounds": "The ball went out off you. Stay a little away from the lines.",
+        "shotClock": "The shot clock ran out. When time is low, look for the best shot or pass.",
+        "riskyPass": "That pass was risky: a defender was in the lane. You got lucky this time!",
+        "cloggedLane": "Your teammate is driving and you are in the paint, blocking the lane. Slide to the side or the corner.",
+        "overHelp": "No help was needed and you left your player. Get back to your own player first."
       },
       "good": {
         "openPasses": "TODO",
@@ -1423,7 +1430,8 @@
         "findMan": "TODO",
         "moveAfterPass": "TODO",
         "spacing": "TODO",
-        "help": "TODO"
+        "help": "TODO",
+        "overHelp": "No help was needed: your teammate was guarding the ball. When you left your player, they were open. Go back to the player on the yellow line and stay between them and the basket."
       }
     },
     "length": {
@@ -1633,7 +1641,23 @@
     },
     "scenariosLead": "Short match-engine situations, each teaching one basketball behavior.",
     "fixTitle": "Mistake review",
-    "noMistakes": "No mistakes to fix. Great!"
+    "noMistakes": "No mistakes to fix. Great!",
+    "fail": {
+      "intercepted": "Your pass was picked off: a defender was in the lane.",
+      "stolen": "The ball was stolen while you dribbled.",
+      "teamTurnover": "Your teammate lost the ball.",
+      "outOfBounds": "The ball went out of bounds.",
+      "shotClock": "The shot clock ran out.",
+      "contestedShot": "You shot with a defender right on you.",
+      "oppScore": "The other team scored.",
+      "oppRebound": "The other team got the rebound.",
+      "manCatch": "The player you guard caught the pass.",
+      "timeout": "Time ran out before you reached the goal.",
+      "timeoutDefense": "Time ran out, but you were not in the right defensive spot often enough."
+    },
+    "pickRole": "Who do you want to play?",
+    "roleN": "Number {n}",
+    "coachAdvice": "Tip:"
   },
   "iq": {
     "title": "Basketball IQ Center",

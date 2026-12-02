@@ -9,7 +9,8 @@ import { PixelRenderer } from '../../match/render/PixelRenderer';
 import { TacticalRenderer } from '../../match/render/TacticalRenderer';
 import { ModernRenderer } from '../../match/render/ModernRenderer';
 import type { ViewId } from '../../match/render/types';
-import { startScenario, stepScenario, type MatchScenario, type ScenarioResult } from '../../match/scenario';
+import { scenarioRoles, startScenario, stepScenario, type MatchScenario, type ScenarioResult } from '../../match/scenario';
+import type { PlayerId } from '../../match/engine/types';
 
 /**
  * Maç motoru senaryosu: dersten açılır, kısa sürer, sonunda derse döner.
@@ -19,7 +20,9 @@ export function ScenarioRun({ sc, embedded, onFirstResult, onDone }: { sc: Match
   const { profile } = useAppState();
   const homeColor = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
   const [attempt, setAttempt] = useState(0);
-  const run = useRef(startScenario(sc, 1));
+  const roles = scenarioRoles(sc);
+  const [role, setRole] = useState<PlayerId>(roles[0]!);
+  const run = useRef(startScenario(sc, 1, roles[0]));
   const [result, setResult] = useState<ScenarioResult>(null);
   const [intro, setIntro] = useState(true);
   const [view, setView] = useState<ViewId>('B');
@@ -52,7 +55,7 @@ export function ScenarioRun({ sc, embedded, onFirstResult, onDone }: { sc: Match
   });
 
   const restart = () => {
-    run.current = startScenario(sc, attempt + 2);
+    run.current = startScenario(sc, attempt + 2, role);
     acc.current = 0;
     setAttempt(attempt + 1);
     setResult(null);
@@ -61,10 +64,17 @@ export function ScenarioRun({ sc, embedded, onFirstResult, onDone }: { sc: Match
   const s = run.current.s;
   const elapsed = s.time - run.current.mem.t0;
   const left = Math.max(0, Math.ceil(sc.seconds - elapsed));
-  const me = s.players.find((p) => p.id === 'h1')!;
+  const me = s.players.find((p) => p.id === run.current.mem.user)!;
   const onBall = holderOf(s)?.id === me.id && (s.phase === 'live' || s.phase === 'inbound');
   const Renderer = view === 'A' ? TacticalRenderer : view === 'B' ? PixelRenderer : ModernRenderer;
-  const coachLine = result ? (result.kind === 'fail' ? sc.coach.fail : sc.coach.success) : elapsed > sc.seconds / 2 ? sc.coach.hint : sc.coach.start;
+  // Başarısızlıkta koç yalnızca GERÇEKLEŞEN olayı söyler (pas arası, top çalındı, süre doldu…), sonra öneriyi verir.
+  const failText = result?.kind === 'fail' ? t(`academy.fail.${result.detail ?? 'timeout'}` as 'academy.fail.timeout') : '';
+  const coachLine = result ? (result.kind === 'fail' ? failText : lt(sc.coach.success)) : lt(elapsed > sc.seconds / 2 ? sc.coach.hint : sc.coach.start);
+  const pickRole = (r: PlayerId) => {
+    setRole(r);
+    run.current = startScenario(sc, attempt + 1, r);
+    acc.current = 0;
+  };
 
   return (
     <div className={`scenario-run match control-${needsScreen ? 'advanced' : 'easy'}${embedded ? ' embedded' : ''}`}>
@@ -78,13 +88,23 @@ export function ScenarioRun({ sc, embedded, onFirstResult, onDone }: { sc: Match
         <div className={`match-stage view-${view}`}>
           <Renderer state={s} tick={attempt} homeColor={homeColor} />
           <div className={`coach-tip ${result?.kind === 'fail' ? 'tip' : 'praise'}`} role="status">
-            <b>{t('match.coach.name')}</b> {lt(coachLine)}
+            <b>{t('match.coach.name')}</b> {coachLine}
           </div>
           {intro && (
             <div className="match-overlay teach">
               <div className="teach-card">
                 <b>{lt(sc.title)}</b>
                 <p>{lt(sc.coach.start)}</p>
+                {roles.length > 1 && (
+                  <div className="role-pick" role="group" aria-label={t('academy.pickRole')}>
+                    <span>{t('academy.pickRole')}</span>
+                    {roles.map((r) => (
+                      <button key={r} className={`btn btn-small${role === r ? ' btn-primary' : ''}`} aria-pressed={role === r} onClick={() => pickRole(r)}>
+                        {t('academy.roleN', { n: s.players.find((p) => p.id === r)?.number ?? r })}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <button className="btn btn-primary btn-big" onClick={() => setIntro(false)}>{t('academy.startScenario')}</button>
               </div>
             </div>
@@ -93,7 +113,8 @@ export function ScenarioRun({ sc, embedded, onFirstResult, onDone }: { sc: Match
             <div className="match-overlay teach" role="dialog" aria-label={t('academy.scenarioResult')}>
               <div className="teach-card">
                 <b>{result.kind === 'success' ? t('academy.scSuccess') : result.kind === 'alt' ? t('academy.scAlt') : t('academy.scFail')}</b>
-                <p>{lt(result.kind === 'fail' ? sc.coach.fail : sc.coach.success)}</p>
+                <p>{result.kind === 'fail' ? failText : lt(sc.coach.success)}</p>
+                {result.kind === 'fail' && <p className="hint"><b>{t('academy.coachAdvice')}</b> {lt(sc.coach.hint)}</p>}
                 {result.kind === 'alt' && <p className="hint">{t('academy.scAltNote')}</p>}
                 <div className="btn-row">
                   <button className="btn btn-big" onClick={restart}>{t('academy.restart')}</button>

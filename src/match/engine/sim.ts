@@ -649,7 +649,7 @@ function updateBall(s: MatchState, input: Input) {
       const o = byId(s, b.interceptBy);
       if (dist(o.pos, s.ballPos) < 0.7 || f >= 1) {
         s.stats[o.id].stl++;
-        s.events.push({ kind: 'steal', by: o.id, from: b.from, at: s.time });
+        s.events.push({ kind: 'steal', by: o.id, from: b.from, at: s.time, pass: true });
         grab(s, o);
         turnover(s, byId(s, b.from), o.team);
       }

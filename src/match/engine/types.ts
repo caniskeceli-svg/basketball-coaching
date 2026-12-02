@@ -112,7 +112,8 @@ export type CoachTip = { key: string; at: number; tone: 'tip' | 'praise' };
 export type GameEvent =
   | { kind: 'score'; team: TeamId; points: number; by: PlayerId; assist: PlayerId | null; at: number }
   | { kind: 'miss'; by: PlayerId; at: number }
-  | { kind: 'steal'; by: PlayerId; from: PlayerId; at: number }
+  /** pass: true → pas arası (top havadayken kapıldı); yoksa top sürerken çalındı. */
+  | { kind: 'steal'; by: PlayerId; from: PlayerId; at: number; pass?: boolean }
   | { kind: 'rebound'; by: PlayerId; offensive: boolean; at: number }
   | { kind: 'shotClock'; team: TeamId; at: number }
   | { kind: 'check'; team: TeamId; at: number }

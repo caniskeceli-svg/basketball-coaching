@@ -763,3 +763,4 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .scenario-run .match-hud .match-score { font-size: 0.85rem; }
 .scenario-goal { text-align: center; }
 .scenario-run.embedded { margin: 0 -4px; }
+.role-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-bottom: 8px; }
