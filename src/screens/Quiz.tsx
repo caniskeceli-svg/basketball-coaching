@@ -24,7 +24,7 @@ function ballPoint(q: Question, players: PlayerPositions): Point | null {
 
 function prompt(q: Question): string {
   if (q.kind === 'defense') return t('quiz.defensePrompt', { ball: q.ballHolder.slice(1), n: q.position });
-  if (q.kind === 'situation') return `${q.title}: ${q.text}`;
+  if (q.kind === 'situation') return `${lt(q.title)}: ${lt(q.text)}`;
   return t('quiz.offensePrompt', { title: lt(q.playTitle), text: lt(q.stepText), n: q.position });
 }
 
@@ -92,7 +92,7 @@ export function Quiz() {
   const move = (id: PlayerId, p: Point) => {
     if (id === q.playerId && answered === null) setPos(p);
   };
-  const explanation = q.kind === 'defense' ? roleLong(q.role) : q.kind === 'situation' ? q.explanation : lt(q.explanation);
+  const explanation = q.kind === 'defense' ? roleLong(q.role) : lt(q.explanation);
 
   return (
     <div className="page page-player">

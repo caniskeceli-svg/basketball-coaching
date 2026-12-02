@@ -1,3 +1,4 @@
+import { lt } from '../i18n';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import {
   ARROW_TYPES, CATEGORIES, PLAYER_IDS, playSchema,
@@ -17,6 +18,8 @@ const dec = (a: XY) => ({ x: a[0] / 10, y: a[1] / 10 });
 const isXY = (v: unknown): v is XY => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number');
 
 type CArrow = [number, number, number | XY, number, XY[]?];
+/** Linkte metinler yalnız şu anki dilde taşınır (iki dilli hazır oyunlar link uzunluğunu iki katına çıkarmasın). */
+const one = (l: LocalizedText): LocalizedText => (typeof l === 'string' ? l : lt(l));
 type CStep = { p: Record<string, XY | 0>; b: number | XY; a?: CArrow[]; x: LocalizedText; f?: Step['focusNote'] };
 type CPlay = { t: LocalizedText; c: number; k: 0 | 1; m: 0 | 1; d: number; s: LocalizedText; st: CStep[] };
 
@@ -33,7 +36,7 @@ export function toCompact(play: Play): CPlay {
     });
     prev = cur;
     const b = s.ball === null ? -1 : typeof s.ball === 'string' ? P.indexOf(s.ball) : enc(s.ball);
-    const out: CStep = { p, b, x: s.text };
+    const out: CStep = { p, b, x: one(s.text) };
     if (s.arrows.length)
       out.a = s.arrows.map((a): CArrow => {
         const to = a.to === undefined ? -1 : typeof a.to === 'string' ? P.indexOf(a.to) : enc(a.to);
@@ -41,16 +44,16 @@ export function toCompact(play: Play): CPlay {
         if (a.via?.length) c.push(a.via.map(enc));
         return c;
       });
-    if (s.focusNote && Object.keys(s.focusNote).length) out.f = s.focusNote;
+    if (s.focusNote && Object.keys(s.focusNote).length) out.f = Object.fromEntries(Object.entries(s.focusNote).map(([k, v]) => [k, one(v!)])) as Step['focusNote'];
     return out;
   });
   return {
-    t: play.title,
+    t: one(play.title),
     c: CATEGORIES.indexOf(play.category),
     k: play.court === 'full' ? 1 : 0,
     m: play.team === 'defense' ? 1 : 0,
     d: play.difficulty,
-    s: play.summary,
+    s: one(play.summary),
     st,
   };
 }

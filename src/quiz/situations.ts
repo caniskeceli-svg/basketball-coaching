@@ -2,7 +2,8 @@ import type { Point } from '../lib/geom';
 import { placeManToMan } from '../engine/manToMan';
 import { BASE_FORMATION, SPOTS } from '../engine/spots';
 import type { DefenderRole } from '../engine/types';
-import { DEFENSE_IDS, defenseIdOf, offenseIdOf, type OffenseId, type PlayerPositions, type Position } from '../plays/schema';
+import { DEFENSE_IDS, defenseIdOf, offenseIdOf, type LocalizedText, type OffenseId, type PlayerPositions, type Position } from '../plays/schema';
+import SITUATIONS_EN from '../i18n/situations.en.json';
 
 /**
  * Elle yazılmış quiz durumları: "şu oldu, sen nereye gidersin?" Her pozisyona 6 durum
@@ -234,9 +235,9 @@ export type Situation = {
   id: string;
   position: Position;
   team: 'offense' | 'defense';
-  title: string;
-  text: string;
-  explanation: string;
+  title: LocalizedText;
+  text: LocalizedText;
+  explanation: LocalizedText;
   /** Sorunun ekranda gösterilen hali: soru sorulan oyuncu başlangıç yerinde. */
   players: PlayerPositions;
   ball: OffenseId | Point;
@@ -271,6 +272,9 @@ export function buildSituation(d: SituationDef): Situation {
   return { ...pick(d), players, mover, start, target: d.target, radius };
 }
 
-const pick = (d: SituationDef) => ({ id: d.id, position: d.position, team: d.team, title: d.title, text: d.text, explanation: d.explanation, ball: d.ball });
+/** Durum metinleri burada Türkçe yazılır; İngilizceleri i18n/situations.en.json'da (anahtar: Türkçe metin). */
+const SIT_EN = SITUATIONS_EN as Record<string, string>;
+export const sitText = (tr: string): LocalizedText => (SIT_EN[tr] ? { tr, en: SIT_EN[tr] } : tr);
+const pick = (d: SituationDef) => ({ id: d.id, position: d.position, team: d.team, title: sitText(d.title), text: sitText(d.text), explanation: sitText(d.explanation), ball: d.ball });
 
 export const SITUATIONS: Situation[] = SITUATION_DEFS.map(buildSituation);

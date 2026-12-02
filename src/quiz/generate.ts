@@ -57,9 +57,9 @@ export type Question =
       team: 'offense' | 'defense';
       radius: number;
       situationId: string;
-      title: string;
-      text: string;
-      explanation: string;
+      title: LocalizedText;
+      text: LocalizedText;
+      explanation: LocalizedText;
     };
 
 export const isCorrect = (q: Question, p: Point) => dist(p, q.target) <= (q.kind === 'situation' ? q.radius : CORRECT_RADIUS);

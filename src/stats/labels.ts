@@ -1,6 +1,6 @@
 import { findBuiltin } from '../plays';
 import { findLesson } from '../academy';
-import { SITUATION_DEFS } from '../quiz/situations';
+import { SITUATION_DEFS, sitText } from '../quiz/situations';
 import { lt, tDyn } from '../i18n';
 
 /** Soru anahtarını okunur bir ada çevirir (rapordaki "zorlandığı konular" için). */
@@ -9,7 +9,7 @@ export function questionLabel(q: string): string {
   if (kind === 'rol') return tDyn('progress.label.role', { role: tDyn(`engine.short.${a}`) });
   if (kind === 'sit') {
     const s = SITUATION_DEFS.find((x) => x.id === a);
-    return s ? tDyn('progress.label.situation', { title: s.title, n: s.position }) : q;
+    return s ? tDyn('progress.label.situation', { title: lt(sitText(s.title)), n: s.position }) : q;
   }
   if (kind === 'oyun') {
     const p = findBuiltin(a);

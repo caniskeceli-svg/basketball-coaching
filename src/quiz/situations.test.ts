@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { dist } from '../lib/geom';
 import { sentenceCount } from '../plays/lint';
-import { POSITIONS } from '../plays/schema';
+import { POSITIONS, type LocalizedText } from '../plays/schema';
+import { lt } from '../i18n';
 import { BUILTIN_PLAYS } from '../plays';
 import { SITUATIONS, SITUATION_DEFS } from './situations';
 import { generateQuiz, isCorrect, makeSituationQuestion } from './generate';
@@ -39,9 +40,15 @@ describe('quiz durumları', () => {
       }
       // Top bir hücumcudaysa o hücumcu sahada.
       if (typeof s.ball === 'string') expect(s.players[s.ball]).toBeTruthy();
-      expect(sentenceCount(s.text)).toBeLessThanOrEqual(3);
-      expect(sentenceCount(s.explanation)).toBeLessThanOrEqual(2);
-      expect(s.title.length).toBeLessThanOrEqual(26);
+      for (const lang of ['tr', 'en'] as const) {
+        const tx = (v: LocalizedText) => (typeof v === 'string' ? v : v[lang] ?? '');
+        expect(tx(s.text), `${s.id} ${lang}`).not.toBe('');
+        expect(sentenceCount(tx(s.text))).toBeLessThanOrEqual(3);
+        expect(sentenceCount(tx(s.explanation))).toBeLessThanOrEqual(2);
+      }
+      // Her durumun İngilizcesi var.
+      expect(typeof s.title === 'object' && typeof s.text === 'object' && typeof s.explanation === 'object', s.id).toBe(true);
+      expect(lt(s.title).length).toBeLessThanOrEqual(26);
     });
   }
 

@@ -1,10 +1,14 @@
+import { lt } from '../i18n';
+import type { LocalizedText } from '../plays/schema';
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_PLAYS } from '../plays';
 import { buildShareUrl, decodePlay, encodePlay, redactName } from './link';
 import { playSchema, type Play } from '../plays/schema';
 
 const APP = 'https://ornek.github.io/basketball-coaching/';
-const round = (play: Play) => JSON.parse(JSON.stringify(play, (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v)));
+/** Beklenen: sayılar desimetreye yuvarlanır, iki dilli metinler şu anki dile ({tr,en} → tek metin) iner. */
+const isTx = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v) && 'tr' in (v as object) && Object.values(v as object).every((x) => typeof x === 'string');
+const round = (play: Play) => JSON.parse(JSON.stringify(play, (_k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : isTx(v) ? lt(v as LocalizedText) : v)));
 
 /** Büyük bir oyun: 8 adım, 10 oyuncu, her adımda 4 ok, uzun metinler. */
 function bigPlay(): Play {
