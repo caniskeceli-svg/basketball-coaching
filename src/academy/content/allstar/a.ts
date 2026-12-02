@@ -247,7 +247,7 @@ export const as2 = unit('allstar', 'as2', [
 /** AS3 — Hücum dizilişleri: 4-out, 5-out, motion. */
 export const as3 = unit('allstar', 'as3', [
   {
-    id: 'as-4out-1in', cat: 'offense', diff: 2, min: 5, tags: ['spacing', 'postPlay', 'setplay'], plays: ['4out-1in'],
+    id: 'as-4out-1in', cat: 'sets', diff: 2, min: 5, tags: ['spacing', 'postPlay', 'setplay'], plays: ['4out-1in'],
     title: tx('4-out 1-in dizilişi', 'The 4-out 1-in set'),
     goal: tx('4-out 1-in dizilişinde dört dış oyuncunun ve pivotun yerini ve pivotun sürüşte kayma görevini bilir.', 'Knows the four perimeter spots and the post in 4-out 1-in, and the post\'s slide on a drive.'),
     blocks: [
@@ -263,7 +263,7 @@ export const as3 = unit('allstar', 'as3', [
     src: ['player-dev'],
   },
   {
-    id: 'as-5out', cat: 'offense', diff: 3, min: 5, tags: ['spacing', 'cutting', 'motion'], plays: ['5out'],
+    id: 'as-5out', cat: 'sets', diff: 3, min: 5, tags: ['spacing', 'cutting', 'motion'], plays: ['5out'],
     title: tx('5-out: boş boyalı, arka kapı', '5-out: empty paint, backdoor'),
     goal: tx('5-out dizilişinde pas yolu kapatılınca arka kapı kat eder ve diğerlerinin boşluğu doldurduğunu bilir.', 'In 5-out, cuts backdoor when denied and knows the others refill the spots.'),
     blocks: [
@@ -401,7 +401,7 @@ export const as4 = unit('allstar', 'as4', [
     src: ['player-dev'],
   },
   {
-    id: 'as-perdeciye-perde', cat: 'offball', diff: 3, min: 5, tags: ['offballScreen', 'motion', 'timing'], plays: ['screen-screener'],
+    id: 'as-perdeciye-perde', cat: 'sets', diff: 3, min: 5, tags: ['offballScreen', 'motion', 'timing'], plays: ['screen-screener'],
     title: tx('Perdeciye perde', 'Screen the screener'),
     goal: tx('Perde kurduktan sonra kendisine kurulan perdeyi kullanarak savunmayı ikinci kez karar vermeye zorlar.', 'After screening, uses a screen set for them to force the defense to decide a second time.'),
     blocks: [
@@ -413,7 +413,7 @@ export const as4 = unit('allstar', 'as4', [
     src: ['player-dev'],
   },
   {
-    id: 'as-cift-perde', cat: 'offball', diff: 3, min: 5, tags: ['offballScreen', 'shooting'], plays: ['double-screen'],
+    id: 'as-cift-perde', cat: 'sets', diff: 3, min: 5, tags: ['offballScreen', 'shooting'], plays: ['double-screen'],
     title: tx('Çift perde: duvarın etrafından', 'The double screen: around the wall'),
     goal: tx('Yan yana kurulan iki perdenin etrafından sıkı dolaşarak kanatta boş kalır ve perdecinin ikinci seçenek olduğunu bilir.', 'Runs tight around two screens set side by side to get open on the wing, and knows a screener is the second option.'),
     blocks: [

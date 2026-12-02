@@ -19,17 +19,30 @@
 ## Faz 2A'da yapıldı
 - [x] Lesson Engine, akademi arayüzü, Rookie 105 ders, 21 senaryo, IQ merkezi, gelişim motoru, içerik doğrulama
 
-## P0 — Faz 2B (onaydan sonra)
-- [ ] Rising Star 105 + All-Star 105 ders; yeni taktik animasyonları; akademiler arası gelişim
-- [ ] Taktik adım metinleri ve quiz durumlarının İngilizcesi
+## Faz 2B'de yapıldı
+- [x] Rising Star 105 + All-Star 105 ders; 41 yeni taktik animasyonu (toplam 80); 31 yeni senaryo (toplam 52)
+- [x] Taktik adım metinleri ve quiz durumlarının İngilizcesi; dil seçimi
+- [x] Alternatif sonuç animasyonu, olay tabanlı koç mesajları, çoklu perspektif, Taktik Laboratuvarı, IQ 2.0
+
+## P0 — Faz 2C ve sonrası (onaydan sonra)
+- [ ] Pro 105 + Elite 105 ders
 - [ ] Uzman antrenör incelemesi akışı (review: expert yalnızca gerçek incelemeden sonra)
+- [ ] All-Star kategori dengesini gözden geçir (temel beceri ve set dersleri)
+
+## Faz 4 — maç motoru ihtiyaçları (derslerde öğretilen ama motorda oynanamayan durumlar)
+- [ ] 4'e 4 ve 5'e 5 (4-out 1-in, 5-out, motion setlerini senaryo olarak oynatmak)
+- [ ] Tam saha ve geri saha: pres, pres kırma, 8 saniye, ikinci dalga (drag perde) senaryoları
+- [ ] Alan savunması yapay zekâsı (2-3, 3-2) ve alana karşı hücum senaryoları
+- [ ] Topsuz perdeler (aşağı, arka, flare, çift, stagger, perdeciye perde) ve perde okuma (curl/pop)
+- [ ] Perde savunması seçenekleri: hedge, drop, show, switch (şu an yalnız serbest modda switching)
+- [ ] Çizgi dışı setleri: kutu/stack, güvenlik oyuncusu, sayıdan sonra dip çizgide hareket
+- [ ] Senaryolarda faul ve takım faulü (oyun yönetimi: faul sınırı, son saniye faulü)
+- [ ] Hücum ribaundu ve geri dönüş kararını takım kuralıyla değerlendirme
 
 ## P1
-- [ ] Animasyon içinde karar noktaları ("Savunmacı pas yolunu kapattı, ne yaparsın?").
 - [ ] Game SDK: duraklat/devam, zorluk, XP, başarı, klavye/dokunmatik standardı.
 - [ ] hoops88 (MIT) entegrasyonu: arcade şut oyunu.
 - [ ] Maçtan derse köprü: koç ölçülerine göre ders önerisi.
-- [ ] İngilizce çeviriler (en.json "TODO"ları).
 - [ ] zod 4, vite/vitest güvenlik güncellemeleri.
 
 ## P2

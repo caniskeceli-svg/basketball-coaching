@@ -46,7 +46,7 @@ export const as9 = unit('allstar', 'as9', [
     src: ['player-dev'],
   },
   {
-    id: 'as-kutu-blob', cat: 'inbound', diff: 2, min: 4, tags: ['inbound', 'screens', 'setplay'], plays: ['dip-cizgi-kutu'],
+    id: 'as-kutu-blob', cat: 'sets', diff: 2, min: 4, tags: ['inbound', 'screens', 'setplay'], plays: ['dip-cizgi-kutu'],
     title: tx('Kutu dizilişinde görevler', 'Jobs in the box set'),
     goal: tx('Dip çizgiden kutu dizilişinde dört oyuncunun perde ve kat etme görevlerini sırasıyla bilir.', 'Knows the four players\' screening and cutting jobs in the baseline box set, in order.'),
     blocks: [
@@ -249,7 +249,7 @@ export const as11 = unit('allstar', 'as11', [
     src: ['player-dev', 'fiba-rules'],
   },
   {
-    id: 'as-son-hucum', cat: 'iq', diff: 3, min: 6, tags: ['gameManagement', 'timing', 'reading'], plays: ['son-hucum'],
+    id: 'as-son-hucum', cat: 'sets', diff: 3, min: 6, tags: ['gameManagement', 'timing', 'reading'], plays: ['son-hucum'],
     title: tx('Skor eşit: son hücum', 'Tied game: the last possession'),
     goal: tx('Skor eşitken son hücumda rakibe süre bırakmayacak zamanda hücuma başlar ve en boş oyuncuya son şutu verir.', 'In a tied game\'s last possession, starts the attack late enough to leave no time and gives the last shot to the most open player.'),
     blocks: [
