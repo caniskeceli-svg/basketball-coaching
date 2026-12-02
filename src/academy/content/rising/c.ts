@@ -1,0 +1,470 @@
+import { br, learn, no, ok, P, S, scene, step, tx, unit } from '../kit';
+
+const SAFE = tx('Kaygan olmayan zeminde, ısınmadan sonra çalış. Ağrı olursa dur.', 'Practice on a non-slippery floor after warming up. Stop if anything hurts.');
+
+/** RS8 — Hızlı hücum ve geri dönüş. */
+export const rs8 = unit('rising', 'rs8', [
+  {
+    id: 'rs-outlet-acisi', cat: 'transition', diff: 2, min: 4, tags: ['transition', 'passAngle'],
+    title: tx('Çıkış pasının açısı', 'The outlet angle'),
+    goal: tx('Ribaund alan uzuna kenarda, ona dönük ve serbest atış hizasında açı verir.', 'Gives the rebounder an angle on the sideline, facing them, at free-throw level.'),
+    blocks: [
+      learn('Çıkış pası için kenara aç, sırtın kenar çizgiye dönük olsun: hem pası görürsün hem de yakalayınca önü görürsün.', 'For the outlet, get wide with your back to the sideline: you see the pass coming and, after the catch, the court ahead.'),
+      { t: 'place', from: { situation: 'ilk-pas' } },
+      { t: 'choice', q: tx('Ribaund alındı. Çıkış pası için nasıl durursun?', 'The rebound is secured. How do you stand for the outlet?'),
+        options: [ok('Kenarda, sırtım çizgiye, yüzüm ribaundu alana dönük', 'On the side, back to the line, facing the rebounder', 'Hem topu hem sahayı görürsün.', 'You see both the ball and the court.'), no('Ortada, sırtım ribaundu alana dönük', 'In the middle with my back to the rebounder', 'Pası göremezsin ve orta kalabalıktır.', 'You can\'t see the pass and the middle is crowded.')], assess: true },
+    ],
+    recap: tx('Kenar, çizgiye sırt, topa yüz.', 'Wide, back to the line, face the ball.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-koridor-doldur', cat: 'transition', diff: 2, min: 4, tags: ['transition', 'spacing'], plays: ['uc-koridor'],
+    title: tx('Koridorları geniş doldur', 'Fill the lanes wide'),
+    goal: tx('Hızlı hücumda kenar koridorlarını yan çizgiye yakın koşarak savunmayı genişletir.', 'On the break, runs the side lanes near the sideline to stretch the defense.'),
+    blocks: [
+      learn('Kanat koşucuları çizgiye yakın koşar ve serbest atış hizasında potaya döner. Geniş koşu tek savunmacının iki kişiyi tutmasını engeller.', 'Wing runners stay near the sideline and turn to the basket at free-throw level. Running wide stops one defender from guarding two.'),
+      { t: 'watch', play: 'uc-koridor' },
+      { t: 'draw', q: tx('3\'ü sol koridordan potaya götür: önce geniş, sonra içeri.', 'Take 3 down the left lane: wide first, then in.'), scene: scene({ O1: P(7.5, 16.0), O3: P(3.0, 18.0), O2: P(12.0, 18.0), O4: P(6.0, 22.0), O5: P(9.0, 23.0), D1: P(7.5, 10.0), D2: P(11.0, 8.0), D3: P(4.0, 9.0), D4: P(6.0, 5.0), D5: P(9.0, 4.0) }, 'O1', 'full'), you: 'O3', to: P(4.4, 3.0), radius: 2.0, avoid: 'D4', why: tx('Geniş koşu savunmayı açar; serbest atış hizasında potaya dön.', 'Running wide stretches the defense; turn to the basket at free-throw level.'), assess: true },
+    ],
+    recap: tx('Geniş koş, geç dön.', 'Run wide, turn late.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-bire-sifir', cat: 'transition', diff: 1, min: 4, tags: ['transition', 'dribble'], plays: ['bire-sifir'],
+    title: tx('1\'e 0: hızlı ve kontrollü', '1-on-0: fast and controlled'),
+    goal: tx('Önünde savunmacı yokken az sektirmeyle düz giderek kontrollü turnike atar.', 'With nobody ahead, goes straight with few dribbles and finishes a controlled layup.'),
+    blocks: [
+      learn('Önün boşsa en hızlı yol düz çizgidir. Uzun sektirmeler at, son iki adımda yavaşla: hızlı turnike sık kaçar.', 'With nobody ahead, the fastest route is a straight line. Use long dribbles and slow down on the last two steps: rushed layups often miss.'),
+      { t: 'watch', play: 'bire-sifir', you: 'O1' },
+      { t: 'scenario', id: 'rs-bire-sifir' },
+      { t: 'choice', q: tx('Kimse önünde yok. Hangisi doğru?', 'Nobody is in front. Which is right?'),
+        options: [ok('Düz git, son adımlarda yavaşla', 'Go straight, slow down at the end', 'Kontrollü bitiriş daha çok girer.', 'A controlled finish goes in more often.'), no('Son ana kadar en hızlı koş ve at', 'Sprint flat out all the way and shoot', 'Çok hızlı turnike panoya sert çarpar.', 'A full-speed layup bangs off the glass.')], assess: true },
+    ],
+    recap: tx('Düz git, sonda yavaşla.', 'Go straight, slow down at the end.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-ikiye-bir-oku', cat: 'transition', diff: 2, min: 5, tags: ['transition', 'reading'], plays: ['ikiye-bir'],
+    title: tx('2\'ye 1: savunmacının kararını oku', '2-on-1: read the defender\'s choice'),
+    goal: tx('2\'ye 1\'de savunmacının topa mı koşucuya mı gittiğini okuyup karar verir; koşucu olarak da genişliği korur.', 'In a 2-on-1 reads whether the defender goes to the ball or the runner and decides; as the runner, keeps the width.'),
+    blocks: [
+      learn('Savunmacı sana gelirse pas, koşucuda kalırsa turnike. Koşucunun işi de aradaki mesafeyi korumak.', 'If the defender comes to you, pass; if they stay with the runner, lay it up. The runner\'s job is to keep the spacing.'),
+      { t: 'persp', scene: step('ikiye-bir', 1),
+        asks: [
+          { you: 'O1', q: tx('Sen topu sürüyorsun; savunmacı sana çıktı. Ne yaparsın?', 'You have the ball; the defender stepped up to you. What do you do?'), options: [ok('Koşan arkadaşa pas', 'Pass to the runner', 'Savunmacı sana gelince arkadaşın boş.', 'With the defender on you, your teammate is open.'), no('Savunmacının içinden turnike', 'Lay it up through the defender', 'Durdurulursun ya da hücum faulü olur.', 'You get stopped or call a charge.')] },
+          { you: 'O2', q: tx('Şimdi koşucusun. Arkadaşın sürüyor. Nasıl koşarsın?', 'Now you are the runner. Your teammate is dribbling. How do you run?'), options: [ok('Geniş, onunla aramda mesafe bırakarak', 'Wide, keeping space between us', 'Mesafe, tek savunmacının ikinizi tutmasını engeller.', 'Space stops one defender from guarding you both.'), no('Ona yakın, yan yana', 'Close, side by side', 'Yan yana koşarsanız tek savunmacı ikinizi tutar.', 'Side by side, one defender guards you both.')] },
+        ], assess: true },
+      { t: 'scenario', id: 'iki-bir' },
+    ],
+    recap: tx('Top süren okur, koşucu genişler.', 'The dribbler reads, the runner spreads.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-uce-iki', cat: 'transition', diff: 2, min: 5, tags: ['transition', 'passTarget'], plays: ['uce-iki'],
+    title: tx('3\'e 2: sabırlı paslaş', '3-on-2: pass with patience'),
+    goal: tx('3\'e 2\'de topu boş adama ulaşana kadar paslaşır, ilk fırsatta zorlamaz.', 'In a 3-on-2, keeps passing until the ball reaches the open player instead of forcing it.'),
+    blocks: [
+      learn('Üç kişiye iki savunmacı varsa biri hep boştur. İlk pasla bulamazsan ikinci pasla bulursun; acele kayıp getirir.', 'Three on two means someone is always open. If the first pass doesn\'t find them, the second will; rushing leads to turnovers.'),
+      { t: 'scenario', id: 'rs-uce-iki' },
+      { t: 'place', from: { play: 'uce-iki', step: 2 }, assess: true },
+    ],
+    recap: tx('Bir pas, gerekirse iki: boş adamı bul.', 'One pass, two if needed: find the open man.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-trailer', cat: 'transition', diff: 2, min: 5, tags: ['transition', 'ballReversal'], plays: ['trailer'],
+    title: tx('Geriden gelen uzun', 'The trailing big'),
+    goal: tx('Hızlı hücumun ikinci dalgasında geriden gelen uzunun topu tepede alıp çevirmesini uygular.', 'Applies the second wave: the trailing big catches at the top and swings the ball.'),
+    blocks: [
+      learn('Öndeki üç koşucu kapanırsa hücum bitmez: geriden gelen uzun tepede topu alır ve hemen ters tarafa çevirir.', 'If the three runners ahead are covered, the break isn\'t over: the trailing big catches at the top and swings it right away.'),
+      { t: 'watch', play: 'trailer', you: 'O5', pause: { step: 2, q: tx('Top tepede 5\'te. Ne yapmalı?', 'The ball is with 5 at the top. What should 5 do?'), options: [ok('Hemen ters kanada çevirmeli', 'Swing it straight to the far wing', 'Savunma yerleşmeden öbür taraf boş.', 'The other side is open before the defense sets.'), no('Topu tutup herkesi beklemeli', 'Hold it and wait for everyone', 'Beklemek savunmaya zaman verir.', 'Waiting gives the defense time.')] } },
+      { t: 'place', from: { play: 'trailer', step: 1 }, assess: true },
+    ],
+    recap: tx('İlk dalga bitti mi? İkinci dalga başlar.', 'First wave over? The second wave starts.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-erken-organize', cat: 'transition', diff: 2, min: 4, tags: ['transition', 'gameManagement'], plays: ['erken-organize'],
+    title: tx('Avantaj yoksa organize ol', 'No advantage? Get organized'),
+    goal: tx('Sayıca üstünlük yoksa hızı keserek takımın yerleşmesini bekler.', 'When there is no numbers advantage, slows down and lets the team set up.'),
+    blocks: [
+      learn('Hızlı hücum bir fırsattır, zorunluluk değil. Savunma geri döndüyse dur, herkes yerine geçsin, hücum düzenli başlasın.', 'A fast break is a chance, not a must. If the defense is back, pull up, let everyone get to their spots and start the offense in order.'),
+      { t: 'watch', play: 'erken-organize', you: 'O1' },
+      { t: 'choice', q: tx('Topu getirdin ama beş savunmacı da geri döndü. Ne yaparsın?', 'You brought the ball up but all five defenders are back. What do you do?'), scene: step('erken-organize', 0), you: 'O1',
+        options: [ok('Tepede durup takımın yerleşmesini beklerim', 'Pull up at the top and let the team set up', 'Avantaj yoksa düzenli hücum daha iyi şut yaratır.', 'Without an advantage a set offense creates a better shot.'), no('Hızla potaya sürerim', 'Drive hard to the basket', 'Beş savunmacıya karşı tek başına sürüş top kaybettirir.', 'Driving alone into five defenders loses the ball.')], assess: true },
+    ],
+    recap: tx('Fırsat yoksa sabret.', 'No chance? Be patient.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-tandem', cat: 'transition', diff: 3, min: 5, tags: ['transitionD', 'communication'], plays: ['tandem-savunma'],
+    title: tx('3\'e 2 savunması: önde-arkada', 'Defending 3-on-2: the tandem'),
+    goal: tx('Sayıca azken önde-arkada dizilip topu yavaşlatmayı ve ilk pası almayı uygular.', 'When outnumbered, sets up top-and-back to slow the ball and take the first pass.'),
+    blocks: [
+      learn('Az sayıdayken amacımız zaman kazanmak: öndeki topu yavaşlatır, arkadaki ilk pası alır, öndeki de potaya döner.', 'When outnumbered our goal is to buy time: the top one slows the ball, the back one takes the first pass, and the top one drops to the basket.'),
+      { t: 'watch', play: 'tandem-savunma', you: 'D5' },
+      { t: 'persp', scene: step('tandem-savunma', 1),
+        asks: [
+          { you: 'D1', q: tx('Öndeki savunmacısın. Top ortada sürülüyor. İşin ne?', 'You are the top defender. The ball is coming up the middle. Your job?'), options: [ok('Topu yavaşlatıp kanada itmek', 'Slow the ball and push it wide', 'Zaman kazanırsın, arkadaşların döner.', 'You buy time while teammates get back.'), no('Kanattaki oyuncuya koşmak', 'Run to the wing player', 'Topu bırakırsan önü açılır.', 'Leave the ball and the lane opens.')] },
+          { you: 'D5', q: tx('Arkadaki savunmacısın. Pas kanada giderse ne yaparsın?', 'You are the back defender. If the pass goes to the wing, what do you do?'), options: [ok('Pası alana çıkarım', 'Step up to the receiver', 'İlk pası alan senin.', 'The first pass receiver is yours.'), no('Potanın altında kalırım', 'Stay under the basket', 'Kanat rahat şut atar.', 'The wing gets an easy shot.')] },
+        ], assess: true },
+    ],
+    recap: tx('Önde yavaşlat, arkada ilk pası al.', 'Slow it on top, take the first pass in back.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-geri-donus-konus', cat: 'transition', diff: 2, min: 4, tags: ['transitionD', 'communication'], plays: ['geri-donus'],
+    title: tx('Geri dönerken konuş', 'Talk while getting back'),
+    goal: tx('Geri dönüşte "Top!" ve adam eşleşmelerini bağırarak takımı organize eder.', 'Organizes the team when getting back by calling "Ball!" and matchups.'),
+    blocks: [
+      learn('Geri dönüşte sırayla: pota, top, adam. Topu durduran "Top bende!" der, diğerleri adamını bağırarak alır.', 'Getting back, in order: basket, ball, player. Whoever stops the ball calls "Ball!", the others call out their players.'),
+      { t: 'watch', play: 'geri-donus' },
+      { t: 'scenario', id: 'kayip-adam' },
+      { t: 'order', q: tx('Geri dönüşü sırala.', 'Order getting back.'), items: [tx('Potaya koş', 'Sprint to the basket'), tx('Topu durdur ve "Top!" de', 'Stop the ball and call "Ball!"'), tx('Adamını bul ve adını bağır', 'Find your player and call it out'), tx('Savunma duruşuna geç', 'Get into your stance')], why: tx('Önce pota, sonra top, sonra adam; hep konuşarak.', 'Basket, ball, player; talking all the way.'), assess: true },
+    ],
+    recap: tx('Koş, durdur, bul, konuş.', 'Run, stop, find, talk.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-sprint-dinlen', cat: 'physical', diff: 2, min: 4, tags: ['fitness', 'transition'], minAge: 8,
+    title: tx('Kısa sprint, tam dinlenme', 'Short sprints, full rest'),
+    goal: tx('Geçiş oyununa hazırlık için kısa sprintleri dinlenmeyle birlikte uygular.', 'Does short sprints with rest to prepare for transition play.'),
+    blocks: [
+      learn('Basketbol kısa hızlanmalardan oluşur. Çocuklarda en iyi çalışma kısa sprint ve tam dinlenmedir, yorgunken sprint olmaz.', 'Basketball is made of short bursts. For young players the best work is short sprints with full rest; no sprinting when exhausted.'),
+      { t: 'drill', title: tx('Çizgiye sprint', 'Line sprints'), steps: [tx('10 adım ileri sprint at.', 'Sprint 10 steps forward.'), tx('Yürüyerek geri dön.', 'Walk back.'), tx('Nefesin düzelince tekrarla.', 'Repeat once your breathing settles.')], reps: tx('6 sprint', '6 sprints'), safety: tx('Su iç; baş dönmesi ya da ağrı olursa dur.', 'Drink water; stop if dizzy or in pain.') },
+      { t: 'choice', q: tx('Sprintler arasında neden dinleniriz?', 'Why do we rest between sprints?'),
+        options: [ok('Her sprint hızlı ve doğru olsun diye', 'So every sprint is fast and done right', 'Yorgunken teknik bozulur, sakatlık riski artar.', 'Tired form breaks down and injury risk rises.'), no('Dinlenmek gereksiz, durmadan koşmalıyız', 'Rest is useless; we should run nonstop', 'Bu yaşta durmadan koşmak gelişim değil, yorgunluk getirir.', 'At this age, nonstop running brings fatigue, not progress.')], assess: true },
+    ],
+    recap: tx('Kısa ve hızlı, sonra dinlen.', 'Short and fast, then rest.'),
+    src: ['youth-guidelines'],
+  },
+]);
+
+/** RS9 — Top çıkarma ve baskıdan kurtulma. */
+export const rs9 = unit('rising', 'rs9', [
+  {
+    id: 'rs-blob-cizgi', cat: 'inbound', diff: 2, min: 5, tags: ['inbound', 'setplay'], plays: ['blob-cizgi'],
+    title: tx('Dip çizgiden: çizgi dizilişi', 'Baseline out of bounds: the line'),
+    goal: tx('Çizgi dizilişinde dağılma yönünü ve top çıkaranın okuma sırasını bilir.', 'Knows the break directions in the line set and the inbounder\'s reading order.'),
+    blocks: [
+      learn('Dört oyuncu serbest atış hattında yan yana durur. İşaretle dağılırlar; top çıkaran önce potaya, sonra köşeye, en son tepeye bakar.', 'Four players line up along the free-throw line. On the signal they scatter; the inbounder looks first at the basket, then the corner, last the top.'),
+      { t: 'watch', play: 'blob-cizgi', you: 'O1' },
+      { t: 'order', q: tx('Top çıkaranın bakış sırası?', 'The inbounder\'s reading order?'), items: [tx('Potaya dönen', 'The player spinning to the basket'), tx('Köşeye koşan', 'The player running to the corner'), tx('Tepeye çıkan güvenlik', 'The safety at the top')], why: tx('En tehlikeliden en güvenliye.', 'From the most dangerous to the safest.'), assess: true },
+      { t: 'place', from: { play: 'blob-cizgi', step: 1 }, assess: true },
+    ],
+    recap: tx('Dağıl; pota, köşe, tepe.', 'Scatter; basket, corner, top.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-sob-stack', cat: 'inbound', diff: 2, min: 4, tags: ['inbound', 'setplay'], plays: ['yan-cizgi-stack'],
+    title: tx('Yan çizgiden üst üste', 'Sideline stack'),
+    goal: tx('Üst üste dizilimde kendi yönünü bilip top çıkarana açık seçenek olur.', 'Knows their direction out of the stack and becomes an open option for the inbounder.'),
+    blocks: [
+      learn('Üst üste dizilişte her oyuncunun bir yönü vardır. Aynı anda farklı yönlere açılınca savunma herkesi tutamaz.', 'In a stack each player has a direction. Breaking different ways at the same time means the defense can\'t cover everyone.'),
+      { t: 'watch', play: 'yan-cizgi-stack' },
+      { t: 'choice', q: tx('Dizilişte arkadan ikincisin ve görevin "topa gel". Ne yaparsın?', 'You are second from the back and your job is "come to the ball". What do you do?'),
+        options: [ok('Önce bir adım uzaklaşıp sonra hızla topa gelirim', 'Step away first, then come hard to the ball', 'Uzaklaşmak savunmacıyı götürür, geri gelince açılırsın.', 'Stepping away drags the defender; coming back gets you open.'), no('Yerimde el sallarım', 'Wave my hands where I stand', 'Duran oyuncu kolay savunulur.', 'A player standing still is easy to guard.')], assess: true },
+    ],
+    recap: tx('Her biri bir yöne: biri mutlaka açık.', 'Each one a different way: someone is open.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-baski-cikis', cat: 'inbound', diff: 3, min: 5, tags: ['inbound', 'pressBreak'],
+    title: tx('Senaryo: baskı altında top çıkar', 'Scenario: inbound under pressure'),
+    goal: tx('Canlı oyunda sıkı savunmaya karşı topu boştaki arkadaşa güvenle sokar.', 'In live play, inbounds safely to the open teammate against tight defense.'),
+    blocks: [
+      learn('Baskıda acele kayıp getirir. Beş saniyen var: önce bak, fint at, savunmacısı arkada kalan arkadaşa ver.', 'Under pressure, rushing causes turnovers. You have five seconds: look, fake, and pass to the teammate whose defender is behind.'),
+      { t: 'scenario', id: 'rs-pres-cikis' },
+      { t: 'choice', q: tx('İki arkadaşın da kapalı görünüyor, 3 saniye oldu. En iyi seçenek?', 'Both teammates look covered and three seconds have passed. Best option?'),
+        options: [ok('Fint atıp savunmacıyı oynatırım', 'Fake to move a defender', 'Fint pas yolunu açar.', 'A fake opens a lane.'), no('Topu havaya, uzağa atarım', 'Throw it high and far', 'Uzun yüksek pas baskıda kapılır.', 'A long lob gets picked off under pressure.')], assess: true },
+    ],
+    recap: tx('Bak, fint, güvenli pas.', 'Look, fake, safe pass.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-pres-kenar', cat: 'inbound', diff: 3, min: 5, tags: ['pressBreak', 'ballReversal'], plays: ['pres-kenar'],
+    title: tx('Pres: kenarda sıkışınca geri ver', 'Press: when trapped on the side, go back'),
+    goal: tx('Kenarda iki savunmacı sıkıştırınca topu arkadaki güvenlik oyuncusuna verip ters tarafa çevirir.', 'When two defenders trap on the side, passes back to the safety and swings to the other side.'),
+    blocks: [
+      learn('Pres kenarda tuzak kurar. Tuzakta ileri değil geri bak: top çıkaran oyuncu arkada güvenlik olarak bekler.', 'A press sets traps on the sideline. In a trap, look back, not forward: the inbounder waits behind as the safety.'),
+      { t: 'watch', play: 'pres-kenar', you: 'O1', pause: { step: 1, q: tx('1 kenarda iki savunmacının arasında. Ne yapmalı?', '1 is trapped by two defenders on the sideline. What should 1 do?'), options: [ok('Arkadaki 4\'e geri pas', 'Pass back to 4 behind', 'Güvenlik pası tuzaktan çıkarır.', 'The safety pass gets out of the trap.'), no('İki savunmacının arasından sürmek', 'Dribble between the two defenders', 'Tuzağı bölmeye çalışmak top kaybıdır.', 'Trying to split the trap is a turnover.')] } },
+      { t: 'place', from: { play: 'pres-kenar', step: 1 }, assess: true },
+    ],
+    recap: tx('Tuzakta geri ver, ters tarafa çevir.', 'In a trap, pass back and swing it.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-tuzagi-tani', cat: 'inbound', diff: 3, min: 4, tags: ['pressBreak', 'reading'],
+    title: tx('Tuzağı tanı: biri boş', 'Recognize the trap: someone is open'),
+    goal: tx('İki savunmacı topa geldiğinde sahada boş kalan oyuncuyu bulur.', 'When two defenders come to the ball, finds the player left open.'),
+    blocks: [
+      learn('İki savunmacı topa gelirse sahada beşe dört kalır. Boş kalan genelde tuzağa en yakın kurtarıcı ya da ortadaki oyuncudur.', 'If two defenders go to the ball, it\'s five on four elsewhere. The open player is usually the nearest outlet or the one in the middle.'),
+      { t: 'pass', q: tx('1 kenarda tuzağa düştü. Kime pas?', '1 is trapped on the side. Pass to whom?'), scene: scene({ O1: P(13.2, 12.6), D1: P(12.4, 11.8), D2: P(13.4, 11.2), O2: P(7.6, 10.8), O3: P(2.4, 8.0), D3: P(3.4, 7.4), O4: P(9.8, 13.6), O5: P(5.0, 3.0), D4: P(6.6, 6.4), D5: P(5.6, 2.2) }, 'O1'), you: 'O1', open: ['O4', 'O2'], why: tx('İki savunmacı 1\'de: geride 4 ve ortada 2 açık.', 'Two defenders are on 1: 4 behind and 2 in the middle are open.'), wrong: { O3: tx('3 de boş görünebilir ama pas çok uzun ve tuzağın üstünden geçmek zorunda.', '3 may look open too, but the pass is very long and has to go over the trap.') }, assess: true },
+    ],
+    recap: tx('İki kişi topta mı? Biri boştur.', 'Two on the ball? Someone is open.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-orta-flash', cat: 'inbound', diff: 2, min: 4, tags: ['pressBreak', 'cutting'], plays: ['pres-kirma'],
+    title: tx('Preste ortaya parla', 'Flash to the middle against the press'),
+    goal: tx('Pres karşısında sahanın ortasına gelip topu alarak ön tarafı açar.', 'Against a press, flashes to the middle, catches and opens up the court ahead.'),
+    blocks: [
+      learn('Pres kenarları kapatır, ortası çoğu zaman boştur. Ortaya gelen oyuncu topu alınca bütün saha önünde açılır.', 'A press closes the sidelines and the middle is often open. Once a player in the middle catches it, the whole court opens up.'),
+      { t: 'watch', play: 'pres-kirma', you: 'O5' },
+      { t: 'place', from: { play: 'pres-kirma', step: 2 }, assess: true },
+    ],
+    recap: tx('Kenar kapalıysa orta açıktır.', 'Sides closed? The middle is open.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-cikarana-destek', cat: 'inbound', diff: 2, min: 4, tags: ['inbound', 'passAngle'], plays: ['yan-cizgi-basit'],
+    title: tx('Top çıkarana iki yönlü destek', 'Two-way support for the inbounder'),
+    goal: tx('Top çıkarana biri yakından biri uzaktan iki seçenek sunulduğunu ve kendi rolünü bilir.', 'Knows the inbounder gets two options, one short and one long, and what their own role is.'),
+    blocks: [
+      learn('İyi çıkışta iki seçenek vardır: biri topa gelir (kısa), biri uzağa koşar (uzun). Uzağa koşan savunmacısını da götürür.', 'A good inbound has two options: one comes to the ball (short), one runs long. The long runner also drags a defender away.'),
+      { t: 'watch', play: 'yan-cizgi-basit', you: 'O1' },
+      { t: 'choice', q: tx('Arkadaşın topa geliyor. Sen ne yaparsın?', 'A teammate is coming to the ball. What do you do?'),
+        options: [ok('Uzağa koşup savunmacımı götürürüm', 'Run long and drag my defender away', 'Hem uzun seçenek olursun hem kısa pasa yer açarsın.', 'You become the long option and make room for the short pass.'), no('Ben de topa gelirim', 'I come to the ball too', 'İki oyuncu aynı yere gelince alan daralır.', 'Two players in one spot squeeze the space.')], assess: true },
+    ],
+    recap: tx('Biri yakın, biri uzak.', 'One short, one long.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-bes-saniye-plan', cat: 'inbound', diff: 2, min: 4, tags: ['inbound', 'gameManagement'],
+    title: tx('Top çıkaranın beş saniyelik planı', 'The inbounder\'s five-second plan'),
+    goal: tx('Top çıkarırken saniyeleri sayıp sırayla seçenekleri değerlendirir.', 'Counts the seconds while inbounding and goes through the options in order.'),
+    blocks: [
+      learn('Top çıkaran içinden sayar: 1-2 ilk seçenek, 3 ikinci seçenek, 4 güvenlik. 5 olmadan top içeride olmalı.', 'The inbounder counts: 1-2 first option, 3 second option, 4 the safety. The ball must be in before 5.'),
+      { t: 'order', q: tx('Top çıkaranın planını sırala.', 'Order the inbounder\'s plan.'), items: [tx('1–2: ilk seçenek (potaya dönen)', '1–2: first option (the cutter)'), tx('3: ikinci seçenek (köşe)', '3: second option (the corner)'), tx('4: güvenlik pası (tepe)', '4: the safety pass (the top)')], why: tx('Sırayla bakmak 5 saniye ihlalini önler.', 'Looking in order prevents a five-second violation.'), assess: true },
+      { t: 'scenario', id: 'kenardan' },
+    ],
+    recap: tx('Say: bir-iki, üç, dört.', 'Count: one-two, three, four.'),
+    src: ['fiba-rules', 'player-dev'],
+  },
+  {
+    id: 'rs-baski-sakinlik', cat: 'mental', diff: 1, min: 3, tags: ['mindset', 'pressBreak'],
+    title: tx('Pres karşısında sakinlik', 'Calm against the press'),
+    goal: tx('Pres karşısında panik yerine kısa paslar ve göz temasıyla sakin kalır.', 'Stays calm against a press with short passes and eye contact instead of panic.'),
+    blocks: [
+      learn('Pres, rakibin bizi telaşlandırma planıdır. Sakin kalan takım kısa paslarla presi kolayca geçer.', 'A press is the opponent\'s plan to rush us. A calm team gets through it easily with short passes.'),
+      { t: 'choice', q: tx('Rakip pres yapıyor ve arkadaşların telaşlı. Ne söylersin?', 'They are pressing and your teammates are rushing. What do you say?'),
+        options: [ok('"Sakin! Kısa pas, yanına gel!"', '"Calm! Short passes, come to the ball!"', 'Kısa ve net söz takımı toparlar.', 'A short, clear call brings the team together.'), no('"Hızlı, uzun at!"', '"Quick, throw it long!"', 'Telaşla atılan uzun pas presi besler.', 'A rushed long pass feeds the press.')], assess: true },
+    ],
+    recap: tx('Pres telaş ister; sen sakin kal.', 'The press wants panic; stay calm.'),
+    src: ['youth-guidelines'],
+  },
+]);
+
+/** RS10 — Basit set oyunları. */
+export const rs10 = unit('rising', 'rs10', [
+  {
+    id: 'rs-set-3out', cat: 'sets', diff: 2, min: 5, tags: ['setplay', 'motion'], plays: ['cut-fill-3out'],
+    title: tx('3-out dizilişi', 'The 3-out set'),
+    goal: tx('3-out dizilişinde dış oyuncuların ve iki uzunun yerlerini ve ilk hareketi bilir.', 'Knows the spots of the three perimeter players and two bigs in a 3-out set and the first action.'),
+    blocks: [
+      learn('3-out: tepe ve iki kanatta üç dış oyuncu, iki blokta iki uzun. Dış oyuncular pas-kat-doldur, uzunlar perde ve dönüş yapar.', '3-out: three perimeter players at the top and wings, two bigs on the blocks. Perimeter players pass-cut-fill; bigs screen and roll.'),
+      { t: 'watch', play: 'cut-fill-3out' },
+      { t: 'zone', zone: 'top', q: tx('3-out\'ta tepedeki oyuncunun yerine dokun.', 'Tap the spot of the player at the top in a 3-out.'), why: tx('Tepe, üç sayı çizgisinin ortasının hemen dışıdır.', 'The top is just behind the middle of the three-point line.'), assess: true },
+    ],
+    recap: tx('Üç dışarıda, iki içeride.', 'Three out, two in.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-motion-kurallari', cat: 'sets', diff: 2, min: 4, tags: ['motion', 'setplay'], plays: ['motion-basit'],
+    title: tx('Motion hücumunun üç kuralı', 'Three rules of motion offense'),
+    goal: tx('Motion hücumunu set değil kurallar üzerinden oynar: pas, hareket, boşluk.', 'Plays motion offense by rules rather than a script: pass, move, space.'),
+    blocks: [
+      learn('Motion\'da ezber yok, kural var: 1) pas verince hareket et, 2) boş yeri doldur, 3) arkadaşına 4–5 adım uzak dur.', 'Motion has no script, only rules: 1) move after you pass, 2) fill the empty spot, 3) stay 4–5 steps from teammates.'),
+      { t: 'choice', q: tx('Hangileri motion kuralıdır?', 'Which are motion rules?'),
+        options: [ok('Pas verince hareket et', 'Move after you pass', 'Duran pasör savunmaya dinlenme verir.', 'A passer who stands lets the defense rest.'), ok('Boş kalan yeri doldur', 'Fill the empty spot', 'Boşluk korunur.', 'Spacing stays intact.'), no('Topu alınca en az 5 saniye tut', 'Hold the ball at least 5 seconds after catching', 'Topu tutmak hücumu durdurur.', 'Holding the ball stalls the offense.')], multi: true, assess: true },
+      { t: 'scenario', id: 'pas-yer' },
+    ],
+    recap: tx('Pas, hareket, boşluk.', 'Pass, move, space.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-set-yan-pnr', cat: 'sets', diff: 3, min: 5, tags: ['pnr', 'spacing', 'setplay'], plays: ['yan-pnr'],
+    title: tx('Pick and roll setinde beş görev', 'Five jobs in a pick-and-roll set'),
+    goal: tx('Kanattan pick and roll setinde top süren, perdeci ve topsuz oyuncuların görevlerini ayırt eder.', 'Distinguishes the jobs of the ball handler, screener and off-ball players in a wing pick and roll.'),
+    blocks: [
+      learn('Pick and roll iki kişilik görünür ama beş kişiliktir: topsuz üç oyuncu alanı açık tutar, böylece yardım uzaktan gelmek zorunda kalır.', 'Pick and roll looks like a two-player play but involves five: the three off-ball players keep the floor open so help has to come from far away.'),
+      { t: 'persp', scene: step('yan-pnr', 2),
+        asks: [
+          { you: 'O2', q: tx('Top sürensin, perdeyi kullandın. Ne arıyorsun?', 'You are the ball handler and used the screen. What are you looking for?'), options: [ok('Dönen perdeciyi ve yardımı', 'The rolling screener and where the help comes from', 'Yardım nereden gelirse oradaki oyuncu boştur.', 'Wherever help comes from, that player is open.'), no('Sadece potayı', 'Only the basket', 'Yardımı görmezsen boş arkadaşı kaçırırsın.', 'If you miss the help, you miss the open teammate.')] },
+          { you: 'O4', q: tx('Köşedeki oyuncusun. İşin ne?', 'You are the corner player. What is your job?'), options: [ok('Köşede kalıp alanı açık tutmak', 'Stay in the corner and keep the floor open', 'Köşedeki oyuncu yardımı uzaklaştırır.', 'The corner player keeps the help far away.'), no('Topa yaklaşmak', 'Move toward the ball', 'Yaklaşırsan savunmacın da yaklaşır ve yol kapanır.', 'If you come closer, your defender does too and the lane closes.')] },
+        ], assess: true },
+    ],
+    recap: tx('İki kişi oynar, beş kişi kazanır.', 'Two play it, five win it.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-set-14-ikinci', cat: 'sets', diff: 2, min: 4, tags: ['setplay', 'reading'], plays: ['set-14'],
+    title: tx('1-4: ikinci seçenek', '1-4: the second option'),
+    goal: tx('1-4 setinde ilk seçenek kapanınca topu kanada çevirip ikinci seçeneği oynar.', 'In the 1-4 set, swings to the wing for the second option when the first is covered.'),
+    blocks: [
+      learn('Set oyununun ilk seçeneği hep açık olmaz. Kat eden 1 kapalıysa top dirsekten kanattaki 3\'e gider: ikinci seçenek.', 'A set\'s first option isn\'t always open. If the cutter 1 is covered, the ball goes from the elbow to 3 on the wing: the second option.'),
+      { t: 'watch', play: 'set-14', you: 'O4' },
+      { t: 'choice', q: tx('4 dirsekte topu aldı, 1 kat etti ama kapalı. 4 ne yapar?', '4 caught it at the elbow and 1 cut but is covered. What does 4 do?'), scene: step('set-14', 2), you: 'O4',
+        options: [ok('Kanattaki 3\'e çevirir', 'Swing it to 3 on the wing', 'İkinci seçenek: kanat.', 'The second option: the wing.'), no('Kapalı 1\'e yine de verir', 'Pass to the covered 1 anyway', 'Kapalı oyuncuya pas kesilir.', 'A pass to a covered player gets cut off.')], assess: true },
+    ],
+    recap: tx('İlk seçenek kapalıysa ikinciye geç.', 'First option covered? Go to the second.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-set-kutu-perdeci', cat: 'sets', diff: 2, min: 4, tags: ['setplay', 'screens', 'inbound'], plays: ['dip-cizgi-kutu'],
+    title: tx('Kutu setinde perdecinin görevi', 'The screener\'s job in the box set'),
+    goal: tx('Kutu setinde perdecinin kurulum zamanını ve perdeden sonraki hareketini bilir.', 'Knows when the screener sets up in the box and what they do after the screen.'),
+    blocks: [
+      learn('Kutuda perdeci erken giderse savunma görür. Top çıkaran işaret verince perdeye git, perde bitince potaya dön: ikinci seçenek sen olursun.', 'In the box, a screener who goes early tips off the defense. Go on the inbounder\'s signal, then roll to the basket after the screen: you become the second option.'),
+      { t: 'watch', play: 'dip-cizgi-kutu', you: 'O4' },
+      { t: 'choice', q: tx('Perde kurdun ve arkadaşın geçti. Sen ne yaparsın?', 'You set the screen and your teammate came off it. What do you do?'),
+        options: [ok('Potaya dönüp elimi gösteririm', 'Roll to the basket and show my hand', 'Perdeci de ikinci seçenektir.', 'The screener is the second option too.'), no('Perdede beklerim', 'Stay in the screen', 'İşin bitince hareket et.', 'Once your job is done, move.')], assess: true },
+    ],
+    recap: tx('İşaretle perde, perdeden sonra dön.', 'Screen on the signal, roll after it.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-set-isaret', cat: 'sets', diff: 1, min: 3, tags: ['setplay', 'communication'],
+    title: tx('Set oyunu işaretleri', 'Set play signals'),
+    goal: tx('Koçun ya da oyun kurucunun sözlü ve elle verdiği işaretlere göre doğru dizilişe geçer.', 'Gets into the right set from the coach\'s or point guard\'s verbal and hand signals.'),
+    blocks: [
+      learn('Set oyunlarının adı ve el işareti vardır: bir parmak "1-4", yumruk "kutu" gibi. Herkes aynı anda doğru yere gider.', 'Set plays have names and hand signals: one finger for "1-4", a fist for "box", and so on. Everyone goes to the right spot at the same time.'),
+      { t: 'choice', q: tx('Oyun kurucu işaret verdi ama sen göremedin. Ne yaparsın?', 'The point guard gave a signal but you missed it. What do you do?'),
+        options: [ok('"Hangi oyun?" diye sorarım', 'Ask "Which play?"', 'Sormak yanlış yere gitmekten iyidir.', 'Asking beats going to the wrong spot.'), no('Tahmin edip bir yere koşarım', 'Guess and run somewhere', 'Yanlış tahmin bütün seti bozar.', 'A wrong guess breaks the whole set.')], assess: true },
+    ],
+    recap: tx('İşareti gör ya da sor.', 'See the signal or ask.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-set-perspektif', cat: 'sets', diff: 2, min: 4, tags: ['setplay', 'cutting'], plays: ['set-14'],
+    title: tx('Aynı set, iki görev', 'One set, two jobs'),
+    goal: tx('1-4 setinde aynı anda iki farklı oyuncunun görevini açıklar.', 'Explains two different players\' jobs at the same moment of the 1-4 set.'),
+    blocks: [
+      learn('Set oyununda her an her oyuncunun ayrı bir işi vardır. Kendi işini bilmek, arkadaşının işini de bilmekle güçlenir.', 'In a set play every player has a separate job at every moment. Knowing your job is stronger when you also know your teammate\'s.'),
+      { t: 'persp', scene: step('set-14', 1),
+        asks: [
+          { you: 'O1', q: tx('Sen 1\'sin, pası dirseğe verdin. Şimdi?', 'You are 1 and passed to the elbow. Now?'), options: [br(ok('Potaya kat ederim', 'Cut to the basket', 'Setin ilk hareketi ver-kaç.', 'The set\'s first action is a give and go.'), [{ do: 'move', who: 'O1', to: P(6.6, 3.0) }]), no('Tepede kalırım', 'Stay at the top', 'Durursan set ilerlemez.', 'If you stand, the set goes nowhere.')] },
+          { you: 'O3', q: tx('Sen 3\'sün, köşedesin. 1 kat ediyor. Ne yaparsın?', 'You are 3 in the corner. 1 is cutting. What do you do?'), options: [br(ok('Kanada çıkıp ikinci seçenek olurum', 'Come up to the wing as the second option', 'Kat eden kapanırsa top sana gelir.', 'If the cutter is covered, the ball comes to you.'), [{ do: 'move', who: 'O3', to: P(2.0, 6.4) }]), no('Köşede saklanırım', 'Hide in the corner', 'Köşede kalırsan ikinci seçenek olamazsın.', 'Staying in the corner, you can\'t be the second option.')] },
+        ], assess: true },
+    ],
+    recap: tx('Kendi işini ve arkadaşınınkini bil.', 'Know your job and your teammate\'s.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-set-uygula', cat: 'sets', diff: 2, min: 4, tags: ['setplay', 'spacing'], plays: ['set-14'],
+    title: tx('Setin yerini bul', 'Find your spot in the set'),
+    goal: tx('Set oyununun adımlarında kendi doğru yerini sahada gösterir.', 'Shows their correct spot on the court at each step of a set play.'),
+    blocks: [
+      learn('Seti bilmek, her adımda nerede olacağını bilmektir. Bir adım geç kalırsan zincir kopar.', 'Knowing a set means knowing where to be at every step. One step late and the chain breaks.'),
+      { t: 'choice', q: tx('1-4 setinde ilk pas kime gider?', 'In the 1-4 set, who gets the first pass?'), scene: step('set-14', 0), you: 'O1',
+        options: [ok('Dirseğe yukarı çıkan 4\'e', 'To 4 stepping up at the elbow', 'Set dirseğe girişle başlar.', 'The set starts with the elbow entry.'), no('Köşedeki 2\'ye', 'To 2 in the corner', 'Köşe ikinci aşamada devreye girer.', 'The corner comes in at a later stage.')] },
+      { t: 'place', from: { play: 'set-14', step: 2 }, assess: true },
+    ],
+    recap: tx('Her adımda doğru yerde ol.', 'Be in the right spot at every step.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-rol-kabulu', cat: 'mental', diff: 1, min: 3, tags: ['teamwork', 'mindset'],
+    title: tx('Rolünü sev', 'Love your role'),
+    goal: tx('Her oyuncunun farklı bir rolü olduğunu ve rolünü iyi yapmanın takımı güçlendirdiğini açıklar.', 'Explains that every player has a different role and that doing yours well makes the team stronger.'),
+    blocks: [
+      learn('Takımda herkes sayı atmaz: biri perde kurar, biri savunur, biri pası dağıtır. İyi bir perde de iyi bir sayı kadar değerlidir.', 'Not everyone scores: one screens, one defends, one distributes. A good screen is worth as much as a good basket.'),
+      { t: 'choice', q: tx('Koç sana bu maç "savunmaya odaklan" dedi. En iyi yaklaşım?', 'The coach tells you to "focus on defense" this game. Best approach?'),
+        options: [ok('Savunmada en iyisini yaparım; sayı gelirse bonus', 'Give my best on defense; points are a bonus', 'Rolünü iyi yapmak takımın kazanmasını sağlar.', 'Doing your role well helps the team win.'), no('Yine de her topta şut atarım', 'Shoot every time I get the ball anyway', 'Rolünü bırakırsan takımın planı bozulur.', 'Ignoring your role breaks the team\'s plan.')], assess: true },
+    ],
+    recap: tx('Her rol önemli.', 'Every role matters.'),
+    src: ['youth-guidelines'],
+  },
+]);
+
+/** RS11 — Oyunu okumak. */
+export const rs11 = unit('rising', 'rs11', [
+  {
+    id: 'rs-sahayi-tara', cat: 'iq', diff: 2, min: 4, tags: ['reading', 'timing'],
+    title: tx('Topu almadan önce sahayı tara', 'Scan the court before you catch'),
+    goal: tx('Pas gelmeden önce başını çevirip savunmacıları ve boş alanı görür.', 'Turns their head before the pass to see the defenders and the open space.'),
+    blocks: [
+      learn('İyi oyuncular topu almadan önce bakar: "Savunmacım nerede? Kim boş? Yol açık mı?" Böylece topu alınca karar hazırdır.', 'Good players look before they catch: "Where is my defender? Who is open? Is the lane clear?" Then the decision is ready at the catch.'),
+      { t: 'choice', q: tx('Pas sana geliyor. Ne zaman bakmalısın?', 'A pass is coming to you. When should you look around?'),
+        options: [ok('Top gelmeden önce', 'Before the ball arrives', 'Önceden bakan, topla birlikte karar verir.', 'Looking early means deciding as you catch.'), no('Topu aldıktan sonra', 'After the catch', 'Sonra bakarsan savunma yerini alır.', 'Look afterwards and the defense is set.')], assess: true },
+      { t: 'pass', q: tx('Topu yeni aldın; önceden baktın. Kim boş?', 'You just caught it after scanning. Who is open?'), scene: scene({ O3: S.lWing, D3: P(2.7, 5.6), O1: S.top, D1: P(6.0, 6.4), O5: P(4.6, 2.6), D5: P(4.0, 3.4), O4: S.lCorner, D4: P(1.4, 2.6), O2: S.rWing, D2: P(10.4, 5.4) }, 'O3'), you: 'O3', open: ['O1'], why: tx('1\'in savunmacısı yardıma kaymış; 1 boş.', '1\'s defender sagged to help; 1 is open.'), wrong: { O5: tx('5\'in savunmacısı önünde.', '5\'s defender is in front.'), O4: tx('4\'ün savunmacısı pas yolunda.', '4\'s defender is in the lane.') }, assess: true },
+    ],
+    recap: tx('Önce bak, sonra yakala.', 'Look first, then catch.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-vucut-yonu', cat: 'iq', diff: 2, min: 4, tags: ['reading', 'dribble'], plays: ['vucut-yonu'],
+    title: tx('Savunmacının ayaklarını oku', 'Read the defender\'s feet'),
+    goal: tx('Savunmacının ayak ve göğüs yönünden açık bıraktığı tarafı bulur.', 'Finds the side the defender leaves open from the direction of their feet and chest.'),
+    blocks: [
+      learn('Savunmacının ön ayağı hangi taraftaysa o tarafı kapatıyordur. Arka ayağının tarafı açıktır.', 'Whichever side the defender\'s lead foot is on, they\'re taking that side away. The side of their back foot is open.'),
+      { t: 'watch', play: 'vucut-yonu', you: 'O3', pause: { step: 0, q: tx('Savunmacının ön ayağı orta tarafta. Açık taraf hangisi?', 'The defender\'s lead foot is on the middle side. Which side is open?'), options: [ok('Dip çizgi tarafı', 'The baseline side', 'Ön ayak ortayı kapatıyor; dip açık.', 'The lead foot takes the middle; the baseline is open.'), no('Orta taraf', 'The middle side', 'Orta tarafı kapatıyor.', 'That is the side they take away.')] } },
+      { t: 'scenario', id: 'rs-dip-surus' },
+      { t: 'place', from: { play: 'vucut-yonu', step: 1 }, assess: true },
+    ],
+    recap: tx('Ön ayak kapatır, arka ayak açar.', 'The lead foot closes, the back foot opens.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-arkadasini-tahmin', cat: 'iq', diff: 3, min: 4, tags: ['reading', 'timing', 'teamwork'],
+    title: tx('Arkadaşının hamlesini tahmin et', 'Predict your teammate\'s move'),
+    goal: tx('Arkadaşının savunmacısının konumundan onun yapacağı hareketi tahmin eder ve pası ona göre hazırlar.', 'Predicts a teammate\'s next move from where their defender is and prepares the pass for it.'),
+    blocks: [
+      learn('Arkadaşının savunmacısına bak: önüne geçmişse arkadaşın arka kapı yapacak, geride kalmışsa topa gelecek. Pası buna göre hazırla.', 'Watch your teammate\'s defender: if they jumped in front, your teammate will go backdoor; if they sit back, your teammate will come to the ball. Prepare the pass for it.'),
+      { t: 'choice', q: tx('Arkadaşının savunmacısı pas yolunun önüne geçti. Arkadaşın büyük ihtimalle ne yapacak?', 'Your teammate\'s defender jumped in front of the lane. What will your teammate most likely do?'), scene: { situation: 'arka-kapi' }, you: 'O1',
+        options: [ok('Arka kapı kat edecek; potaya yerden pas hazırlarım', 'Cut backdoor; I get ready for a bounce pass to the basket', 'Önden kapatılan oyuncu arkadan gider.', 'A denied player goes behind.'), no('Topa gelecek; ona düz pas atarım', 'Come to the ball; I throw it straight to them', 'Savunmacı önündeyken düz pas kesilir.', 'With the defender in front, a straight pass gets cut off.')], assess: true },
+    ],
+    recap: tx('Savunmacıya bak, arkadaşını tahmin et.', 'Watch the defender, predict your teammate.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-hucumdan-savunmaya', cat: 'iq', diff: 2, min: 4, tags: ['transitionD', 'reading'],
+    title: tx('Hücumdan savunmaya bir saniyede', 'Offense to defense in one second'),
+    goal: tx('Şut atıldığında ya da top kaybedildiğinde kendi rolüne göre hemen savunmaya geçer.', 'Switches to defense immediately when a shot goes up or the ball is lost, according to their role.'),
+    blocks: [
+      learn('Şut gittiğinde takımın bir kısmı ribaunda, bir kısmı hemen geri döner. Kimin ne yapacağı önceden bellidir: genelde tepe ve bir kanat geri koşar.', 'When a shot goes up, part of the team crashes and part sprints back. Who does what is planned: usually the top and one wing get back.'),
+      { t: 'choice', q: tx('Tepedesin ve arkadaşın köşeden şut attı. Ne yaparsın?', 'You are at the top and a teammate shot from the corner. What do you do?'),
+        options: [ok('Geri dönüp savunmanın ilk adamı olurum', 'Get back and be the first defender', 'Tepedeki oyuncu geri dönüşün ilk güvencesidir.', 'The top player is the first safety on getting back.'), no('Ben de ribaunda koşarım', 'Crash the boards too', 'Herkes ribaunda giderse hızlı hücuma açık kalırız.', 'If everyone crashes, we are open to a fast break.')], assess: true },
+    ],
+    recap: tx('Şut gitti: bazıları ribaund, bazıları geri.', 'Shot up: some crash, some get back.'),
+    src: ['player-dev'],
+  },
+  {
+    id: 'rs-koordinasyon-ip', cat: 'physical', diff: 1, min: 4, tags: ['fitness', 'footwork'], minAge: 7,
+    title: tx('İp atlama ve ritim', 'Jump rope and rhythm'),
+    goal: tx('İp atlayarak ayak ritmi ve koordinasyon çalışır.', 'Works on foot rhythm and coordination with a jump rope.'),
+    blocks: [
+      learn('İp atlamak ayak bileğini güçlendirir ve ritmi geliştirir. Alçak sıçra, ayak uçlarında kal.', 'Jumping rope strengthens the ankles and builds rhythm. Jump low and stay on the balls of your feet.'),
+      { t: 'drill', title: tx('İp ritmi', 'Rope rhythm'), steps: [tx('İki ayakla 20 sıçrama.', '20 two-foot jumps.'), tx('Sağ ayak 10, sol ayak 10.', '10 on the right foot, 10 on the left.'), tx('Koşar gibi 20 adım.', '20 running steps.')], reps: tx('2 tur, aralarda dinlen', '2 rounds with rest'), safety: SAFE },
+      { t: 'choice', q: tx('İp atlarken nasıl sıçramalısın?', 'How should you jump the rope?'),
+        options: [ok('Alçak, ayak uçlarında', 'Low, on the balls of the feet', 'Alçak sıçrama hızlı ve dengelidir.', 'Low jumps are quick and balanced.'), no('Olabildiğince yükseğe', 'As high as possible', 'Yüksek sıçrama yorar ve ritmi bozar.', 'High jumps tire you out and break the rhythm.')], assess: true },
+    ],
+    recap: tx('Alçak, hafif, ritimli.', 'Low, light, rhythmic.'),
+    src: ['youth-guidelines'],
+  },
+  {
+    id: 'rs-soguma', cat: 'physical', diff: 1, min: 3, tags: ['fitness'], minAge: 7,
+    title: tx('Antrenmandan sonra soğuma', 'Cooling down after practice'),
+    goal: tx('Antrenman sonunda yavaşlayıp hafif esneme yapmanın neden önemli olduğunu açıklar.', 'Explains why slowing down and stretching gently at the end of practice matters.'),
+    blocks: [
+      learn('Antrenman bitince birden durma: birkaç dakika yürü, sonra kaslarını zorlamadan esnet. Vücut yavaşça dinlenmeye geçer.', 'Don\'t stop suddenly after practice: walk for a few minutes, then stretch gently without forcing. Your body eases into rest.'),
+      { t: 'drill', title: tx('Soğuma', 'Cool-down'), steps: [tx('2 dakika yürü.', 'Walk for 2 minutes.'), tx('Bacak arkası ve baldırı zorlamadan 15 saniye esnet.', 'Gently stretch hamstrings and calves for 15 seconds.'), tx('Su iç.', 'Drink water.')], reps: tx('Her antrenmandan sonra', 'After every practice'), safety: tx('Esneme acıtmamalı; acırsa gevşet.', 'Stretching should not hurt; ease off if it does.') },
+      { t: 'choice', q: tx('Esnerken bir yerin acıyor. Ne yaparsın?', 'A stretch starts to hurt. What do you do?'),
+        options: [ok('Gevşetirim; esneme acıtmamalı', 'Ease off; stretching shouldn\'t hurt', 'Acı, fazla zorladığının işaretidir.', 'Pain means you are pushing too hard.'), no('Daha da zorlarım', 'Push harder', 'Zorlamak sakatlık riskini artırır.', 'Forcing it raises the risk of injury.')], assess: true },
+    ],
+    recap: tx('Yavaşla, nazikçe esnet, su iç.', 'Slow down, stretch gently, drink water.'),
+    src: ['youth-guidelines'],
+  },
+  {
+    id: 'rs-hedef-koy', cat: 'mental', diff: 1, min: 3, tags: ['mindset'],
+    title: tx('Kendine antrenman hedefi koy', 'Set yourself a practice goal'),
+    goal: tx('Ölçülebilir, küçük bir antrenman hedefi seçer.', 'Picks a small, measurable practice goal.'),
+    blocks: [
+      learn('İyi hedef küçük ve ölçülebilir: "Bu hafta sol elle 20 turnike" gibi. "Daha iyi olmak" ölçülemez.', 'A good goal is small and measurable, like "20 left-hand layups this week". "Get better" can\'t be measured.'),
+      { t: 'choice', q: tx('Hangisi iyi bir antrenman hedefi?', 'Which is a good practice goal?'),
+        options: [ok('Bu hafta her gün 10 serbest atış', '10 free throws every day this week', 'Küçük, net ve ölçülebilir.', 'Small, clear and measurable.'), no('En iyi oyuncu olmak', 'Become the best player', 'Güzel bir hayal ama ölçülemez.', 'A nice dream, but not measurable.')], assess: true },
+    ],
+    recap: tx('Küçük, net, ölçülebilir hedef.', 'Small, clear, measurable goals.'),
+    src: ['youth-guidelines'],
+  },
+]);
