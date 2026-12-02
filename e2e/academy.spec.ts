@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { collectErrors, onboard } from './helpers';
 
-test('akademi ana ekranı: 5 akademi, Rookie 105 ders, diğerleri hazırlanıyor', async ({ page }) => {
+test('akademi ana ekranı: 5 akademi, Rookie/Rising/All-Star 105 ders, Pro ve Elite hazırlanıyor', async ({ page }) => {
   const errs = collectErrors(page);
   await onboard(page);
   await page.goto('./#/ogren');
   await expect(page.locator('.academy-card')).toHaveCount(5);
   await expect(page.locator('.academy-card').first()).toContainText('0/105');
-  await expect(page.locator('.academy-planned')).toHaveCount(4);
-  await page.goto('./#/ogren/a/rookie');
-  await expect(page.locator('.path-nodes .node')).toHaveCount(105);
+  await expect(page.locator('.academy-planned')).toHaveCount(2);
+  for (const a of ['rookie', 'rising', 'allstar']) {
+    await page.goto(`./#/ogren/a/${a}`);
+    await expect(page.locator('.path-nodes .node')).toHaveCount(105);
+  }
   await page.goto('./#/ogren/a/elite');
   await expect(page.locator('.planned')).toBeVisible();
   expect(errs).toEqual([]);
@@ -55,9 +57,46 @@ test('IQ merkezi: mod açılır ve soru gösterilir', async ({ page }) => {
   const errs = collectErrors(page);
   await onboard(page);
   await page.goto('./#/iq');
-  await expect(page.locator('.iq-mode')).toHaveCount(10);
+  await expect(page.locator('.iq-mode')).toHaveCount(19);
   await page.goto('./#/iq/taktik');
   await expect(page.locator('.choice').first()).toBeVisible();
   await page.locator('.choice').first().click();
+  expect(errs).toEqual([]);
+});
+
+test('All-Star dersi: çoklu perspektif sorusu açılır', async ({ page }) => {
+  const errs = collectErrors(page);
+  await onboard(page);
+  await page.goto('./#/ogren/as-pnr-perspektif');
+  for (let i = 0; i < 6 && !(await page.locator('.choice').count()); i++) await page.getByRole('button', { name: 'Devam' }).first().click();
+  await expect(page.locator('.choice').first()).toBeVisible();
+  expect(errs).toEqual([]);
+});
+
+test('İzle: perspektif değiştir, görev paneli; Taktik Laboratuvarı pas sonucu verir', async ({ page }) => {
+  const errs = collectErrors(page);
+  await onboard(page);
+  await page.goto('./#/izle/hedge');
+  await page.locator('.side-switch button').nth(1).click();
+  await page.locator('.pos-switch button').nth(4).click();
+  await expect(page.locator('.role-panel')).toContainText('önüne bir iki adım');
+  await page.locator('.btn-lab').click();
+  await expect(page.locator('.lab')).toBeVisible();
+  await page.getByRole('radio', { name: 'Pas' }).click();
+  await page.locator('.court-wrap').scrollIntoViewIfNeeded();
+  // hedge adım 1: 2 sağ kanatta (12.9, 6.4) — SVG koordinatını ekran pikseline çevir.
+  const pt = await page.locator('.court-wrap svg').evaluate((s: SVGSVGElement) => { const m = s.getScreenCTM()!; const p = s.createSVGPoint(); p.x = 12.9; p.y = 6.4; const q = p.matrixTransform(m); return { x: q.x, y: q.y }; });
+  await page.mouse.click(pt.x, pt.y);
+  await expect(page.locator('.lab-queue li')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Başlat', exact: true }).click();
+  await expect(page.locator('.lab-outcomes li')).toHaveCount(1);
+  expect(errs).toEqual([]);
+});
+
+test('IQ 2.0: görev tanıma modu soru gösterir', async ({ page }) => {
+  const errs = collectErrors(page);
+  await onboard(page);
+  await page.goto('./#/iq/gorev');
+  await expect(page.locator('.choice').first()).toBeVisible();
   expect(errs).toEqual([]);
 });

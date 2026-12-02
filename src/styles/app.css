@@ -794,3 +794,4 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .lab-outcomes .v-bad { color: #b91c1c; }
 .lab-step { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .lab-step select { min-height: 44px; }
+.lab .court-wrap { max-width: min(100%, 440px); margin: 0 auto; }

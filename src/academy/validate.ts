@@ -235,6 +235,29 @@ export function validateLessons(lessons: Lesson[]): Issue[] {
   for (let i = 0; i < bodies.length; i++)
     for (let j = i + 1; j < bodies.length; j++)
       if (jaccard(bodies[i]!.w, bodies[j]!.w) > 0.6) issues.push({ lesson: bodies[j]!.id, msg: `anlatımı ${bodies[i]!.id} ile çok benzer` });
+  // Aynı öğrenme kazanımı iki derste olmamalı (Faz 2B kalite kontrolü).
+  const goals = lessons.map((l) => ({ id: l.id, w: words(l.goal.tr) }));
+  for (let i = 0; i < goals.length; i++)
+    for (let j = i + 1; j < goals.length; j++)
+      if (jaccard(goals[i]!.w, goals[j]!.w) > 0.7) issues.push({ lesson: goals[j]!.id, msg: `kazanımı ${goals[i]!.id} ile çok benzer` });
+  for (const l of lessons) {
+    const e = (msg: string) => issues.push({ lesson: l.id, msg });
+    // Fiziksel yaş uygunluğu: fiziksel kategoride antrenman varsa önerilen en küçük yaş ve güvenlik notu yazılmalı.
+    const drills = l.blocks.filter((b) => b.t === 'drill');
+    if (l.cat === 'physical' && drills.length && !l.minAge) e('fiziksel antrenmanda minAge eksik');
+    if (l.cat === 'physical' && drills.some((b) => b.t === 'drill' && !b.safety)) e('fiziksel antrenmanda güvenlik notu eksik');
+    // Kural tutarlılığı: alan savunması ve tam saha pres dersleri yaş/organizasyon kısıtını söylemeli.
+    const text = l.blocks.filter((b) => b.t === 'learn').map((b) => (b.t === 'learn' ? b.text.tr : '')).join(' ');
+    if (l.academy !== 'rookie' && (l.tags.includes('zone') || (l.tags.includes('press') && /pres/i.test(l.title.tr) && /tam saha|tanı/i.test(l.title.tr + text))) && !/kısıtlı|yasak/.test(text))
+      e('alan/pres dersi yaş ve organizasyon kısıtı notunu içermiyor');
+    // Senaryo bağlantısı: dersin kullandığı senaryo başka bir akademiye aitse bilinçli olmalı (yalnızca kendi ya da önceki akademi).
+    const order = ['rookie', 'rising', 'allstar', 'pro', 'elite'];
+    for (const b of l.blocks)
+      if (b.t === 'scenario') {
+        const sc = findScenario(b.id);
+        if (sc && order.indexOf(sc.academy ?? 'rookie') > order.indexOf(l.academy)) e(`senaryo daha ileri bir akademiden: ${b.id}`);
+      }
+  }
   return issues;
 }
 

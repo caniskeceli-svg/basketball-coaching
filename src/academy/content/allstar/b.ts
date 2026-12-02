@@ -411,7 +411,7 @@ export const as8 = unit('allstar', 'as8', [
     title: tx('Alana karşı: iki savunmacının arası', 'Against a zone: between two defenders'),
     goal: tx('Alan savunmasına karşı iki savunmacının arasındaki boşlukta durup topu alarak ikisini birden kendine çeker.', 'Against a zone, stands in the gap between two defenders and catches there to draw both of them.'),
     blocks: [
-      learn('Alan savunmasında savunmacılar adama değil bölgeye bakar. İki savunmacının tam arasında dur: topu alınca ikisi de sana gelir ve bir arkadaşın boş kalır.', 'In a zone, defenders watch areas, not players. Stand right between two defenders: when you catch, both come to you and a teammate is left open.'),
+      learn('Alan savunmasında savunmacılar bölgeye bakar. İki savunmacının arasında dur: topu alınca ikisi de gelir, bir arkadaşın boş kalır. Not: bazı yaş liglerinde alan savunması kısıtlı ya da yasaktır.', 'In a zone, defenders watch areas. Stand between two defenders: when you catch, both come and a teammate is open. Note: some youth leagues restrict or ban zone defense.'),
       { t: 'choice', q: tx('2-3 alana karşı tepede nerede durursun?', 'Against a 2-3 zone, where do you stand at the top?'),
         options: [ok('İki ön savunmacının tam ortasında', 'Right between the two front defenders', 'İkisini birden kendine çekersin.', 'You draw both of them.'), no('Bir savunmacının tam önünde', 'Directly in front of one defender', 'Tek savunmacı seni rahat tutar.', 'One defender guards you easily.')], assess: true },
       { t: 'choice', q: tx('Alana karşı oynarken neden ' + '"' + 'dirsek' + '"' + ' önemli?', 'Why is the elbow area important against a zone?'),
@@ -425,7 +425,7 @@ export const as8 = unit('allstar', 'as8', [
     title: tx('Alana karşı topu hızlı çevir', 'Against a zone, move the ball fast'),
     goal: tx('Alan savunmasında topu sürmek yerine hızlı paslarla bir taraftan öbürüne taşır.', 'Against a zone, moves the ball side to side with quick passes instead of dribbling.'),
     blocks: [
-      learn('Alan savunması top kadar hızlı kayamaz. Topu sürmek yerine paslarla bir yandan öbür yana taşı; skip pas alanın üstünden geçip ters tarafı boş yakalar.', 'A zone can\'t shift as fast as the ball. Instead of dribbling, pass it side to side; a skip pass goes over the zone and catches the far side open.'),
+      learn('Alan savunması top kadar hızlı kayamaz: topu paslarla bir yandan öbür yana taşı, skip pas ters tarafı boş yakalar. Not: bazı yaş liglerinde alan savunması kısıtlı ya da yasaktır.', 'A zone can\'t shift as fast as the ball: pass it side to side; a skip pass catches the far side open. Note: some youth leagues restrict or ban zone defense.'),
       { t: 'choice', q: tx('Alana karşı hangisi daha etkili?', 'Against a zone, which is more effective?'),
         options: [ok('Hızlı pasla taraf değiştirmek', 'Switching sides with quick passes', 'Pas, savunmanın kaymasından hızlıdır.', 'The pass is faster than the zone can shift.'), no('Tek kişinin uzun süre top sürmesi', 'One player dribbling for a long time', 'Alan rahatça yerleşir.', 'The zone settles comfortably.')], assess: true },
       { t: 'pass', q: tx('2\'yle sen: alan sağa kaydı. Kime verirsin?', 'You are 2: the zone shifted right. Who do you pass to?'), scene: step('skip-pass', 1), you: 'O2', open: ['O5'], why: tx('Skip pas alanın üstünden ters köşeye.', 'A skip pass over the zone to the far corner.') },

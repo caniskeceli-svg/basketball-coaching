@@ -22,6 +22,11 @@ const base = {
 };
 
 describe('oyun şeması', () => {
+  it('Faz 2B hedefi: en az 75 hazır taktik (Rising ≥ 15, All-Star ≥ 15 yeni)', () => {
+    expect(BUILTIN_PLAYS.length).toBeGreaterThanOrEqual(75);
+    expect(BUILTIN_PLAYS.filter((p) => p.academy === 'rising').length).toBeGreaterThanOrEqual(15);
+    expect(BUILTIN_PLAYS.filter((p) => p.academy === 'allstar').length).toBeGreaterThanOrEqual(15);
+  });
   it('geçerli bir oyunu kabul eder ve varsayılanları doldurur', () => {
     const p = playSchema.parse(base);
     expect(p.team).toBe('offense');
