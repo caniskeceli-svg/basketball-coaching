@@ -1,4 +1,4 @@
-import { learn, no, ok, P, scene, S, sit, step, tx, unit } from '../kit';
+import { br, learn, no, ok, P, scene, S, sit, step, tx, unit } from '../kit';
 
 /** Ünite 3 — Top bende değilken ne yapmalıyım? */
 export default unit('rookie', 'r3', [
@@ -23,7 +23,7 @@ export default unit('rookie', 'r3', [
     blocks: [
       learn('Top süren seni görmezse pas veremez. Aranızda savunmacı olmasın ve elini göster.', 'If the ball handler cannot see you, they cannot pass. Keep defenders out of the line and show a hand.'),
       { t: 'choice', q: tx('Top 1\'de. 2 nerede durursa 1 ona pas verebilir?', 'The ball is with 1. Where should 2 stand so 1 can pass?'), scene: scene({ O1: S.top, D1: P(7.5, 8.0), O2: P(10.4, 5.2), D2: P(9.6, 6.6), O3: S.lWing, O4: S.lCorner, O5: S.rBlock }, 'O1'), you: 'O2',
-        options: [ok('Kanada açılıp elini göstermeli', 'Go out to the wing and show a hand', 'Kanatta aranızda savunmacı kalmaz, pas yolu açılır.', 'On the wing nobody is between you, so the passing lane opens.'), no('Olduğu yerde, savunmacısının arkasında beklemeli', 'Wait where it is, behind the defender', 'Savunmacı pas yolunda duruyor; 1 topu atamaz.', 'The defender is in the passing lane; 1 cannot throw it.')], assess: true },
+        options: [br(ok('Kanada açılıp elini göstermeli', 'Go out to the wing and show a hand', 'Kanatta aranızda savunmacı kalmaz, pas yolu açılır.', 'On the wing nobody is between you, so the passing lane opens.'), [{ do: 'move', who: 'O2', to: S.rWing }, { do: 'pass', from: 'O1', to: 'O2' }]), br(no('Olduğu yerde, savunmacısının arkasında beklemeli', 'Wait where it is, behind the defender', 'Savunmacı pas yolunda duruyor; 1 topu atamaz.', 'The defender is in the passing lane; 1 cannot throw it.'), [{ do: 'pass', from: 'O1', to: 'O2' }])], assess: true },
       { t: 'draw', q: tx('2\'yi pas alabileceği yere götür: parmağınla yolunu çiz.', 'Take 2 to a spot where it can get the pass: draw its path.'), scene: scene({ O1: S.top, D1: P(7.5, 8.0), O2: P(10.4, 5.2), D2: P(9.6, 6.6), O3: S.lWing, O4: S.lCorner, O5: S.rBlock }, 'O1'), you: 'O2', to: S.rWing, radius: 1.6, avoid: 'D2', why: tx('Savunmacının yanından dolaşıp kanada çık; artık 1 seni görür.', 'Go around the defender to the wing; now 1 can see you.'), assess: true },
     ],
     recap: tx('Pas yolunda savunmacı yoksa ve elin görünüyorsa top gelir.', 'No defender in the lane and your hand showing: the ball comes.'),
@@ -36,7 +36,7 @@ export default unit('rookie', 'r3', [
     blocks: [
       learn('İki hücumcu yan yana durursa bir savunmacı ikisini birden tutar. Aranızda 4–5 adım olsun.', 'If two attackers stand side by side, one defender can guard both. Keep 4–5 steps between you.'),
       { t: 'choice', q: tx('3 ve 4 yan yana kaldı. 3 ne yapmalı?', '3 and 4 ended up side by side. What should 3 do?'), scene: scene({ O1: S.top, O2: S.rWing, O3: P(2.4, 3.0), O4: S.lCorner, O5: S.rBlock, D1: P(7.5, 7.9), D2: P(11.9, 5.9), D3: P(3.2, 3.1), D4: P(1.8, 2.0), D5: P(9.6, 2.2) }, 'O1'), you: 'O3',
-        options: [ok('Kanada çıkıp aradaki boşluğu açar', 'Move up to the wing to open the gap', 'Kanada çıkınca iki savunmacı ayrı ayrı oyuncu tutmak zorunda kalır.', 'Moving to the wing forces two defenders to guard two players.'), no('4\'ün yanında kalır', 'Stay next to 4', 'Yan yana kalırsanız bir savunmacı ikinizi birden tutabilir.', 'Side by side, one defender can guard you both.')], assess: true },
+        options: [br(ok('Kanada çıkıp aradaki boşluğu açar', 'Move up to the wing to open the gap', 'Kanada çıkınca iki savunmacı ayrı ayrı oyuncu tutmak zorunda kalır.', 'Moving to the wing forces two defenders to guard two players.'), [{ do: 'move', who: 'O3', to: S.lWing }]), br(no('4\'ün yanında kalır', 'Stay next to 4', 'Yan yana kalırsanız bir savunmacı ikinizi birden tutabilir.', 'Side by side, one defender can guard you both.'), [{ do: 'move', who: 'O3', to: P(1.8, 2.6) }])], assess: true },
       { t: 'draw', q: tx('3\'ü 4\'ten uzak, boş bir yere götür.', 'Take 3 to an open spot away from 4.'), scene: scene({ O1: S.top, O2: S.rWing, O3: P(2.4, 3.0), O4: S.lCorner, O5: S.rBlock }, 'O1'), you: 'O3', to: S.lWing, radius: 1.8, why: tx('Sol kanat hem 4\'ten hem 1\'den uzak, pas yolu açık.', 'The left wing is away from both 4 and 1, with an open lane.'), assess: true },
     ],
     recap: tx('Yan yana değil, 4–5 adım arayla.', 'Not side by side: 4–5 steps apart.'),

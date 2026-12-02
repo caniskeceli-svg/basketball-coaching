@@ -1,6 +1,6 @@
-import { distToSegment, dist } from '../lib/geom';
+import { dist } from '../lib/geom';
 import { findBuiltin } from '../plays';
-import { DEFENSE_IDS, OFFENSE_IDS, type PlayerId } from '../plays/schema';
+import { DEFENSE_IDS, OFFENSE_IDS, type OffenseId, type PlayerId } from '../plays/schema';
 import { placeCandidates } from '../quiz/generate';
 import { SITUATIONS } from '../quiz/situations';
 import { GUIDED } from '../engine/scenarioTasks';
@@ -9,7 +9,8 @@ import { GAME_IDS } from '../state/store';
 import { ACADEMIES, UNITS } from './academies';
 import { sceneFrame, type SceneFrame } from './scene';
 import { SOURCES } from './sources';
-import { ACADEMY_IDS, CATEGORY_IDS, phaseOf, SKILL_TAGS, ZONE_IDS, type Block, type Lesson, type Scene, type Tx } from './types';
+import { ACADEMY_IDS, CATEGORY_IDS, phaseOf, SKILL_TAGS, ZONE_IDS, type Block, type Lesson, type Option, type Scene, type Tx } from './types';
+import { laneThreat, simulate } from './branch';
 
 /**
  * İçerik doğrulama. Bir ders "gerçek" sayılmak için: anlatım + en az bir etkileşim + en az bir
@@ -35,17 +36,9 @@ const jaccard = (a: Set<string>, b: Set<string>) => {
 };
 
 /** Pas yolunda (pasörün kendi savunmacısı hariç) en yakın savunmacı uzaklığı. */
+/** Pas yolunda en yakın savunmacı uzaklığı (dal simülasyonuyla aynı kural: branch.laneThreat). */
 export function laneOpenness(f: SceneFrame, from: PlayerId, to: PlayerId): number {
-  const a = f.players[from];
-  const b = f.players[to];
-  if (!a || !b) return 0;
-  let m = 99;
-  for (const d of DEFENSE_IDS) {
-    const p = f.players[d];
-    if (!p || dist(p, a) <= 1.2) continue;
-    m = Math.min(m, distToSegment(p, a, b));
-  }
-  return m;
+  return laneThreat(f.players, from as OffenseId, to as OffenseId)?.gap ?? 99;
 }
 export const LANE_OPEN = 0.9;
 
@@ -69,12 +62,14 @@ function checkBlock(b: Block, l: Lesson, e: (m: string) => void) {
       if (b.pause) {
         if (!p || b.pause.step >= p.steps.length) e(`karar noktası adımı yok: ${b.play}/${b.pause.step}`);
         checkOptions(b.pause.options, false, e);
+        checkBranches(b.pause.options, { play: b.play, step: b.pause.step }, e);
       }
       break;
     }
     case 'choice': {
       checkScene(b.scene, e);
       checkOptions(b.options, !!b.multi, e);
+      checkBranches(b.options, b.scene, e);
       break;
     }
     case 'order':
@@ -135,6 +130,21 @@ function checkBlock(b: Block, l: Lesson, e: (m: string) => void) {
       break;
   }
   void l;
+}
+
+/** Dallı seçenekler: sonuç sahneden hesaplanır ve "doğru" işaretiyle tutarlı olmalı. */
+function checkBranches(opts: Option[], scene: Scene | undefined, e: (m: string) => void) {
+  if (!opts.some((o) => o.act)) return;
+  const f = scene ? sceneFrame(scene) : null;
+  if (!f) return e('dallı seçenek için sahne gerekli');
+  for (const o of opts) {
+    if (!o.act) continue;
+    const r = simulate(f, o.act);
+    if (!r.steps.length) e(`dal animasyon üretmiyor: "${o.text.tr}"`);
+    if (o.risky) continue;
+    if (o.ok && r.verdict !== 'good') e(`"doğru" seçenek sahada kötü sonuçlanıyor (${r.outcomes.join(',')}): "${o.text.tr}"`);
+    if (!o.ok && r.verdict === 'good') e(`"yanlış" seçenek sahada iyi sonuçlanıyor (${r.outcomes.join(',')}): "${o.text.tr}" — risky işaretle ya da sahneyi düzelt`);
+  }
 }
 
 function checkOptions(opts: { ok?: true; why: Tx; text: Tx }[], multi: boolean, e: (m: string) => void) {

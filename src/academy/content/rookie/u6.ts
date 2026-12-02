@@ -1,4 +1,4 @@
-import { learn, no, ok, P, scene, S, sit, step, tx, unit } from '../kit';
+import { br, learn, no, ok, P, scene, S, sit, step, tx, unit } from '../kit';
 
 /** Ünite 6 — Nasıl boş alan bulabilirim? Hücumda boşluğu kullanmak. */
 export default unit('rookie', 'r6', [
@@ -22,7 +22,7 @@ export default unit('rookie', 'r6', [
     blocks: [
       learn('Savunmacın uzakta ya da yanında kaldıysa potaya giden yol açıktır. Başın yukarıda sür.', 'If your defender is far away or beside you, the path to the basket is open. Drive with your head up.'),
       { t: 'choice', q: tx('Topu aldın, savunmacın koşarak geliyor ve potaya yol açık. Ne yaparsın?', 'You caught it; your defender is running at you and the lane is open. What do you do?'), scene: scene({ O2: S.rWing, D2: P(11.4, 7.8), O1: S.top, D1: P(7.4, 7.9), O3: S.lWing, D3: P(3.6, 5.8), O4: S.lCorner, D4: P(2.0, 2.4), O5: P(4.7, 2.4), D5: P(5.6, 2.4) }, 'O2'), you: 'O2',
-        options: [ok('Savunmacımın yanından potaya sürerim', 'Drive past my defender to the basket', 'Hızla gelen savunmacı geri dönemez; yanından geçersin.', 'A defender rushing at you cannot stop quickly; you get by.'), no('Topu tutup beklerim', 'Hold the ball and wait', 'Beklersen savunmacın yerini alır ve yol kapanır.', 'If you wait, your defender recovers and the lane closes.')], assess: true },
+        options: [br(ok('Savunmacımın yanından potaya sürerim', 'Drive past my defender to the basket', 'Hızla gelen savunmacı geri dönemez; yanından geçersin.', 'A defender rushing at you cannot stop quickly; you get by.'), [{ do: 'drive', who: 'O2', to: P(9.4, 3.0) }]), no('Topu tutup beklerim', 'Hold the ball and wait', 'Beklersen savunmacın yerini alır ve yol kapanır.', 'If you wait, your defender recovers and the lane closes.')], assess: true },
       { t: 'choice', q: tx('Sürdün ve boyalının önünde iki savunmacı var. Şimdi?', 'You drove and two defenders are waiting in front of the paint. Now what?'),
         options: [ok('Durup boştaki arkadaşa pas', 'Stop and pass to the open teammate', 'İki kişi sana geldiyse biri boş kalmıştır.', 'If two came to you, someone is open.'), no('İkisinin arasından atarım', 'Shoot between them', 'İki savunmacıya karşı şut çok zordur.', 'A shot against two defenders is very hard.')], assess: true },
     ],

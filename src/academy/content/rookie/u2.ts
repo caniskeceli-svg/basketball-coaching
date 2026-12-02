@@ -1,4 +1,4 @@
-import { learn, no, ok, P, scene, S, tx, unit } from '../kit';
+import { br, learn, no, ok, P, scene, S, tx, unit } from '../kit';
 
 const SAFE = tx('Kaygan olmayan bir zeminde, etrafında eşya yokken çalış.', 'Practice on a non-slippery floor with nothing around you.');
 
@@ -67,7 +67,7 @@ export default unit('rookie', 'r2', [
     blocks: [
       learn('Pivot ayağının ön kısmı yerde kalır, öbür ayağınla dönersin. Sanki ayağın yere çivili.', 'The ball of your pivot foot stays down and you turn with the other foot, as if it were nailed to the floor.'),
       { t: 'choice', q: tx('Durdun, savunmacı önüne geldi, arkadaşın arkanda boş. Ne yaparsın?', 'You stopped, a defender is in front and a teammate is open behind you. What do you do?'), scene: scene({ O1: P(7.5, 8.6), D1: P(7.5, 7.6), O2: P(10.6, 11.2), O3: S.lWing, O4: S.lCorner, O5: S.rBlock }, 'O1'), you: 'O1',
-        options: [ok('Pivotla dönüp ona pas veririm', 'Pivot and pass to them', 'Pivot hem topu korur hem yeni bir pas açısı açar.', 'A pivot protects the ball and opens a new passing angle.'), no('Topu savunmacının üstünden atarım', 'Throw it over the defender', 'Savunmacının elleri yukarıda, top kolayca kapılır.', 'The defender\'s hands are up; the ball is easily stolen.'), no('Topu yeniden sürerim', 'Dribble again', 'Sürmeyi bitirdin, yeniden sürmek çift driplingtir.', 'You already stopped; dribbling again is a double dribble.')], assess: true },
+        options: [br(ok('Pivotla dönüp ona pas veririm', 'Pivot and pass to them', 'Pivot hem topu korur hem yeni bir pas açısı açar.', 'A pivot protects the ball and opens a new passing angle.'), [{ do: 'pass', from: 'O1', to: 'O2' }]), no('Topu savunmacının üstünden atarım', 'Throw it over the defender', 'Savunmacının elleri yukarıda, top kolayca kapılır.', 'The defender\'s hands are up; the ball is easily stolen.'), no('Topu yeniden sürerim', 'Dribble again', 'Sürmeyi bitirdin, yeniden sürmek çift driplingtir.', 'You already stopped; dribbling again is a double dribble.')], assess: true },
       { t: 'drill', title: tx('Saat pivotu', 'Clock pivots'), steps: [tx('Sol ayağını pivot ayağı yap.', 'Make your left foot the pivot.'), tx('Sağ ayağınla öne ve arkaya dönerek bir tur tamamla.', 'Step forward and back with your right foot to turn a full circle.'), tx('Ayak değiştir.', 'Switch feet.')], reps: tx('Her ayakla 4 tur', '4 circles each foot'), safety: SAFE },
     ],
     recap: tx('Bir ayak yere çivili, öbürüyle dön: top güvende.', 'One foot nailed down, turn with the other: the ball is safe.'),

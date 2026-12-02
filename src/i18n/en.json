@@ -1660,7 +1660,25 @@
     },
     "pickRole": "Who do you want to play?",
     "roleN": "Number {n}",
-    "coachAdvice": "Tip:"
+    "coachAdvice": "Tip:",
+    "branch": {
+      "title": "What happens on the court",
+      "start": "Decision time.",
+      "completed": "The pass arrived.",
+      "intercepted": "A defender was in the lane: picked off!",
+      "spaced": "You went to open space: your defender has to follow you.",
+      "clogged": "You got too close to your teammate: you squeezed the space, one defender can guard you both.",
+      "laneOpen": "The lane was open: you got to the basket.",
+      "blocked": "Help defense closed the lane.",
+      "openShot": "You were open: easy shot.",
+      "contested": "A defender was right on you: tough shot.",
+      "manOpen": "No help was needed: your player was left open and got the pass.",
+      "helpStops": "The help was on time: the dribbler was stopped.",
+      "positionGood": "The right defensive spot.",
+      "positionBad": "From here you can protect neither your player nor the basket.",
+      "reset": "Back to start",
+      "explore": "Tap other options to see their outcomes (your score won't change)."
+    }
   },
   "iq": {
     "title": "Basketball IQ Center",

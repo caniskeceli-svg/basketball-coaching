@@ -1,6 +1,7 @@
 import type { Point } from '../lib/geom';
 import type { PlayerId, PlayerPositions } from '../plays/schema';
 import type { GameId } from '../state/store';
+import type { Action } from './branch';
 
 /**
  * Akademi ders modeli. Dersler veridir (src/academy/content/*), tek bir ders motoru
@@ -37,7 +38,11 @@ export type Scene =
   | { situation: string }
   | { players: PlayerPositions; ball: PlayerId | Point | null; court?: 'half' | 'full' };
 
-export type Option = { text: Tx; ok?: true; why: Tx };
+/**
+ * act: seçeneğin sahadaki sonucu (branch.ts hesaplar, animasyonla gösterilir).
+ * risky: riskli ama her zaman kötü sonuçlanmayan karar; doğrulama sonucu zorlamaz.
+ */
+export type Option = { text: Tx; ok?: true; why: Tx; act?: Action[]; risky?: true };
 
 /** Ders blokları. Her blok bir öğrenme aşamasına düşer (phaseOf). */
 export type Block =

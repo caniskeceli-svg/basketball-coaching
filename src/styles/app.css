@@ -764,3 +764,7 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .scenario-goal { text-align: center; }
 .scenario-run.embedded { margin: 0 -4px; }
 .role-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-bottom: 8px; }
+.branch { border: 3px solid var(--border); border-radius: var(--radius); padding: 6px; margin: 8px 0; background: var(--surface); }
+.branch-good { border-color: var(--good); }
+.branch-bad { border-color: var(--bad); }
+.choice.explore { opacity: 0.85; }

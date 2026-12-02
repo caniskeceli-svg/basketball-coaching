@@ -1660,7 +1660,25 @@
     },
     "pickRole": "Kimi oynamak istersin?",
     "roleN": "{n} numara",
-    "coachAdvice": "Öneri:"
+    "coachAdvice": "Öneri:",
+    "branch": {
+      "title": "Kararın sahadaki sonucu",
+      "start": "Karar anı.",
+      "completed": "Pas yerine ulaştı.",
+      "intercepted": "Pas yolunda savunmacı vardı: pas arası!",
+      "spaced": "Boş alana gittin: savunmacın seni takip etmek zorunda.",
+      "clogged": "Arkadaşına çok yaklaştın: alanı daralttın, bir savunmacı ikinizi birden tutabilir.",
+      "laneOpen": "Yol açıktı: potaya ulaştın.",
+      "blocked": "Yardım savunması yolu kapattı.",
+      "openShot": "Boştaydın: rahat şut.",
+      "contested": "Savunmacı dibindeydi: zor şut.",
+      "manOpen": "Yardım gerekmiyordu: senin adamın boş kaldı ve pası aldı.",
+      "helpStops": "Yardım zamanındaydı: top süren durdu.",
+      "positionGood": "Doğru savunma yeri.",
+      "positionBad": "Bu yerden adamını ve potayı koruyamazsın.",
+      "reset": "Başa dön",
+      "explore": "Diğer seçeneklere dokunup sonuçlarını görebilirsin (puanı değiştirmez)."
+    }
   },
   "iq": {
     "title": "Basketbol IQ Merkezi",

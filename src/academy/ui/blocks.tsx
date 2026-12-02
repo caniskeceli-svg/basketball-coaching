@@ -9,11 +9,13 @@ import { findBuiltin } from '../../plays';
 import { dist, distToSegment, makeRng, type Point } from '../../lib/geom';
 import { href } from '../../lib/router';
 import { getLang, lt, t, tDyn } from '../../i18n';
-import { isOffense, type PlayerId, type PlayerPositions } from '../../plays/schema';
+import { isOffense, type OffenseId, type PlayerId, type PlayerPositions } from '../../plays/schema';
 import { findScenario } from '../../match/scenario';
 import { inZone, zoneSample } from '../zones';
 import { placeQuestion, sceneFrame } from '../scene';
 import type { Block, Option, Scene, Tx } from '../types';
+import { simulate, type Action } from '../branch';
+import type { Play } from '../../plays/schema';
 import { ScenarioRun } from './ScenarioRun';
 import { GAMES } from '../../games/registry';
 
@@ -88,8 +90,30 @@ export function LearnBlock({ b, onNext }: { b: Extract<Block, { t: 'learn' }> } 
 
 // ——— Seçenekler (tek ya da çok doğru) —————————————————————————
 
+/** Bir kararın sahadaki sonucu: hesaplanan dal animasyonu (branch.ts). */
+export function BranchView({ scene, act, you }: { scene: Scene; act: Action[]; you?: PlayerId }) {
+  const f = sceneFrame(scene);
+  const res = useMemo(() => (f ? simulate(f, act) : null), [f, act]);
+  if (!f || !res) return null;
+  const play = {
+    id: 'dal', title: '', summary: '', category: 'temel', court: f.court, team: you?.startsWith('D') ? 'defense' : 'offense', difficulty: 1,
+    steps: [
+      { players: f.players, ball: f.holder ?? f.ball, arrows: [], text: t('academy.branch.start') },
+      ...res.steps.map((st) => ({ players: st.players, ball: st.ball, arrows: st.arrows, text: tDyn(`academy.branch.${st.outcome}`) })),
+    ],
+  } as unknown as Play;
+  return (
+    <div className={`branch branch-${res.verdict}`} role="status">
+      <span className="step-num">{t('academy.branch.title')}</span>
+      <PlayPlayer play={play} autoPlay compact highlight={you} />
+    </div>
+  );
+}
+
 function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q: Tx; options: Option[]; multi?: boolean; hint?: Tx; scene?: Scene; you?: PlayerId } & BlockProps) {
   const [picked, setPicked] = useState<number[]>([]);
+  // Gösterilen dal: son seçilen (ya da keşif modunda dokunulan) seçeneğin sonucu.
+  const [shown, setShown] = useState<number | null>(null);
   const [tries, setTries] = useState(0);
   const [done, setDone] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -116,8 +140,10 @@ function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q:
           const sel = picked.includes(i);
           const cls = done ? (o.ok ? ' right' : sel ? ' wrong' : '') : sel ? ' selected' : '';
           return (
-            <button key={i} className={`btn btn-big choice${cls}`} disabled={done} aria-pressed={sel}
+            <button key={i} className={`btn btn-big choice${cls}${done && o.act ? ' explore' : ''}`} disabled={done && !(o.act && scene)} aria-pressed={sel}
               onClick={() => {
+                if (o.act && scene) setShown(i);
+                if (done) return; // keşif: sonucu gör, puanı değiştirme
                 if (multi) setPicked(sel ? picked.filter((x) => x !== i) : [...picked, i]);
                 else {
                   setPicked([i]);
@@ -129,6 +155,15 @@ function Options({ q, options, multi, onAnswer, onNext, hint, scene, you }: { q:
           );
         })}
       </div>
+      {shown !== null && scene && options[shown]?.act && (
+        <>
+          <BranchView key={shown} scene={scene} act={options[shown]!.act!} you={you} />
+          <div className="btn-row">
+            <button className="btn btn-small" onClick={() => setShown(null)}>{t('academy.branch.reset')}</button>
+            {done && <span className="hint">{t('academy.branch.explore')}</span>}
+          </div>
+        </>
+      )}
       {multi && !done && <button className="btn btn-primary btn-big" disabled={!picked.length} onClick={() => check(picked)}>{t('academy.check')}</button>}
       {!done && hint && !showHint && tries === 0 && <button className="btn btn-small" onClick={() => setShowHint(true)}>{t('academy.hint')}</button>}
       {!done && showHint && hint && <p className="hint">{lt(hint)}</p>}
@@ -282,6 +317,7 @@ export function PassBlock({ b, onAnswer, onNext }: { b: Extract<Block, { t: 'pas
       <div className="court-wrap lesson-court">
         <CourtView court={f.court} players={f.players} ball={withBall(f.players, f.ball, f.holder)} highlightId={b.you} interactiveIds={mates} onPlayerTap={tapPlayer} overlay={overlay} youLabel={false} ariaLabel={lt(b.q)} />
       </div>
+      {picked && <BranchView key={picked + tries} scene={b.scene} act={[{ do: 'pass', from: b.you as OffenseId, to: picked as OffenseId }]} you={b.you} />}
       {!done && picked && <p className="game-msg bad">{b.wrong?.[picked] ? lt(b.wrong[picked]!) : t('academy.passWrong')}</p>}
       {done && <Feedback ok={tries === 1} why={b.why} onNext={onNext} />}
     </div>

@@ -1,4 +1,4 @@
-import { learn, no, ok, sit, tx, unit } from '../kit';
+import { br, learn, no, ok, sit, tx, unit } from '../kit';
 
 /** Ünite 5 — Pas verdikten sonra nereye gitmeliyim? */
 export default unit('rookie', 'r5', [
@@ -22,7 +22,7 @@ export default unit('rookie', 'r5', [
     goal: tx('Pas verip savunmacısının önünden potaya kat eder ve geri pası ister.', 'Passes, cuts in front of the defender to the basket and asks for the return pass.'),
     blocks: [
       learn('Ver-kaç: pası ver, savunmacın topa bakarken potaya koş ve topu geri iste.', 'Give and go: pass, sprint to the basket while your defender watches the ball, and ask for it back.'),
-      { t: 'watch', play: 'ver-kac', you: 'O1', pause: { step: 1, q: tx('1 pası verdi. Şimdi ne yapmalı?', '1 has passed. What now?'), options: [ok('Potaya koşmalı', 'Sprint to the basket', 'Savunmacı topa bakarken koşan oyuncu öne geçer.', 'A player who sprints while the defender watches the ball gets ahead.'), no('Yerinde beklemeli', 'Wait where they are', 'Beklersen savunmacın seni kolayca tutar.', 'If you wait, your defender guards you easily.')] } },
+      { t: 'watch', play: 'ver-kac', you: 'O1', pause: { step: 1, q: tx('1 pası verdi. Şimdi ne yapmalı?', '1 has passed. What now?'), options: [br(ok('Potaya koşmalı', 'Sprint to the basket', 'Savunmacı topa bakarken koşan oyuncu öne geçer.', 'A player who sprints while the defender watches the ball gets ahead.'), [{ do: 'move', who: 'O1', to: { x: 6.6, y: 3.0 } }]), no('Yerinde beklemeli', 'Wait where they are', 'Beklersen savunmacın seni kolayca tutar.', 'If you wait, your defender guards you easily.')] } },
       { t: 'scenario', id: 'ver-kac' },
       { t: 'order', q: tx('Ver-kaçı sırala.', 'Order the give and go.'), items: [tx('Arkadaşıma pas veririm', 'I pass to a teammate'), tx('Savunmacım topa bakar', 'My defender looks at the ball'), tx('Potaya koşarım', 'I sprint to the basket'), tx('Topu geri alıp turnike atarım', 'I get it back and lay it in')], why: tx('Pas, koşu, geri pas: en eski ve en etkili hücum hareketlerinden biri.', 'Pass, cut, return pass: one of the oldest and best moves in basketball.'), assess: true },
     ],

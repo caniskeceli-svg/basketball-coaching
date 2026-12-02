@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { buildTimeline, sampleTimeline } from '../anim/timeline';
 import { CourtView } from '../court/CourtView';
 import { useRafLoop } from '../lib/useRaf';
-import type { Play } from '../plays/schema';
+import type { Play, PlayerId } from '../plays/schema';
 import { highlightFor, useAppState } from '../state/AppState';
 import { useEffectivePosition } from '../state/position';
 import { PositionSwitcher } from './PositionSwitcher';
@@ -29,7 +29,7 @@ const SPEEDS = [0.5, 1, 1.5] as const;
 /**
  * stopAt: bu adıma gelince animasyon biter bitmez durur ve onStop çağrılır (derslerde karar noktası).
  */
-export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: number; onStop?: () => void }) {
+export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight }: { play: Play; stopAt?: number; onStop?: () => void; autoPlay?: boolean; compact?: boolean; highlight?: PlayerId }) {
   const { profile } = useAppState();
   const steps = play.steps;
   const last = steps.length - 1;
@@ -45,7 +45,9 @@ export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: numb
   useEffect(() => {
     setIdx(0);
     setTime(Infinity);
-    setAuto(false);
+    setAuto(!!autoPlay);
+    // Yeni oyun gelince baştan; autoPlay yalnızca ilk değeriyle okunur.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [play]);
 
   const step = steps[Math.min(idx, last)]!;
@@ -105,7 +107,7 @@ export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: numb
       /* konuşma desteklenmiyor */
     }
   };
-  const hl = highlightFor({ position: myPos }, play.team);
+  const hl = highlight ?? highlightFor({ position: myPos }, play.team);
   const focus = step.focusNote?.[String(myPos) as '1'];
 
   return (
@@ -121,7 +123,7 @@ export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: numb
           ariaLabel={t('watch.courtAria', { step: idx + 1, total: steps.length })}
         />
       </div>
-      <PositionSwitcher value={myPos} onChange={setMyPos} />
+      {!compact && <PositionSwitcher value={myPos} onChange={setMyPos} />}
       <div className="step-dots" role="tablist" aria-label={t('watch.steps')}>
         {steps.map((_, i) => (
           <button key={i} role="tab" aria-selected={i === idx} className={i === idx ? 'on' : i < idx ? 'done' : ''} onClick={() => goTo(i, i > 0)} aria-label={t('watch.stepN', { n: i + 1 })} />
@@ -153,7 +155,7 @@ export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: numb
           {speed === 1 ? t('watch.speed1') : speed === 0.5 ? t('watch.speed05') : t('watch.speed15')}
         </button>
       </div>
-      <div className="controls controls-extra">
+      {!compact && <div className="controls controls-extra">
         <label className="scrub">
           <span>{t('watch.frame')}</span>
           <input type="range" min={0} max={1} step={0.02} value={animating ? time / tl.duration : 1}
@@ -165,7 +167,7 @@ export function PlayPlayer({ play, stopAt, onStop }: { play: Play; stopAt?: numb
         </label>
         <button className={`btn btn-small${showSpace ? ' btn-primary' : ''}`} aria-pressed={showSpace} onClick={() => setShowSpace(!showSpace)}>{t('watch.space')}</button>
         {'speechSynthesis' in window && <button className="btn btn-small" onClick={say} aria-label={t('academy.speak')}>🔊</button>}
-      </div>
+      </div>}
       {stopped && !animating && onStop && <button className="btn btn-primary btn-big" onClick={onStop}>{t('watch.decide')}</button>}
     </div>
   );
