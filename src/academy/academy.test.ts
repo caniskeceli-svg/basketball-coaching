@@ -11,7 +11,7 @@ describe('akademi içeriği', () => {
   it('Rookie: 105 gerçek ders; diğer akademiler henüz ders içermiyor (tamamlanmış gösterilmez)', () => {
     const r = academyReport(LESSONS);
     expect(r.find((x) => x.id === 'rookie')).toMatchObject({ total: 105, real: 105 });
-    for (const a of r.filter((x) => x.id !== 'rookie')) expect(a.total).toBe(0);
+    for (const a of r.filter((x) => x.id === 'pro' || x.id === 'elite')) expect(a.total).toBe(0);
   });
   it('eski 17 dersin kimlikleri korunuyor (ilerleme kaybolmaz)', () => {
     const old = (raw as { lessons: { id: string }[] }[]).flatMap((u) => u.lessons.map((l) => l.id));

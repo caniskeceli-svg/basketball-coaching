@@ -11,6 +11,7 @@ import u8 from './content/rookie/u8';
 import u9 from './content/rookie/u9';
 import u10 from './content/rookie/u10';
 import u11 from './content/rookie/u11';
+import { rs1, rs2, rs3 } from './content/rising/a';
 import type { AcademyId, Lesson, LessonInfo } from './types';
 
 /** XP: zorluk ve süreye göre (oyun içi puan; gerçek beceri ölçüsü değildir). */
@@ -19,7 +20,7 @@ export const lessonXp = (l: Lesson) => 10 * l.diff + 2 * Math.min(l.min, 6);
 /** Eski dersleri ünitelerine, belirtilen dersten sonra yerleştirir. */
 function assemble(): LessonInfo[] {
   const byUnit = new Map<string, Lesson[]>();
-  for (const l of [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11].flat()) {
+  for (const l of [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, rs1, rs2, rs3].flat()) {
     if (!byUnit.has(l.unit)) byUnit.set(l.unit, []);
     byUnit.get(l.unit)!.push(l);
   }
@@ -31,7 +32,13 @@ function assemble(): LessonInfo[] {
     byUnit.set(l.unit, list);
   }
   const out: LessonInfo[] = [];
-  for (const u of UNITS) for (const l of byUnit.get(u.id) ?? []) out.push({ ...l, order: out.length + 1, xp: lessonXp(l) });
+  const perAcademy = new Map<string, number>();
+  for (const u of UNITS)
+    for (const l of byUnit.get(u.id) ?? []) {
+      const n = (perAcademy.get(l.academy) ?? 0) + 1;
+      perAcademy.set(l.academy, n);
+      out.push({ ...l, order: n, xp: lessonXp(l) });
+    }
   return out;
 }
 
