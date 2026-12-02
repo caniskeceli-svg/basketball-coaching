@@ -1,27 +1,20 @@
 # Müfredat Tasarımı
 
-## Bugün
-5 ünite, 17 ders (`src/learn/path.json`), her ders: İzle → Neden? → Kendin dene → Karar. 28 hazır oyun, 30 durum sorusu, 34 sözlük terimi. Uzman (koç) incelemesi yapılmadı; içerik ailenin geri bildirimleriyle düzeltildi (ör. "kendi sahasından" top getirme, "kat etmek" terimi).
+[Akademi Müfredatı](ACADEMY_CURRICULUM.md) beş akademinin yaş önerilerini, kapsamını, sayısal dağılımını ve ders listesini taşır. Hedef en az 525 özgün derstir. Mevcut 17 öğrenme yolu dersi Rookie içinde özgün kimlikleriyle korunur.
 
-## Hedef yapı (Faz 2)
-| Akademi | Önerilen yaş | Hedef ders | Odak |
-|---|---|---|---|
-| Rookie | 6–8 | 100+ | Kurallar (mini basketbol), saha, pozisyonlar, temel pas, boşluk, temel savunma, topsuz hareket, takım oyunu |
-| Rising Star | 9–10 | 100+ | Pas açıları, yardımlaşma, hızlı hücum, geçiş, temel perde, organizasyon |
-| All-Star | 11–12 | 100+ | Set oyunları, rotasyonlar, pick and roll / pop, motion, spacing, pres, okuma |
-| Pro | 13–15 | 100+ | İleri sistemler, rakip analizi, maç yönetimi, tempo |
-| Elite | 16+ | 100+ | Profesyonel taktikler, maç analizi, takım stratejileri |
-Yaş bir öneridir, kilit değildir.
+## Öğrenme döngüsü
 
-## Ders veri modeli (Lesson Engine, taslak)
-`id, academy, unit, category, objective, prerequisites[], difficulty, minutes, title{tr,en}, steps[] (learn|watch|practice|play|assess|review), play ref, decision points, quiz, mini game ref, real-court task, success criteria, xp, contentVersion, review{status: draft|coach_reviewed, reviewer, date}, sources[]`.
-Mevcut `path.json` bu modelin alt kümesidir; göç: mevcut 17 ders Rookie Academy'nin ilk üniteleri olur (ders kimlikleri korunur → ilerleme kaybolmaz).
+Derse sahadaki bir soruyla başla. Öğrencinin göreceği ipucunu göster, güvenli kararları uygulat ve sonucu açıklat. Öğren → izle → karar → uygula → değerlendir → tekrar döngüsünde dersin hedefi için gerekli blokları seç. Sahadaki durum birden fazla doğru karar içeriyorsa koşulları belirterek bunları kabul et. Sonraki akademide aynı kavram daha zor bağlam, daha az ipucu ve yeni karar kanıtı içermelidir.
 
-## Kalite kuralları
-- 500+ hedefi sahte/tekrarlı içerikle doldurulmaz: her dersin ayrı bir öğrenme kazanımı olmalı; test, kazanımların benzersizliğini denetler.
-- `review.status` uzman incelemesi olmadan `coach_reviewed` yapılamaz.
-- Kurallar: FIBA ve FIBA mini basketbol esas; lig/yaşa göre değişen kurallar "kural seti" olarak işaretlenir.
-- Fiziksel egzersizlerde yaşa uygun güvenlik notu zorunlu.
+`src/academy/types.ts` ve `src/academy/content/kit.ts` ders modeli ve yazım yardımcılarıdır. Her derste kimlik, akademi, ünite, kategori, kazanım, zorluk, süre, beceri, iki dilde içerik, kaynak ve içerik sürümü bulunur. Ön ders, yaş ve çalışma önerileri yol gösterir. Öğrenme kimlikleri mevcut kayıtları koruyacak şekilde evrilir.
 
-## Adaptif öğrenme (taslak)
-Mevcut cevap kayıtları (`stats/answers.ts`) soru anahtarı bazında doğruluk tutuyor. Adaptif motor: yanlış yapılan anahtarlara benzer (aynı kategori/rol) yeni senaryolar üretir; maç motorunun koç ölçüleri (ör. "pas sonrası durma") ilgili derse yönlendirir.
+## İçerik kanıtı
+
+- Seçenekler öğretici gerekçeyle birlikte yazılır. Doğru cevabın konumu ipucu vermemelidir. İpuçları, ilk deneme, alternatif başarı ve sonradan verilen doğru cevap ayrı kanıtlar üretir.
+- Fiziksel çalışmanın amacı, tekrar sayısı, yaşa uygunluk ve gerektiğinde güvenlik/gözetim bilgisi görünürdür. Tamamlama kaydı, gerçek saha becerisinin koçça onayı yerine geçmez.
+- Kaynağa kural yılı, organizasyon, bölüm ve mümkünse madde numarası eklenir. FIBA, mini basketbol, yerel lig ve oyun kuralları bağlamlarıyla anlatılır.
+- Otomatik doğrulama çeviri, bağlantı, sahne ve başlık/kazanım benzerliği kontrolleri sağlar. Uzman incelemesinde basketbol doğruluğu, yaşa uygunluk, uygulama, seçenek dengesi ve iki dilde anlam eşitliği kontrol edilir. Güncel modelde `review: internal` kullanılır. Uzman etiketi için onay kaydı ve içerik sürümü bağlanmalıdır.
+
+## Uyarlama ve tekrar
+
+`src/academy/progress.ts` ile beceri durumu, hata kayıtları, aralıklı tekrar, XP ve ders önerileri mevcut cihaz verisinden türetilir. `src/academy/skills.ts` akademiler arası temel beceri ilişkilerini tanımlar. Gelecekteki seviye belirleme ve antrenman planı birbirinden bağımsız durumlarda üretilen kanıtlara dayanmalı, sanal koç önerileriyle aynı beceri etiketlerini kullanmalıdır. Programın işe yarayıp yaramadığı yeni bir saha durumu veya gerçek koç gözlemiyle ölçülebilir.

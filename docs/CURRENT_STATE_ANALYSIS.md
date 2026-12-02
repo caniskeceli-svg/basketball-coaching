@@ -3,6 +3,8 @@
 İnceleme tarihi: 2026-12-01 · Dal: `claude/basket-taktik-app-kme8nv` (main @ `7d6f69a` üzerinden).
 Bu belge kaynak koddan doğrulanmıştır; tahmin içermez. Tahmin olan yerler açıkça belirtilir.
 
+Bu Faz 0 anlık görüntüsüdür. Güncel envanter, araç sürümleri ve bağımsız sonuçlar için [Geliştirme Durumu](DEVELOPMENT_STATUS.md), mevcut güvenlik bulguları için [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md) belgesine bak.
+
 ## 1. Teknoloji altyapısı
 
 | Konu | Durum (doğrulandı) |

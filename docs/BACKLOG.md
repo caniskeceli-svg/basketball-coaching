@@ -1,51 +1,44 @@
 # Backlog
 
-Öncelik: P0 (sıradaki), P1, P2. Durum işaretleri: [ ] yapılmadı.
+P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya teknik etki. P2 iyileştirme. Tamamlanmış işlerin geçmişi [Geliştirme Durumu](DEVELOPMENT_STATUS.md) belgesindedir.
 
-## Faz 1b'de yapıldı
-- [x] Retro görünüm: yönlü sprite'lar ve animasyonlar, tribün, skor tabelası, efektler, başlangıç/bitiş
-- [x] Ses efektleri (Web Audio) ve ses ayarı · [x] Yatay ekran · [x] Kolay/Gelişmiş kontroller
-- [x] Playwright testleri + dal CI'ı · [x] ESLint · [x] Bağımlılık güvenliği (npm audit 0)
-- [x] Perde + pick and roll, faul + serbest atış, saha dışı + top çıkarma, crossover, oyuncu değiştirme
-- [x] Koç: pas seçenekleri, koşu oku, durdur-öğret-tekrar dene
+## P0 — Güvenli yayın öncesi
 
-## P0 — Faz 1b sonrası (kullanıcı değerlendirmesine göre)
-- [ ] Karakter özelleştirme (saç, ten, forma, ayakkabı) ve takım seçimi
-- [ ] Hızlı hücum / geçiş (check-ball yerine "temizle" kuralı seçeneği)
-- [ ] Smaç, alley-oop, blok, adımlama ve hücum faulü
-- [ ] Topsuz perde (off-ball screen), birden fazla set oyunu
-- [ ] Gerçek telefonda kullanılabilirlik testi (çocukla birlikte)
+- [ ] Aile kodu erişim ve yedek sınırlarını ürün kararına bağla. Eşitlemesi kapalı önizleme ve ayrı sentetik test ortamı kullan. Mevcut aileler için iptal/yenileme, oran sınırı ve veri göçü seçeneğini değerlendir. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+- [ ] Yedek ve paylaşımda profil alanlarının yanında çizim serbest metninde çocuk bilgisi temizliğini doğrula. İşaretçisiz v1 verisini açılış sıfırlamasından koruyan sürüm geçişi ve geri dönüş tasarla. SW güncellemesini eski önbellekle doğrula. Kaynak ve geçmişteki kişisel referans eşleşmeleri için ayrı gizlilik kararı kaydet.
+- [ ] Yayın adayında gerçek telefonla Türkçe onboarding, bir ders ve bir maç / senaryo akışına bak. Kurulu PWA'da yatay kullanım, dokunma, ses ve offline denetimi yap. Kritik ders kuralı örneklerini antrenörle doğrula.
 
-## Faz 2A'da yapıldı
-- [x] Lesson Engine, akademi arayüzü, Rookie 105 ders, 21 senaryo, IQ merkezi, gelişim motoru, içerik doğrulama
+## P1 — Önerilen ilk Faz 2C dilimi
 
-## Faz 2B'de yapıldı
-- [x] Rising Star 105 + All-Star 105 ders; 41 yeni taktik animasyonu (toplam 80); 31 yeni senaryo (toplam 52)
-- [x] Taktik adım metinleri ve quiz durumlarının İngilizcesi; dil seçimi
-- [x] Alternatif sonuç animasyonu, olay tabanlı koç mesajları, çoklu perspektif, Taktik Laboratuvarı, IQ 2.0
+- [ ] Seçenek konumu yanlılığını kaldır. Tek doğru seçenekli ders bloklarında aynı konuma bağımlılık, tekrar ve ipucu şişmesini denetle. `src/academy/ui/blocks.tsx`, `src/academy/progress.ts`. Mevcut ders ve blok kayıtlarını koru.
+- [ ] FIBA kaynaklarını sürüm ve maddeyle izle. Takım faulü istisnasını ve 2026 temas sınıflandırmasını TR/EN incele. Uzman inceleme kaydı ve yayın kabul ölçütünü tanımla. `src/academy/sources.ts`, ilgili Rising Star ve All-Star üniteleri.
+- [ ] Diyalog açıldığında klavye odağını yönet. Sürükleme gerektiren eğitim sorularına dokunma ve klavye alternatifleri sağla. Masaüstü maçta görünüm/duraklatma düğmelerinin erişimini ve mobilde eşik boyutlarını doğrula. `Modal.tsx`, `PlaceQuestion.tsx`, `styles/app.css`.
+- [ ] İlk yüklenen uygulama paketi ve içerik için bütçe ölç. Rota, taktik ve akademi veri yüklemesini böl, Workbox kapsamı ve eski önbellekle uyumluluğu doğrula. `App.tsx`, `academy/index.ts`, `plays/index.ts`, `vite.config.ts`.
+- [ ] Senaryolarda kullanıcı rolü, ana ve alternatif başarı, hiçbir şey yapmama ve başarısızlık yolları için test genişlet. Sayı, zamanı ve oyuncuyu aynı motor olayıyla ilişkilendir. `src/match/scenario/index.ts`.
+- [ ] All-Star temel beceri ve set uygulamasını iyileştir. Pro 105 ve Elite 105 dersi, ayrıca en az 30 yeni özgün taktiği ünite dilimleri halinde yaz, doğrula ve uzman incelemesiyle ilerlet.
+- [ ] Film Room, Match Day, kişisel antrenman planı, seviye belirleme ve etkileşimli sözlük. Sahne, beceri, karar ve tekrar referanslarını yeniden kullan. Gerçek maç ve taktik sahnesi kabiliyetlerini uygun etiketle.
 
-## P0 — Faz 2C ve sonrası (onaydan sonra)
-- [ ] Pro 105 + Elite 105 ders
-- [ ] Uzman antrenör incelemesi akışı (review: expert yalnızca gerçek incelemeden sonra)
-- [ ] All-Star kategori dengesini gözden geçir (temel beceri ve set dersleri)
+## P1 — Eşitleme ve güvenilirlik
 
-## Faz 4 — maç motoru ihtiyaçları (derslerde öğretilen ama motorda oynanamayan durumlar)
-- [ ] 4'e 4 ve 5'e 5 (4-out 1-in, 5-out, motion setlerini senaryo olarak oynatmak)
-- [ ] Tam saha ve geri saha: pres, pres kırma, 8 saniye, ikinci dalga (drag perde) senaryoları
-- [ ] Alan savunması yapay zekâsı (2-3, 3-2) ve alana karşı hücum senaryoları
-- [ ] Topsuz perdeler (aşağı, arka, flare, çift, stagger, perdeciye perde) ve perde okuma (curl/pop)
-- [ ] Perde savunması seçenekleri: hedge, drop, show, switch (şu an yalnız serbest modda switching)
-- [ ] Çizgi dışı setleri: kutu/stack, güvenlik oyuncusu, sayıdan sonra dip çizgide hareket
-- [ ] Senaryolarda faul ve takım faulü (oyun yönetimi: faul sınırı, son saniye faulü)
-- [ ] Hücum ribaundu ve geri dönüş kararını takım kuralıyla değerlendirme
+- [ ] Aile değişimi/ayrılma sırasında bekleyen eşitleme sonuçlarını izole et, başarısız katılmayı göster, içe aktarma hatalarını geçerli kullanıcı mesajına dönüştür. Sahte RPC, eski veri, canlı değil sentetik iki tarayıcı sekmesi ve kota testlerini ekle.
+- [ ] Sunucu yedeği saklama ve geri yükleme semantiğini doğrula. Gereksiz yazmayı azaltmak için JSONB ile sıra bağımsız eşitlik kullan.
 
-## P1
-- [ ] Game SDK: duraklat/devam, zorluk, XP, başarı, klavye/dokunmatik standardı.
-- [ ] hoops88 (MIT) entegrasyonu: arcade şut oyunu.
-- [ ] Maçtan derse köprü: koç ölçülerine göre ders önerisi.
-- [ ] zod 4, vite/vitest güvenlik güncellemeleri.
+## Faz 3 — Game Center
 
-## P2
-- [ ] Auth + RBAC + veli/koç panelleri (Faz 6), hukuki değerlendirme sonrası.
-- [ ] 5v5 tam saha, replay, turnuva, kariyer.
-- [ ] Aile kodunu yenileme ve hız sınırı.
+- [ ] Game SDK ile başlat/duraklat/bitir, giriş, zorluk, skor, XP, başarı, kişisel rekor ve görev sözleşmesi.
+- [ ] Taktik, beceri ve arcade kategorilerinde 30 oyun. Mevcut oyunları geçir, hoops88 adayının lisans ve entegrasyon kapsamını doğrula, özgün oyunları dokunma ve klavye ile test et.
+
+## Faz 4 — Maç motoru
+
+- [ ] 4'e 4 ve 5'e 5. 4-out 1-in, 5-out ve motion setlerine dayanan senaryolar.
+- [ ] Tam saha, iki pota, top değişimi ve temizleme/geçiş. Pres, pres kırma, geri saha/8 saniye ve ikinci dalga.
+- [ ] Alan savunması ve alana karşı hücum. Topsuz perdeler, curl/pop, perdeye karşı hedge/drop/show/switch ve koordineli rotasyon.
+- [ ] Kutu/stack, güvenlik oyuncusu, sayıdan sonra dip çizgi hareketi. Hücum ribaundu ve geri dönüşü takım kuralıyla ölç.
+- [ ] Kural profilleri, takım faulü, son saniye faulü, hücum faulü, adımlama, blok, smaç ve alley-oop.
+- [ ] Replay Center ve koç için olay/girdi kaydı. 3'e 3 karşılaştırma akışları, 5'e 5 kare ölçümü ve özgün sanat/ses. Maçtan uygun derse ve tekrar çalışmasına köprü.
+
+## Faz 5–7 ve P2 iyileştirmeler
+
+- [ ] Karakter ve takım seçimi, forma/ayakkabı, kariyer, yerel çok oyunculu ve diğer modlar. [Yol haritası](DEVELOPMENT_ROADMAP.md)
+- [ ] Gerçek kimlikler, veli-çocuk, roller, takım/kurum yetkileri, atamalar ve panel. Aile verisi göçü, izin testleri, denetim, yedek ve veri yaşam döngüsü.
+- [ ] `plays:sheet` komutunu proje bağımlılık politikasına uygun hale getir. Kullanılan kilitli araç sürümlerini bilinçli bakım işiyle değerlendir.

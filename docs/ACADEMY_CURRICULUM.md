@@ -1,6 +1,8 @@
 # Akademi Müfredatı (Faz 2)
 
-Durum (Faz 2B sonu): **Rookie, Rising Star ve All-Star akademilerinin her biri 105 gerçek ders** (toplam 315) hazır ve tamamlanabilir. Pro ve Elite akademilerinin yalnızca **planı** var; uygulamada "Dersler hazırlanıyor" diye gösterilir (tamamlanmış gibi gösterilmez). Toplam hedef 525 ders. Destek içerik: 80 hazır taktik animasyonu, 52 maç motoru senaryosu (Rookie 21, Rising 15, All-Star 16).
+Durum (Faz 2B sonu, 2026-12-02 doğrulaması) **Rookie, Rising Star ve All-Star akademilerinin her biri 105 gerçek ders** içerir (toplam 315). Pro ve Elite'in planı var ve uygulamada “Dersler hazırlanıyor” olarak gösterilir. Toplam hedef en az 525 ders. Destek içerik 80 taktik animasyonu ve 52 maç motoru senaryosudur (Rookie 21, Rising 15, All-Star 16).
+
+“Gerçek ders”, kodda öğretim, kazanım, etkileşim ve değerlendirme içeren çalışma sayısını verir. Uzman doğrulaması, insanla tamamlanabilirlik ve farklı saha durumuna aktarım ayrı kanıtlardır. Faz 2C için seçenek konumu yanlılığı, All-Star uygulama dengesi ve kaynak sürümü [backlog'da](BACKLOG.md) izlenir.
 
 ## İlkeler
 - Yaşlar yalnızca **önerilen başlangıçtır**; hiçbir akademi ya da ders kilitli değildir. Ön koşullar rehberdir. Fiziksel antrenmanlarda `minAge` önerisi ayrıca gösterilir.
@@ -12,6 +14,8 @@ Durum (Faz 2B sonu): **Rookie, Rising Star ve All-Star akademilerinin her biri 1
 
 ## Kaynaklar (src/academy/sources.ts)
 FIBA Resmî Basketbol Kuralları; FIBA mini-basketbol kuralları (ülkeye ve yıla göre değişir: ör. 10 yaş altı için 2,60 m pota ve 3–5 numara top farklı belgelerde farklı geçer); Jr. NBA / USA Basketball çocuk basketbolu kılavuzları; oyuncu gelişim müfredatları (USA Basketball, Canada Basketball); uygulamanın adam adama kural motoru; Basket Taktik ekibi. Kaynak, konunun genel dayanağıdır; ders metinleri bu kaynaklardan kelime kelime alınmamıştır ve bu oturumda belgelerin tamamı okunmamıştır.
+
+Kural kaydı şu an 2024 FIBA kitabını adlandırır. Faz 2C kaynak incelemesinde 1 Ekim 2026'da yürürlüğe giren temas sınıflandırması ve takım faulü örneklerinin bağlamı önceliklidir. Yaş liglerinde kuralı yerel organizasyonla doğrula. [FIBA 2026 kural değişiklikleri](https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-rule-changes-v1-1-en.pdf) · [NBA ve USA Basketball gençlik kılavuzu](https://youthguidelines.nba.com/)
 
 ## Kategori dağılımı (ders sayısı)
 | Kategori | Rookie (gerçek) | Rising Star (gerçek) | All-Star (gerçek) | Pro (plan) | Elite (plan) |

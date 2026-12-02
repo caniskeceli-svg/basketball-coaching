@@ -1,15 +1,36 @@
 # Geliştirme Yol Haritası
 
-| Faz | Kapsam | Durum |
-|---|---|---|
-| 0 | Depo incelemesi, güvenlik, testler, rakip/açık kaynak araştırması, mimari kararlar, backlog | **Tamamlandı** (2026-12-01) |
-| 1 | Maç motoru prototipi (1v1/2v2/3v3 yarım saha), A/B/C görünümleri, klavye + dokunmatik, sanal koç, istatistikler, dokümanlar | **Prototip tamamlandı**, grafik yönü kararı bekleniyor |
-| 1b | Kullanıcı kararına göre seçilen görünümün sanatı; ses efektleri (Web Audio); yatay düzen; E2E testlerinin depoya eklenmesi; ESLint | Sırada |
-| 2 | Lesson Engine, 5 akademi (mevcut 17 ders Rookie'ye taşınır), adaptif öğrenme, animasyonda karar noktaları, Progression Engine (XP/seri) | Planlandı |
-| 3 | Game SDK (duraklat, zorluk, XP, başarılar), mevcut oyunların SDK'ya bağlanması, hoops88 entegrasyonu, 30 oyun hedefi | Planlandı |
-| 4 | Maç motoru: perde, pick and roll AI, faul/serbest atış, 5v5 tam saha, geçiş oyunu, replay, koç senaryoları | Planlandı |
-| 5 | MyPlayer, MyCareer, Street, Legends (kurgusal takımlar), turnuva, yerel 2 kişilik | Planlandı |
-| 6 | Auth, roller, veli-çocuk, koç paneli, görev atama, fiziksel antrenman, kulüp | Planlandı (hukuki değerlendirme ön koşul) |
-| 7 | Performans, güvenlik testleri, erişilebilirlik, çoklu dil, tenant izolasyon testleri, pilot hazırlığı | Planlandı |
+[Geliştirme durumu](DEVELOPMENT_STATUS.md) gerçekleşen teslimleri, [backlog](BACKLOG.md) açık işleri ve önerilen öncelikleri tutar. Yayımlanma kararı ayrı kullanıcı onayıyla alınır.
 
-Her faz sonunda: build, tip denetimi, testler, E2E, mobil/masaüstü kontrolü, dokümantasyon, gerçek test sonuçlarının raporu. Ticari özellikler ayrı onaysız yapılmaz.
+| Faz | Hedef | Durum |
+|---|---|---|
+| 0 | Depo incelemesi, güvenlik, rekabet ve teknik tasarım | Tamamlandı |
+| 1 | Grafikten bağımsız yarım saha maç prototipi, 1'e 1/2'ye 2/3'e 3, A/B/C, giriş ve koç | Prototip hazır |
+| 1b | Retro sanat yönü denemesi, ses, kolay/gelişmiş kontrol, tarayıcıda yatay düzen, kurallar ve CI | Prototip iyileştirmeleri hazır. Nihai sanat kararı ve gerçek cihaz kontrolü açık. |
+| 2A | Ortak ders motoru, Rookie, gelişim ve içerik doğrulama | Kaynak ve otomasyonla doğrulandı |
+| 2B | Rising Star, All-Star, IQ Merkezi, çoklu perspektif ve Taktik Laboratuvarı | Kaynak ve otomasyonla doğrulandı. Eğitim ve gerçek cihaz incelemesi açık. |
+| 2C | Pro ve Elite, All-Star dengesi, akademi ve eğitim deneyiminin tamamlanması | Onay bekliyor |
+| 3 | Game Center ve Game SDK | Planlandı |
+| 4 | Gelişmiş maç motoru | Planlandı |
+| 5 | Oyuncu, takım ve kariyer modları | Planlandı |
+| 6 | Dijital koçluk iş akışları | Planlandı |
+| 7 | Çok kiracılı, güvenli ve çevrimdışı çalışabilen pilot altyapısı | Planlandı |
+
+## Faz 2C — Akademi
+
+- Pro ve Elite için ayrı ayrı en az 105 özgün ve tamamlanabilir ders. Önceki akademilerle en az 525 gerçek ders. Toplam en az 110 özgün taktik animasyonu. All-Star temel beceri ve set kapsamının iyileştirilmesi.
+- Gelişmiş sahne kararları ve desteklenen maç senaryoları, Film Room, Match Day, kişiselleştirilmiş çalışma planı, seviye belirleme, etkileşimli sözlük ve uzman içerik incelemesi.
+- Önerilen sıra, önce değerlendirme güvenilirliği, güncel kural kaynakları, içerik inceleme kaydı ve offline yükleme bütçesi üzerinde anlaşmak, sonra Pro ve Elite ünitelerini küçük dikey dilimler halinde doğrulamaktır. Film Room, Match Day, seviye belirleme ve öneriler için ortak beceri ve içerik referansları kullanılmalıdır. Tam saha ve 5'e 5 konuları taktik ve karar sahneleriyle öğretilebilir. Bunların canlı oynanabilirliği Faz 4 kabiliyetine bağlıdır.
+
+## Faz 3–5 — Oyun ve kariyer
+
+- **Faz 3** ortak oyun yaşam döngüsü, kontroller, skor/rekor, XP, başarı ve görev entegrasyonu üzerine kurulur. Taktik, beceri ve özgün arcade kategorilerinde en az 30 gerçekten oynanabilir oyun hedeflenir. Lisanslar doğrulanarak mevcut oyunlar ve uygun üçüncü taraf katkıları değerlendirilir.
+- **Faz 4** tam saha, 5'e 5, geçiş, gelişmiş savunma/hücum organizasyonu, topsuz perdeler, setler, doğru kural profilleri, Replay Center, Virtual Coach, özgün sanat ve ses getirir. İlk genişleme dilimi saha/pota yönü ve giriş tekrarıyla deterministik bir maç olmalıdır.
+- **Faz 5** MyPlayer ve MyCareer, oyuncu özellikleri ve görünüm, takımlar, transfer, lig, sezon, turnuva ve başarı sistemlerini içerir. MyTeam, Street Basketball, Legends Mode, Hall of Fame, Local Multiplayer, Practice Arena, Challenge Mode ve Court Designer oynanış kalitesine göre sıralanır.
+
+## Faz 6–7 — Koçluk ve SaaS hazırlığı
+
+- **Faz 6** oyuncu, veli, koç, yardımcı koç, kulüp yöneticisi ve platform yöneticisi için hesapları ve sunucu yetkisini temellendirir. Takım yönetimi, atamalar, antrenman ve maç planı, takım takvimi, değerlendirme ve raporlar bu yetki modelini kullanır.
+- **Faz 7** veli–çocuk ilişkileri ve veri minimizasyonu, kulüp/takım izolasyonu, denetim, izin testleri, erişilebilirlik, performans, yedek/geri dönüş ve çevrimdışı öncelikli pilotu kapsar. Aile kodu riski için yayın öncesi bir dilim gerekir. Kimlik ve veri göçü, çok kullanıcılı pilotun ön koşuludur.
+
+Oyun içi kariyer, dijital öğrenme ve gerçek saha performansı ayrı veri ve kanıt alanlarıdır. Ticari özellikler ayrı onay gerektirir. Her fazın kapanışında [test stratejisi](TEST_STRATEGY.md) ve [kapanış prosedürü](../PROJECT_RULES.md#oturum-bitişi-ve-doküman-sorumluluğu) uygulanır.

@@ -1,5 +1,20 @@
 # Geliştirme Durumu
 
+## 2026-12-02 — Codex bağımsız devir incelemesi
+
+Temel dal ucu `aa8ee0a`. Yerel ve uzak feature dalı eşleşiyor. `main` ile `origin/main` `7d6f69a` ve feature dalı `main`den 27 commit ileride. GitHub'daki [dal kontrolü](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46839853824) temel commit için başarılı. Son başarılı Pages yayın kaydı `7d6f69a` commit'ine ait.
+
+- **Envanter.** İçerik doğrulaması temiz. Rookie 105, Rising Star 105, All-Star 105, Pro 0, Elite 0. 80 farklı taktik kimliği ve 322 animasyon adımı. 52 maç senaryosu dağılımı 21/15/16. IQ kaydında 19 mod var. 315 dersin inceleme durumu `internal`.
+- **Yerel doğrulama.** Windows ve Node.js 24.22.3/npm 11.19.1 ile kilit dosyasından kurulum, TypeScript, lint, Vitest (29 dosya, 669 geçti), derleme, akademi raporu, Playwright (26 geçti, 4 cihaz özel atlama) başarılı. Tam ve yalnız üretim `npm audit` sonucunda 0 bulgu raporlandı. Playwright sistem Chrome'u ve sentetik profil kullandı. Vitest ilk kısıtlı koşumda geçici dosya izin hatasına takıldı, yeniden koşum başarılı oldu.
+- **Tarayıcı.** 360 px dikey, 640×360 yatay ve 1280 px masaüstünde örnek akademi/maç akışı ve A/B/C görünümleri gözlendi. Ölçülen yerleşimlerde yatay taşma yok. İngilizce dil geçişi başarılı. Klavyeyle diyalog açarken odak anında içeri taşınmıyor. Service worker devreye girdikten sonra çevrimdışı akademi yeniden yüklenebildi, tamamlanan sentetik ders kaydı korundu.
+- **Derleme.** Ana JS 1.515,51 kB, gzip 464,98 kB. CSS 50,04 kB. Workbox derleme özeti 15 kalem, 1.596,99 KiB. Büyük chunk uyarısı ve Zod kaynak yorumlarıyla ilgili Rollup uyarıları vardı. Yerel pakette üretim eşitleme değerleri yoktu.
+- **Açık riskler.** Sentetik kontrolde açılış sıfırlaması işaretçisiz v1 verisini sildi. Yedek, profil adı ve forma alanlarını çıkardı ancak çizim metnini taşıdı. Aile erişimi, sürüm geçişi, FIBA kural sürümü, seçenek konumu yanlılığı, klavye erişimi, gerçek cihaz ve uzman incelemesi açık. [Backlog](BACKLOG.md) ve [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md) etkileri ve sonraki adımları tutar.
+- **Oturum teslimi.** Ortak kural ve devir düzeni belgelendi. Faz 2C ve canlı yayın kullanıcı kararını bekliyor. Uygulama kodu, kilit dosyası, canlı ortam ve Supabase oturum değişikliği kapsamına alınmadı. [Devir Kaydı](HANDOVER.md) devam noktasını gösterir.
+
+## Önceki fazların kayıtları
+
+Aşağıdaki sayılar ve açık maddeler, ilgili fazın sonundaki durumu yansıtır. Güncel sonuçları üst bölümden izle.
+
 Son güncelleme: 2026-12-02 · Dal: `claude/basket-taktik-app-kme8nv` (GitHub'a gönderildi; main'e birleştirilmedi).
 
 ## Faz 0, 1, 1b — Tamamlandı

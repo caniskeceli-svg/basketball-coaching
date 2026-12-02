@@ -2,8 +2,9 @@
 
 ## Bugün (doğrulandı)
 - **Cihaz**: localStorage `basket-taktik.data.v2` (tek JSON). Şema: `src/state/store.ts` (`profileSchema`, `AppData`). Bozuk veri karantinaya alınır, yedekten dönülür; günlük ve silme öncesi yedekler.
-- **Sunucu (Supabase/PostgreSQL)**: `public.families(code PK, data jsonb, version, updated_at)` + `family_backups(code, day, data, version)`. RLS açık, tablolara doğrudan erişim kapalı. `anon` rolü sadece `get_family`, `put_family` (iyimser kilit), `list_family_backups`, `get_family_backup` çağırabilir (`security definer`). Dosyalar: `supabase/schema.sql`, `supabase/002_backups.sql` (kullanıcı SQL editöründe elle çalıştırır).
+- **Sunucu (Supabase/PostgreSQL)**. Depodaki `supabase/schema.sql` ve `supabase/002_backups.sql`, `public.families(code PK, data jsonb, version, updated_at)` ve `family_backups(code, day, data, version)` tablolarını tanımlar. RLS ve doğrudan istemci yetki kaldırma var. `anon` rolü aile ve yedek RPC'lerini `security definer` üzerinden çağırır. Yazma iyimser sürüm kilidi kullanır. Yedek temizliği o ailenin sonraki yazımına bağlıdır. Canlı şema ayrıca doğrulanmalıdır.
 - Kimlik: yok. Erişim = aile kodunu bilmek.
+- `progress` ve `answers`, akademi gelişimini eski depolama biçimini koruyarak taşır. Bunların birleştirme ve yedek geri yükleme sınırları [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md) belgesindedir.
 
 ## Hedef (Faz 6–7, taslak — uygulanmadı)
 Mevcut veri modeli korunur; aile verisi yeni modele **göç ettirilir**, silinmez.
