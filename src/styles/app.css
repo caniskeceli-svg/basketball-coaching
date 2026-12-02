@@ -287,8 +287,17 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 /* Eşitleme */
 .sync-status { font-weight: 800; }
 .sync-ok { color: var(--good); }
-.sync-error, .sync-offline { color: #b45309; }
-.family-code { font-family: ui-monospace, monospace; font-size: 1.15rem; letter-spacing: 0.05em; }
+.sync-error, .sync-offline, .sync-revoked, .sync-limited { color: #b45309; }
+.family-page { max-width: 640px; }
+.family-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.family-form { display: grid; gap: 10px; }
+.family-form > button { justify-self: start; }
+.family-check { display: flex; align-items: center; gap: 8px; }
+.family-recovery { margin-top: 16px; }
+.family-recovery summary { margin-bottom: 10px; cursor: pointer; }
+.family-controls { border-block: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+.family-invite { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.family-code { font-family: ui-monospace, monospace; font-size: 1.05rem; letter-spacing: 0.02em; overflow-wrap: anywhere; }
 
 /* Sürükle-fırlat ve üçlük yarışması */
 .drag-svg { touch-action: none; cursor: grab; max-height: 58dvh; }

@@ -5,6 +5,11 @@ import { mergeAnswers } from '../stats/answers';
 /** Sunucuda tutulan aile verisi: cihaza özel olan (etkin profil) hariç her şey. */
 export type RemoteData = Pick<AppData, 'profiles' | 'myPlays' | 'games' | 'stamps' | 'deleted'> & Partial<Pick<AppData, 'progress' | 'answers'>>;
 
+const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+const byId = (a: { id: string }, b: { id: string }) => compare(a.id, b.id);
+const orderedJson = (value: unknown) => JSON.stringify(value, (_key, entry) => entry && typeof entry === 'object' && !Array.isArray(entry)
+  ? Object.fromEntries(Object.entries(entry).sort(([left], [right]) => compare(left, right))) : entry);
+
 export const toRemote = (d: AppData): RemoteData => ({
   profiles: d.profiles,
   myPlays: d.myPlays,
@@ -38,7 +43,9 @@ export function mergeData(local: AppData, remote: RemoteData): AppData {
     for (const x of a) out.set(x.id, x);
     for (const x of b) {
       const k = keyOf(x.id);
-      if (!out.has(x.id) || (bStamps[k] ?? 0) > (aStamps[k] ?? 0)) out.set(x.id, x);
+      const existing = out.get(x.id);
+      const order = (bStamps[k] ?? 0) - (aStamps[k] ?? 0);
+      if (!existing || order > 0 || (order === 0 && orderedJson(x) > orderedJson(existing))) out.set(x.id, x);
     }
     return [...out.values()].filter((x) => alive(keyOf(x.id)));
   };
@@ -86,10 +93,10 @@ export function mergeData(local: AppData, remote: RemoteData): AppData {
   return { ...local, profiles, myPlays, games, progress, answers, stamps, deleted, activeId };
 }
 
-/** JSONB nesne anahtarlarını farklı sırada döndürebilir. Dizilerde öğe sırası korunur. */
+/** Profil ve taktik listelerinin sırası farklı olabilir. Taktik adımları sıralıdır. */
 export function sameRemote(a: RemoteData, b: RemoteData): boolean {
-  const ordered = (_key: string, value: unknown) => value && typeof value === 'object' && !Array.isArray(value)
-    ? Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0))
-    : value;
-  return JSON.stringify(a, ordered) === JSON.stringify(b, ordered);
+  const comparable = (data: RemoteData) => ({
+    ...data, profiles: [...data.profiles].sort(byId), myPlays: [...data.myPlays].sort(byId),
+  });
+  return orderedJson(comparable(a)) === orderedJson(comparable(b));
 }

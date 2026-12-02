@@ -19,6 +19,7 @@ export const DATA_KEY = 'data.v2';
 const BACKUP_TODAY = 'backup.today';
 const BACKUP_PREV = 'backup.prev';
 const BACKUP_SAFETY = 'backup.safety';
+const FAMILY_ARCHIVE = 'backup.family.';
 const CORRUPT_PREFIX = 'corrupt.';
 export const STORE_EVENT = 'basket-taktik:store';
 
@@ -61,6 +62,8 @@ export type AppData = {
   /** Silinenlerin izi (aynı anahtarlar → silinme zamanı), başka cihazda geri gelmesinler. */
   deleted: Record<string, number>;
   updatedAt: number;
+  /** Yerel kopyanın bağlı olduğu aile. Sunucu verisine ve dışa aktarılan dosyaya girmez. */
+  familyScope?: string;
 };
 
 export const profileKey = (id: string) => 'profile:' + id;
@@ -102,6 +105,7 @@ const setRaw = (k: string, v: string): boolean => {
 export type LoadResult = { data: AppData; problems: string[]; source: 'v2' | 'v1' | 'backup' | 'empty'; writable: boolean };
 
 export const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+export const isUuid = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(v);
 
 /** Ham nesneyi AppData'ya çevirir; bozuk kayıtları atar ama nedenlerini döndürür. */
 export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | null {
@@ -158,6 +162,7 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
       stamps: numMap(o.stamps),
       deleted: numMap(o.deleted),
       updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : 0,
+      ...(isUuid(o.familyScope) ? { familyScope: o.familyScope } : {}),
     },
     dropped,
   };
@@ -347,19 +352,49 @@ export function restoreData(fn: (d: AppData) => AppData, label: string, now = Da
   return lastWriteOk;
 }
 
-export type BackupInfo = { key: 'today' | 'prev' | 'safety'; date: string; profiles: number; plays: number };
+/** Aile değişiminden önceki yerel kayıtlar günlük yedeklerden bağımsız saklanır. */
+export function switchFamilyData(familyId: string, target: AppData, keepCurrent: boolean, now = Date.now()): boolean {
+  const current = load();
+  if (!current.writable) return false;
+  if (current.data.familyScope === familyId) return true;
+  const raw = getRaw(DATA_KEY) ?? (current.source === 'empty' ? null : JSON.stringify(current.data));
+  if (raw && !keepCurrent) {
+    const storage = ls();
+    try {
+      let alreadySaved = false;
+      for (let i = 0; storage && i < storage.length; i++) {
+        const name = storage.key(i);
+        if (name?.startsWith(PREFIX + FAMILY_ARCHIVE) && JSON.parse(storage.getItem(name) ?? '{}').raw === raw) alreadySaved = true;
+      }
+      if (!alreadySaved && !setRaw(newId(FAMILY_ARCHIVE), JSON.stringify({ date: new Date(now).toISOString(), raw }))) return false;
+    } catch { return false; }
+  }
+  const data = keepCurrent ? current.data : target;
+  lastWriteOk = setRaw(DATA_KEY, JSON.stringify({ ...data, familyScope: familyId, updatedAt: now }));
+  if (lastWriteOk) globalThis.dispatchEvent?.(new Event(STORE_EVENT));
+  return lastWriteOk;
+}
+
+type BackupKey = 'today' | 'prev' | 'safety' | `family.${string}`;
+export type BackupInfo = { key: BackupKey; date: string; profiles: number; plays: number; familyScope?: string };
 
 export function listBackups(): BackupInfo[] {
   const out: BackupInfo[] = [];
-  for (const [key, k] of [['today', BACKUP_TODAY], ['prev', BACKUP_PREV], ['safety', BACKUP_SAFETY]] as const) {
+  const keys: [BackupKey, string][] = [['today', BACKUP_TODAY], ['prev', BACKUP_PREV], ['safety', BACKUP_SAFETY]];
+  const storage = ls();
+  for (let i = 0; storage && i < storage.length; i++) {
+    const name = storage.key(i);
+    if (name?.startsWith(PREFIX + FAMILY_ARCHIVE)) keys.push([`family.${name.slice((PREFIX + FAMILY_ARCHIVE).length)}`, name.slice(PREFIX.length)]);
+  }
+  for (const [key, k] of keys) {
     const b = parseBackup(k);
-    if (b) out.push({ key, date: b.date, profiles: b.data.profiles.length, plays: b.data.myPlays.length });
+    if (b) out.push({ key, date: b.date, profiles: b.data.profiles.length, plays: b.data.myPlays.length, familyScope: b.data.familyScope });
   }
   return out;
 }
 
 export function restoreBackup(key: BackupInfo['key']): boolean {
-  const b = parseBackup(key === 'today' ? BACKUP_TODAY : key === 'prev' ? BACKUP_PREV : BACKUP_SAFETY);
+  const b = parseBackup(key === 'today' ? BACKUP_TODAY : key === 'prev' ? BACKUP_PREV : key === 'safety' ? BACKUP_SAFETY : `backup.${key}`);
   if (!b) return false;
   return restoreData((cur) => replaceWith(cur, b.data), 'before-restore');
 }

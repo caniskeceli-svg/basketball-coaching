@@ -25,7 +25,9 @@ const fileSchema = z.object({
 export type BackupFile = z.infer<typeof fileSchema>;
 
 export function exportBackup(d: AppData, now = Date.now()): string {
-  return JSON.stringify({ ...d, format: BACKUP_FORMAT, mode: 'personal', exportedAt: new Date(now).toISOString() });
+  const { version, profiles, activeId, myPlays, games, progress, answers, stamps, deleted, updatedAt } = d;
+  return JSON.stringify({ version, profiles, activeId, myPlays, games, progress, answers, stamps, deleted, updatedAt,
+    format: BACKUP_FORMAT, mode: 'personal', exportedAt: new Date(now).toISOString() });
 }
 
 /** Paylaşım dosyası saha çizimlerini içerir. Profil, ilerleme ve kaynak kimlikleri taşınmaz. */

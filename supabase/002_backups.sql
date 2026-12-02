@@ -1,9 +1,18 @@
--- Basket Taktik: sunucuda günlük yedekler (son 30 gün).
--- schema.sql'den SONRA, SQL Editor'de bir kez çalıştırılır. Tekrar çalıştırmak güvenlidir.
+-- Faz 2B.1 geçmiş yedek şeması. Yalnızca yalıtılmış geçiş testinde kullanılır.
 --
 -- Nasıl çalışır: aile verisi her güncellendiğinde, o gün için henüz yedek yoksa
 -- güncellemeden ÖNCEKİ hâl yedeklenir (yani her gün, günün ilk değişikliğinden önceki hâl).
 -- 30 günden eski yedekler kendiliğinden silinir.
+
+begin;
+select pg_advisory_xact_lock(827511);
+do $$
+begin
+  if to_regclass('family_private.families') is not null then
+    raise exception 'Legacy family backups are disabled';
+  end if;
+end;
+$$;
 
 create table if not exists public.family_backups (
   code text not null references public.families(code) on delete cascade,
@@ -67,3 +76,4 @@ revoke all on function public.list_family_backups(text) from public;
 revoke all on function public.get_family_backup(text, date) from public;
 grant execute on function public.list_family_backups(text) to anon;
 grant execute on function public.get_family_backup(text, date) to anon;
+commit;

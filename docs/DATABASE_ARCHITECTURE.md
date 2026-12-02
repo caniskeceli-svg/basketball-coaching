@@ -1,28 +1,43 @@
 # Veritabanı Mimarisi
 
-## Bugün (doğrulandı)
-- **Cihaz**: localStorage `basket-taktik.data.v2` (tek JSON). Şema: `src/state/store.ts` (`profileSchema`, `AppData`). Bozuk veri karantinaya alınır, yedekten dönülür; günlük ve silme öncesi yedekler.
-- **Sunucu (Supabase/PostgreSQL)**. Depodaki `supabase/schema.sql` ve `supabase/002_backups.sql`, `public.families(code PK, data jsonb, version, updated_at)` ve `family_backups(code, day, data, version)` tablolarını tanımlar. RLS ve doğrudan istemci yetki kaldırma var. `anon` rolü aile ve yedek RPC'lerini `security definer` üzerinden çağırır. Yazma iyimser sürüm kilidi kullanır. Yedek temizliği o ailenin sonraki yazımına bağlıdır. Canlı şema ayrıca doğrulanmalıdır.
-- Kimlik: yok. Erişim = aile kodunu bilmek.
-- `progress` ve `answers`, akademi gelişimini eski depolama biçimini koruyarak taşır. Bunların birleştirme ve yedek geri yükleme sınırları [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md) belgesindedir.
+## Faz 2B.2 aile erişimi
 
-## Hedef (Faz 6–7, taslak — uygulanmadı)
-Mevcut veri modeli korunur; aile verisi yeni modele **göç ettirilir**, silinmez.
+| Alan | Sahibi ve işlevi |
+|---|---|
+| `auth.users`, `auth.sessions` | Supabase e-posta OTP veli oturumu ve anonim çocuk cihazı |
+| `family_private.families` | Aile UUID’si, tek doğrulanmış Auth sahibi, JSONB veri ve iyimser sürüm |
+| `family_private.devices` | Aile, Auth kullanıcısı, imzalı oturum UUID’si, cihaz rolü ve iptal anı |
+| `family_private.invites` | Bir açık davet, 80 bit kodun özeti, bitiş, iptal ve tüketim |
+| `family_private.limits` | İşlem kapsamı ve kullanıcı/cihaz/proje başına sabit pencere sayacı |
+| `family_private.backups` | Günün ilk değişikliği öncesi JSONB ve sürüm, UTC günlük anahtar |
+| `family_private.legacy_families`, `legacy_backups`, `legacy_imports` | Geçmiş tablo ve yedekler, doğrulanmış taşıma kaydı |
 
-```
-auth.users                       (Supabase Auth: e-posta/sihirli link; çocuk için ebeveyn yönetimli)
+Aile tabloları özel bir şemada RLS açık ve tablo yetkileri kapalı durur. Public Data API, yalnız açıkça izinli `family_v2_*` imzalarını `authenticated` rolünde çalıştırır. Oturumun Auth kaydı ve aktif üyelik zorunludur. Veliye özel işlevler aile sahibi oturumunu denetler. Security definer işlevleri sabit boş arama yolu ve nitelikli tablo adları kullanır.
+
+Okuma aile satırında paylaşımlı kilit alır. Yazma, davet, iptal ve aktarım dışlayıcı kilit alır. Üyelik kilitten sonra tekrar denetlenir. Davet kullanımı, cihaz üyeliği ve istek sayacı işlem içindedir. Yedekleme ve sürüm güncellemesi birlikte uygulanır. [Migration](../supabase/migrations/20261202000100_secure_family.sql) · [RLS belgesi](https://supabase.com/docs/guides/database/postgres/row-level-security)
+
+## Yerel kayıtlar ve uyumluluk
+
+`basket-taktik.data.v2` ve eski v1/yerel yedek anahtarları okunur. V2 kopyasında yerel `familyScope`, eşitleme kaynağını işaretler. `sync.v2` cihaz/aile kimliklerini ve son eşitlemeyi tutar. Supabase Auth bilgisi ayrı anahtarda tutulur. Kişisel yedek ve yayımlanan taktik biçimleri kendi izinli alanlarını içerir. Cihazın `activeId`, dil ve ses ayarı yerel kalır.
+
+Eski `public.families` ve `public.family_backups` taşınırken satırlar korunur. Dört eski RPC aynı işlemde kaldırılır. `schema.sql` ve `002_backups.sql` sentetik geçiş testinin geçmiş girdileridir. Güncel sürümden sonra uygulanırlarsa güvenli biçimde durur. Operatör aktarımı boş yeni aileye, doğrulanmış vakaya ve tek seferlik alındıya bağlıdır. [Geçiş ve saklama](SECURITY_AND_PRIVACY.md)
+
+## Faz 6–7 hedefi
+
+Mevcut aile Auth kimliği ve kapsamlı üyelik denetimi sonraki kullanıcı yönetimi için bir başlangıçtır. Kurumlar, takım rolleri, veli–oyuncu ilişkisinin ayrıntıları, atamalar ve denetim olayları sonraki fazda modellenir. Korunan eşitlenmiş profiller, ilerleme, cevaplar, skor ve kişisel taktikler veri göçü girdisidir. Her yeni kurum, aile ve oyuncu sınırı ayrı yetki ve geri dönüş testi gerektirir. [Yol haritası](DEVELOPMENT_ROADMAP.md)
+
+```text
+auth.users
 organizations(id, name, created_by)
 teams(id, organization_id, name, season)
-memberships(user_id, organization_id, team_id null, role)   role: player|parent|coach|assistant_coach|club_admin
-players(id, owner_user_id null, display_name, birth_year, jersey, position, created_by)   -- çocuk hesabı olmadan oyuncu
-guardianships(parent_user_id, player_id, status, consent_at)  -- veli-çocuk bağı, onay zamanı
-player_data(player_id, kind, data jsonb, version, updated_at)  -- ilerleme, cevaplar, skorlar (bugünkü data.v2 parçaları)
-assignments(id, team_id, created_by, target_player_id null, kind, ref, due_at)
-assignment_results(assignment_id, player_id, status, evidence_kind, verified_by null)   evidence_kind: self|parent|coach
+memberships(user_id, organization_id, team_id null, role)
+players(id, owner_user_id null, display_name, birth_year, jersey, position, created_at)
+guardianships(parent_user_id, player_id, status, consent_at)
+player_data(player_id, kind, data jsonb, version, updated_at)
+assignments(id, team_id, target_player_id null, kind, ref, due_at)
+assignment_results(assignment_id, player_id, status, evidence_kind, verified_by null)
 audit_log(id, actor_user_id, org_id, action, target, at)
 feature_flags(key, scope, enabled)
 ```
-- **RLS**: her tablo `organization_id`/`player_id` üzerinden; veli sadece `guardianships`'teki çocuklarını, koç sadece kendi takımındaki oyuncuları görür. Testler: tenant izolasyonu SQL testleri (pgTAP) ile.
-- **Göç**: aile kodu verisi → tek "aile organizasyonu"; profiller → `players`; aile kodu oturum açınca bir kez bağlanır, sonra kapatılabilir.
-- **Sürümleme**: `supabase/migrations/NNN_*.sql`, geri alınabilir; istemci `data.v2` okumaya devam eder (geriye uyumluluk).
-- **Veri en aza indirme**: doğum yılı (tarih değil), soyadı yok, fotoğraf yok. Hesap silme ve veri dışa aktarma zorunlu.
+
+Rol taslağı oyuncu, veli, koç, yardımcı koç ve kulüp yöneticisini içerir. İzinler kurum, takım ve yetkili oyuncu bağına göre daralır. Hesap silme, kişisel veri dışa aktarma ve korunan eski kayıtların aktarımı sonraki fazın kabul koşullarıdır.

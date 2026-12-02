@@ -12,16 +12,29 @@ export function parseHash(hash: string): string[] {
 }
 
 export function useRoute(): string[] {
-  const [route, setRoute] = useState(() => parseHash(window.location.hash));
+  const [route, setRoute] = useState(readRoute);
   useEffect(() => {
     const on = () => {
-      setRoute(parseHash(window.location.hash));
+      setRoute(readRoute());
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
   return route;
+}
+
+let legacyFamilyLink = false;
+function readRoute() {
+  const parts = parseHash(window.location.hash);
+  if (parts[0] === 'aile' && parts[1]) {
+    // Old shared links contain a permanent credential. Drop it before rendering the route.
+    window.history.replaceState(window.history.state, '', href('aile'));
+    legacyFamilyLink = true;
+  }
+  if (parts[0] !== 'aile') legacyFamilyLink = false;
+  if (legacyFamilyLink) return ['aile', 'legacy'];
+  return parts;
 }
 
 export const href = (...parts: string[]) => '#/' + parts.map(encodeURIComponent).join('/');

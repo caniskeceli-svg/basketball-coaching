@@ -1,0 +1,111 @@
+# Faz 2B.2 · Güvenli aile erişimi ve yayın hazırlığı
+
+2 Aralık 2026 · Codex · `claude/basket-taktik-app-kme8nv` · Başlangıç `b3ddb2f`
+
+## 1. Seçilen aile erişim mimarisi ve gerekçesi
+
+Veli, e-postasına gelen tek seferlik kodla doğrulanır. Hesap aynı aileyi yeni bir veli oturumundan açabilir. Çocuk, e-posta girmeden Supabase Auth cihaz oturumu ve velisinin davetiyle bağlanır. Oyuncu profili yerel kullanımda oturumsuz açılabilir. Aile eşitlemesi isteğe bağlıdır. Ortak Auth kimliği ve DB üyelik örüntüsü ileride Faz 6’da kullanılabilir. Oyuncu, takım ve kurum rolleri o fazın kapsamındadır. [E-posta doğrulaması](https://supabase.com/docs/guides/auth/auth-email-passwordless) · [Anonim Auth oturumu](https://supabase.com/docs/guides/auth/auth-anonymous)
+
+## 2. Eski sistemle yeni sistemin karşılaştırılması
+
+| Özellik | Faz 2B.1 sunucu uçları | Faz 2B.2 adayı |
+|---|---|---|
+| Aile kaydının kimliği | 12 karakterli kalıcı kod | UUID |
+| Veriye erişim | Kodu taşıyan istek | Doğrulanmış oturum ve etkin aile üyeliği |
+| Cihaz ekleme | Kod veya bağlantının yeniden kullanımı | 10 dakikalık tek kullanımlık davet |
+| Erişimi kaldırma | İstemcide bağlantıyı durdurma | Veritabanında cihaz oturumunu iptal etme |
+| Sunucu yedeği | Aile koduyla erişim | Aile velisinin etkin oturumu |
+
+## 3. Kod yenileme ve iptal mekanizması
+
+Sunucu 80 bit rastgelelikten 20 onaltılık karakter üretir. Satırda SHA-256 özeti, kullanım, iptal ve bitiş anı bulunur. Veli kodu bir kez görür. Yeni kod önceki açık daveti iptal eder, veli açık daveti ayrıca kapatabilir. Aile kilidi altında kodun tüketilmesi ile cihaz bağlanması tek işlemdir. Kullanılmış, süresi dolmuş, bilinmeyen ve iptal edilmiş kod aynı sonucu verir. İstemci kodu URL’ye yazmadan istek gövdesiyle gönderir.
+
+## 4. Cihaz yetkilendirme ve erişim iptali
+
+Her istek oturum ve aileyi eşler. Veli, aynı ailedeki diğer cihazları kapatabilir. İptal ve eşitleme aynı aile satırını kilitler. İptal önce tamamlanırsa, bekleyen ve sonraki istekler reddedilir. Önce tamamlanan işlem o andaki yetkiyle sonuçlanır. İptal, cihazın önceden indirdiği yerel verileri cihazda bırakır. Çevrimdışı ayrılmada uygulama yerel bağlantıyı kapatır ve sunucu iptali doğrulanamadığında bunu gösterir. [Supabase oturumları](https://supabase.com/docs/guides/auth/sessions)
+
+## 5. Sunucu tarafı istek sınırlandırması
+
+| İşlem | Veritabanı sınırı |
+|---|---|
+| Davet denemesi | Anonim Auth kullanıcı kimliği başına 5 / 5 dk |
+| Tüm davet denemeleri | Proje genelinde 120 / dk |
+| Davet oluşturma | Veli hesabı başına 12 / dk |
+| Aile verisi okuma ve yazma | Aynı cihaz oturumu için toplam 48 / dk |
+| Eşitleme verisi | Kanonik JSON metni için 2.000.000 bayt |
+
+Atomik sayaçlar UTC sabit zaman dilimlerini kullanır. Başarısız kod denemesi de sayılır. Paylaşılan davet kotası dolduğunda bütün yeni eşleştirmeler geçici olarak bekler. Auth sağlayıcısının IP, OTP ve e-posta kotaları ayrı çalışır. [Supabase Auth oran sınırları](https://supabase.com/docs/guides/auth/rate-limits)
+
+## 6. Kimlik doğrulama ve RLS güvenliği
+
+Data API yalnız `family_v2_*` çağrılarını ilgili rol için çalıştırır. RPC’de imzalı JWT’nin `sub` ve `session_id` değerleri Auth oturumu ve etkin üyelikle doğrulanır. Veli açılışında e-posta teyidi ve anonimlik kontrol edilir. Aile özel şemasında RLS varsayılan erişim reddiyle açıktır. Uygulama rollerinin tablo ve bakım işlevi yetkileri kaldırılmıştır. RPC’ler dar bir yetki yüzeyi ve sabit arama yolu kullanır. [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
+
+## 7. Yerel Supabase test ortamı
+
+Windows üzerindeki Ubuntu 26.04 / WSL2 ile resmi Supabase CLI 3.5.0 native çalıştırıcısı kullanıldı. Auth, PostgREST, PostgreSQL 17 ve Mailpit yerel çalıştı. Boş veritabanı ve sentetik oyuncu ve e-posta kayıtları kullanıldı. Son koşuda yerel dinleyiciler `127.0.0.1` ile doğrulandı. İlk iki Docker denemesinde CLI, loopback ağ ayarına rağmen ana makinede tüm arayüzlerde dinleyen portlar açtı. Kontrolün ardından her iki yığın durduruldu. İlk Docker koşusunda boş ve ikinci Docker koşusunda yalnız sentetik kayıtlar vardı. Depodaki tekrar adımları native çalıştırıcıyı kullanır. [Yerel Supabase](https://supabase.com/docs/guides/local-development) · [Native çalıştırıcı](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes) · [Tekrar adımları](TEST_STRATEGY.md#izole-aile-güvenlik-testi)
+
+## 8. Gerçek güvenlik testlerinin sonuçları
+
+Yerel gerçek Supabase ve Chrome koşusu **10 geçti**. Tarayıcıda Türkçe veli OTP akışı, İngilizce cihaz eşleşmesi, önceki yerel kopyanın saklanması, iki sekmenin eşitleme sırasında sıralanması, çevrimdışı kayıt ve cihaz iptali çalıştı.
+
+- İki doğrulanmış veli, iki ayrı aile ve anonim cihazlar gerçek Auth oturumlarıyla çalıştırıldı. A → B okuma/yazma, oturumsuz istekler, çocuğun veli işlemleri ve yetkisiz yedekler reddedildi.
+- Yenilenmiş, iptal edilmiş, süresi dolmuş ve tüketilmiş davetler eşleşmedi. Veritabanında iki istek eşzamanlı bekletildi ve tek cihaz bağlandı. Başarısız isteklere uygulanan davet kotaları ile okuma/yazmanın ortak kotası doğrulandı.
+- İptalden önce başlayan ve iptali bekleyen ayrı işlemler sınandı. Önceki oturum ve yeni aileye geçmiş cihaz, eski ailede işlem yapamadı. Auth oturumu kapatılan JWT’nin aile çağrısı reddedildi. Veli yeni OTP ile kendi ailesini açtı.
+- Aynı uzak sürüme iki yazımdan biri kabul edildi. Birleştirilmiş takip yazımı kaydı korudu. Eski dört RPC, doğrudan özel tablo çağrıları ve yönetim işlevi uygulama rollerine kapalıydı.
+- Gerçek PostgreSQL’de yarım kalan işlem geri alındı, uygulanan migration tekrar çalıştı. Eski kayıt/yedekler birebir korundu, tek doğrulama vakasıyla aktarım ve pasif yedek temizliği sınandı. [Test kodu](../scripts/test-family-server.mjs) · [Supabase veritabanı testi](https://supabase.com/docs/guides/database/testing)
+
+## 9. Eski ailelerin güvenli geçiş planı
+
+Canlı geçiş onaylandığında öncelikle yedek ve salt okunur envanter hazırlanır. Eski kod API’leri arşivleme işlemiyle birlikte kapanır. Eski tablolar, sürümleri ve yedekleriyle özel şemaya taşınır. Eski kodu bilmek, doğrulanmış bir e-posta hesabı açmak veya kimlik UUID’sini bilmek arşiv sahipliği vermez.
+
+Veli ilişkisi mevcut ve bağımsız bir kayıtla doğrulanabildiğinde yetkili operatör, doğrulama vaka kimliği ve arşiv parmak iziyle kaydı yeni açılmış boş aileye taşır. Yeni ailenin çocuk cihazı kabul etmemiş olması gerekir. Tekrar aynı vakayı tamamlar. Yanlış aileye, dolu aileye veya ikinci kez farklı vakaya kopya çıkmaz. Tutarsız/taşınamaz arşiv ve geçmiş yedekleri yetkili saklamada kalır. Doğrulanamayan kayıtlar bekler. Veli isterse kendi cihazından onaylı kişisel dosyayı yeni ailesine aktarır. [Operasyon akışı](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
+
+Çevrimdışı veya eski sürümdeki cihaz yerel kayıtlarını kullanır. Yeni sürümde eski bağlantı gönderilmez. Doğru ailenin yeni daveti gerekir. Başka bir aileye bağlanınca önceki kopya Ayarlar’da ayrı yedekte kalır. Bir cihazda yalnız bulunan değişiklikler kişisel yedek ve açık içe aktarma ile aktarılır.
+
+## 10. Kullanıcı arayüzü değişiklikleri
+
+Ayarlar → Aile erişimi, aile oluşturma, kurtarma ve davetle bağlanma ayrı eylemlerdir. Veli cihaz adını ve bağlantısını görür, erişimi iptal eder, davet ve günlük sunucu yedeklerini yönetir. Çocuk için davet ve isteğe bağlı cihaz adı yeterlidir. Eski bağlantı açıldığında URL’deki parça temizlenir. Başarısız veya yarım kalan bağlantı, saklanan yerel veriyi korur. Ekranlar Türkçe ve İngilizce çalışır.
+
+## 11. Regresyon testlerinin sonuçları
+
+315 akademi dersi, 80 taktik animasyonu, 52 senaryo ve 19 IQ modu doğrulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| Vitest | 30 dosyada 753 geçti. Faz 2B.1 tabanı 746. |
+| Playwright | 33 geçti, mevcut beş cihaza özel atlama. |
+| Tip, lint, derleme, akademi raporu | Başarılı. Derlemede önceki Zod kaynak yorumu uyarıları var. |
+| Bağımlılık taraması | Tam ve yalnız üretim taraması 0 bulgu. |
+| Yerel v1 tarayıcı geçişi | Profil, ayar ve özel taktik korundu. İkinci açılışta veri aynı kaldı. |
+| PWA ve geri dönüş | Faz 2B.1 paketi → Faz 2B.2, onaylı güncelleme, çevrimdışı akademi/ders/taktik/senaryo/maç ve Faz 2B.1 paketine yerel geri dönüş geçti. Profil, ilerleme, cevap, taktik ve skor verisi korundu. |
+
+Ana sayfa JS aktarımı aynı Chrome ölçümünde gzip 141,92 kB’den 147,25 kB’ye çıktı. Supabase SDK’sı ayrı gzip 60,81 kB’lik pakettir ve aile işlemi gerektiğinde yüklenir. Workbox önbelleği SDK hariç yaklaşık 1.689 KiB. [Test stratejisi](TEST_STRATEGY.md)
+
+## 12. Bilinen güvenlik riskleri
+
+- Veli e-postasına erişim, hesabın kurtarma gücüdür. Aynı OS/tarayıcı profili paylaşılıyorsa o profildeki aile oturumu ve yerel verileri de paylaşılır. Statik Pages istemcisinde Auth oturumu tarayıcıda saklanır. Yerel yedekler kişisel veri içerir ve şifrelenmemiştir.
+- Cihaz iptali sonraki sunucu isteklerini durdurur ve önceden kaydedilmiş yerel kopyayı tutar. Aile cihazları ortak kayıtları yazabilir. Çocuğun erişimi aile kapsamındadır.
+- Web Locks aynı tarayıcıdaki aile bağlama ve eşitleme akışlarını sıralar. Tüm oyun, form ve cevap yazımlarında tarayıcı depolaması tek bir işlem sağlamaz. Aynı milisaniyeli eşitleme kayıtları deterministik çözümlenir. Yedekten geri dönüş önceki veriyi yerel kopyalar ve sürümlü birleştirmeden geçer. Çevrimdışı daha yeni düzenlemeler sonraki eşitlemede kalabilir.
+- Davet kotası proje genelinde dolabilir. Staging’de anonim kayıt oranı ve e-posta teslimi doğrulanmalı. Paylaşılan cihazdaki yerel saklama, Auth kayıtlarının saklama süresi, pasif sunucu yedeklerinin zamanlanması ve fiziksel cihaz denemeleri yayın kapılarıdır.
+
+## 13. Canlı yayın için benim yapmam gereken işlemler
+
+1. Claude Code bağımsız güvenlik ve veri bütünlüğü incelemesini başlatmayı onayla. İnceleme sonrasında ayrı, sentetik staging projesi ve yayın adımlarını değerlendir.
+2. Staging Supabase Dashboard’da Authentication sayfasındaki e-posta ve anonim oturum ayarlarını, OTP şablonunu ve SMTP sağlayıcısını onayla. RLS ve açık şemalar Database/Data API bölümünden incelenir. Yerel ortam için Windows Başlat menüsünde Ubuntu açılır, test scripti ve Studio/Mailpit tarayıcıda kullanılır. Gerekiyorsa WSL2 Windows Özellikleri ve Microsoft Store üzerinden hazırlanır. [Windows WSL](https://learn.microsoft.com/windows/wsl/install) · [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+3. Yayın öncesi yedek/geri dönüş, eski aile doğrulama prosedürü, sessiz kayıtlar için saklama takvimi ve pilot kapsamını ayrı onayla. Gerçek ailelere ait veritabanı değişikliği, ana dala birleştirme ve Pages yayını bu kararların sonrasındadır.
+
+Ayrı uygulama sunucusu gerekmez. Yerel test ücretsiz çalıştırılır. Barındırılan staging, SMTP sağlayıcısı, yedek planı veya trafik kotalarının maliyeti seçilen hizmet planına bağlıdır. Yönetici anahtarları sunucu ayarlarında kalır.
+
+## 14. Yayın ve geri dönüş planı
+
+Staging’de üretim şema düzenini sentetik verilerle prova et. Bilinen eski sürüm, yeni sürüm ve çevrimdışı cihaz akışlarını test et. Yedek geri dönüşünü ayrı yalıtılmış kopyada doğrula. Onaylı bakım aralığında backend geçişi önce uygulanır. Dört eski RPC’nin kapalı olduğunu ve arşiv sayımlarıyla sonuçları denetle. Aile eşitlemeli Pages paketi bu kontrollerden sonra gelir. Yayımdan sonra cihaz iptali, hesap kurtarma, kota ve aile kapsamı sentetik test hesaplarıyla kontrol edilir.
+
+Sorunda aile eşitlemesi boş ayarlarla derlenmiş Pages paketiyle durdurulur ve cihazlar yerel çalışır. Politika sorunu güvenli ileri düzeltme veya doğrulanmış özel arşivden geri yükleme ile çözülür. Eski kodlu RPC’ler kapalı kalır. Önceki DB yedeği yalıtılmış ortamda alınır, yayın öncesi yeni erişim kapıları yeniden uygulanır. Yeni ve eski veri silme işlemleri ayrı inceleme ve onaya tabidir. [Yayın ve geri dönüş ayrıntıları](SECURITY_AND_PRIVACY.md#yayın-sırası-ve-geri-dönüş)
+
+## 15. Commit ve GitHub durumu
+
+Faz 2B.1’in `b3ddb2f` commit’i feature dalında ve başarılı CI koşusuyla doğrulandı. Faz 2B.2 kaynak, migration, test ve dokümanları aynı feature dalındaki teslim commit’inde izlenir. [2B.1 Actions](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46886464608) · [Feature dalı](https://github.com/caniskeceli-svg/basketball-coaching/tree/claude/basket-taktik-app-kme8nv) · [Dalın Actions koşuları](https://github.com/caniskeceli-svg/basketball-coaching/actions?query=branch%3Aclaude%2Fbasket-taktik-app-kme8nv)
+
+## 16. GO / NO-GO değerlendirmesi
+
+**Canlı yayın NO-GO.** Yerel sentetik kanıt, bağımsız inceleme için temel oluşturur. Üretim yetkileri ve SMTP, doğrulanmış aile verisi aktarımı, geri dönüş tatbikatı, fiziksel cihazlar ve staging güvenlik kontrolleri ayrı kabul gerektirir. Faz 2B.2’nin sonraki adımı Claude Code bağımsız güvenlik/veri bütünlüğü incelemesidir.

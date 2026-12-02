@@ -1,5 +1,14 @@
 # Geliştirme Durumu
 
+## 2026-12-02 · Codex · Faz 2B.2
+
+Başlangıç `b3ddb2f`. Dal `claude/basket-taktik-app-kme8nv`. Faz 2B.1’in uzak dal ucu ve CI sonucu doğrulandı. [GitHub Actions](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46886464608)
+
+- Doğrulanmış veli ve anonim cihaz oturumu, aile kapsamı, süreli tek kullanımlık davet, sunucu iptali ve kotası uygulandı. Türkçe/İngilizce aile arayüzü ile yerel kullanım açık.
+- Eski tablo ve yedekler özel arşive taşınır. Eski RPC’ler kapanır. Aktarım yalnız doğrulanmış vakadan sonra boş yeni aileye operatör işlemiyle yapılır.
+- Gerçek yerel Auth, PostgREST ve PostgreSQL ile iki aile, davet ve iptal yarışları, oran sınırı, yedek erişimi ve veri geçişi doğrulandı. Doğrulama ve regresyon sayıları [Faz 2B.2 teslim raporunda](RELEASE_PHASE_2B_2.md) tutulur.
+- **Canlı yayın NO-GO.** Claude Code bağımsız denetimi ve staging onayları açık. [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-02 · Codex · Faz 2B.1 yerel teslimi
 
 Başlangıç commit’i `9c82f78`, dal `claude/basket-taktik-app-kme8nv`. Uzak dalın son okuması `9c82f78`, uzak `main` `7d6f69a`. Veri güvenliği, öğrenme, performans ve yayın doğrulaması yerel commit’lerde.

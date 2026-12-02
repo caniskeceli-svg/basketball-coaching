@@ -1,6 +1,13 @@
--- Basket Taktik: aile verisi eşitleme şeması (Supabase / PostgreSQL)
--- Supabase panelinde: SQL Editor → New query → bu dosyanın tamamını yapıştır → Run.
--- Tekrar çalıştırmak güvenlidir.
+-- Faz 2B.1 geçmiş şema. Yalnızca yalıtılmış geçiş testinde kullanılır.
+begin;
+select pg_advisory_xact_lock(827511);
+do $$
+begin
+  if to_regclass('family_private.families') is not null then
+    raise exception 'Legacy family schema is disabled';
+  end if;
+end;
+$$;
 
 create table if not exists public.families (
   code text primary key check (code ~ '^[A-Z0-9]{12}$'),
@@ -63,3 +70,4 @@ revoke all on function public.get_family(text) from public;
 revoke all on function public.put_family(text, jsonb, bigint) from public;
 grant execute on function public.get_family(text) to anon;
 grant execute on function public.put_family(text, jsonb, bigint) to anon;
+commit;

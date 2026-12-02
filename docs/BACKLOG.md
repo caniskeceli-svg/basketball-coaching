@@ -4,7 +4,9 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 
 ## P0 — Güvenli yayın öncesi
 
-- [ ] Aile kodunun kalıcı erişimini kaldıracak üyelik ve davet modelini ayrı sentetik test ortamında doğrula. İptal, yenileme, oran sınırı, iki aile arası erişim, devam eden istek, saklama ve güvenli geçiş planı yayın kapısıdır. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+- [x] Üyelik ve tek kullanımlık daveti, iptali, oran sınırını, iki aile arası erişimi ve eski şema geçişini yalıtılmış sentetik Supabase’de doğrula. [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
+- [ ] Claude Code ile bağımsız güvenlik ve veri bütünlüğü incelemesi. Ayrı staging’de gerçek şema yetkileri, SMTP/OTP, anonim kayıt kotası, günlük saklama işi ve geri dönüş tatbikatı. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+- [ ] Eski aile sahipliği doğrulama, arşiv saklama ve pilot kapsamını kararlaştır. Yayın ve canlı veri geçişi için kullanıcı onayı al. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
 - [ ] Yayın adayında gerçek iOS ve Android ile kurulum, yatay/dikey, çevrimdışı ders, ses, joystick ve pası dene. Bir çocukla gözetimli akış ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
 
 ## P1 — Faz 2B.1 sonrası takip

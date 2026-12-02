@@ -10,6 +10,7 @@
 | 2A | Ortak ders motoru, Rookie, gelişim ve içerik doğrulama | Kaynak ve otomasyonla doğrulandı |
 | 2B | Rising Star, All-Star, IQ Merkezi, çoklu perspektif ve Taktik Laboratuvarı | Kaynak ve otomasyonla doğrulandı. Eğitim ve gerçek cihaz incelemesi açık. |
 | 2B.1 | Mevcut ürünün veri bütünlüğü, eğitim kalitesi, performans, erişilebilirlik ve yayın hazırlığı | Yerel teslim. Aile erişimi P0 açık, canlı yayın NO-GO. [Teslim raporu](RELEASE_PHASE_2B_1.md) |
+| 2B.2 | Güvenli bireysel/aile erişimi, sentetik sunucu testi, eski aile göçü ve yayın değerlendirmesi | Yerel doğrulama. Claude Code ve staging bekliyor. Canlı yayın NO-GO. [Teslim raporu](RELEASE_PHASE_2B_2.md) |
 | 2C | Pro ve Elite, All-Star dengesi, akademi ve eğitim deneyiminin tamamlanması | Onay bekliyor |
 | 3 | Game Center ve Game SDK | Planlandı |
 | 4 | Gelişmiş maç motoru | Planlandı |
@@ -25,6 +26,12 @@
 - **D — Yayın hazırlığı.** Regresyon, önceki sürümden geçiş/geri dönüş, CI ve yayına geçiş kararı. Açık P0 varken canlı yayın için NO-GO.
 
 Faz 2B.1, 315 ders, 80 taktik ve 52 senaryonun kalitesine odaklanır. Sonraki görev aile erişiminin ayrı test projesinde doğrulanması ve yayın ön koşullarının yeniden değerlendirilmesidir. Faz 2C içerik üretimi ayrı onaya tabidir. [Güvenlik planı](SECURITY_AND_PRIVACY.md)
+
+## Faz 2B.2 — Güvenli aile erişimi
+
+- Veli e-posta doğrulaması, anonim çocuk cihazı, aile üyeliği, davet/iptal ve yetkili yedekler.
+- Sentetik yerel Supabase testi, özel eski veri arşivi, doğrulanmış aktarım ve güvenli geri dönüş.
+- Bağımsız Claude Code incelemesi, staging ve cihaz doğrulaması sonrası ayrı yayın kararı. [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
 
 ## Faz 2C — Akademi
 

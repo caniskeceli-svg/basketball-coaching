@@ -1,262 +1,283 @@
+import { FamilyError, gateway, syncConfigured, type FamilyFailure } from './auth';
 import { mergeData, sameRemote, toRemote, type RemoteData } from './merge';
 import * as store from '../state/store';
 
-/**
- * Supabase üzerinden aile verisini eşitler. Hesap/şifre yok: veri, tahmin edilemeyen
- * bir "aile kodu" altında durur. Tabloya doğrudan erişim kapalı; sadece iki fonksiyon
- * (get_family / put_family) çağrılabilir, böylece kodu bilmeyen kimse veriyi listeleyemez.
- */
+export { syncConfigured } from './auth';
+export const CONNECTION_KEY = store.PREFIX + 'sync.v2';
+const LOCK_KEY = 'basket-taktik.family.v2';
 
-/** Supabase adresi ve herkese açık (anon) anahtar: .env.production içinde. Anon anahtar gizli değildir. */
-const syncUrl = () => ((import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? '').replace(/\/$/, '');
-const syncKey = () => (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? '';
-export const syncConfigured = () => !!syncUrl() && !!syncKey();
+export type Binding = { familyId: string; deviceId: string; role: 'owner' | 'device' };
+type Connection = Binding & { lastSync: number };
+export type SyncStatus = 'off' | 'syncing' | 'ok' | 'offline' | 'error' | 'revoked' | 'limited';
+export type Invite = { code: string; expiresAt: string };
+export type Device = { id: string; role: Binding['role']; label: string; createdAt: string; current: boolean };
+export type ServerBackup = { day: string; profiles: number; plays: number };
 
-const LOCAL_KEY = 'sync.v1';
-type LocalSync = { code: string; version: number; lastSync: number };
+export const normalizeCode = (value: string) => value.toUpperCase().replace(/[\s-]/g, '');
+export const isValidCode = (value: string) => /^[A-F0-9]{20}$/.test(normalizeCode(value));
+export const formatCode = (value: string) => normalizeCode(value).replace(/(.{4})(?=.)/g, '$1-');
+export const familyFailure = (error: unknown): FamilyFailure => error instanceof FamilyError ? error.kind : 'network';
 
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // karışan harfler yok (0/O, 1/I)
-export function newFamilyCode(rand: (n: number) => Uint8Array = (n) => crypto.getRandomValues(new Uint8Array(n))): string {
-  return [...rand(12)].map((b) => ALPHABET[b % ALPHABET.length]).join('');
+function isBinding(value: unknown): value is Binding {
+  return store.isRecord(value) && store.isUuid(value.familyId) && store.isUuid(value.deviceId)
+    && (value.role === 'owner' || value.role === 'device');
 }
-export const normalizeCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-export const isValidCode = (s: string) => /^[A-Z0-9]{12}$/.test(normalizeCode(s));
-export const formatCode = (c: string) => normalizeCode(c).replace(/(.{4})(?=.)/g, '$1-');
-
-function readLocal(): LocalSync | null {
+function parseBinding(value: unknown): Binding {
+  if (!isBinding(value)) {
+    const state = store.isRecord(value) && value.state;
+    throw new FamilyError(state === 'missing' ? 'missing' : 'unavailable');
+  }
+  return { familyId: value.familyId, deviceId: value.deviceId, role: value.role };
+}
+export function familyConnection(): Connection | null {
   try {
-    const raw = localStorage.getItem(store.PREFIX + LOCAL_KEY);
-    const o = raw ? (JSON.parse(raw) as LocalSync) : null;
-    return o && typeof o.code === 'string' && isValidCode(o.code) ? {
-      code: normalizeCode(o.code),
-      version: Number.isSafeInteger(o.version) && o.version >= 0 ? o.version : 0,
-      lastSync: typeof o.lastSync === 'number' && Number.isFinite(o.lastSync) ? o.lastSync : 0,
-    } : null;
+    const value: unknown = JSON.parse(localStorage.getItem(CONNECTION_KEY) ?? 'null');
+    return isBinding(value) && 'lastSync' in value && typeof value.lastSync === 'number' ? { ...parseBinding(value), lastSync: value.lastSync } : null;
   } catch {
     return null;
   }
 }
-function writeLocal(s: LocalSync | null): boolean {
+function saveConnection(binding: Binding | null, time = 0) {
   try {
-    if (s) localStorage.setItem(store.PREFIX + LOCAL_KEY, JSON.stringify(s));
-    else localStorage.removeItem(store.PREFIX + LOCAL_KEY);
-    return true;
+    if (binding) localStorage.setItem(CONNECTION_KEY, JSON.stringify({ ...binding, lastSync: time }));
+    else localStorage.removeItem(CONNECTION_KEY);
   } catch {
-    return false;
+    throw new FamilyError('storage');
   }
 }
-export const familyCode = () => readLocal()?.code ?? null;
-export const lastSync = () => readLocal()?.lastSync ?? 0;
-
-type Fetch = typeof fetch;
-async function rpc<T>(fn: string, body: unknown, f: Fetch, signal?: AbortSignal): Promise<T> {
-  const key = syncKey();
-  const res = await f(`${syncUrl()}/rest/v1/rpc/${fn}`, {
-    method: 'POST',
-    // Eski tip anon anahtar (JWT, "eyJ...") Authorization'a da konur; yeni "sb_publishable_..." anahtarı sadece apikey'de gider.
-    headers: { apikey: key, ...(key.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal,
-  });
-  if (!res.ok) throw new Error(`sync ${fn} ${res.status}`);
-  return (await res.json()) as T;
+export function hasLegacyFamily(): boolean {
+  try { return localStorage.getItem(store.PREFIX + 'sync.v1') !== null; }
+  catch { return false; }
 }
 
-export type SyncStatus = 'off' | 'syncing' | 'ok' | 'offline' | 'error';
 let status: SyncStatus = 'off';
-const listeners = new Set<(s: SyncStatus) => void>();
-const setStatus = (s: SyncStatus) => {
-  status = s;
-  listeners.forEach((l) => l(s));
-};
+const listeners = new Set<() => void>();
+function setStatus(value: SyncStatus) {
+  status = value;
+  listeners.forEach((listener) => listener());
+}
 export const getStatus = () => status;
-export const onStatus = (l: (s: SyncStatus) => void) => {
-  listeners.add(l);
-  return () => listeners.delete(l);
-};
-
-/** Eşitlemenin kendi yazdığı değişiklik yeniden eşitlemeyi tetiklemesin. */
+export function onStatus(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
 let applyingRemote = false;
 export const isApplyingRemote = () => applyingRemote;
 
-type Operation = {
-  mode: 'sync' | 'join' | 'create';
-  code: string;
-  previous: LocalSync | null;
-  controller: AbortController;
-  result?: Promise<boolean>;
-};
-let running: Operation | null = null;
-let connectionEpoch = 0;
-
-function cancelRunning() {
-  const old = running;
-  running = null;
-  old?.controller.abort();
+let queue: Promise<unknown> = Promise.resolve();
+async function serialized<T>(run: () => Promise<T>): Promise<T> {
+  if (globalThis.navigator?.locks) return await navigator.locks.request(LOCK_KEY, { signal: AbortSignal.timeout(35_000) }, run);
+  const result = queue.then(run);
+  queue = result.catch(() => undefined);
+  return result;
 }
-
-function localCode(s: LocalSync | null): string | null {
-  return s?.code ?? null;
+function current(binding: Binding) {
+  const connection = familyConnection();
+  return connection?.deviceId === binding.deviceId && connection.familyId === binding.familyId;
 }
-
-function isCurrent(op: Operation): boolean {
-  return running === op && localCode(op.previous) === familyCode();
+function assertCurrent(binding: Binding, signal?: AbortSignal) {
+  signal?.throwIfAborted();
+  if (!current(binding)) throw new FamilyError('access');
 }
-
-function assertCurrent(op: Operation) {
-  if (!isCurrent(op) || op.controller.signal.aborted) throw new Error('sync cancelled');
+function writableFamily(binding: Binding): store.AppData {
+  const local = store.load();
+  if (!local.writable || local.data.familyScope !== binding.familyId) throw new FamilyError('storage');
+  return local.data;
 }
-
 function readRemote(value: unknown): RemoteData {
-  if (!store.isRecord(value) || !Array.isArray(value.profiles) || !Array.isArray(value.myPlays)) throw new Error('sync data');
+  if (!store.isRecord(value) || !Array.isArray(value.profiles) || !Array.isArray(value.myPlays)) throw new FamilyError('invalid');
   const parsed = store.salvage({ ...value, version: 2 });
-  if (!parsed || parsed.dropped.length) throw new Error('sync data');
+  if (!parsed || parsed.dropped.length) throw new FamilyError('invalid');
   return toRemote(parsed.data);
 }
-
-function finishSync(op: Operation, data: RemoteData, version: number) {
-  assertCurrent(op);
-  const current = store.load();
-  if (!current.writable || (op.mode === 'join' && !store.safetySnapshot('before-join'))) throw new Error('sync storage');
-  const before = readLocal();
-  if (!writeLocal({ code: op.code, version, lastSync: Date.now() })) throw new Error('sync storage');
-  applyingRemote = true;
-  try {
-    if (!sameRemote(toRemote(current.data), data)) {
-      store.update((d) => mergeData(d, data));
-      if (!store.lastWriteSucceeded()) throw new Error('sync storage');
-    }
-  } catch (error) {
-    writeLocal(before);
-    throw error;
-  } finally {
-    applyingRemote = false;
+async function getRemote(binding: Binding, signal?: AbortSignal) {
+  const value = await gateway.rpc('get', { p_family: binding.familyId }, signal);
+  if (!store.isRecord(value) || typeof value.version !== 'number' || !Number.isSafeInteger(value.version) || value.version < 1) {
+    throw new FamilyError('invalid');
   }
+  return { version: value.version, data: readRemote(value.data) };
+}
+function applyRemote(run: () => void) {
+  applyingRemote = true;
+  try { run(); }
+  finally { applyingRemote = false; }
+}
+
+let activeSync: { controller: AbortController; result: Promise<boolean> } | null = null;
+async function exchange(binding: Binding, signal: AbortSignal): Promise<boolean> {
+  assertCurrent(binding, signal);
+  writableFamily(binding);
+  setStatus('syncing');
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const remote = await getRemote(binding, signal);
+    assertCurrent(binding, signal);
+    const merged = toRemote(mergeData(writableFamily(binding), remote.data));
+    if (!sameRemote(merged, remote.data)) {
+      const put = await gateway.rpc('put', { p_family: binding.familyId, p_data: merged, p_version: remote.version }, signal);
+      assertCurrent(binding, signal);
+      if (!store.isRecord(put) || put.ok !== true) continue;
+    }
+    const local = writableFamily(binding);
+    if (!sameRemote(toRemote(local), merged)) {
+      applyRemote(() => {
+        // A local edit may have been recorded while the write was in flight.
+        store.update((data) => data.familyScope === binding.familyId ? mergeData(data, merged) : data);
+        if (!store.lastWriteSucceeded()) throw new FamilyError('storage');
+      });
+    }
+    saveConnection(binding, Date.now());
+    setStatus('ok');
+    return true;
+  }
+  throw new FamilyError('conflict');
+}
+
+export function syncNow(): Promise<boolean> {
+  const binding = familyConnection();
+  if (!syncConfigured() || !binding || status === 'revoked') return Promise.resolve(false);
+  if (activeSync) return activeSync.result;
+  const controller = new AbortController();
+  const result = serialized(() => exchange(binding, AbortSignal.any([controller.signal, AbortSignal.timeout(20_000)])))
+    .catch((error) => {
+      if (!controller.signal.aborted && current(binding)) {
+        const kind = familyFailure(error);
+        setStatus(kind === 'access' ? 'revoked' : kind === 'limited' ? 'limited' : globalThis.navigator?.onLine === false ? 'offline' : 'error');
+      }
+      return false;
+    }).finally(() => { if (activeSync?.controller === controller) activeSync = null; });
+  activeSync = { controller, result };
+  return result;
+}
+
+export function connectionChanged() {
+  activeSync?.controller.abort();
+  activeSync = null;
+  setStatus('off');
+  void syncNow();
+}
+
+function canConnect(signal?: AbortSignal) {
+  signal?.throwIfAborted();
+  if (familyConnection()) throw new FamilyError('linked');
+  if (!store.load().writable) throw new FamilyError('storage');
+}
+
+async function attach(binding: Binding, keepCurrent: boolean, signal?: AbortSignal) {
+  const { data } = await getRemote(binding, signal);
+  canConnect(signal);
+  applyRemote(() => {
+    const target = mergeData(store.emptyData(), data);
+    if (!store.switchFamilyData(binding.familyId, target, keepCurrent && !store.load().data.familyScope)) {
+      throw new FamilyError('storage');
+    }
+    saveConnection(binding, Date.now());
+  });
   setStatus('ok');
 }
 
-async function exchange(op: Operation, f: Fetch): Promise<boolean> {
-  const { code, mode, previous, controller } = op;
-  const timer = setTimeout(() => controller.abort(), 15_000);
-  let finished = false;
-  setStatus('syncing');
-  try {
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const found = await rpc<unknown>('get_family', { p_code: code }, f, controller.signal);
-      assertCurrent(op);
-      if ((found === null && (mode === 'join' || (mode === 'sync' && previous?.version !== 0))) || (found !== null && mode === 'create')) break;
-      if (found !== null && (!store.isRecord(found) || typeof found.version !== 'number' || !Number.isSafeInteger(found.version) || found.version < 1)) throw new Error('sync version');
-      const remote = found ? readRemote(found.data) : null;
-      const local = store.load();
-      if (!local.writable) throw new Error('sync storage');
-      const merged = toRemote(remote ? mergeData(local.data, remote) : local.data);
-      const version = typeof found?.version === 'number' ? found.version : 0;
-      if (remote && sameRemote(merged, remote)) {
-        finishSync(op, merged, version);
-        finished = true;
-        return true;
-      }
-      const put = await rpc<{ ok: boolean; version?: number }>('put_family', { p_code: code, p_data: merged, p_version: version }, f, controller.signal);
-      assertCurrent(op);
-      if (put?.ok === true) {
-        finishSync(op, merged, put.version ?? version + 1);
-        finished = true;
-        return true;
-      }
-      // Sürüm çakışırsa güncel sunucu ve yerel veriyi yeniden oku.
+export const requestOwnerCode = (email: string) => gateway.emailCode(email.trim());
+
+export function openOwner(email: string, otp: string, label: string, create: boolean, seed: boolean, signal?: AbortSignal) {
+  return serialized(async () => {
+    canConnect(signal);
+    await gateway.verifyEmail(email.trim(), otp.trim());
+    canConnect(signal);
+    const local = store.load().data;
+    const share = create && seed && !local.familyScope;
+    const result = await gateway.rpc('open', { p_label: label, p_create: create, ...(share ? { p_data: toRemote(local) } : {}) }, signal);
+    await attach(parseBinding(result), share && store.isRecord(result) && result.created === true, signal);
+  });
+}
+
+export function joinFamily(code: string, label: string, signal?: AbortSignal) {
+  return serialized(async () => {
+    canConnect(signal);
+    if (!isValidCode(code)) throw new FamilyError('unavailable');
+    const identity = await gateway.identity();
+    if (identity === 'owner') throw new FamilyError('linked');
+    if (!identity) await gateway.anonymous();
+    canConnect(signal);
+    const result = await gateway.rpc('redeem', { p_code: normalizeCode(code), p_label: label }, signal);
+    await attach(parseBinding(result), false, signal);
+  });
+}
+
+export function resumeFamily(signal?: AbortSignal) {
+  return serialized(async () => {
+    canConnect(signal);
+    if (!await gateway.identity()) throw new FamilyError('missing');
+    const result = await gateway.rpc('context', {}, signal);
+    if (result === null) throw new FamilyError('missing');
+    await attach(parseBinding(result), false, signal);
+  });
+}
+
+export function leaveFamily(): Promise<boolean> {
+  activeSync?.controller.abort();
+  return serialized(async () => {
+    const binding = familyConnection();
+    saveConnection(null);
+    setStatus('off');
+    try {
+      const pending = !binding && await gateway.identity() ? await gateway.rpc('context') : null;
+      const target = binding ?? (isBinding(pending) ? pending : null);
+      if (!target) return true;
+      return await gateway.rpc('disconnect', { p_family: target.familyId }) === true;
+    } catch {
+      return false;
+    } finally {
+      await gateway.signOut();
     }
-  } catch {
-    // Ayrılan veya ailesi değişen cihaz önceki işlemden durum almaz.
-  } finally {
-    clearTimeout(timer);
-    if (running === op) {
-      if (!finished && isCurrent(op)) setStatus(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'error');
-      running = null;
+  });
+}
+
+function ownerAction<T>(run: (binding: Binding) => Promise<T>) {
+  return serialized(async () => {
+    const binding = familyConnection();
+    if (binding?.role !== 'owner') throw new FamilyError('access');
+    try {
+      const result = await run(binding);
+      assertCurrent(binding);
+      return result;
+    } catch (error) {
+      if (current(binding) && familyFailure(error) === 'access') setStatus('revoked');
+      throw error;
     }
-  }
-  return false;
+  });
 }
 
-function begin(mode: Operation['mode'], code: string, f: Fetch): Promise<boolean> {
-  cancelRunning();
-  if (mode !== 'sync') connectionEpoch++;
-  const op: Operation = { code, mode, previous: readLocal(), controller: new AbortController() };
-  running = op;
-  op.result = exchange(op, f);
-  return op.result;
-}
+export const issueInvite = () => ownerAction(async (binding): Promise<Invite> => {
+  const result = await gateway.rpc('issue', { p_family: binding.familyId });
+  if (!store.isRecord(result) || typeof result.code !== 'string' || !isValidCode(result.code)
+    || typeof result.expiresAt !== 'string' || !Number.isFinite(Date.parse(result.expiresAt))) throw new FamilyError('invalid');
+  return { code: result.code, expiresAt: result.expiresAt };
+});
+export const cancelInvite = () => ownerAction((binding) => gateway.rpc('cancel_invite', { p_family: binding.familyId }));
+export const revokeDevice = (id: string) => ownerAction((binding) => gateway.rpc('revoke', { p_family: binding.familyId, p_device: id }));
+export const listDevices = () => ownerAction(async (binding): Promise<Device[]> => {
+  const result = await gateway.rpc('devices', { p_family: binding.familyId });
+  if (!Array.isArray(result)) throw new FamilyError('invalid');
+  return result;
+});
+export const listServerBackups = () => ownerAction(async (binding): Promise<ServerBackup[]> => {
+  const result = await gateway.rpc('list_backups', { p_family: binding.familyId });
+  if (!Array.isArray(result)) throw new FamilyError('invalid');
+  return result;
+});
 
-export function syncNow(f: Fetch = fetch): Promise<boolean> {
-  if (!syncConfigured()) return Promise.resolve(false);
-  if (running?.result && isCurrent(running)) return running.result;
-  const loc = readLocal();
-  return loc ? begin('sync', loc.code, f) : Promise.resolve(false);
-}
-
-/** Kullanıcı başlattıktan ve kayıt sunucudan onaylandıktan sonra kodu göster. */
-export async function startFamily(f: Fetch = fetch): Promise<string> {
-  const code = newFamilyCode();
-  if (!syncConfigured() || familyCode() || !await begin('create', code, f)) throw new Error('family create');
-  return code;
-}
-
-export async function joinFamily(code: string, f: Fetch = fetch): Promise<void> {
-  const c = normalizeCode(code);
-  if (!syncConfigured() || !isValidCode(c) || !await begin('join', c, f)) throw new Error('family join');
-}
-
-export function cancelFamilyJoin(): void {
-  if (running?.mode !== 'join') return;
-  cancelRunning();
-  connectionEpoch++;
-  setStatus('off');
-}
-
-/** Bu cihazın bağlantısını kaldırır. Kullanıcının cihazdaki verisi yerinde kalır. */
-export function leaveFamily(): boolean {
-  cancelRunning();
-  connectionEpoch++;
-  const saved = writeLocal(null);
-  setStatus(saved ? 'off' : 'error');
-  return saved;
-}
-
-export const familyLink = (appUrl: string, code: string) => appUrl.split('#')[0] + '#/aile/' + normalizeCode(code);
-
-// ---------------------------------------------------------------------------
-// Sunucudaki günlük yedekler (supabase/002_backups.sql)
-
-export type ServerBackup = { day: string; profiles: number; plays: number };
-
-/** Geçerli aileye ait sunucu yedekleri. */
-export async function listServerBackups(f: Fetch = fetch): Promise<ServerBackup[] | null> {
-  const loc = readLocal();
-  if (!syncConfigured() || !loc) return null;
-  try {
-    const epoch = connectionEpoch;
-    const result = await rpc<ServerBackup[]>('list_family_backups', { p_code: loc.code }, f, AbortSignal.timeout(15_000));
-    return epoch === connectionEpoch && familyCode() === loc.code && Array.isArray(result)
-      ? result.filter((b) => b && /^\d{4}-\d{2}-\d{2}$/.test(b.day) && Number.isSafeInteger(b.profiles) && Number.isSafeInteger(b.plays))
-      : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Bir günün yedeğine döner: cihazda uygulanır, sonra eşitlemeyle bütün cihazlara yayılır. */
-export async function restoreServerBackup(day: string, f: Fetch = fetch): Promise<boolean> {
-  const loc = readLocal();
-  if (!syncConfigured() || !loc || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
-  cancelRunning();
-  const epoch = connectionEpoch;
-  try {
-    const raw = await rpc<unknown>('get_family_backup', { p_code: loc.code, p_day: day }, f, AbortSignal.timeout(15_000));
-    if (epoch !== connectionEpoch || familyCode() !== loc.code || raw === null) return false;
-    const target = { ...store.emptyData(), ...readRemote(raw) };
-    cancelRunning();
-    if (!store.restoreData((cur) => store.replaceWith(cur, target), 'before-server-restore')) return false;
-    return await syncNow(f);
-  } catch {
-    return false;
-  }
+export async function restoreServerBackup(day: string): Promise<boolean> {
+  await ownerAction(async (binding) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new FamilyError('invalid');
+    const raw = await gateway.rpc('get_backup', { p_family: binding.familyId, p_day: day });
+    assertCurrent(binding);
+    const target = { ...store.emptyData(), ...readRemote(raw), familyScope: binding.familyId };
+    const remote = await getRemote(binding);
+    assertCurrent(binding);
+    writableFamily(binding);
+    applyRemote(() => {
+      if (!store.restoreData((data) => data.familyScope === binding.familyId
+        ? store.replaceWith(mergeData(data, remote.data), target) : data, 'before-server-restore')) throw new FamilyError('storage');
+    });
+  });
+  return await syncNow();
 }

@@ -40,13 +40,25 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 ## 2026-12-02 — Aile erişimi yayın önkoşulu
 
-**Durum** Açık P0. Canlı yayın NO-GO.
+**Durum** Yerel teknik doğrulaması tamamlanan tarihsel P0. [Faz 2B.2 kararı](#2026-12-02--faz-2b2-aile-oturumu-ve-doğrulanmış-aktarım) geçerli modeli tanımlar. Canlı yayın NO-GO.
 
 **Karar** Yerel istemci bağlantı geçişlerini izole eder. Yeni üyelik, iptal/yenileme, oran sınırı ve yedek saklama tasarımı ayrı test projesinde doğrulanır. Sunucuya erişim ve geçiş ayrı onaya bağlıdır.
 
 **Gerekçe** Uzun ömürlü taşıyıcı kodu istemciden iptal etmek, aile kaydına sunucu erişimini kesmez.
 
-**Yeniden değerlendirme** İki aile, iptal, istek yarışları, pasif saklama ve eski cihaz göçü staging’de geçtiğinde. [Geçiş planı](SECURITY_AND_PRIVACY.md#ayrı-aile-erişim-kararı-ve-geçiş-planı)
+**Yeniden değerlendirme** İki aile, iptal, istek yarışları, pasif saklama ve eski cihaz göçü staging’de geçtiğinde. [Geçiş planı](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
+
+## 2026-12-02 — Faz 2B.2 aile oturumu ve doğrulanmış aktarım
+
+**Durum** Aday uygulama yerel sentetik doğrulamadan geçti. Üretim kararı açık.
+
+**Bağlam** Eski kalıcı kod, aynı aile için erişim ve tanımlayıcı işlevlerini birlikte üstleniyordu. Aile cihazlarının çocuk e-postası olmadan yönetilebilmesi ve eski kayıtların güvenli saklanması gerekiyor.
+
+**Karar** Supabase Auth ile doğrulanmış veli ve anonim cihaz oturumu, özel şemada aile üyeliği, süreli davet ve sürümlü RPC kullanılır. Ham davet özetiyle temsil edilir. Eski aile satırları özel arşive alınır. Bağımsız doğrulama vakasıyla operatör aktarımı yapılır. Yalnızca cihazdaki eski değişiklikler yerel yedekle taşınabilir. [Önceki karar](#2026-12-02--aile-erişimi-yayın-önkoşulu) · [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
+
+**Gerekçe** Hesap, aile kimliği, cihaz üyeliği ve davet farklı yaşam sürelerine sahiptir. Sunucu üyelik denetimi, tarayıcının durumunu aşan iptal ve aile ayrımı sağlar.
+
+**Yeniden değerlendirme** Bağımsız inceleme, staging ve pilot doğrulandığında. Veli ilişkisi ve kurum rollerinin ayrıntıları Faz 6’da yeniden incelenir.
 
 ## 2026-12-02 — Öğrenme kanıtı ve PWA yüklemesi
 
@@ -98,7 +110,7 @@ Belirsiz noktalarda seçilen yollar:
 - Mini oyun skorları "en iyi skor" olarak tutulur. Quiz'de puan yoktur (ilk şartnameye uygun).
 - Alt menü 5 öğe: İzle, Top kimde?, Quiz, Oyunlar, Çiz. Sözlük ana sayfada.
 
-### Cihazlar arası eşitleme (Supabase)
+### Eski cihazlar arası eşitleme tasarımı (Faz 2B.1 öncesi)
 
 - **Neden:** Ailedeki oyuncuların profilleri, skorları ve çizdikleri oyunlar telefon, tablet ve bilgisayarda aynı görünsün diye. İlk şartnamedeki "backend yok" kararı bu isteğe göre değişti.
 - **Hesap/şifre yok:** Veri, ilk cihazın ürettiği 12 karakterlik bir **aile kodu** altında durur. Başka bir cihazda aile linkini (`#/aile/<kod>`) bir kez açmak yeterli. Kodu bilen herkes veriyi görebilir ve değiştirebilir; bu yüzden link sadece aileyle paylaşılır. İleride gerekirse gerçek hesaplara geçilebilir.
@@ -107,12 +119,7 @@ Belirsiz noktalarda seçilen yollar:
 - **Birleştirme kuralları (`src/sync/merge.ts`):** Profil ve çizilen oyunlarda en son değişen kazanır. Silinenler iz bırakır, başka cihazdan geri gelmez. Skorlarda en iyi skor korunur. Hangi oyuncunun seçili olduğu cihaza özeldir. Bir cihaz aileye katılınca oradaki veriler silinmez, aileninkiyle birleşir.
 - **Ne zaman eşitlenir:** Açılışta, her değişiklikten ~1 sn sonra, uygulamaya geri dönülünce, internet gelince ve açıkken 20 sn'de bir. İnternet yokken uygulama aynen çalışır.
 - **Sunucu yedekleri (`supabase/002_backups.sql`):** Aile verisi her gün ilk değiştiğinde, değişmeden önceki hâli `family_backups` tablosuna yedeklenir; son 30 gün tutulur. Ayarlar → Cihazlar arası eşitleme → Sunucudaki yedekler'den geri dönülür. Geri dönüş cihazda uygulanır ve eşitlemeyle bütün cihazlara yayılır.
-- **Kurulum:** Supabase'de proje aç, `supabase/schema.sql` ve ardından `supabase/002_backups.sql`'i SQL Editor'de çalıştır, Project URL ve `anon` anahtarını `.env.production` dosyasına yaz:
-  ```
-  VITE_SUPABASE_URL=https://xxxx.supabase.co
-  VITE_SUPABASE_ANON_KEY=eyJ...
-  ```
-  `anon` anahtarı gizli değildir (tarayıcıya zaten gider). Bu iki değer yoksa eşitleme kendiliğinden kapalıdır.
+- **Eski kurulum** İki SQL dosyası ve yayınlanabilir Supabase ayarlarıyla yapılıyordu. Güncel kurulum ve yayın işlemleri Faz 2B.2 belgesinde yer alır. [Güncel yayın koşulları](SECURITY_AND_PRIVACY.md#yayın-sırası-ve-geri-dönüş)
 - **Pozisyon: "Her pozisyon" varsayılan.** Küçük yaşta pozisyonlar oturmadığı için çocuk tek role kilitlenmesin diye, yeni profillerde varsayılan "Her pozisyon"dur ("Bilmiyorum" seçeneğinin yerine geçti; artık vurgusuz mod yok). Bu modda İzle ve Top kimde? her yeni oyunda çocuğu sırayla başka pozisyona koyar; Quiz bütün pozisyonlardan sorar ve her soruda çocuk o sorunun oyuncusudur. İzle ve Top kimde?'de "Sen kaçsın?" seçicisiyle pozisyon her an değiştirilebilir. Sabit pozisyon seçeneği duruyor.
 - **Top kimde? görevleri:** Serbest oyun alanının yanında 5 rehberli görev var (`src/engine/scenarioTasks.ts`). Her görevde çocuk belirli bir savunmacıdır; "topu 3'e ver", "2'yi köşeye sürükle" gibi adımları yapınca savunmacısının kural motoruna göre nereye gittiği ve nedeni gösterilir. Testler her görevin öğretmek istediği rolleri (yakın dur, pası kapat, yardım, pivotun arkası/yanı) gerçekten gösterdiğini doğrular.
 - **Öğrenme yolu:** Kullanıcıyla konuşulan sırayla kuruldu: önce karar soruları ve hücumun temel akışı, sonra serbest atış, hızlı hücum ve top çıkarma; en sona mevcut savunma oyunları. Dersler `src/learn/path.json` içinde veridir. Ders ilerlemesi profil başına `progress` alanında tutulur ve eşitlemede büyük olan (en son tamamlanma) kalır.

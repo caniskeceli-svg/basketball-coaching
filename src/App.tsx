@@ -131,8 +131,7 @@ function AppRoutes() {
     document.title = t('app.name');
   }, [settings.theme]);
   useSyncEngine();
-  // Aile linki: profil olmasa da (yeni cihaz) önce bunu göster.
-  if (route[0] === 'aile' && route[1]) return <FamilyJoin code={route[1]} onJoined={() => { markPicked(); setNeedPick(false); }} />;
+  if (route[0] === 'aile') return <FamilyJoin legacyLink={route[1] === 'legacy'} onJoined={() => { markPicked(); setNeedPick(false); }} />;
   if (!profile) {
     if (route[0] === 'p' && route[1]) return <SharedPlay payload={route[1]} />;
     if (route[0] === 'ayarlar') return <><a className="btn" href={href()}>{t('common.back')}</a><Settings /></>;

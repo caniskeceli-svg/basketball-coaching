@@ -4,6 +4,10 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış — Feature dalı
 
+- Veliler e-posta koduyla aile oluşturabilir veya ailesine geri dönebilir. Çocuk cihazları kısa süreli davetle bağlanır. Veli, bağlı cihazları ve günlük aile yedeklerini yönetebilir.
+- Cihaz bağlantısı kapatıldığında yerel kayıtlar kullanılmaya devam eder. Başka bir aileye geçilirken önceki kayıtlar Ayarlar’da ayrı bir geçiş yedeğinde saklanır.
+- Aile eşitlemesi yeni sunucu üyeliğine ve sürüm denetimine dayanır. Eski kalıcı kod bağlantıları yeni davet akışına yönlendirilir.
+
 - Rookie, Rising Star ve All-Star akademilerinde etkileşimli dersler, kısa maç senaryoları, gelişim ve tekrar ekranları.
 - Hücum ve savunma perspektifleri, Taktik Laboratuvarı ve genişletilmiş Basketball IQ Merkezi.
 - Yarım saha maç prototipinde üç görünüm, dokunmatik ve klavye kontrolleri, maç istatistikleri ve sanal koç.

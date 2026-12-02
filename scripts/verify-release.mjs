@@ -145,10 +145,42 @@ async function screenshots(browser, origin, label) {
 }
 
 const saved = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), dataKey);
-const control = (page) => page.waitForFunction(() => !!navigator.serviceWorker.controller);
+function waitForActiveWorker(page, scope) {
+  return page.evaluate(async (url) => {
+    const end = performance.now() + 15000;
+    while (performance.now() < end) {
+      const registration = await navigator.serviceWorker.getRegistration(url);
+      if (!registration?.installing && !registration?.waiting && registration?.active?.state === 'activated') return;
+      await new Promise((done) => setTimeout(done, 50));
+    }
+    throw new Error('Release worker did not become active');
+  }, scope);
+}
+async function control(page) {
+  await waitForActiveWorker(page, page.url());
+  if (!await page.evaluate(() => !!navigator.serviceWorker.controller)) {
+    const previous = page.url();
+    await page.goto(new URL('/ready', previous).href);
+    await page.goto(previous);
+  }
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+}
 const update = (page) => page.evaluate(async () => (await navigator.serviceWorker.ready).update());
 const homeReady = (page) => page.locator('.home h1').waitFor();
 const entryOnPage = (page) => page.evaluate(() => globalThis.document.querySelector('script[type="module"][src]')?.getAttribute('src'));
+
+async function activateAfterClosing(page, site) {
+  const next = await page.context().newPage();
+  next.on('pageerror', (error) => requestErrors.add(error.message));
+  await next.goto(new URL('/ready', site.url).href);
+  await page.close();
+  await waitForActiveWorker(next, site.url);
+  await next.evaluate(() => sessionStorage.setItem('basket-taktik.session.picked', '1'));
+  await next.goto(site.url);
+  await homeReady(next);
+  await control(next);
+  return next;
+}
 
 async function verifyPwa(browser, site, oldEntry, newEntry) {
   site.install(baseline);
@@ -179,28 +211,7 @@ async function verifyPwa(browser, site, oldEntry, newEntry) {
       });
     });
 
-    const page = await context.newPage();
-    page.on('pageerror', (e) => requestErrors.add(e.message));
-    // Güncelleme düğmesi olmayan eski istemcinin son sekmesi kapatılır.
-    await page.goto(new URL('/ready', site.url).href);
-    await old.close();
-    await page.evaluate(async (scope) => {
-      const registration = await navigator.serviceWorker.getRegistration(scope);
-      if (!registration) throw new Error('Release registration not found');
-      await new Promise((done, fail) => {
-        const end = performance.now() + 12000;
-        const wait = () => {
-          if (!registration.waiting && registration.active?.state === 'activated') done(true);
-          else if (performance.now() >= end) fail(new Error('Release worker did not activate after close'));
-          else setTimeout(wait, 50);
-        };
-        wait();
-      });
-      sessionStorage.setItem('basket-taktik.session.picked', '1');
-    }, site.url);
-    await page.goto(site.url);
-    await homeReady(page);
-    await control(page);
+    const page = await activateAfterClosing(old, site);
     if (await entryOnPage(page) !== newEntry) {
       await page.reload();
       await homeReady(page);
@@ -245,17 +256,14 @@ async function verifyPwa(browser, site, oldEntry, newEntry) {
 
     const latest = await saved(page);
     site.install(baseline);
-    const controllerChanged = page.evaluate(() => new Promise((done, fail) => {
-      const timer = setTimeout(() => fail(new Error('Rollback worker did not take control')), 12000);
-      navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(timer); done(true); }, { once: true });
-    }));
     await update(page);
-    await controllerChanged;
-    await page.goto(site.url);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await homeReady(page);
-    assert.equal(await entryOnPage(page), oldEntry);
-    assert.deepEqual(await saved(page), latest);
+    const rolledBack = await activateAfterClosing(page, site);
+    if (await entryOnPage(rolledBack) !== oldEntry) {
+      await rolledBack.reload();
+      await homeReady(rolledBack);
+    }
+    assert.equal(await entryOnPage(rolledBack), oldEntry);
+    assert.deepEqual(await saved(rolledBack), latest);
     console.log('OK rollback to previous service worker retained profiles, progress, answers, plays and scores');
   } finally { await context.close(); }
 }

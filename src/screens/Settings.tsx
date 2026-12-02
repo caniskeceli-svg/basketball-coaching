@@ -8,6 +8,7 @@ import { useAppState } from '../state/AppState';
 import * as store from '../state/store';
 import { exportBackup, exportPublicPlays, MAX_BACKUP_BYTES, mergeBackupFile, parseBackupFile, type BackupFile } from '../state/backup';
 import { LANGS, getLang, saveLang, t } from '../i18n';
+import { familyConnection } from '../sync/client';
 
 function downloadText(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -136,13 +137,15 @@ export function Settings() {
               {backups.map((b) => (
                 <li key={b.key}>
                   <span>
-                    {t(b.key === 'safety' ? 'backup.safety' : b.key === 'today' ? 'backup.today' : 'backup.prev')} · {b.date.slice(0, 10)}
+                    {t(b.key === 'safety' ? 'backup.safety' : b.key === 'today' ? 'backup.today' : b.key === 'prev' ? 'backup.prev' : 'sync.localArchive')} · {b.date.slice(0, 10)}
                     <br />
                     <small className="hint">{t('backup.counts', { profiles: b.profiles, plays: b.plays })}</small>
                   </span>
                   <button
                     className="btn btn-small"
                     onClick={() => {
+                      const connection = familyConnection();
+                      if (connection && connection.familyId !== b.familyScope) { flash(t('sync.leaveToRestore')); return; }
                       if (window.confirm(t('backup.restoreConfirm'))) flash(store.restoreBackup(b.key) ? t('backup.restored') : t('backup.importBad'));
                     }}
                   >
@@ -166,7 +169,12 @@ export function Settings() {
         <Modal title={t(backupDialog === 'private' ? 'backup.privateTitle' : backupDialog === 'public' ? 'backup.publicTitle' : 'backup.restoreFileTitle')} onClose={() => setBackupDialog(null)}>
           <p>{t(backupDialog === 'private' ? 'backup.privateHint' : backupDialog === 'public' ? 'backup.publicHint' : 'backup.restoreFileHint')}</p>
           {backupDialog === 'public' && <p>{t('backup.publicPreview', { n: data.myPlays.length })}</p>}
-          {typeof backupDialog === 'object' && <p>{t('backup.counts', { profiles: backupDialog.profiles.length, plays: backupDialog.myPlays.length })}</p>}
+          {typeof backupDialog === 'object' && (
+            <>
+              <p>{t('backup.counts', { profiles: backupDialog.profiles.length, plays: backupDialog.myPlays.length })}</p>
+              {familyConnection() && <p>{t('sync.importSharing')}</p>}
+            </>
+          )}
           <button className="btn btn-primary btn-big" onClick={confirmBackup}>
             {t(backupDialog === 'private' ? 'backup.privateConfirm' : backupDialog === 'public' ? 'backup.publicDownload' : 'backup.restore')}
           </button>
