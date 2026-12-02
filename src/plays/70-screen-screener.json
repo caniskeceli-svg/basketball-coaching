@@ -1,0 +1,264 @@
+{
+  "id": "screen-screener",
+  "title": {
+    "tr": "Perdeciye perde",
+    "en": "Screen the screener"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Perde kuran oyuncu, işini bitirince kendisi de bir perdeden çıkar: savunma iki kez karar vermek zorunda.",
+    "en": "The screener, after screening, comes off a screen too: the defense has to decide twice."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 3
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 6.2
+        },
+        "O5": {
+          "x": 7.6,
+          "y": 6
+        },
+        "D1": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D2": {
+          "x": 13.4,
+          "y": 2.9
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 5.3
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 5.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top sağ kanatta 1'de. 3 sol blok yanında, 4 sol dirsekte, 5 ortada.",
+        "en": "The ball is with 1 on the right wing. 3 near the left block, 4 at the left elbow, 5 in the middle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 5.6,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 3.6,
+          "y": 3.8
+        },
+        "O5": {
+          "x": 7.6,
+          "y": 6
+        },
+        "D1": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D2": {
+          "x": 13.4,
+          "y": 2.9
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 3.9
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 5.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "4 aşağı inip 3'e perde kurar; 3 boyalının üstüne kat eder.",
+        "en": "4 goes down to screen for 3; 3 cuts across the top of the paint."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 5.6,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 3.6,
+          "y": 3.8
+        },
+        "O5": {
+          "x": 4.2,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 6
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.4
+        },
+        "D3": {
+          "x": 5.4,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 3.8,
+          "y": 4.6
+        },
+        "D5": {
+          "x": 4.8,
+          "y": 6.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "Şimdi 5, perdeyi bitiren 4'ün savunmacısına perde kurar.",
+        "en": "Now 5 screens the defender of 4, who just finished screening."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Perdeciye perde!",
+          "en": "Screen the screener!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 5.6,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 6.4,
+          "y": 9.2
+        },
+        "O5": {
+          "x": 4.2,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 11.4,
+          "y": 6.6
+        },
+        "D2": {
+          "x": 10,
+          "y": 4.7
+        },
+        "D3": {
+          "x": 6.1,
+          "y": 6.5
+        },
+        "D4": {
+          "x": 6.5,
+          "y": 8.2
+        },
+        "D5": {
+          "x": 5.1,
+          "y": 6.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "4 tepeye çıkar ve topu alır; savunmacısı iki perdeye takıldı.",
+        "en": "4 comes to the top and catches; the defender got caught by two screens."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "Önce 3 için perde kur, sonra 5'in perdesinden tepeye çık.",
+        "en": "Screen for 3 first, then come off 5's screen to the top."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "4 perdeyi bitirince ona perde kur.",
+        "en": "When 4 finishes the screen, screen for 4."
+      }
+    }
+  },
+  "academy": "allstar"
+}

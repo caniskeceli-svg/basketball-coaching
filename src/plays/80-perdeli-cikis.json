@@ -1,0 +1,203 @@
+{
+  "id": "perdeli-cikis",
+  "title": {
+    "tr": "Perdeli yan çizgi çıkarma",
+    "en": "Screen-based sideline inbound"
+  },
+  "category": "cizgi-disi",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Yan çizgiden çıkarken iki perde art arda: önce topa gelen kurtulur, sonra perdeci potaya döner.",
+    "en": "A sideline inbound with two screens in a row: first the player coming to the ball gets free, then the screener rolls."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 10.4,
+          "y": 4
+        },
+        "O2": {
+          "x": 15.6,
+          "y": 7.2
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 10
+        },
+        "O4": {
+          "x": 2,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 11.6,
+          "y": 6
+        },
+        "D1": {
+          "x": 9.8,
+          "y": 3.5
+        },
+        "D2": {
+          "x": 14.7,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 8.7,
+          "y": 9.2
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 12.6,
+          "y": 6.1
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": {
+        "tr": "2 yan çizgiden topu sokacak; 5 ve 1 yakın.",
+        "en": "2 will inbound from the sideline; 5 and 1 are close by."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.6,
+          "y": 8.8
+        },
+        "O2": {
+          "x": 15.6,
+          "y": 7.2
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 10
+        },
+        "O4": {
+          "x": 2,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 10.8,
+          "y": 4.8
+        },
+        "D1": {
+          "x": 13.5,
+          "y": 7.9
+        },
+        "D2": {
+          "x": 14.7,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 8.7,
+          "y": 9.2
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 11.7,
+          "y": 5.1
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "5, 1'in savunmacısına perde kurar; 1 perdeden topa doğru çıkar.",
+        "en": "5 screens 1's defender; 1 comes off the screen toward the ball."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.6,
+          "y": 8.8
+        },
+        "O2": {
+          "x": 15.6,
+          "y": 7.2
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 10
+        },
+        "O4": {
+          "x": 2,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 2.8
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 7.3
+        },
+        "D2": {
+          "x": 14.2,
+          "y": 6.2
+        },
+        "D3": {
+          "x": 7.9,
+          "y": 8.4
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 3.5
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 2.3
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Savunmacılar 1'e takıldı; perdeci 5 potaya döner ve pası alır.",
+        "en": "The defenders got stuck on 1; the screener, 5, rolls to the basket and catches."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "1'e perde kur, sonra potaya dön.",
+        "en": "Screen for 1, then roll to the basket."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Perdeden topa gel; kapalıysa perdeci boştur.",
+        "en": "Come off the screen to the ball; if you are covered, the screener is open."
+      }
+    }
+  },
+  "academy": "allstar"
+}

@@ -1,0 +1,216 @@
+{
+  "id": "rotasyon",
+  "title": {
+    "tr": "Skip pasa karşı rotasyon",
+    "en": "Rotating on a skip pass"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Top ters tarafa uçarken en yakın savunmacı köşeye koşar, diğerleri bir yer kayar.",
+    "en": "As the ball flies to the far side, the nearest defender runs to the corner and the others rotate one spot."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 12.6,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 6,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 10.4,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 4.2,
+          "y": 2.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": {
+        "tr": "Top sağda; savunma sağa kaydı. 5 sol köşede.",
+        "en": "The ball is on the right and the defense has shifted. 5 is in the left corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7.2,
+          "y": 7
+        },
+        "D2": {
+          "x": 12,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D5": {
+          "x": 2.2,
+          "y": 2.4
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "Skip pas! 5'in savunmacısı köşeye koşar, 3'ün savunmacısı aşağı, 1'in savunmacısı ortaya kayar.",
+        "en": "Skip pass! 5's defender sprints to the corner, 3's defender drops, 1's defender slides to the middle."
+      },
+      "focusNote": {
+        "D5": {
+          "tr": "Koş, son adımlar kısa!",
+          "en": "Sprint, short last steps!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7.2,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 9,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 1.8,
+          "y": 2.4
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "Top 3'e gelince 3'ün savunmacısı yaklaşır. Rotasyon: herkes bir yer, kimse boş değil.",
+        "en": "When the ball goes to 3, 3's defender closes out. Rotation: everyone one spot, nobody open."
+      }
+    }
+  ],
+  "roles": {
+    "D5": {
+      "task": {
+        "tr": "Köşeye en yakın sensin: koş, kısa adımlarla yaklaş.",
+        "en": "You are nearest the corner: sprint, close out with short steps."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "5'in adamını sen al: boyalıya kay.",
+        "en": "Take 5's player: sink to the paint."
+      }
+    }
+  },
+  "academy": "allstar"
+}

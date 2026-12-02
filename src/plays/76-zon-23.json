@@ -1,0 +1,246 @@
+{
+  "id": "zon-23",
+  "title": {
+    "tr": "2-3 alan savunmasının mantığı",
+    "en": "How a 2-3 zone works"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İki oyuncu önde, üçü arkada; herkes bir bölgeyi korur ve top hareket ettikçe bölge kayar.",
+    "en": "Two in front, three in back; each defender guards an area that shifts as the ball moves."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 5.6
+        },
+        "D1": {
+          "x": 6.2,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 8.8,
+          "y": 7.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.4
+        },
+        "D4": {
+          "x": 11.6,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "2-3 alan: iki savunmacı önde, üçü arkada. Herkes bir bölgeyi korur.",
+        "en": "2-3 zone: two defenders in front, three in back. Each guards an area."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 5.6
+        },
+        "D1": {
+          "x": 8.2,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 3
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "Top kanada gidince bütün alan o tarafa kayar.",
+        "en": "When the ball goes to the wing, the whole zone shifts that way."
+      },
+      "focusNote": {
+        "D4": {
+          "tr": "Köşe ve bloğa hazır ol.",
+          "en": "Be ready for the corner and the block."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 5.6
+        },
+        "D1": {
+          "x": 8.6,
+          "y": 6.8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 6,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 13.2,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 2.6
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "Köşeye pas: arkadaki köşeye çıkar, orta bloğa kayar. Bazı yaş liglerinde alan savunması yasaktır.",
+        "en": "Pass to the corner: the back defender steps out and the middle slides to the block. Some youth leagues don't allow zone defense."
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "Önde sol bölge: topa çık, tepeyi kapat.",
+        "en": "Front left area: pressure the ball, cover the top."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Ortada arkada: boyalıyı ve pivotu koru.",
+        "en": "Back middle: protect the paint and the post."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Arkada sağ: köşe ve blok senin.",
+        "en": "Back right: the corner and the block are yours."
+      }
+    }
+  },
+  "academy": "allstar"
+}

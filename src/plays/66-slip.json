@@ -1,0 +1,212 @@
+{
+  "id": "slip",
+  "title": {
+    "tr": "Slip: perdeyi kurmadan kaç",
+    "en": "The slip: leave before the screen"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Savunmacılar perdeyi erken konuşup sıkıştırmaya gelirse perdeci perdeyi kurmadan potaya kaçar.",
+    "en": "If the defenders call the screen early and jump the ball, the screener slips to the basket without setting it."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 9.2,
+          "y": 5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 4.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede; 5 perdeye geliyor.",
+        "en": "The ball is at the top; 5 is coming to screen."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 7.8
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 7,
+          "y": 8.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "5 perdeye yaklaşırken iki savunmacı da topa döner ve 1'i sıkıştırmaya hazırlanır.",
+        "en": "As 5 approaches, both defenders turn to the ball to trap 1."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "İkisi de topa baktı: kaç!",
+          "en": "Both are looking at the ball: slip!"
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.8,
+          "y": 3.2
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 7.2,
+          "y": 7.6
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "5 perdeyi kurmadan potaya kaçar; 1 havadan pas verir.",
+        "en": "5 slips to the basket without screening; 1 lofts the pass over."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "İki savunmacı topa döndüyse perdeyi kurma, hemen potaya kaç.",
+        "en": "If both defenders turn to the ball, don't set it: slip straight to the basket."
+      },
+      "decide": {
+        "tr": "Kendi savunmacın perdeden önce topa çıkınca.",
+        "en": "When your defender jumps to the ball before the screen."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Topa erken çıkarsan perdeci arkana kaçabilir.",
+        "en": "If you jump to the ball early, the screener can slip behind you."
+      }
+    }
+  },
+  "academy": "allstar"
+}

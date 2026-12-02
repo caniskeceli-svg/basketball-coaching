@@ -115,6 +115,8 @@ export function aiTarget(s: MatchState, p: Player): Point {
     return p.pos;
   }
   if (!offense) {
+    // Senaryo: çizgi dışında top çıkaranın savunmacısı topun bir yanında bekler (oyun başlayınca serbest).
+    if (p.anchor && !p.human && s.phase !== 'live') return p.anchor;
     const help = helpNeeded(s);
     if (help && p.matchup !== help.handler.id) {
       // En yakın yardımcı savunmacı gider.
@@ -126,6 +128,7 @@ export function aiTarget(s: MatchState, p: Player): Point {
   }
   const h = holderOf(s);
   if (h && h.id === p.id) return p.pos; // top sürücüsü ayrı karar verir
+  if (p.anchor && !p.human) return p.anchor;
   // Perde: yerine git ve kur; sonra potaya dön (roll) ya da açıl (pop).
   if (p.screen && h) {
     if (p.screen.state === 'move' || p.screen.state === 'set') return screenSpot(s, p, byId(s, p.screen.for));

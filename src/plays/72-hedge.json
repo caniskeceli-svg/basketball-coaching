@@ -1,0 +1,214 @@
+{
+  "id": "hedge",
+  "title": {
+    "tr": "Pick and roll savunması: hedge",
+    "en": "Defending the pick and roll: hedge"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Perdecinin savunmacısı kısa süre topun önüne çıkar, arkadaşı yetişince hızla kendi adamına döner.",
+    "en": "The screener's defender briefly jumps in front of the ball, then sprints back to their player once the teammate recovers."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 7.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "5, 1'in savunmacısına perde kurdu.",
+        "en": "5 has set a screen on 1's defender."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.4,
+          "y": 8.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 9.2,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 10,
+          "y": 7.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "1 sağa sürer; 5'in savunmacısı önüne çıkıp onu yana iter (hedge).",
+        "en": "1 drives right; 5's defender jumps in front and pushes them wide (hedge)."
+      },
+      "focusNote": {
+        "D5": {
+          "tr": "Çık, it, ama uzun kalma.",
+          "en": "Jump out, push, but don't stay long."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.4,
+          "y": 8.4
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 4.2
+        },
+        "D1": {
+          "x": 10,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "1'in savunmacısı yetişince 5'in savunmacısı hızla potaya dönen 5'e döner.",
+        "en": "Once 1's defender catches up, 5's defender sprints back to 5 on the roll."
+      }
+    }
+  ],
+  "roles": {
+    "D5": {
+      "task": {
+        "tr": "Topun önüne bir iki adım çık, top süreni yana it, sonra 5'e dön.",
+        "en": "Jump one or two steps in front of the ball, push the dribbler wide, then recover to 5."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Perdenin üstünden geç ve topu yeniden al.",
+        "en": "Fight over the screen and pick the ball back up."
+      }
+    }
+  },
+  "academy": "allstar"
+}

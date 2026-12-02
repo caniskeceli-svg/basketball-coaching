@@ -1,0 +1,275 @@
+{
+  "id": "skip-pass",
+  "title": {
+    "tr": "Skip pas: savunmanın üstünden",
+    "en": "The skip pass: over the defense"
+  },
+  "category": "temel",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Savunma topun tarafına yığılınca bir oyuncuyu atlayıp ters köşeye uzun pas.",
+    "en": "When the defense crowds the ball side, skip a player with a long pass to the far corner."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 9.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 5.1,
+          "y": 5.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede; 5 sol köşede.",
+        "en": "The ball is at the top; 5 is in the left corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 7.4
+        },
+        "D2": {
+          "x": 12.6,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 6,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 10.4,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 4.2,
+          "y": 2.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": {
+        "tr": "Top sağa gider; bütün savunma sağa kayar, 5'in savunmacısı boyalıda.",
+        "en": "The ball goes right; the whole defense shifts and 5's defender is in the paint."
+      },
+      "focusNote": {
+        "D5": {
+          "tr": "Yardımdasın ama köşe çok uzak.",
+          "en": "You are in help, but the corner is far away."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 7.6,
+          "y": 2.2
+        },
+        "D3": {
+          "x": 2.1,
+          "y": 4.9
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 1.2
+        },
+        "D5": {
+          "x": 1.9,
+          "y": 1.6
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "2 bir oyuncuyu atlayıp sol köşeye uzun pas atar.",
+        "en": "2 skips a player with a long pass to the left corner."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Hazır yakala, savunmacın koşarak geliyor.",
+          "en": "Catch ready; your defender is sprinting over."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13.6,
+          "y": 4.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 7.6,
+          "y": 2.2
+        },
+        "D3": {
+          "x": 2.1,
+          "y": 4.9
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 1.2
+        },
+        "D5": {
+          "x": 2,
+          "y": 2.4
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "Savunmacı uzaktan koşarak gelir; 5 ya şut atar ya da yanından sürer.",
+        "en": "The defender sprints from far away; 5 shoots or drives past."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Savunma kaydıysa ters köşeye skip pas: hava pası, savunmacıların üstünden.",
+        "en": "If the defense has shifted, skip it to the far corner: an air pass over the defenders."
+      },
+      "decide": {
+        "tr": "Köşedekinin savunmacısı yardımdaysa.",
+        "en": "When the corner player's defender is in help."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "Ters köşede ellerin hazır bekle.",
+        "en": "Wait ready in the far corner."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Yardımdan dönerken köşeye uzun yol var: erken dön.",
+        "en": "Recovering from help, the corner is far: start back early."
+      }
+    }
+  },
+  "academy": "allstar"
+}

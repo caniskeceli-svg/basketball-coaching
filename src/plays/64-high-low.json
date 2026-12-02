@@ -1,0 +1,268 @@
+{
+  "id": "high-low",
+  "title": {
+    "tr": "High-low: dirsekten pivota",
+    "en": "High-low: from the elbow to the post"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Yukarıdaki uzun topu alır, aşağıdaki uzun savunmacısını arkasına alıp kilitler: yukarıdan aşağı pas.",
+    "en": "The high big catches, the low big seals the defender behind: a pass from high to low."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 9.5,
+          "y": 2.2
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "İki uzun bloklarda; top tepede.",
+        "en": "Both bigs on the blocks; the ball is at the top."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 6.2
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 8.2,
+          "y": 7.7
+        },
+        "D2": {
+          "x": 11.3,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 9.2,
+          "y": 5.3
+        },
+        "D5": {
+          "x": 6.2,
+          "y": 2.6
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "4 sağ dirseğe çıkar ve topu alır.",
+        "en": "4 flashes to the right elbow and catches."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 6.2
+        },
+        "O5": {
+          "x": 6.2,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 8.2,
+          "y": 7.7
+        },
+        "D2": {
+          "x": 11.3,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 5.3
+        },
+        "D4": {
+          "x": 9.2,
+          "y": 5.3
+        },
+        "D5": {
+          "x": 6.4,
+          "y": 3.4
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "5 savunmacısını sırtıyla üst tarafta kilitler, potaya yakın el ister.",
+        "en": "5 seals the defender on the high side and asks for it near the rim."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Kilitle, eli yukarıda göster.",
+          "en": "Seal and show a high hand."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 6.2
+        },
+        "O5": {
+          "x": 6.2,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 7.5
+        },
+        "D2": {
+          "x": 10,
+          "y": 3.6
+        },
+        "D3": {
+          "x": 3.3,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 8.6,
+          "y": 4
+        },
+        "D5": {
+          "x": 7,
+          "y": 1.8
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "4 yukarıdan aşağıya, savunmacının ulaşamayacağı tarafa pas verir.",
+        "en": "4 passes high to low, to the side the defender can't reach."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "Dirseğe çık, topu al, aşağıdaki 5'e bak.",
+        "en": "Flash to the elbow, catch, look low to 5."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "Savunmacını sırtınla kilitle, eli yukarıda hedef göster.",
+        "en": "Seal your defender with your back and show a high target."
+      },
+      "receive": {
+        "tr": "Savunmacın üstte kalınca.",
+        "en": "When your defender is stuck on the high side."
+      }
+    }
+  },
+  "academy": "allstar"
+}

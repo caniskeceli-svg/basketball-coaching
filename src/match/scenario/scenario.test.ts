@@ -31,7 +31,24 @@ function bot(sc: MatchScenario, s: MatchState, t: number, mem: { screenAt: numbe
   if (s.ball.kind === 'shot' || s.ball.kind === 'loose') return { ...idle, move: toward(me.pos, s.ballPos), sprint: true };
   if (mine) {
     const b = best();
-    if (want('hold')) {
+    if (want('feedPost')) {
+      const low = [...mates].sort((a, b) => dist(a.pos, BASKET) - dist(b.pos, BASKET))[0]!;
+      return { ...idle, move: toward(me.pos, low.pos), pass: t > 0.4 };
+    }
+    if (want('longPass')) {
+      const far = [...mates].sort((a, b) => dist(b.pos, me.pos) - dist(a.pos, me.pos))[0]!;
+      return { ...idle, move: toward(me.pos, far.pos), pass: t > 0.4 };
+    }
+    const late = conds.find((c) => c.k === 'score' && c.after);
+    if (late && late.k === 'score' && t < late.after! - 2.2) return { ...idle, move: { x: Math.sin(t * 2) * 0.6, y: 0.2 } };
+    const three = conds.some((c) => c.k === 'score' && c.pts === 3);
+    if (three) {
+      if (dist(me.pos, BASKET) > 6.9 && nearestOpponentDist(s, me) >= 1.6) return { ...idle, shoot: true };
+      const open3 = mates.find((m) => dist(m.pos, BASKET) > 6.9 && nearestOpponentDist(s, m) >= 2 && laneClearance(s, me, m) >= 1);
+      if (open3 && t > 0.6) return { ...idle, move: toward(me.pos, open3.pos), pass: true };
+      return { ...idle, move: toward(me.pos, { x: 2.4, y: 7.6 }), sprint: true };
+    }
+    if (want('hold') || want('keep')) {
       const opp = s.players.find((p) => p.team === 'away')!;
       const away = unit(sub(me.pos, opp.pos));
       return { ...idle, move: { x: away.x + Math.sin(t * 2) * 0.8, y: away.y * 0.5 + 0.3 }, sprint: true };
@@ -54,6 +71,13 @@ function bot(sc: MatchScenario, s: MatchState, t: number, mem: { screenAt: numbe
     }
     if ((want('score') && !want('passOpen') && sc.format === '1v1') || (sc.id === 'rs-bire-sifir')) {
       return dist(me.pos, BASKET) < 2 ? { ...idle, shoot: true } : { ...idle, move: toward(me.pos, BASKET), sprint: true };
+    }
+    const onlyScore = conds.every((c) => c.k === 'score');
+    if (onlyScore && !three) {
+      const d = nearestOpponentDist(s, me);
+      if (dist(me.pos, BASKET) < 2.2) return { ...idle, shoot: true };
+      if (d < 1.0 && b && laneClearance(s, me, b) >= 1) return { ...idle, move: toward(me.pos, b.pos), pass: true };
+      return { ...idle, move: toward(me.pos, BASKET), sprint: true };
     }
     if (want('driveKick') && dist(me.pos, BASKET) > 4.3) return { ...idle, move: toward(me.pos, { x: 5.4, y: 3.0 }), sprint: true };
     if (want('score') && dist(me.pos, BASKET) < 2) return { ...idle, shoot: true };
@@ -98,7 +122,7 @@ describe('maç motoru eğitim senaryoları', () => {
     });
     it(`${sc.id}: oynanabilir (bot 6 denemenin en az birinde başarıyor)`, () => {
       const results = [1, 2, 3, 4, 5, 6].map((seed) => play(sc, seed, true));
-      expect(results.some((r) => r && r.kind !== 'fail'), JSON.stringify(results)).toBe(true);
+      expect(results.some((r) => r && r.kind !== "fail"), JSON.stringify(results)).toBe(true);
     });
   }
   it('hiçbir şey yapmamak hücum senaryolarının çoğunu çözmez', () => {

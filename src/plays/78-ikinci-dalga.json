@@ -1,0 +1,262 @@
+{
+  "id": "ikinci-dalga",
+  "title": {
+    "tr": "İkinci dalga: geçişte perde",
+    "en": "Secondary break: a drag screen"
+  },
+  "category": "hizli-hucum",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Hızlı hücum bitmeden geriden gelen uzun top sürene perde kurar: savunma yerleşmeden pick and roll.",
+    "en": "Before the break ends, the trailing big screens for the dribbler: a pick and roll before the defense is set."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 15
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 10
+        },
+        "O4": {
+          "x": 8,
+          "y": 20
+        },
+        "O5": {
+          "x": 5,
+          "y": 22
+        },
+        "D1": {
+          "x": 7.2,
+          "y": 12
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 8
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 8
+        },
+        "D4": {
+          "x": 6.4,
+          "y": 5
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 3.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Hızlı hücum: kanatlar önde, 4 geriden geliyor.",
+        "en": "Fast break: the wings are ahead and 4 is trailing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.6,
+          "y": 10.8
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 10
+        },
+        "O4": {
+          "x": 7.6,
+          "y": 11.6
+        },
+        "O5": {
+          "x": 5,
+          "y": 22
+        },
+        "D1": {
+          "x": 6.8,
+          "y": 9.8
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 7
+        },
+        "D4": {
+          "x": 7.2,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 3.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "1 tepeye gelir; 4 geriden koşup 1'in savunmacısına perde kurar.",
+        "en": "1 reaches the top; 4 trails and screens 1's defender."
+      },
+      "focusNote": {
+        "4": {
+          "tr": "Koşarken perde kur: drag perde.",
+          "en": "Screen on the run: a drag screen."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 4.4,
+          "y": 7.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 10
+        },
+        "O4": {
+          "x": 7.8,
+          "y": 4.6
+        },
+        "O5": {
+          "x": 5,
+          "y": 22
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.6
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 6.8
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 3.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "1 perdeyle sola sürer, 4 potaya döner; savunmacılar kimin kimi alacağını konuşuyor.",
+        "en": "1 drives left off the screen and 4 rolls; the defenders are still sorting out who takes whom."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 4.4,
+          "y": 7.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 10
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 10
+        },
+        "O4": {
+          "x": 7.8,
+          "y": 4.6
+        },
+        "O5": {
+          "x": 5,
+          "y": 22
+        },
+        "D1": {
+          "x": 6.4,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.6
+        },
+        "D4": {
+          "x": 5.4,
+          "y": 6.8
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 3.4
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "Savunma yerleşmeden pas: dönen 4 boş kalır.",
+        "en": "A pass before the defense is set: the rolling 4 is open."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "Geriden gelirken tepede 1'e perde kur.",
+        "en": "As you trail, screen for 1 at the top."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Perdeyi hemen kullan; savunma geri dönüşte karışık.",
+        "en": "Use the screen right away; the defense is still sorting itself out."
+      }
+    }
+  },
+  "academy": "allstar"
+}

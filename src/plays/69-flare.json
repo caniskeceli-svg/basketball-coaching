@@ -1,0 +1,259 @@
+{
+  "id": "flare",
+  "title": {
+    "tr": "Flare perde: dışarı aç",
+    "en": "The flare screen"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Toptan uzaklaşan şutçu için perde: şutçu potadan uzağa, köşeye doğru açılır.",
+    "en": "A screen for a shooter moving away from the ball: the shooter fades away from the basket toward the wing."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 5.4,
+          "y": 8.4
+        },
+        "O4": {
+          "x": 4.6,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 6.4,
+          "y": 8.3
+        },
+        "D4": {
+          "x": 5.6,
+          "y": 6.3
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede; 3 sol tepede, 4 sol dirsekte.",
+        "en": "The ball is at the top; 3 at the left slot, 4 at the left elbow."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 5.4,
+          "y": 8.4
+        },
+        "O4": {
+          "x": 4.8,
+          "y": 7.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 6.8
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 6.1
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "screen",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "Top sağa gider; 4, 3'ün savunmacısının iç tarafına perde kurar.",
+        "en": "The ball goes right; 4 screens the inside of 3's defender."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 1.6,
+          "y": 7
+        },
+        "O4": {
+          "x": 4.8,
+          "y": 7.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.1,
+          "y": 7.2
+        },
+        "D4": {
+          "x": 6,
+          "y": 7.8
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "3 perdenin yanından dışarı fade eder; top tepeye döner.",
+        "en": "3 fades off the screen to the wing; the ball comes back to the top."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 1.6,
+          "y": 7
+        },
+        "O4": {
+          "x": 4.8,
+          "y": 7.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8.3
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 2.3,
+          "y": 6.3
+        },
+        "D4": {
+          "x": 3.7,
+          "y": 6.9
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 2.9
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "1 açılan 3'e verir: savunmacı perdenin arkasında kaldı.",
+        "en": "1 hits 3 on the fade: the defender is stuck behind the screen."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "Perdenin yanından dışarı, kanada fade et; ayakların hazır.",
+        "en": "Fade off the screen to the wing with your feet ready."
+      }
+    },
+    "O4": {
+      "task": {
+        "tr": "3'ün savunmacısının iç tarafına perde kur.",
+        "en": "Set the screen on the inside of 3's defender."
+      }
+    }
+  },
+  "academy": "allstar"
+}

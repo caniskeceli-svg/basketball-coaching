@@ -1,0 +1,234 @@
+{
+  "id": "zon-32",
+  "title": {
+    "tr": "3-2 alan savunmasının mantığı",
+    "en": "How a 3-2 zone works"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Üç oyuncu önde, ikisi arkada: dış şutları zorlar, köşeler ve dirsek arası zayıftır.",
+    "en": "Three in front, two in back: it bothers outside shots, but the corners and the gap below the elbow are weak."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11.2,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 3.8,
+          "y": 6.6
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 10.6,
+          "y": 2.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "3-2 alan: üç önde, iki arkada. Dış şutlara baskı yapar.",
+        "en": "3-2 zone: three in front, two in back. It pressures outside shots."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 5.8,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 9,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 6.4
+        },
+        "D4": {
+          "x": 3,
+          "y": 3
+        },
+        "D5": {
+          "x": 7.6,
+          "y": 3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "Top sol kanatta; alan sola kayar.",
+        "en": "The ball is on the left wing; the zone shifts left."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 6,
+          "y": 6.8
+        },
+        "D2": {
+          "x": 8.6,
+          "y": 6.2
+        },
+        "D3": {
+          "x": 3,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 1.8,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 4.8,
+          "y": 2.8
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        }
+      ],
+      "text": {
+        "tr": "Köşeye pas: arkadaki köşeye koşar, öbür arka oyuncu bloğa kayar. Ortadaki 5 boşalabilir: zayıf nokta.",
+        "en": "Pass to the corner: the back defender runs out and the other slides to the block. 5 in the middle may come open: the weak spot."
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "Önde orta: topa baskı, ortayı kapat.",
+        "en": "Front middle: pressure the ball, close the middle."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Arkada sol: köşeye ve bloğa sen çıkarsın.",
+        "en": "Back left: you cover the corner and the block."
+      }
+    }
+  },
+  "academy": "allstar"
+}

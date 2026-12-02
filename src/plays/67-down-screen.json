@@ -1,0 +1,208 @@
+{
+  "id": "down-screen",
+  "title": {
+    "tr": "Aşağı perde (down screen)",
+    "en": "The down screen"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Yukarıdaki oyuncu aşağı inip kanattaki arkadaşının savunmacısına perde kurar; arkadaş yukarı çıkar.",
+    "en": "A player from up top goes down to screen the wing's defender; the wing comes up."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 5.6,
+          "y": 8.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 3
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 9.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 7
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 4.2
+        },
+        "D4": {
+          "x": 9.3,
+          "y": 8.4
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [],
+      "text": {
+        "tr": "Top sağ tepede 4'te. 3 sol blok yanında, 1 sol tepede.",
+        "en": "The ball is with 4 at the right slot. 3 is near the left block, 1 at the left slot."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 3.4,
+          "y": 4.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.6,
+          "y": 3
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 9.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 5.5,
+          "y": 5.2
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 7
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 4.2
+        },
+        "D4": {
+          "x": 9.3,
+          "y": 8.4
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 2.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "1 aşağı inip 3'ün savunmacısına perde kurar.",
+        "en": "1 goes down and screens 3's defender."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Aşağı in, dur.",
+          "en": "Go down and stop."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 4.8,
+          "y": 3
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7
+        },
+        "O4": {
+          "x": 9.6,
+          "y": 9.4
+        },
+        "O5": {
+          "x": 10.3,
+          "y": 2.4
+        },
+        "D1": {
+          "x": 5.5,
+          "y": 2.6
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.7
+        },
+        "D3": {
+          "x": 3.1,
+          "y": 6.3
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 7.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "3 perdeden yukarı kanada çıkar ve topu alır; 1 boyalıya döner.",
+        "en": "3 comes up off the screen to the wing and catches; 1 turns to the paint."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "Perdeyi bekle, savunmacını perdeye götür, kanada yukarı çık.",
+        "en": "Wait for the screen, walk your defender into it, come up to the wing."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Aşağı in, 3'ün savunmacısına perde kur, sonra boşluğa açıl.",
+        "en": "Go down, screen 3's defender, then pop into space."
+      }
+    }
+  },
+  "academy": "allstar"
+}

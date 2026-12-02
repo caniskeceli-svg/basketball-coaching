@@ -16,7 +16,9 @@ export type Cond =
   /** Kullanıcı pas aldı (isteğe bağlı: potaya şu kadar yakınken). */
   | { k: 'catch'; near?: number; short?: true }
   /** Kullanıcı ya da takımı sayı attı (isteğe bağlı: senaryonun ilk `within` saniyesinde). */
-  | { k: 'score'; by: 'user' | 'team'; within?: number }
+  | { k: 'score'; by: 'user' | 'team'; within?: number; after?: number; pts?: number }
+  /** Süre bitene kadar top hücumda kaldı (kayıp yok, rakip ribaund yok): skoru korumak. */
+  | { k: 'keep' }
   /** Ribaund: kullanıcı / takım. */
   | { k: 'rebound'; by: 'user' | 'team' }
   /** Kullanıcı boş şut attı (en yakın rakip ≥ 1,8 m). */
@@ -86,6 +88,8 @@ export type MatchScenario = {
   missedShot?: PlayerId;
   /** Başlangıç hücum süresi (oyun yönetimi senaryoları). */
   shotClock?: number;
+  /** Bu yapay zekâ hücumcuları yerlerinde kalır (pivot kilidi, pota altı perdesi sonrası). */
+  anchors?: PlayerId[];
   /** Kullanıcının seçebileceği oyuncular (perspektif). İlki varsayılandır; verilmezse h1. */
   roles?: PlayerId[];
   success: Cond[];
@@ -155,6 +159,8 @@ export function startScenario(sc: MatchScenario, seed = 1, userId?: PlayerId): {
   const b = byId(s, sc.ball);
   s.ballPos = { ...b.pos };
   if (sc.shotClock) s.shotClock = sc.shotClock;
+  // Hücumcu: yerinde kalır. Savunmacı: yalnızca top oyuna girene kadar (çizgi dışı).
+  for (const id of sc.anchors ?? []) { const a = byId(s, id); if (a.id !== uid) a.anchor = { ...a.pos }; }
   // Savunma sertliği: kolayda savunmacılar yavaş ve beceriksiz, zorda sıkı.
   const k = { easy: 0.55, normal: 0.85, hard: 1.1 }[sc.opp];
   for (const p of s.players) if (p.team === 'away') {
@@ -211,6 +217,9 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
         f.add('scoreTeam');
         if (mine(e.by)) f.add('scoreUser');
         if (e.at - mem.t0 <= 99) f.add('scoreAt:' + Math.ceil(e.at - mem.t0));
+        // Son hücum: atış anı (top havadayken geçen süre ~1 sn; sayının yazıldığı an ölçülür).
+        f.add('scoreAfter:' + Math.floor(e.at - mem.t0));
+        f.add('scorePts:' + e.points);
       } else f.add('oppScore');
     } else if (e.kind === 'steal') {
       if (home(e.by)) {
@@ -311,7 +320,12 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     switch (c.k) {
       case 'passOpen': return f.has('passOpen');
       case 'catch': return c.near ? f.has('catchNear') : c.short ? f.has('catchShort') : f.has('catch');
-      case 'score': return f.has(c.by === 'user' ? 'scoreUser' : 'scoreTeam') && (!c.within || [...f].some((x) => x.startsWith('scoreAt:') && Number(x.slice(8)) <= c.within!));
+      case 'score':
+        return f.has(c.by === 'user' ? 'scoreUser' : 'scoreTeam')
+          && (!c.within || [...f].some((x) => x.startsWith('scoreAt:') && Number(x.slice(8)) <= c.within!))
+          && (!c.after || [...f].some((x) => x.startsWith('scoreAfter:') && Number(x.slice(11)) >= c.after!))
+          && (!c.pts || [...f].some((x) => x.startsWith('scorePts:') && Number(x.slice(9)) >= c.pts!));
+      case 'keep': return false; // süre sonunda değerlendirilir
       case 'rebound': return f.has(c.by === 'user' ? 'reboundUser' : 'reboundTeam') || (c.by === 'team' && f.has('reboundUser'));
       case 'openShot': return f.has('openShot');
       case 'screenThen': return f.has('screenThen');
@@ -344,6 +358,7 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
     for (const [list, kind] of [[sc.success, 'success'], [sc.alt ?? [], 'alt']] as const) {
       for (const c of list) {
         if (c.k === 'hold' && (c.min === undefined || ratio >= c.min)) return { kind, reason: 'hold' };
+        if (c.k === 'keep' && s.possession === sc.offense && !f.has('turnover') && !f.has('oppRebound')) return { kind, reason: 'keep' };
         if (c.k === 'denyCatch' && !f.has('manCatch') && mem.defFrames > 0 && mem.nearMan / mem.defFrames >= 0.7) return { kind, reason: 'denyCatch' };
       }
     }

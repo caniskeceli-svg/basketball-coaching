@@ -1,0 +1,199 @@
+{
+  "id": "son-hucum",
+  "title": {
+    "tr": "Son hücum: alanı aç",
+    "en": "The last possession: clear the floor"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Son saniyelerde en iyi top süren tepede kalır, diğerleri köşeleri doldurup alan açar; süre saat kontrolü önemlidir.",
+    "en": "In the final seconds the best dribbler stays up top while the others fill the corners to clear space; watching the clock matters."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.4
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 13,
+          "y": 6.8
+        },
+        "O5": {
+          "x": 2,
+          "y": 6.8
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "D2": {
+          "x": 10,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 6.1
+        },
+        "D4": {
+          "x": 11.6,
+          "y": 7.2
+        },
+        "D5": {
+          "x": 3.4,
+          "y": 7.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Skor berabere, son 10 saniye. 1 tepede, diğerleri köşe ve kanatlarda.",
+        "en": "Tied game, last 10 seconds. 1 at the top, everyone else in the corners and wings."
+      },
+      "focusNote": {
+        "1": {
+          "tr": "Saati izle, erken gitme.",
+          "en": "Watch the clock, don't go early."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.4,
+          "y": 5.2
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 13,
+          "y": 6.8
+        },
+        "O5": {
+          "x": 2,
+          "y": 6.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 13,
+          "y": 2.6
+        },
+        "D3": {
+          "x": 2,
+          "y": 2.6
+        },
+        "D4": {
+          "x": 11.4,
+          "y": 6
+        },
+        "D5": {
+          "x": 4.2,
+          "y": 5.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "5 saniye kala 1 sürüşe başlar; 5'in savunmacısı yardıma kayar.",
+        "en": "With about 5 seconds left, 1 starts the drive; 5's defender slides over to help."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.4,
+          "y": 5.2
+        },
+        "O2": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 13,
+          "y": 6.8
+        },
+        "O5": {
+          "x": 2,
+          "y": 6.8
+        },
+        "D1": {
+          "x": 5.3,
+          "y": 5.3
+        },
+        "D2": {
+          "x": 7.8,
+          "y": 3.3
+        },
+        "D3": {
+          "x": 1.6,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 5.8
+        },
+        "D5": {
+          "x": 2.7,
+          "y": 6.1
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "Yardım geldi: 1 boş kalan 5'e verir. Son şutu en boş oyuncu atar.",
+        "en": "Help came: 1 passes to 5, left open. The most open player takes the last shot."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Saati izle: 5 saniye kala sürüşe başla, son anda şut ya da yardım gelirse pas.",
+        "en": "Watch the clock: start your drive with about 5 seconds left; shoot late, or pass if help comes."
+      }
+    },
+    "O4": {
+      "task": {
+        "tr": "Köşede kal: yardım gelirse pas sana.",
+        "en": "Stay in the corner: if help comes, the pass is yours."
+      }
+    }
+  },
+  "academy": "allstar"
+}

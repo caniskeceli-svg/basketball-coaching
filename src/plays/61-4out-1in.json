@@ -1,0 +1,275 @@
+{
+  "id": "4out-1in",
+  "title": {
+    "tr": "4-out 1-in",
+    "en": "4-out 1-in"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Dört oyuncu dışarıda, bir pivot içeride: sürüş yolları açık, pivot hep bir seçenek.",
+    "en": "Four players outside, one post inside: driving lanes stay open and the post is always an option."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.7
+        },
+        "D4": {
+          "x": 10,
+          "y": 5.4
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "4-out 1-in: 1 tepede, 2 ve 3 kanatlarda, 4 köşede, 5 sol blokta.",
+        "en": "4-out 1-in: 1 at the top, 2 and 3 on the wings, 4 in the corner, 5 on the left block."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 7.5,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 2.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 7.8,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 5.5,
+          "y": 2.3
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "Top sol kanada gider; 5 topun tarafındaki blokta pas ister.",
+        "en": "The ball goes to the left wing; 5 posts up on the ball-side block."
+      },
+      "focusNote": {
+        "5": {
+          "tr": "Top senin tarafında: sırtını potaya ver, iste.",
+          "en": "The ball is on your side: back to the basket, ask for it."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.6,
+          "y": 3.6
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 9.4,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 6.8,
+          "y": 7.6
+        },
+        "D2": {
+          "x": 11,
+          "y": 5.4
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 4.6
+        },
+        "D4": {
+          "x": 12.6,
+          "y": 2.4
+        },
+        "D5": {
+          "x": 6,
+          "y": 2.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "3 içeri sürer; 5'in savunmacısı yardıma döner, 5 öbür bloğa kayar.",
+        "en": "3 drives inside; 5's defender turns to help and 5 slides to the other block."
+      },
+      "focusNote": {
+        "D5": {
+          "tr": "Yardım ettin: 5 arkanda boş kaldı.",
+          "en": "You helped: 5 is open behind you."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 4.6,
+          "y": 3.6
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 9.4,
+          "y": 2.2
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 7.5
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 5.1
+        },
+        "D3": {
+          "x": 6.1,
+          "y": 2.2
+        },
+        "D4": {
+          "x": 12.4,
+          "y": 1.8
+        },
+        "D5": {
+          "x": 8.5,
+          "y": 1.9
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "3 boş kalan 5'e verir. Dört dış oyuncu yardımı uzakta tuttu.",
+        "en": "3 finds 5, left open. The four outside players kept the help far away."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Topun tarafındaki blokta kal; sürüş gelirse öbür bloğa kay.",
+        "en": "Stay on the ball-side block; on a drive, slide to the other block."
+      },
+      "receive": {
+        "tr": "Savunmacın arkadaysa ya da sürüşe yardıma çıkarsa.",
+        "en": "When your defender is behind you or steps up to help on a drive."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Tepeden sür ya da kanada pas; köşeler hazır.",
+        "en": "Drive from the top or pass to a wing; the corners are ready."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Pivotu tut ama sürüşe yardım hazır ol: ikisini birden yapamazsın, önceliği bil.",
+        "en": "Guard the post but be ready to help on drives: you can't do both, know the priority."
+      }
+    }
+  },
+  "academy": "allstar"
+}

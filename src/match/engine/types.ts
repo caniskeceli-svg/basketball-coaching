@@ -45,6 +45,8 @@ export type Player = {
   burstDir: Point;
   /** Ölü top anında gideceği yer (check, top çıkarma, serbest atış dizilişi). */
   setTarget: Point | null;
+  /** Senaryo: yapay zekâ hücumcusu bu noktada kalır (ör. pivot kilidi). */
+  anchor?: Point | null;
 };
 
 export type BallState =

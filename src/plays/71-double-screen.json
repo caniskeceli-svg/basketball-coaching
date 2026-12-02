@@ -1,0 +1,211 @@
+{
+  "id": "double-screen",
+  "title": {
+    "tr": "Çift perde",
+    "en": "The double screen"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İki oyuncu yan yana perde kurar; şutçu duvarın etrafından dolaşıp kanatta boş kalır.",
+    "en": "Two players screen side by side; the shooter runs around the wall and gets open on the wing."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 8.6,
+          "y": 2
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 11,
+          "y": 3.6
+        },
+        "O5": {
+          "x": 11.6,
+          "y": 4.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 7.9,
+          "y": 1.7
+        },
+        "D3": {
+          "x": 3.5,
+          "y": 6.8
+        },
+        "D4": {
+          "x": 10,
+          "y": 4.5
+        },
+        "D5": {
+          "x": 10.4,
+          "y": 5.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "2 pota altında; 4 ve 5 sağ blok üstünde yan yana.",
+        "en": "2 is under the basket; 4 and 5 stand side by side above the right block."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 6.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 11,
+          "y": 3.6
+        },
+        "O5": {
+          "x": 11.6,
+          "y": 4.4
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 4.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 10.2,
+          "y": 3
+        },
+        "D5": {
+          "x": 12.2,
+          "y": 3.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 10.4,
+              "y": 2.8
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "2 iki perdenin etrafından dolaşıp kanada çıkar ve topu alır.",
+        "en": "2 runs around both screens to the wing and catches."
+      },
+      "focusNote": {
+        "2": {
+          "tr": "Duvara sürtünerek geç.",
+          "en": "Brush right past the wall."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 6.6
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 11,
+          "y": 3.6
+        },
+        "O5": {
+          "x": 10,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 11.6,
+          "y": 3
+        },
+        "D5": {
+          "x": 10.8,
+          "y": 2.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "Savunmacı iki perdeye takıldı; 5 de potaya dönerek ikinci seçenek olur.",
+        "en": "The defender got caught on both screens; 5 rolls to the basket as the second option."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "İki perdenin etrafından sıkı dolaş, kanatta ayaklar hazır.",
+        "en": "Run tight around both screens; feet ready on the wing."
+      }
+    },
+    "O4": {
+      "task": {
+        "tr": "5 ile omuz omuza dur: aranızdan kimse geçemesin.",
+        "en": "Stand shoulder to shoulder with 5: nobody gets through."
+      }
+    }
+  },
+  "academy": "allstar"
+}

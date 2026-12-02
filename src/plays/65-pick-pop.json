@@ -1,0 +1,268 @@
+{
+  "id": "pick-pop",
+  "title": {
+    "tr": "Pick and pop",
+    "en": "Pick and pop"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 2,
+  "summary": {
+    "tr": "Perdeci potaya dönmek yerine dışarı açılır; savunmacısı geride kaldıysa boş şut.",
+    "en": "The screener pops out instead of rolling; if their defender sagged, it's an open shot."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 9.4,
+          "y": 5.4
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.5,
+          "y": 6.8
+        },
+        "D3": {
+          "x": 3.5,
+          "y": 6.8
+        },
+        "D4": {
+          "x": 8.7,
+          "y": 6.2
+        },
+        "D5": {
+          "x": 6.2,
+          "y": 5.1
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede; 4 dirsek altında.",
+        "en": "The ball is at the top; 4 is below the elbow."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 8.4,
+          "y": 8.8
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 9,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 5.4,
+          "y": 3.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "4 gelip 1'in savunmacısına perde kurar.",
+        "en": "4 comes up and screens 1's defender."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5,
+          "y": 7.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.2,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 5.8
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 5.8,
+          "y": 6.6
+        },
+        "D5": {
+          "x": 5.4,
+          "y": 3.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "1 sola sürer; 4'ün savunmacısı topa çıkar, 4 dışarı açılır.",
+        "en": "1 drives left; 4's defender steps up to the ball and 4 pops out."
+      },
+      "focusNote": {
+        "4": {
+          "tr": "Açıl, ayakların hazır.",
+          "en": "Pop out, feet ready."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5,
+          "y": 7.2
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 10.2,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 4.8,
+          "y": 2.6
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 6.5
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 6.9
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 6.1
+        },
+        "D4": {
+          "x": 9.8,
+          "y": 7.5
+        },
+        "D5": {
+          "x": 6.2,
+          "y": 3.1
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "1 açılan 4'e verir: boş şut.",
+        "en": "1 hits 4 on the pop: open shot."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "Perdeyi kur, savunmacın topa çıkarsa dirsek dışına açıl.",
+        "en": "Set the screen; if your defender steps up to the ball, pop outside the elbow."
+      },
+      "receive": {
+        "tr": "Açıldığında, ayakların hazır.",
+        "en": "When you pop, feet ready."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Perdeyi kullan, iki savunmacı sana gelirse açılan 4'e ver.",
+        "en": "Use the screen; if both defenders come to you, hit 4 on the pop."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Topa çıkarsan perdecin açılır: geri dönüşün uzun.",
+        "en": "If you step up to the ball, the screener pops: your recovery is long."
+      }
+    }
+  },
+  "academy": "allstar"
+}

@@ -1,0 +1,268 @@
+{
+  "id": "5out",
+  "title": {
+    "tr": "5-out: herkes dışarıda",
+    "en": "5-out: everyone outside"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Beş oyuncu dışarıda, boyalı alan bomboş: savunmacı önüne geçerse arkasından kat et.",
+    "en": "Five players outside and an empty paint: if a defender overplays, cut behind them."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11.1,
+          "y": 7.6
+        },
+        "D3": {
+          "x": 3.9,
+          "y": 7.6
+        },
+        "D4": {
+          "x": 10,
+          "y": 5.5
+        },
+        "D5": {
+          "x": 5.1,
+          "y": 5.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "5-out: beş oyuncu da üç sayı çizgisinin dışında; boyalı alan boş.",
+        "en": "5-out: all five players outside the arc; the paint is empty."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11,
+          "y": 7.8
+        },
+        "D3": {
+          "x": 3.9,
+          "y": 7.6
+        },
+        "D4": {
+          "x": 10,
+          "y": 5.5
+        },
+        "D5": {
+          "x": 5.1,
+          "y": 5.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "2'nin savunmacısı pas yolunu kapatmak için öne çıkar.",
+        "en": "2's defender jumps into the passing lane."
+      },
+      "focusNote": {
+        "2": {
+          "tr": "Önüne geçti: arkası boş.",
+          "en": "They jumped in front: behind is open."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 8.6,
+          "y": 2.6
+        },
+        "O3": {
+          "x": 2.4,
+          "y": 7.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 0.9,
+          "y": 1.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11,
+          "y": 7.8
+        },
+        "D3": {
+          "x": 3.9,
+          "y": 7.6
+        },
+        "D4": {
+          "x": 10,
+          "y": 5.5
+        },
+        "D5": {
+          "x": 5.1,
+          "y": 5.5
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "2 arkasından boş boyalıya kat eder, 1 yerden pas verir.",
+        "en": "2 cuts behind into the empty paint and 1 throws a bounce pass."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12,
+          "y": 7.8
+        },
+        "O2": {
+          "x": 8.6,
+          "y": 2.6
+        },
+        "O3": {
+          "x": 7.5,
+          "y": 9.2
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 2,
+          "y": 6.6
+        },
+        "D1": {
+          "x": 11.1,
+          "y": 6.4
+        },
+        "D2": {
+          "x": 7.9,
+          "y": 2
+        },
+        "D3": {
+          "x": 7.7,
+          "y": 7.5
+        },
+        "D4": {
+          "x": 12.4,
+          "y": 1.8
+        },
+        "D5": {
+          "x": 5.1,
+          "y": 3.8
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "Diğerleri bir yer kayar: boşluklar yeniden dolar, 2 sayıya gider.",
+        "en": "The others slide one spot: the gaps fill again while 2 goes to score."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Savunmacın pas yolunu kapatırsa arka kapı kat et, sonra boş köşeye çık.",
+        "en": "If your defender denies, go backdoor, then fill an empty corner."
+      }
+    },
+    "O1": {
+      "task": {
+        "tr": "Kat eden arkadaşı gör: boş boyalıya yerden pas.",
+        "en": "See the cutter: a bounce pass into the empty paint."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Boyalı boş olduğu için yardım az: önce arkanı koru.",
+        "en": "With an empty paint there is little help: protect behind you first."
+      }
+    }
+  },
+  "academy": "allstar"
+}

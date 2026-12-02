@@ -267,5 +267,121 @@ export const RISING_SCENARIOS: MatchScenario[] = [
   },
 ];
 
-export const SCENARIOS: MatchScenario[] = [...ROOKIE_SCENARIOS.map((s) => ({ ...s, academy: s.academy ?? ('rookie' as const) })), ...RISING_SCENARIOS];
+/** All-Star: takım hücumu, okuma, çizgi dışı, oyun yönetimi ve takım savunması (16 senaryo). */
+export const ALLSTAR_SCENARIOS: MatchScenario[] = [
+  {
+    id: 'as-ters-taraf', academy: 'allstar', format: '3v3', seconds: 12, offense: 'home', ball: 'h2', opp: 'normal', roles: ['h1', 'h3'],
+    start: { h2: RW, a2: P(11.8, 5.8), h1: TOP, a1: P(7.5, 8.0), h3: LW, a3: P(4.0, 5.4) },
+    title: T('Topu ters tarafa çevir', 'Reverse the ball'), goal: T('Top sağ kanatta: topa dokunarak onu sol kanada taşıyın.', 'The ball is on the right wing: touch it and help get it to the left wing.'),
+    coach: { start: T('Savunma sağa kaydı: topu öbür tarafa çevirin!', 'The defense shifted right: swing the ball to the other side!'), hint: T('Tepeye gel, al ve hemen öbür kanada ver.', 'Come to the top, catch and swing it to the other wing right away.'), success: T('Top ters tarafa geçti: savunma yeniden kaymak zorunda!', 'The ball reversed: the defense has to shift all over again!') },
+    success: [{ k: 'swing' }], alt: [{ k: 'score', by: 'team' }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-skip', academy: 'allstar', format: '3v3', seconds: 9, offense: 'home', ball: 'h1', opp: 'normal',
+    start: { h1: P(13.4, 4.8), a1: P(12.6, 5.6), h2: P(9.6, 8.4), a2: P(9.0, 7.4), h3: LC, a3: P(5.6, 4.6) },
+    title: T('Skip pas: ters köşe', 'Skip pass to the far corner'), goal: T('Ters köşenin savunmacısı yardımda: uzun, açık bir pasla köşeye ver.', 'The far corner\'s defender is helping: hit the corner with a long, open pass.'),
+    coach: { start: T('Sol köşeye bak: savunmacısı boyalıda!', 'Look at the left corner: their defender is in the paint!'), hint: T('Pas düğmesini köşedeki arkadaşına doğru it.', 'Aim the pass at the teammate in the corner.'), success: T('Savunmanın üstünden harika skip pas!', 'A great skip pass over the defense!') },
+    success: [{ k: 'longPass', min: 9 }], alt: [{ k: 'score', by: 'team' }], fail: [{ k: 'turnover' }, { k: 'contestedShot' }],
+  },
+  {
+    id: 'as-high-low', academy: 'allstar', format: '3v3', seconds: 8, offense: 'home', ball: 'h1', opp: 'normal', anchors: ['h2'],
+    start: { h1: P(9.6, 6.4), a1: P(10.4, 5.6), h2: P(5.6, 2.2), a2: P(4.0, 1.2), h3: LW, a3: P(3.2, 5.8) },
+    title: T('High-low: aşağıya pas', 'High-low: pass it low'), goal: T('Dirsektesin; pivottaki arkadaşın savunmacısını sırtıyla dip çizgi tarafında kilitledi. Ona potanın dibinde pas ver.', 'You are at the elbow; your post teammate sealed the defender on the baseline side. Feed them by the rim.'),
+    coach: { start: T('Aşağı bak: arkadaşın savunmacısını sırtına aldı.', 'Look low: your teammate has the defender sealed.'), hint: T('Savunmacının ulaşamadığı tarafa, potaya yakın pas.', 'Pass to the side the defender can\'t reach, near the rim.'), success: T('Yukarıdan aşağıya mükemmel pas!', 'A perfect high-low pass!') },
+    success: [{ k: 'feedPost' }], alt: [{ k: 'score', by: 'team' }], fail: [{ k: 'turnover' }, { k: 'contestedShot' }],
+  },
+  {
+    id: 'as-pnr-oku', academy: 'allstar', format: '3v3', seconds: 14, offense: 'home', ball: 'h1', opp: 'normal',
+    start: { h1: P(7.5, 9.4), a1: P(7.5, 8.4), h2: P(10.1, 5.8), a2: P(9.6, 4.8), h3: LC, a3: P(2.4, 2.8) },
+    title: T('Pick and roll 3\'e 3: yardımı oku', 'Pick and roll 3-on-3: read the help'), goal: T('Perde iste ve perdeden sonra açık pas ver: perdeciye ya da yardım gelirse köşeye.', 'Call a screen, then make an open pass: to the screener, or to the corner if help comes.'),
+    coach: { start: T('Perde iste, sonra üç kişiye de bak.', 'Call for the screen, then read all three.'), hint: T('Kimin savunmacısı sana geldi? O boştur.', 'Whose defender came to you? That player is open.'), success: T('Perdeyi okudun, boştakini buldun!', 'You read the screen and found the open player!') },
+    success: [{ k: 'screenPass' }, { k: 'driveKick' }], alt: [{ k: 'screenThen' }, { k: 'score', by: 'team' }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-ikinci-dalga', academy: 'allstar', format: '3v3', seconds: 9, offense: 'home', ball: 'h1', opp: 'normal',
+    start: { h1: P(7.5, 12.8), h2: P(12.4, 11.4), h3: P(3.0, 12.6), a1: P(7.2, 9.4), a2: P(9.8, 4.6), a3: P(4.4, 6.8) },
+    title: T('Savunma yerleşmeden hücum', 'Attack before the defense is set'), goal: T('Savunma geri dönüyor ama dağınık: 9 saniye içinde sayı bulun.', 'The defense is getting back but scattered: score within 9 seconds.'),
+    coach: { start: T('Durma! Savunma yerleşmeden boşluğu bul.', 'Don\'t stop! Find the gap before the defense settles.'), hint: T('Kimin savunmacısı uzakta? Ona ver ya da kendin git.', 'Whose defender is far away? Pass to them or go yourself.'), success: T('Geçişte sayı: savunma yetişemedi!', 'A basket in transition: the defense couldn\'t keep up!') },
+    success: [{ k: 'score', by: 'team', within: 9 }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-hucum-saati', academy: 'allstar', format: '3v3', seconds: 8, offense: 'home', ball: 'h1', opp: 'normal', shotClock: 6,
+    start: { h1: TOP, a1: P(7.5, 8.0), h2: RW, a2: P(11.8, 5.8), h3: LW, a3: P(3.2, 5.8) },
+    title: T('Hücum süresi azaldı', 'The shot clock is running down'), goal: T('6 saniye kaldı: süre bitmeden iyi bir şut bulun.', '6 seconds left: find a good shot before the clock runs out.'),
+    coach: { start: T('Saate bak: 6 saniye! Hemen hücuma geç.', 'Look at the clock: 6 seconds! Attack now.'), hint: T('Boşsan at, değilsen boştakine ver.', 'If you are open, shoot; if not, pass to the open player.'), success: T('Süre bitmeden iyi şut!', 'A good shot before the buzzer!') },
+    success: [{ k: 'score', by: 'team' }, { k: 'openShot' }], fail: [{ k: 'turnover' }, { k: 'contestedShot' }],
+  },
+  {
+    id: 'as-son-hucum', academy: 'allstar', format: '2v2', seconds: 10, offense: 'home', ball: 'h1', opp: 'normal',
+    start: { h1: P(7.5, 10.4), a1: P(7.5, 9.2), h2: RC, a2: P(12.6, 2.8) },
+    title: T('Skor eşit: son hücum', 'Tied game: the last possession'), goal: T('Son 10 saniye, skor eşit. Rakibe süre bırakmamak için son 4 saniyede sayı atın.', 'Last 10 seconds, tied game. Score in the final 4 seconds so the other team has no time left.'),
+    coach: { start: T('Acele etme: saati izle, 4–5 saniye kala git.', 'Don\'t rush: watch the clock and go with 4–5 seconds left.'), hint: T('Şimdi! Sür, yardım gelirse pas.', 'Now! Drive, and pass if help comes.'), success: T('Son saniye sayısı, rakibe süre kalmadı!', 'A last-second basket, no time left for them!') },
+    success: [{ k: 'score', by: 'team', after: 6 }], alt: [{ k: 'score', by: 'team' }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-skoru-koru', academy: 'allstar', format: '3v3', seconds: 8, offense: 'home', ball: 'h1', opp: 'normal',
+    start: { h1: TOP, a1: P(7.5, 8.2), h2: RW, a2: P(11.8, 5.8), h3: LW, a3: P(3.2, 5.8) },
+    title: T('Öndeyken topu koru', 'Protect the lead'), goal: T('3 sayı öndesiniz, 8 saniye kaldı: topu kaybetmeyin, acele şut atmayın.', 'You are up by 3 with 8 seconds left: don\'t lose the ball and don\'t rush a shot.'),
+    coach: { start: T('Öndeyiz: sakin ol, topu koru.', 'We are ahead: stay calm and protect the ball.'), hint: T('Savunmacıdan uzaklaş; sıkışırsan boştakine ver.', 'Move away from your defender; if trapped, pass to the open player.'), success: T('Süre bitti, maç bizim!', 'Time is up, the game is ours!') },
+    success: [{ k: 'keep' }], fail: [{ k: 'turnover' }, { k: 'oppRebound' }],
+  },
+  {
+    id: 'as-yan-cizgi', academy: 'allstar', format: '3v3', seconds: 8, offense: 'home', ball: 'h2', opp: 'hard', inbound: P(15.45, 7.2), inbounder: 'h2', roles: ['h1', 'h3'],
+    start: { h2: P(15.45, 7.2), h1: P(10.4, 4.0), a1: P(10.9, 4.8), h3: P(7.5, 10.2), a3: P(7.6, 9.2), a2: P(14.0, 6.6) },
+    title: T('Yan çizgiden topu al', 'Get open on a sideline inbound'), goal: T('Arkadaşın yan çizgiden topu sokacak: savunmacından kurtul ve topu al.', 'Your teammate will inbound from the sideline: lose your defender and catch it.'),
+    coach: { start: T('Önce potaya yürü, sonra hızla topa gel.', 'Walk toward the basket first, then burst to the ball.'), hint: T('Topa doğru gel, elini göster.', 'Come to the ball and show your hand.'), success: T('Topu güvenle aldın!', 'You caught it safely!') },
+    success: [{ k: 'catch' }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-dip-cizgi', academy: 'allstar', format: '3v3', seconds: 8, offense: 'home', ball: 'h1', opp: 'normal', inbound: P(5.0, -0.45), anchors: ['h2', 'a1'],
+    start: { h1: P(5.0, -0.45), h2: P(6.4, 1.8), a2: P(9.8, 4.4), h3: P(11.6, 4.6), a3: P(11.0, 5.6), a1: P(4.2, 0.6) },
+    title: T('Dip çizgiden potaya pas', 'Baseline inbound to the rim'), goal: T('Perde arkadaşını potanın dibinde boş bıraktı: ona açık pas ver.', 'The screen left your teammate open by the rim: give them an open pass.'),
+    coach: { start: T('Potanın dibine bak: arkadaşın boş mu?', 'Look by the rim: is your teammate open?'), hint: T('Pota dibindeki arkadaşına hemen ver.', 'Give it right away to the teammate by the rim.'), success: T('Çizgi dışından kolay sayı pası!', 'An easy scoring pass from out of bounds!') },
+    success: [{ k: 'feedPost' }], alt: [{ k: 'passOpen' }, { k: 'score', by: 'team' }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-pres-kir', academy: 'allstar', format: '3v3', seconds: 12, offense: 'home', ball: 'h2', opp: 'hard', inbound: P(9.4, -0.45), inbounder: 'h2',
+    start: { h2: P(9.4, -0.45), h1: P(5.0, 3.2), a1: P(5.6, 2.4), h3: P(12.0, 8.6), a3: P(11.4, 7.6), a2: P(8.6, 0.8) },
+    title: T('Baskıdan çık, topu yukarı taşı', 'Beat the pressure, bring it up'), goal: T('Topu al ve sürerek serbest atış çizgisinin üstüne, ortaya çıkar.', 'Catch it and dribble up to the middle, above the free-throw line.'),
+    coach: { start: T('Kenara sıkışma: topu al, ortaya çık.', 'Don\'t get stuck on the side: catch it and get to the middle.'), hint: T('Ortadan yukarı sür; sıkıştırırlarsa boştakine ver.', 'Dribble up the middle; if they trap, pass to the open player.'), success: T('Baskı kırıldı!', 'Pressure broken!') },
+    success: [{ k: 'driveTo', at: P(7.5, 10.4), r: 1.8 }], alt: [{ k: 'teamPasses', n: 3 }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-uclik-lazim', academy: 'allstar', format: '3v3', seconds: 10, offense: 'home', ball: 'h1', opp: 'easy',
+    start: { h1: TOP, a1: P(7.5, 7.6), h2: RW, a2: P(11.2, 5.6), h3: LC, a3: P(3.0, 3.0) },
+    title: T('3 sayı gerideyken', 'Down by three'), goal: T('3 sayı gerideyiz, 10 saniye kaldı: ikilik yetmez, boş bir üçlük bulun.', 'Down by 3 with 10 seconds left: a two won\'t do, find an open three.'),
+    coach: { start: T('İkilik yetmez: üç sayı çizgisinin dışında boş biri lazım.', 'A two won\'t do: we need someone open behind the arc.'), hint: T('Köşeye ya da kanada bak: kim boş?', 'Look at the corner or the wing: who is open?'), success: T('Üçlük! Maç uzadı!', 'A three! Overtime!') },
+    success: [{ k: 'score', by: 'team', pts: 3 }], fail: [{ k: 'turnover' }],
+  },
+  {
+    id: 'as-takim-savunma', academy: 'allstar', format: '3v3', seconds: 10, offense: 'away', ball: 'a2', opp: 'normal',
+    start: { a2: RW, h2: P(11.8, 5.8), a3: TOP, h3: P(7.5, 8.0), a1: LW, h1: P(5.2, 5.2) },
+    title: T('Takım savunması: doğru yerde kal', 'Team defense: stay in the right spot'), goal: T('Yardım tarafındasın: top her yer değiştirdiğinde sen de yerini değiştir.', 'You are on the help side: move every time the ball moves.'),
+    coach: { start: T('Top uzakta: boyalıya yakın, hem topu hem adamını gör.', 'The ball is far: stay near the paint, see ball and player.'), hint: T('Top sana yaklaşırsa adamına yaklaş.', 'If the ball comes closer, get closer to your player.'), success: T('Hep doğru yerdeydin!', 'You were always in the right spot!') },
+    success: [{ k: 'hold', min: 0.65 }, { k: 'stealUser' }], alt: [{ k: 'stop' }], fail: [{ k: 'oppScore' }],
+  },
+  {
+    id: 'as-kose-closeout', academy: 'allstar', format: '3v3', seconds: 9, offense: 'away', ball: 'a2', opp: 'normal',
+    start: { a2: P(13.4, 4.8), h2: P(12.6, 5.6), a3: TOP, h3: P(7.8, 7.6), a1: LC, h1: P(4.6, 3.0) },
+    title: T('Skip pasa karşı uzun yaklaşma', 'A long closeout against the skip pass'), goal: T('Adamın ters köşede. Top ona uçarsa 1,6 saniyede yanında ol.', 'Your player is in the far corner. If the ball flies there, be next to them within 1.6 seconds.'),
+    coach: { start: T('Boyalıdasın ama köşe uzak: topu izle!', 'You are in the paint but the corner is far: watch the ball!'), hint: T('Top havadayken koşmaya başla.', 'Start running while the ball is in the air.'), success: T('Uzun yoldan zamanında geldin!', 'You got there in time from far away!') },
+    success: [{ k: 'closeout' }], alt: [{ k: 'hold', min: 0.6 }, { k: 'stop' }], fail: [{ k: 'oppScore' }],
+  },
+  {
+    id: 'as-pivot-savunma', academy: 'allstar', format: '3v3', seconds: 9, offense: 'away', ball: 'a2', opp: 'normal',
+    start: { a2: RW, h2: P(11.8, 5.8), a1: P(9.6, 2.4), h1: P(9.2, 3.2), a3: LW, h3: P(4.4, 5.4) },
+    title: T('Pivota pası engelle', 'Keep the ball out of the post'), goal: T('Adamın blokta: 9 saniye pas almasına izin verme.', 'Your player is on the block: don\'t let them catch it for 9 seconds.'),
+    coach: { start: T('Top tarafındasın: pivotun önüne yarım geç.', 'You are on the ball side: get half in front of the post.'), hint: T('Elin pas yolunda, adamına yakın kal.', 'Hand in the lane, stay close to your player.'), success: T('Pivot topu hiç alamadı!', 'The post never got the ball!') },
+    success: [{ k: 'denyCatch' }, { k: 'stealUser' }], fail: [{ k: 'manCatch' }, { k: 'oppScore' }],
+  },
+  {
+    id: 'as-hucum-ribaund', academy: 'allstar', format: '3v3', seconds: 6, offense: 'home', ball: 'h2', opp: 'normal', missedShot: 'h2',
+    start: { h2: P(12.6, 6.8), a2: P(11.8, 6.0), h1: P(3.6, 3.6), a1: P(4.4, 2.8), h3: TOP, a3: P(7.5, 8.0) },
+    title: T('Ters taraftan hücum ribaundu', 'Offensive rebound from the weak side'), goal: T('Şut öbür kanattan geldi: kaçan şutlar çoğu zaman senin tarafına düşer. Ribaundu al.', 'The shot came from the far wing: misses often fall to your side. Get the rebound.'),
+    coach: { start: T('Şut havada: savunmacının önüne geç, potaya git!', 'The shot is up: get past your defender, crash the boards!'), hint: T('Savunmacının yanından dolaş, topa git.', 'Go around your defender, chase the ball.'), success: T('İkinci şans senden!', 'A second chance, thanks to you!') },
+    success: [{ k: 'rebound', by: 'user' }], alt: [{ k: 'rebound', by: 'team' }], fail: [{ k: 'oppRebound' }],
+  },
+];
+
+export const SCENARIOS: MatchScenario[] = [...ROOKIE_SCENARIOS.map((s) => ({ ...s, academy: s.academy ?? ('rookie' as const) })), ...RISING_SCENARIOS, ...ALLSTAR_SCENARIOS];
 export const findScenario = (id: string) => SCENARIOS.find((s) => s.id === id);

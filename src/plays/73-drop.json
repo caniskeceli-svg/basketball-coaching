@@ -1,0 +1,209 @@
+{
+  "id": "drop",
+  "title": {
+    "tr": "Pick and roll savunması: drop",
+    "en": "Defending the pick and roll: drop"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Perdecinin savunmacısı geride, potanın önünde kalır; hem sürüşü hem dönen perdeciyi önünde tutar.",
+    "en": "The screener's defender sits back in front of the basket, keeping both the drive and the roller in front."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "5 perde kurdu; 5'in savunmacısı geride, serbest atış hizasında.",
+        "en": "5 set the screen; 5's defender sits back near the free-throw line."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.8,
+          "y": 6.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 4.4
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 8
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 4.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "1 sürer, 5 döner; 5'in savunmacısı ikisini de önünde tutarak geri çekilir.",
+        "en": "1 drives and 5 rolls; 5's defender backs up keeping both in front."
+      },
+      "focusNote": {
+        "D5": {
+          "tr": "İkisi de önünde: geri çekil.",
+          "en": "Both in front: drop back."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.8,
+          "y": 6.8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 4.4
+        },
+        "D1": {
+          "x": 10,
+          "y": 6.2
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 4.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "1'in savunmacısı arkadan yetişir. Drop orta mesafe şutuna izin verir ama potayı korur.",
+        "en": "1's defender catches up from behind. Drop allows a mid-range shot but protects the rim."
+      }
+    }
+  ],
+  "roles": {
+    "D5": {
+      "task": {
+        "tr": "Geride kal: sürüşü ve dönen 5'i önünde tut.",
+        "en": "Stay back: keep the drive and the rolling 5 in front of you."
+      },
+      "decide": {
+        "tr": "Top süren orta mesafeden şut atabilir: buna razısın.",
+        "en": "The dribbler may get a mid-range shot: you accept that."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Perdenin üstünden geç, top süreni arkadan takip et.",
+        "en": "Go over the screen and chase the dribbler from behind."
+      }
+    }
+  },
+  "academy": "allstar"
+}

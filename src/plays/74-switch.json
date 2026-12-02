@@ -1,0 +1,218 @@
+{
+  "id": "switch",
+  "title": {
+    "tr": "Değiş ve eşleşmeyi kapat",
+    "en": "Switch and cover the mismatch"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Perdede adam değiştirilir; uzun oyuncu küçük savunmacının önüne girerse yardım tarafı ona yardım eder.",
+    "en": "The defenders switch on the screen; if the big posts up the small defender, the help side helps."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 5.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 7.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Perde geliyor; savunmacılar değişmeye karar verdi.",
+        "en": "The screen is coming; the defenders have decided to switch."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 4.6
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 5.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 5.4
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 10,
+          "y": 7.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        }
+      ],
+      "text": {
+        "tr": "\"Değiş!\" Uzun savunmacı topu alır; küçük savunmacı dönen uzunu.",
+        "en": "\"Switch!\" The big defender takes the ball; the small one takes the rolling big."
+      },
+      "focusNote": {
+        "D1": {
+          "tr": "Önüne geç, pas yolunu kapat.",
+          "en": "Get in front, deny the pass."
+        }
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 8
+        },
+        "O2": {
+          "x": 12.9,
+          "y": 6.4
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.4
+        },
+        "O4": {
+          "x": 14.1,
+          "y": 1.6
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 2.8
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 3.6
+        },
+        "D2": {
+          "x": 11.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 6.2,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D5": {
+          "x": 10,
+          "y": 7.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "Uzun içeride küçüğü sırtına alıyor; yardım tarafından 3'ün savunmacısı da yardıma kayar.",
+        "en": "The big posts up the small defender; 3's defender sinks from the help side to help."
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "\"Değiş!\" de ve perdeciyi al; pivotun önüne geç.",
+        "en": "Call \"Switch!\" and take the screener; get in front of the post."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Küçük oyuncu uzunu tutuyor: pivota yardıma kay.",
+        "en": "A small player is guarding a big: sink to help on the post."
+      }
+    }
+  },
+  "academy": "allstar"
+}
