@@ -13,7 +13,7 @@ Bu dosya Claude Code ve Codex için ortak çalışma talimatıdır. Her oturumda
 ## Oturum başlangıcı
 
 1. Gerçek Git kökünü ve aktif dalı doğrula. Çalışma ağacı, staged/unstaged dosyalar, takip edilmeyen değişiklikler, upstream ve son commit'leri incele. Yerel ve uzak dal uçlarını karşılaştır. Uzak sunucuya erişim yoksa yerel `origin/*` referanslarının hangi bilgiyi kanıtladığını açıkça belirt. Beklenen depo veya dal uyuşmazlığını dosya değişikliğinden önce bildir.
-2. Bu dosyadan sonra sırasıyla [geliştirme durumunu](docs/DEVELOPMENT_STATUS.md), [devir kaydını](docs/HANDOVER.md) ve [backlog'u](docs/BACKLOG.md) oku. Göreve göre yol haritası, mimari, kararlar ve konu belgelerine geç. İlk kez devralırken çalışma ağacı ile son teslimi karşılaştır.
+2. Bu dosyadan sonra [araçlar arası protokolü](docs/AI_WORKFLOW.md) ve [prompt standardını](docs/AI_PROMPTS.md), ardından sırasıyla [geliştirme durumunu](docs/DEVELOPMENT_STATUS.md), [devir kaydını](docs/HANDOVER.md) ve [backlog'u](docs/BACKLOG.md) oku. Göreve göre yol haritası, mimari, kararlar ve konu belgelerine geç. İlk kez devralırken çalışma ağacı ile son teslimi karşılaştır.
 3. Yeni talimatı yol haritası ve geçmiş kararlarla karşılaştır. Planla uyuşmayan kullanıcı tercihini belirt ve geçerli kapsamı kullan. Kanıt gerektiren iddiaları ilgili kodla ve çalıştırılabilen testlerle kontrol et. Yerel değişikliklerin üzerine yazma ve uzak dal ayrışmasını otomatik birleştirme.
 
 ## Mimari ve kodlama
@@ -47,6 +47,10 @@ Bu dosya Claude Code ve Codex için ortak çalışma talimatıdır. Her oturumda
 - `main` dalına merge/push, canlı yayın, canlı veritabanına erişim/değişiklik, şema ve güvenlik politikası değişiklikleri, kullanıcı verisi silme ve toplu sıfırlama açık kullanıcı onayı gerektirir. Force push, dal silme, kullanıcı düzenlemelerini geri alma ve yıkıcı Git işlemlerini rutin süreçte kullanma. Özellikle `main` push'u GitHub Actions üzerinden Pages yayını başlatır. Feature önizlemesini ayrı, eşitlemesi kapalı yerel ortamda doğrula.
 - Gerçek çocuk ve aile bilgilerini, kişisel sohbet geçmişini, erişim kodlarını, anahtarları ve gerçek veritabanı kayıtlarını repo, ekran görüntüsü, log ve teslim belgelerine ekleme. Oyun paylaşımı ve dışa aktarılan yedeklerde çocuk adı/forma numarası dahil kişisel alanları ve serbest metni denetle. Üretim gizli anahtarları tarayıcı paketi veya Git geçmişine konmaz. Ayrıntılar [güvenlik](docs/SECURITY_AND_PRIVACY.md) ve [veri mimarisi](docs/DATABASE_ARCHITECTURE.md) belgelerinde.
 
+## Doğal dil komutları ve araç değişimi
+
+Kullanıcı kısa doğal dil ifadeleriyle (araç değiştirme, devam etme, kaydetme, denetleme, durum sorma, yayın hazırlığı) çalışır. Niyetlerin listesi ve uygulanacak prosedür [AI_WORKFLOW](docs/AI_WORKFLOW.md) bölüm 3–8'de, devam promptunun zorunlu alanları [AI_PROMPTS](docs/AI_PROMPTS.md) bölüm 2'dedir. Bu protokol araçtan bağımsızdır; Claude Code, Codex veya ileride eklenecek başka bir ajan aynı belgeleri kullanır. Projeye özel güncel bilgiler (dal, faz, sıradaki görev, hazır devam promptları) [devir kaydında](docs/HANDOVER.md) tutulur.
+
 ## Oturum bitişi ve doküman sorumluluğu
 
 Her anlamlı geliştirme veya başka araca devir sonunda ilgili belgeleri çalışma değişiklikleriyle birlikte güncelle. Durumu, bilinen hataları, çalıştırılmış/başarısız/atlanan testleri, geçici çözümleri ve sıradaki kabul ölçütlerini yaz. Kaynak kod ile belge çelişiyorsa tarihsel bağlamı işaretle ve doğrulanmış davranışı ilgili belgede göster.
@@ -59,7 +63,9 @@ Her anlamlı geliştirme veya başka araca devir sonunda ilgili belgeleri çalı
 | [DEVELOPMENT_ROADMAP](docs/DEVELOPMENT_ROADMAP.md) | Faz sırası, hedef kabiliyetler ve bağımlılıklar |
 | [DEVELOPMENT_STATUS](docs/DEVELOPMENT_STATUS.md) | Güncel faz durumu, doğrulanmış teslimler ve tarihsel faz kayıtları |
 | [BACKLOG](docs/BACKLOG.md) | Açık işler, bilinen kusurlar, önem, etki ve geliştirme fazı |
-| [HANDOVER](docs/HANDOVER.md) | Son oturumun devri, temel Git referansı, gerçek sonuçlar, sıradaki iş ve onaylar |
+| [HANDOVER](docs/HANDOVER.md) | Son oturumun devri, temel Git referansı, gerçek sonuçlar, sıradaki iş, onaylar ve hedef araca hazır devam promptları |
+| [AI_WORKFLOW](docs/AI_WORKFLOW.md) | Genel, projeden bağımsız araçlar arası çalışma, doğal dil komutları, kapanış, çapraz denetim ve GitHub Desktop adımları |
+| [AI_PROMPTS](docs/AI_PROMPTS.md) | Genel devam/inceleme/kayıt prompt şablonları ve zorunlu prompt alanları |
 | [DECISIONS](docs/DECISIONS.md) | Uzun ömürlü teknik ve ürün kararları, gerekçe, tarih ve değişim koşulu |
 | [TEST_STRATEGY](docs/TEST_STRATEGY.md) | Test katmanları, komutlar, kalite kapıları ve kapsam sınırları |
 | [SECURITY_AND_PRIVACY](docs/SECURITY_AND_PRIVACY.md) | Tehdit modeli, veri sınırları, bulgular ve güvenli yayın koşulları |

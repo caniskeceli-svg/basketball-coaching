@@ -14,6 +14,18 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 **Yeniden değerlendirme** Git akışı, aktif dağıtım yöntemi veya ekip çalışma modeli değişirse ilgili kurallar ve bu karar birlikte güncellenir.
 
+## 2026-12-02 — Doğal dil komutları ve otomatik devam promptu
+
+**Durum** Kabul edildi.
+
+**Bağlam** Kullanıcı araç değiştirirken eski promptları aramak, devir talimatlarını ezberlemek istemiyor. Claude Code genelde geçici bir bulut kapsayıcısında, Codex kullanıcının yerel Windows klonunda çalışıyor; iki ortam aynı klasörü paylaşmıyor.
+
+**Karar** Kısa doğal dil ifadeleri (araç değiştirme, devam, kaydetme, denetim, durum, yayın hazırlığı) [AI_WORKFLOW](AI_WORKFLOW.md) bölüm 3'teki niyet tablosuyla prosedürlere bağlanır. Araç değişimi ve "çalışmayı kaydet" isteklerinde araç, [AI_PROMPTS](AI_PROMPTS.md) şablonunu doğrulanmış bilgilerle doldurup tek kopyalanabilir blok verir. Genel protokol dosyaları projeden bağımsızdır; projeye özel güncel durum ve hazır promptlar [HANDOVER](HANDOVER.md) içindedir. Devirde GitHub ortak teslim noktasıdır: gönderilmemiş çalışma devredilmiş sayılmaz. Kullanıcıya manuel Git adımları önce GitHub Desktop üzerinden anlatılır. Belirsiz ifadeler yıkıcı işlem veya canlı yayın onayı sayılmaz.
+
+**Gerekçe** Kullanıcının bilişsel yükü azalır, devir sohbet geçmişinden bağımsız olur ve başka projelerde/ajanlarla da tekrar kullanılabilir.
+
+**Yeniden değerlendirme** Çalışma ortamları aynı klasörü paylaşmaya başlarsa veya üçüncü bir araç eklenirse niyet tablosu ve senkronizasyon adımları güncellenir.
+
 ## README'den aktarılan tarihsel kararlar
 
 Bu bölüm eski geliştirme adımlarının gerekçelerini korur. Ardışık kararlar önceki uygulamanın yerini almış olabilir. Geçerli kapsamı [geliştirme durumu](DEVELOPMENT_STATUS.md), [mimari](ARCHITECTURE.md), [test stratejisi](TEST_STRATEGY.md) ve kaynak koddan doğrula.

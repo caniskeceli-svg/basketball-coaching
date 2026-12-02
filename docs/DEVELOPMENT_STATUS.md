@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-02 — Claude Code: araçlar arası protokol entegrasyonu
+
+Temel commit `97c6985` (Codex'in ortak altyapısı, kullanıcı tarafından feature dalına gönderilmiş). Yalnızca belge değişikliği: doğal dil komut kataloğu, oturum sonu otomatik kayıt, çapraz denetim ve GitHub Desktop adımları [AI_WORKFLOW](AI_WORKFLOW.md)'a; zorunlu alanlı devam promptu [AI_PROMPTS](AI_PROMPTS.md)'a eklendi; [CLAUDE](../CLAUDE.md), [AGENTS](../AGENTS.md) ve [PROJECT_RULES](../PROJECT_RULES.md) bu belgelere bağlandı; [HANDOVER](HANDOVER.md) hazır devam promptlarıyla güncellendi. Uygulama kodu, testler, kilit dosyası, canlı site ve Supabase değişmedi; bu yüzden test zinciri yeniden koşulmadı (son gerçek sonuçlar aşağıdaki Codex kaydında). Faz durumu değişmedi: Faz 2B tamam, Faz 2C onay bekliyor.
+
 ## 2026-12-02 — Codex bağımsız devir incelemesi
 
 Temel dal ucu `aa8ee0a`. Yerel ve uzak feature dalı eşleşiyor. `main` ile `origin/main` `7d6f69a` ve feature dalı `main`den 27 commit ileride. GitHub'daki [dal kontrolü](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46839853824) temel commit için başarılı. Son başarılı Pages yayın kaydı `7d6f69a` commit'ine ait.

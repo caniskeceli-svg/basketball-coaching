@@ -1,6 +1,6 @@
 # AI_PROMPTS — Claude Code ve Codex geçiş ve görev şablonları
 
-Bu dosya kullanıcının ezberlemesi gereken bir komut listesi değildir. `AGENTS.md` ve `CLAUDE.md` bu dosyaya ve `docs/AI_WORKFLOW.md` belgesine yönlendirmelidir. Kullanıcı doğal dille istediğini söylediğinde ilgili prosedürü uygula.
+Bu dosya kullanıcının ezberlemesi gereken bir komut listesi değildir; tetikleyici ifadelerin tam listesi [AI_WORKFLOW](AI_WORKFLOW.md) bölüm 3'tedir. Dosya geneldir ve başka projelerde de kullanılabilir; doldurulmuş, projeye özel güncel promptlar projenin devir kaydında tutulur. `AGENTS.md` ve `CLAUDE.md` bu dosyaya ve `docs/AI_WORKFLOW.md` belgesine yönlendirmelidir. Kullanıcı doğal dille istediğini söylediğinde ilgili prosedürü uygula.
 
 ## 1. Otomatik prompt üretimi
 
@@ -16,34 +16,51 @@ Kullanıcı “Claude'da devam etmek istiyorum”, “Codex'te devam etmek istiy
 
 ## 2. Hedef araca özel devam promptu — ana şablon
 
-Aşağıdaki köşeli parantezli alanlar şablondur; kullanıcıya verilen son promptta gerçek ve doğrulanmış bilgilerle doldur veya bilinmiyorsa açıkça doğrulama isteği yaz.
+Köşeli parantezli alanlar şablondur. Kullanıcıya verilen son promptta her alanı **o anki doğrulanmış bilgiyle** doldur; doğrulanamayan alanı "doğrula" görevi olarak yaz, uydurma. Bütün proje geçmişini kopyalama: kalıcı belgelere bağlantı ver, ama sıradaki görevin ayrıntılarını ve kabul ölçütlerini eksiksiz yaz.
+
+Zorunlu alanlar: proje adı · hedef araç ve onun talimat dosyası · repository · doğru dal · doğrulanmış devir commit'i ve uzak dal durumu · mevcut faz · son tamamlanan görev · son oturumdaki değişiklikler · devam eden işler · tamamlanmamış işler · bilinen hatalar · teknik riskler · gerçek test sonuçları (çalıştırılmayanlar dahil) · okunacak ortak belgeler · sıradaki görev · kabul ölçütleri · korunacak özellikler ve veriler · yetkili Git işlemleri · ayrıca onay gerektiren işlemler.
 
 ```text
-Bu projeyi [önceki araç] ile geliştiriyordum. Şimdi [hedef araç] ile kaldığımız yerden devam edeceğiz.
+[Proje adı] projesini [önceki araç] ile geliştiriyordum; şimdi [hedef araç] ile kaldığımız yerden devam edeceğiz.
 
-Repository: [doğrulanmış repository adı veya kontrol talimatı]
-Çalışma ortamı: [yerel klasör / ayrı klon / bulut, doğrulanmışsa]
-Aktif geliştirme dalı: [doğrulanmış dal veya doğrulama talimatı]
-Devir kontrol noktası: [doğrulanmış commit veya henüz doğrulanamadığı bilgisi]
-Senkronizasyon durumu: [yerel/uzak durum; eksik adımlar]
+## Kaynak ve Git
+- Repository: [sahip/ad]
+- Dal: [dal] (main canlı sürümdür; main'e dokunma)
+- Devir commit'i: [kısa hash ve başlık] — uzak dalda doğrulandı mı: [evet/hayır, nasıl]
+- Çalışma ortamı: [yerel klon / bulut]; senkronizasyon: [ör. "önce dalı fetch/pull et"]
 
-Öncelikle kendi araç talimatını ([AGENTS.md veya CLAUDE.md]), PROJECT_RULES.md, docs/AI_WORKFLOW.md, docs/AI_PROMPTS.md, docs/HANDOVER.md, docs/DEVELOPMENT_STATUS.md, docs/BACKLOG.md ve ilgili karar/mimari belgelerini oku. Farklı dosya yolları kullanılmışsa eşdeğerlerini bul.
+## Önce oku
+[Hedef aracın talimat dosyası], PROJECT_RULES.md, docs/AI_WORKFLOW.md, docs/AI_PROMPTS.md, docs/HANDOVER.md, docs/DEVELOPMENT_STATUS.md, docs/BACKLOG.md, docs/DECISIONS.md ve görevle ilgili teknik belgeler: [liste].
 
-Git durumunu, doğru dalı ve son değişiklikleri doğrula. Başka bir klon veya bulut ortamındaysan doğru uzak dalın güncel halini al. Yerel değişikliklerin üzerine yazma. Önceki raporu doğrudan doğrulanmış kabul etme.
+## Durum
+- Faz: [faz ve durumu]
+- Son tamamlanan görev: [özet]
+- Son oturumda değişenler: [dosya/alan özeti]
+- Devam eden / tamamlanmamış işler: [liste veya "yok"]
+- Bilinen hatalar ve teknik riskler: [en önemlileri; ayrıntı BACKLOG'da]
+- Gerçek test sonuçları: [komut → sonuç; çalıştırılamayanlar ve nedeni]
+- Yalnız önceki rapordan gelen, henüz doğrulanmamış bilgiler: [liste]
 
-Güncel geliştirme fazı: [faz]
-Tamamlandığı doğrulanan işler: [özet]
-Önceki rapordan gelen veya henüz doğrulanamayan bilgiler: [özet]
-Gerçek test sonuçları ve eksikleri: [özet]
-Açık sorunlar ve riskler: [özet]
+## Sıradaki görev
+[Görev tanımı veya "kullanıcı yeni görev verecek; durum raporu verip bekle"]
 
-Şimdi yapılacak iş: [mevcut yetkili görev veya kullanıcıdan yeni görev alınması]
-Kabul kriterleri: [somut kriterler]
-Kapsam dışı işler ve bekleyen izinler: [sınırlar]
+Kabul ölçütleri:
+1. [ölçülebilir ölçüt]
+2. [...]
 
-Ürün kalitesi, güvenlik, araştırma, kullanıcı deneyimi ve kapsamlı testler önceliklidir. Çalışan özellikleri ve kullanıcı verilerini koru. Gereksiz yeniden yazımdan kaçın ancak kanıtlı sorunları göz ardı etme. Ana proje kurallarını uygula.
+Korunacaklar: [mevcut özellikler, kimlikler, kullanıcı verisi, uyumluluk]
 
-Geliştirme bitiminde ortak proje belgelerini ve HANDOVER.md dosyasını güncelle; gerçek test sonuçlarını ve bilinen eksikleri Türkçe raporla. Git ve canlı yayın işlemlerini yalnızca geçerli kullanıcı yetkisine göre yap. Main'e merge/push ve üretim ortamına müdahale ayrıca onay gerektirir.
+## Yetkiler
+- Yetkili: [ör. feature dalına commit ve push]
+- Ayrıca onay gerektirir: [ör. main'e merge/push, canlı yayın, üretim veritabanı/şema, toplu veri silme, yeni büyük faz]
+
+## Çalışma ilkeleri
+- Git durumunu, dalı ve uzak farkı doğrula; commit edilmemiş değişikliklerin üzerine yazma, force push yapma.
+- Ortak proje kurallarını ve HANDOVER.md'yi oku; önceki geliştirmeleri koru, tamamlanmış işi gereksiz yere tekrar yapma.
+- Önceki aracın iddialarını kaynak kod ve testlerle doğrula; gerektiğinde sorgula.
+- Mevcut fazdan devam et; ürün kalitesinden ödün verme.
+- Testleri ve ortak belgeleri güncelle; gerçek sonuçları Türkçe raporla.
+- Bir sonraki araç değişiminde aynı protokolü (docs/AI_WORKFLOW.md) uygula.
 ```
 
 ## 3. Claude'a geçmek
@@ -84,6 +101,12 @@ Git durumunu, ortak proje belgelerini ve ilgili kaynak/test sonuçlarını kontr
 Mevcut geliştirme dalını canlı yayın açısından değerlendir. Main ve geliştirme dalı arasındaki değişiklikleri, geriye dönük uyumluluğu, veri güvenliğini, build ve testleri, deployment yapılandırmasını ve geri dönüş planını incele. Gerekli kontrolleri çalıştır. Üretim verilerine erişmeden sentetik verilerle doğrula. Yayına hazır olup olmadığını ve riskleri raporla. Ayrıca açık onay verilmedikçe main'e merge/push yapma, deployment başlatma ve canlı veritabanına müdahale etme.
 ```
 
-## 10. Kullanıcıya verilecek geçiş çıktısı
+## 10. Çalışmayı kaydet
+
+```text
+Çalışmayı güvenli bir noktada durdur. Testleri çalıştır, sonuçları kaydet. Durum, backlog, devir kaydı ve gerekiyorsa karar/teknik belgeleri güncelle. Git durumunu doğrula; yetkin varsa feature dalına commit ve push et, push'u doğrula; yoksa bekleyen dosyaları ve GitHub Desktop adımlarını bildir. Sonraki oturum için kopyalanabilir devam promptunu (hedef araç belli değilse genel) üret. Gönderilmemiş çalışma varsa açıkça söyle.
+```
+
+## 11. Kullanıcıya verilecek geçiş çıktısı
 
 Devir sonucunda kısa durum özeti, Git senkronizasyonu için gerekiyorsa GitHub Desktop adımları ve tek bir doldurulmuş hedef araç promptu sun. Kullanıcıya bu şablonları ezberletme. Prompt, mevcut projenin gerçek görev ve kabul kriterlerini taşımalıdır; bütün projeler için sabit branch, dosya sayısı, faz veya test sonucu kullanma.
