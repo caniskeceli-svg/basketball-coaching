@@ -16,6 +16,7 @@
     "lint": "eslint . --max-warnings 0",
     "test:e2e": "playwright test",
     "test:family-server": "node --test scripts/test-family-server.mjs",
+    "test:platform-server": "node --test scripts/test-platform-server.mjs",
     "check": "tsc --noEmit && eslint . --max-warnings 0 && vitest run",
     "academy:report": "node scripts/run-ts.mjs scripts/academy-report.ts"
   },

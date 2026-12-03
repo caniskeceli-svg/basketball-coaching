@@ -3,7 +3,9 @@ import { defenseIdOf, offenseIdOf, type PlayerId, type Position } from '../plays
 import type { TeamColorId, ThemeId } from './theme';
 import * as store from './store';
 import type { AppData, GameId, Profile } from './store';
-import type { Answer } from '../stats/answers';
+import { answerId, type Answer } from '../stats/answers';
+import { recordPlatformEvent, type ActivityEvent } from '../platform/outbox';
+import { managedPlayer } from '../platform/workspace';
 
 export type { Profile } from './store';
 
@@ -63,6 +65,7 @@ export function AppStateProvider({ children, initial }: { children: ReactNode; i
     const next = store.update(fn);
     setWriteFailed(!store.lastWriteSucceeded());
     setData(next);
+    return next;
   }, []);
 
   const profile = store.activeProfile(data);
@@ -78,11 +81,13 @@ export function AppStateProvider({ children, initial }: { children: ReactNode; i
           return store.upsertProfile(d, newProfile(p, cur ?? undefined));
         }),
       addProfile: (p) => {
+        if (managedPlayer) return;
         mutate((d) => store.upsertProfile(d, newProfile(p)));
         void store.requestPersistence();
       },
-      switchProfile: (id) => mutate((d) => (d.profiles.some((p) => p.id === id) ? { ...d, activeId: id } : d)),
+      switchProfile: (id) => mutate((d) => ((!managedPlayer || managedPlayer.id === id) && d.profiles.some((p) => p.id === id) ? { ...d, activeId: id } : d)),
       deleteProfile: (id) => {
+        if (managedPlayer?.id === id) return;
         if (!store.safetySnapshot('delete-profile')) {
           setWriteFailed(true);
           return;
@@ -99,18 +104,40 @@ export function AppStateProvider({ children, initial }: { children: ReactNode; i
           const cur = store.activeProfile(d);
           return cur ? store.upsertProfile(d, { ...cur, ...f }) : d;
         }),
-      recordAnswer: (a) => mutate((d) => (d.activeId ? store.recordAnswer(d, d.activeId, a) : d)),
-      recordFlowBest: (flowId, pct) => mutate((d) => (d.activeId ? store.recordFlowBest(d, d.activeId, flowId, pct) : d)),
-      markLesson: (lessonId) => mutate((d) => (d.activeId ? store.markLesson(d, d.activeId, lessonId) : d)),
-      setProgressMax: (key, value) => mutate((d) => (d.activeId ? store.setProgressMax(d, d.activeId, key, value) : d)),
-      recordGame: (game, score) =>
-        mutate((d) => (d.activeId ? store.recordGame(d, d.activeId, game, score) : d)),
+      recordAnswer: (a) => {
+        const at = Date.now(), id = answerId();
+        const next = mutate(d => d.activeId ? store.recordAnswer(d, d.activeId, a, at, id) : d);
+        track(next, { kind: 'answer', ref: a.q, at, id, value: a.ok, details: a });
+      },
+      recordFlowBest: (flowId, pct) => {
+        const next = mutate(d => d.activeId ? store.recordFlowBest(d, d.activeId, flowId, pct) : d);
+        if (next.activeId) track(next, { kind: 'progress', ref: store.flowBestKey(flowId), value: Math.round(next.progress[next.activeId]?.[store.flowBestKey(flowId)] ?? 0) });
+      },
+      markLesson: (lessonId) => {
+        const at = Date.now();
+        const next = mutate(d => d.activeId ? store.markLesson(d, d.activeId, lessonId, at) : d);
+        track(next, { kind: 'lesson_done', ref: lessonId, at });
+      },
+      setProgressMax: (key, value) => {
+        const next = mutate(d => d.activeId ? store.setProgressMax(d, d.activeId, key, value) : d);
+        if (key.startsWith('ak:seen:')) track(next, { kind: 'lesson_open', ref: key.slice(8), at: value });
+        track(next, { kind: 'progress', ref: key, value: Math.round(value) });
+      },
+      recordGame: (game, score) => {
+        const at = Date.now();
+        const next = mutate(d => d.activeId ? store.recordGame(d, d.activeId, game, score, at) : d);
+        track(next, { kind: 'game', ref: game, value: Math.round(score), at });
+      },
       problems: initial.problems,
       writeFailed,
     }),
     [data, profile, mutate, initial.problems, writeFailed],
   );
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+}
+
+function track(data: AppData, event: Omit<ActivityEvent, 'id' | 'at'> & Partial<Pick<ActivityEvent, 'id' | 'at'>>) {
+  if (store.lastWriteSucceeded()) recordPlatformEvent(data.activeId, event);
 }
 
 export function useAppState(): Ctx {

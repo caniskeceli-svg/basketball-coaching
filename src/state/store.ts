@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { answerId, cleanAnswers, MAX_ANSWERS, type Answer } from '../stats/answers';
 import { playSchema, POSITIONS, type Play, type Position } from '../plays/schema';
 import { TEAM_COLOR_IDS, type TeamColorId, type ThemeId } from './theme';
+import { managedPlayer, managedWorkspace } from '../platform/workspace';
 
 /**
  * Uygulamanın kalıcı verisi: tek bir anahtarda, sürüm numaralı.
@@ -14,7 +15,7 @@ import { TEAM_COLOR_IDS, type TeamColorId, type ThemeId } from './theme';
  *  5. Eski (v1, tek profilli) veri kayıpsız taşınır; eski anahtarlar silinmez.
  */
 
-export const PREFIX = 'basket-taktik.';
+export const PREFIX = managedWorkspace ? 'basket-taktik-platform.data.' + (managedPlayer?.id ?? 'unbound') + '.' : 'basket-taktik.';
 export const DATA_KEY = 'data.v2';
 const BACKUP_TODAY = 'backup.today';
 const BACKUP_PREV = 'backup.prev';
@@ -523,8 +524,8 @@ export function recordFlowBest(d: AppData, profileId: string, flowId: string, pc
 }
 
 /** Bir cevabı kaydeder (profil başına en yeni MAX_ANSWERS kayıt). */
-export function recordAnswer(d: AppData, profileId: string, a: Omit<Answer, 'i' | 't'>, now = Date.now()): AppData {
-  const list = [...(d.answers[profileId] ?? []), { ...a, i: answerId(), t: now }];
+export function recordAnswer(d: AppData, profileId: string, a: Omit<Answer, 'i' | 't'>, now = Date.now(), id = answerId()): AppData {
+  const list = [...(d.answers[profileId] ?? []), { ...a, i: id, t: now }];
   return { ...d, answers: { ...d.answers, [profileId]: list.slice(-MAX_ANSWERS) } };
 }
 

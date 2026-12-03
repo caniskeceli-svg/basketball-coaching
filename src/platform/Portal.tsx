@@ -1,0 +1,203 @@
+import { useState, type ReactNode } from 'react';
+import { go, href } from '../lib/router';
+import { contextSchema, platform, portalAuth, portalConfigured, PortalError, redeemedSchema, reportSchema, type PortalContext } from './api';
+import { AcceptAdultInvite, AccessList, InvitationList, InviteForm } from './invitations';
+import { OperatorPlayers, PortalOverview, SchoolDirectory } from './operator';
+import { ReportBody } from './reports';
+import { Brand, Feedback, Header, Panel, Request, type SideLink, ui, useAction, useResource, useSession, Workspace } from './ui';
+import { playerAppUrl, savePlayerBinding, type PlayerBinding } from './workspace';
+import './portal.css';
+
+type Mode = 'admin' | 'okul' | 'veli' | 'oyuncu';
+const modes: Mode[] = ['admin','okul','veli','oyuncu'];
+const roleKeys: Record<Mode,string> = {admin:'admin',okul:'schoolAdmin',veli:'parent',oyuncu:'player'};
+
+function RoleLinks({ mode, context }: { mode: Mode; context?: PortalContext }) {
+  const available=modes.filter(item=>!context || item!=='admin' || context.admin);
+  return <nav className="bt-role-links" aria-label={ui('menu')}>{available.map(item=>
+    <a key={item} href={href('platform',item)} aria-current={item===mode?'page':undefined}>{ui(roleKeys[item])}</a>
+  )}</nav>;
+}
+
+function LoginFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
+  return <main className="bt-entry-shell">
+    <div className="bt-entry-brand"><Brand /></div>
+    <div className="bt-entry">
+      <div className="bt-entry-info">
+        <h1>{ui(roleKeys[mode])}</h1>
+        <p>{ui(mode==='oyuncu'?'playerIntro':mode==='veli'?'parentIntro':'dashboardHelp')}</p>
+        <div className="bt-court" aria-hidden="true"><span /><b /><i /></div>
+      </div>
+      <div className="bt-entry-content">
+        <RoleLinks mode={mode}/>
+        {children}
+      </div>
+    </div>
+  </main>;
+}
+
+function AdultLogin({ mode }: { mode: Exclude<Mode,'oyuncu'> }) {
+  const [email,setEmail]=useState('');
+  const [otp,setOtp]=useState('');
+  const [password,setPassword]=useState('');
+  const [verify,setVerify]=useState(false);
+  const [testLogin,setTestLogin]=useState(false);
+  const action=useAction();
+  return <LoginFrame mode={mode}>
+    <h2>{ui('login')}</h2>
+    <p className="bt-caption">{ui('loginText')}</p>
+    <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
+      if (testLogin) await portalAuth.testPassword(email,password);
+      else if (verify) await portalAuth.verify(email,otp);
+      else { await portalAuth.emailCode(email); setVerify(true); }
+    })}>
+      <label>{ui('email')}<input required type="email" name="email" autoComplete="email" maxLength={254} value={email}
+        onChange={event=>setEmail(event.target.value)}/></label>
+      {testLogin ? <label>{ui('password')}<input required type="password" autoComplete="current-password" value={password}
+        onChange={event=>setPassword(event.target.value)}/></label> : verify &&
+        <label>{ui('otp')}<input required inputMode="numeric" autoComplete="one-time-code" maxLength={8} pattern="[0-9]{6,8}" value={otp}
+          onChange={event=>setOtp(event.target.value)}/></label>}
+      <button className="bt-button bt-primary" disabled={action.busy}>{ui(testLogin?'login':verify?'verify':'sendCode')}</button>
+      <div className="bt-actions">
+        {!testLogin && <button type="button" className="bt-button bt-quiet" onClick={()=>{setVerify(!verify);setOtp('');}}>{ui(verify?'sendCode':'haveCode')}</button>}
+        {import.meta.env.VITE_PLATFORM_TEST_LOGIN==='1' && <button type="button" className="bt-button bt-quiet"
+          onClick={()=>{setTestLogin(!testLogin);setVerify(false);setOtp('');setPassword('');}}>{ui(testLogin?'useCode':'testLogin')}</button>}
+      </div>
+      <Feedback notice={action.notice}/>
+    </form>
+  </LoginFrame>;
+}
+
+function Exit({ player = false }: { player?: boolean }) {
+  const action=useAction();
+  return <><button type="button" className="bt-button bt-quiet" disabled={action.busy} onClick={()=>void action.run(async()=>{
+    if (player) savePlayerBinding(null);
+    await portalAuth.leave(player?'player':'adult');
+  })}>{ui('leave')}</button><Feedback notice={action.notice}/></>;
+}
+
+function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: boolean }) {
+  const [kind,setKind]=useState<'player'|'device'>('player');
+  const [code,setCode]=useState('');
+  const [name,setName]=useState('');
+  const [label,setLabel]=useState('');
+  const [needsName,setNeedsName]=useState(false);
+  const action=useAction();
+  return <LoginFrame mode="oyuncu">
+    <h2>{ui('playerAccess')}</h2>
+    <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
+      await portalAuth.anonymous();
+      const result=await platform('invite_redeem',redeemedSchema,{p_code:code,p_kind:kind,p_name:name,p_label:label},'player');
+      if (result.state==='name') { setNeedsName(true); return; }
+      if (result.state!=='accepted') throw new PortalError('unavailable');
+      setCode(''); refresh();
+    })}>
+      <label>{ui('kind')}<select value={kind} onChange={event=>{setKind(event.target.value==='device'?'device':'player');setNeedsName(false);}}>
+        <option value="player">{ui('inviteKind.player')}</option><option value="device">{ui('inviteKind.device')}</option>
+      </select></label>
+      <label>{ui('inviteCode')}<input required autoComplete="off" spellCheck={false} maxLength={35} value={code} onChange={event=>setCode(event.target.value)}/></label>
+      {kind==='player' && <label>{ui('playerName')}<input required={needsName} value={name} maxLength={24} onChange={event=>setName(event.target.value)}/></label>}
+      <label>{ui('deviceName')}<input value={label} maxLength={40} onChange={event=>setLabel(event.target.value)}/></label>
+      <button className="bt-button bt-primary" disabled={action.busy}>{ui('redeem')}</button>
+      <Feedback notice={action.notice}/>
+    </form>
+    {signedIn && <Exit player/>}
+  </LoginFrame>;
+}
+
+function PlayerHome({ player }: { player: PlayerBinding }) {
+  const action=useAction();
+  return <Workspace role={ui('player')} links={[]} footer={<Exit player/>}>
+    <Header title={player.name} caption={ui('linkedName')} action={<button className="bt-button bt-primary" onClick={()=>void action.run(async()=>{
+      savePlayerBinding(player);
+      location.assign(playerAppUrl());
+    })}>{ui('openPlayer')}</button>}/>
+    <Feedback notice={action.notice}/>
+    <Panel title={ui('issueDevice')}><p className="bt-caption">{ui('deviceHelp')}</p><InviteForm kind="device" player={player.id} actor="player"/></Panel>
+    <AccessList player={player.id} actor="player" showDevices hideDevice={player.device}/>
+  </Workspace>;
+}
+
+function PlayerPortal() {
+  const [revision,refresh]=useState(0);
+  const {session,error}=useSession('player');
+  const resource=useResource('context',contextSchema,{},revision,'player',!!session,session?.user.id);
+  if (error) return <LoginFrame mode="oyuncu"><Feedback error={error}/></LoginFrame>;
+  if (session===undefined) return <p className="bt-empty" role="status">{ui('loading')}</p>;
+  if (session && resource.data?.player) return <PlayerHome key={session.user.id} player={resource.data.player}/>;
+  return <PlayerConnect signedIn={!!session} refresh={()=>refresh(value=>value+1)}/>;
+}
+
+function ParentReport({ children, selected }: { children: PortalContext['children']; selected: string }) {
+  const player=children.find(item=>item.id===selected)??children[0]!;
+  const report=useResource('player_report',reportSchema,{p_player:player.id});
+  return <>
+    <Header title={player.name} caption={ui('parentIntro')} action={children.length>1 ? <label className="bt-filter">{ui('parentPicker')}
+      <select value={player.id} onChange={event=>go('platform','veli',event.target.value)}>{children.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
+    </label>:null}/>
+    <Request resource={report}>{data=><ReportBody report={data}/>}</Request>
+  </>;
+}
+
+function links(base: string[], route: string | undefined, admin: boolean): SideLink[] {
+  return [
+    {to:base,label:ui('overview'),icon:'home',current:route===undefined},
+    {to:[...base,'oyuncular'],label:ui('players'),icon:'ball',current:route==='oyuncular'},
+    ...(admin?[{to:[...base,'okullar'],label:ui('schools'),icon:'learn' as const,current:route==='okullar'}]:[]),
+    {to:[...base,'davetler'],label:ui('invites'),icon:'share',current:route==='davetler'},
+    {to:[...base,'kullanim'],label:ui('analytics'),icon:'legend',current:route==='kullanim'},
+  ];
+}
+
+function Operator({ base, school, navigation, menu, context, title }: { base: string[]; school?: string; navigation: string[]; menu?: ReactNode; context: PortalContext; title: string }) {
+  const [page,sub]=navigation;
+  return <Workspace role={title} links={links(base,page,!school)} menu={menu}
+    footer={<><RoleLinks mode={school?'okul':'admin'} context={context}/><Exit/></>}>
+    {page==='oyuncular' ? <OperatorPlayers base={base} sub={sub} school={school}/>
+      : page==='okullar' && !school ? <SchoolDirectory base={base} sub={sub}/>
+      : page==='davetler' ? <><Header title={ui('invites')}/><InvitationList school={school} revision={0}/></>
+      : <PortalOverview base={base} school={school} detailed={page==='kullanim'}/>}
+  </Workspace>;
+}
+
+function AdultContext({ mode, parts }: { mode: Exclude<Mode,'oyuncu'>; parts: string[] }) {
+  const [revision,refresh]=useState(0);
+  const context=useResource('context',contextSchema,{},revision);
+  const changed=()=>refresh(value=>value+1);
+  return <Request resource={context}>{data=>{
+    if (mode==='admin') {
+      if (!data.admin) return <LoginFrame mode={mode}><Feedback error={ui('accessNeeded')}/><Exit/></LoginFrame>;
+      return <Operator base={['platform','admin']} navigation={parts} context={data} title={ui('admin')}/>;
+    }
+    if (mode==='veli') return <Workspace role={ui('parentRead')} links={[]} footer={<><RoleLinks mode="veli" context={data}/><Exit/></>}>
+      {data.children.length ? <ParentReport children={data.children} selected={parts[0]??''}/>
+        : <Header title={ui('parent')} caption={ui('noChildren')}/>}
+      <Panel title={ui('redeemParent')}><AcceptAdultInvite kind="parent" accepted={changed}/></Panel>
+    </Workspace>;
+    const school=parts[0] ? data.schools.find(item=>item.id===parts[0]) : data.schools[0];
+    if (!school) return <LoginFrame mode={mode}>
+      {parts[0] && <Feedback error={ui('accessNeeded')}/>}
+      <h2>{ui('redeemSchool')}</h2><AcceptAdultInvite kind="school_admin" accepted={()=>{go('platform','okul');changed();}}/><Exit/>
+    </LoginFrame>;
+    return <Operator key={school.id} base={['platform','okul',school.id]} school={school.id} navigation={parts.slice(1)} context={data}
+      title={school.name} menu={data.schools.length>1 && <label className="bt-school-picker">{ui('chooseSchool')}
+        <select value={school.id} onChange={event=>go('platform','okul',event.target.value)}>{data.schools.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
+      </label>}/>;
+  }}</Request>;
+}
+
+function AdultPortal({ mode, parts }: { mode: Exclude<Mode,'oyuncu'>; parts: string[] }) {
+  const {session,error}=useSession('adult');
+  if (error) return <LoginFrame mode={mode}><Feedback error={error}/></LoginFrame>;
+  if (session===undefined) return <p className="bt-empty" role="status">{ui('loading')}</p>;
+  if (session===null) return <AdultLogin key={mode} mode={mode}/>;
+  return <AdultContext key={session.user.id} mode={mode} parts={parts}/>;
+}
+
+export function PlatformPortal({ route }: { route: string[] }) {
+  const mode=modes.find(item=>item===route[0])??'admin';
+  return <div className="bt-portal">
+    {!portalConfigured() ? <LoginFrame mode={mode}><Feedback error={ui('noPlatform')}/></LoginFrame>
+      : mode==='oyuncu' ? <PlayerPortal/> : <AdultPortal mode={mode} parts={route.slice(1)}/>}
+  </div>;
+}

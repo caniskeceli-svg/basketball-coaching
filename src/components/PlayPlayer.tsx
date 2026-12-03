@@ -29,7 +29,7 @@ const SPEEDS = [0.5, 1, 1.5] as const;
 /**
  * stopAt: bu adıma gelince animasyon biter bitmez durur ve onStop çağrılır (derslerde karar noktası).
  */
-export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight }: { play: Play; stopAt?: number; onStop?: () => void; autoPlay?: boolean; compact?: boolean; highlight?: PlayerId }) {
+export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight, onWatch }: { play: Play; stopAt?: number; onStop?: () => void; autoPlay?: boolean; compact?: boolean; highlight?: PlayerId; onWatch?: () => void }) {
   const { profile } = useAppState();
   const steps = play.steps;
   const last = steps.length - 1;
@@ -82,6 +82,7 @@ export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight 
   });
 
   const goTo = (i: number, animate: boolean) => {
+    if (i > idx) onWatch?.();
     setIdx(i);
     setTime(animate ? 0 : Infinity);
     setFrozen(false);
@@ -97,6 +98,7 @@ export function PlayPlayer({ play, stopAt, onStop, autoPlay, compact, highlight 
     setHold(0);
     if (idx >= last && !animating) goTo(0, false);
     setAuto(true);
+    onWatch?.();
   };
 
   const frame = sampleTimeline(tl, Math.min(time, tl.duration));

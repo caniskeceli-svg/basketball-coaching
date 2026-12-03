@@ -9,6 +9,7 @@ import * as store from '../state/store';
 import { exportBackup, exportPublicPlays, MAX_BACKUP_BYTES, mergeBackupFile, parseBackupFile, type BackupFile } from '../state/backup';
 import { LANGS, getLang, saveLang, t } from '../i18n';
 import { familyConnection } from '../sync/client';
+import { managedWorkspace, portalUrl } from '../platform/workspace';
 
 function downloadText(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -65,7 +66,11 @@ export function Settings() {
       <h1>{t('settings.title')}</h1>
       {writeFailed && <p className="banner banner-warn">{t('data.writeFailed')}</p>}
       {msg && <p className="toast" role="status">{msg}</p>}
-      <SyncCard />
+      {!managedWorkspace && <SyncCard />}
+      <div className="btn-row">
+        <a className="btn" href={portalUrl('oyuncu')}>{t('platform.playerAccess')}</a>
+        {!managedWorkspace && <a className="btn" href={portalUrl('admin')}>{t('platform.portal')}</a>}
+      </div>
 
       {profile && (
         <section className="card">

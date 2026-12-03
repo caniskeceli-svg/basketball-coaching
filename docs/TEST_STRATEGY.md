@@ -10,6 +10,7 @@ Son koşumun sayıları ve ortamı [Geliştirme Durumu](DEVELOPMENT_STATUS.md) v
 | Lint | `npm run lint`. ESLint ve React Hooks, uyarılar da çıkış kodunu etkiler. |
 | Birim ve modül entegrasyonu | `npm test`. Vitest Node ortamı, `src/**/*.test.ts`. Motor, kurallar, ilerleme, i18n, eski veri, yedekleme, paylaşım ve sahte RPC yanıtıyla eşitleme. |
 | Aile güvenliği | `npm run test:family-server`. Yerel Supabase Auth, PostgREST, Mailpit ve gerçek PostgreSQL. İsteğe bağlı Chromium aile akışı. |
+| Platform yönetimi | `npm run test:platform-server`. Native Supabase ile panel yetkisi, oyuncu ve okul kaydı, davetler, veli kapsamı, zaman birleştirme ve ilerleme korunumu. `PLATFORM_BROWSER=1` ile gerçek tarayıcı kayıt akışı, çevrimdışı ders ve veli raporu. |
 | İçerik | `npm run academy:report` ve Vitest. Ders, senaryo, taktik, dil ve bağlantı kuralları. Taktik şeması ve zaman çizelgesi her adımın sonunu kontrol eder. |
 | Üretim derlemesi | `npm run build`. Tip denetimi, Vite paketi, manifest ve Workbox çıktısı. Boyut ve precache uyarılarını kaydet. |
 | Tarayıcı | `npm run test:e2e`. Playwright, üretim önizlemesinde Pixel 5 emülasyonu ve 1280 px masaüstü. Cihaza özel tekrarlar yapılandırmada atlanır. |
@@ -34,6 +35,8 @@ npm.cmd run test:e2e
 Kabukta boş ortam değişkeni korunuyorsa doğrulamaya devam et. POSIX kabuğunda `VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= npm run build` kullanılır. `vite preview` varsayılan Playwright ayarında `localhost:4173/basketball-coaching/` adresini sunar. Yerelde yeniden kullanılan sunucunun bu derlemeyi sunduğunu doğrula.
 
 ## İzole aile güvenlik testi
+
+Platform testi aynı native ve loopback kontrolünü kullanır. Ayrı bir yığın başlat ve `FAMILY_SUPABASE_STACK` ile seç. Platform komutunu çalıştırınca yalnız test yığınına platform migration’ları uygulanır. `PLATFORM_BROWSER=1` üretim biçimindeki paketi ortam dosyalarını yüklemeden yerel test adresiyle hazırlar. Ekran görüntüleri için `PLATFORM_SCREENSHOT_DIR` isteğe bağlıdır.
 
 Supabase CLI 3.5.0 ve `supabase/config.toml` için doğrulanan çalıştırıcı **native**. Windows’ta Başlat menüsünden Ubuntu (WSL2) açılır. Gerekirse Windows Özellikleri’nden Linux Alt Sistemi ve Sanal Makine Platformu etkinleştirilir ve Ubuntu Microsoft Store’dan yüklenir. Supabase CLI’nin sabitlenmiş Linux arşivi ve sağlama toplamı resmi sürüm sayfasındadır. Windows Docker denemesinde konteyner portu veya CLI yönlendiricisi yerel adres sınırlamasını aşabildi. `--runtime native` seç ve yığını yerel dinleyici kontrolünden sonra kullan. [CLI 3.5.0](https://github.com/supabase/cli/releases/tag/v3.5.0) · [Windows WSL](https://learn.microsoft.com/windows/wsl/install) · [Native çalıştırıcı](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes)
 
@@ -84,4 +87,4 @@ P1-1 regresyonunda geçersiz iç kaydın sunucu sürümünü değiştiremediği,
 
 ## CI
 
-`ci.yml` feature push, PR ve elle çalıştırmada tip, lint, Vitest, build ve Playwright çalıştırır. Test işinde Supabase yapılandırması boş değerle geçilir. `deploy.yml` test ve derlemeyi yapar, Pages yayını koşula uyan `main` çalışmasına bağlıdır. CI sonucunu değişikliklerin ait olduğu commit ile eşleştir.
+`ci.yml` feature push, PR ve elle çalıştırmada tip, lint, Vitest, build ve Playwright çalıştırır. Test işinde Supabase yapılandırması boş değerle geçilir. `deploy.yml` test ve derlemeyi yapar, Pages yayını koşula uyan `main` çalışmasına bağlıdır. `local_only` ile elle derlenen geri dönüş paketi boş Supabase ayarı kullanır. Her iki Pages derlemesinde test parolası girişi kapalıdır. CI sonucunu değişikliklerin ait olduğu commit ile eşleştir.

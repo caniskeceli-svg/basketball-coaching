@@ -1,5 +1,5 @@
 /** localStorage etrafında küçük sarmalayıcı: sadece editör taslağı için. Asıl veri store.ts'te. */
-const PREFIX = 'basket-taktik.';
+import { PREFIX } from './store';
 
 export function readJSON<T>(key: string, fallback: T): T {
   try {

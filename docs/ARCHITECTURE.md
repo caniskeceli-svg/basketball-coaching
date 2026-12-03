@@ -13,10 +13,13 @@ Basket Taktik, React 18, TypeScript, Vite ve Workbox ile derlenen bir istemci PW
 | `src/games/` | Mini oyun kaydı `registry.ts`, saf mantık ve hikâyeler. Kalıcı oyun kimlikleri `state/store.ts` içindeki `GAME_IDS` ile uyumludur. Eski skorların kimlikleri kayıtta kalabilir. |
 | `src/state/`, `src/stats/` | `AppStateProvider` aktif profil, tema, soru kapsamı ve saklama yardımcılarını sağlar. Profil verisi `store.ts`, editörün taslağı `storage.ts`, cevaplar ve gelişim raporu `stats/` içinde tutulur. |
 | `src/sync/`, `supabase/` | İsteğe bağlı uzak eşitleme, kayıt damgaları ve silme izleriyle birleştirme, günlük sunucu yedekleri. Güvenlik sınırları için [veri mimarisi](DATABASE_ARCHITECTURE.md). |
+| `src/platform/` | `#/platform` altında ayrı React yönetim ve hesap arayüzü. Yönetici, okul, oyuncu ve veli rotaları, Supabase oturumu ve `platform_*` çağrıları, IndexedDB’de gönderim kuyruğu ve ilerleme raporları. |
 | `src/share/`, `src/editor/` | Yerel taktik düzenleme ve `#/p/<payload>` için sıkıştırılmış, sürümlü paylaşım verisi. Çözümleme sırasında Zod şeması uygulanır. |
 | `src/i18n/` | Türkçe/İngilizce arayüz anahtarları, oyun adımları ve quiz durumlarının eski çevirileri. Dil cihazda saklanır. |
 
 `ogren/a/<akademi>` harita, `ogren/liste/<filtre>` içerik listesi, `ogren/tekrar` hata kütüphanesi, `ogren/senaryo/<kimlik>` kısa maç, `ogren/<kimlik>` ders çalıştırır. `izle/lab/<kimlik>` Taktik Laboratuvarı, `senaryo` eski taktik görevleri ve canlı akışlar, `mac` maç prototipidir. `aile/<kod>` ayarlı bir sunucu ile aile bağlantısını ele alır. Ek kullanıcı ekranları `src/screens/` altındadır.
+
+Yönetim ekranları oyuncu arayüzünden ayrı rotada yüklenir. Platformda etkinleştirilmiş oyuncu cihazı `?oyuncu=1` görünümünde mevcut ders ve oyun ekranlarını kullanır. Yerel profil, taktik taslağı ve yedek anahtarları oyuncu UUID’siyle kapsamlanır. Ders, oyun ve cevap yazma noktaları aynı kalıcı ilerleme kayıtlarından platform olayları üretir. Gönderim kuyruğu geçici ağ kesintisini tolere eder. Bağlantı geldiğinde sunucu yanıtından aynı oyuncunun ilerlemesi tamamlanır.
 
 ## İçerik ve hesaplama akışı
 

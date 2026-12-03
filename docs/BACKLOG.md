@@ -2,12 +2,22 @@
 
 P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya teknik etki. P2 iyileştirme. Tamamlanmış işlerin geçmişi [Geliştirme Durumu](DEVELOPMENT_STATUS.md) belgesindedir.
 
+## Ürün önceliği — Yönetici paneli ve oyuncu kaydı
+
+- [x] Platform yöneticisi panelinden münferit oyuncu ve anlaşmalı basketbol okulu kaydı aç. Okul başına kayıtlı öğrenci sayısını ve öğrenci listesini göster.
+- [x] Münferit oyuncuyu okul seçmeden kaydet. Platform yöneticisi o oyuncunun ailesine iletmek için takip daveti oluşturabilsin.
+- [x] Okul yöneticisi tek kullanımlık oyuncu daveti oluşturabilsin. Daveti kullanan oyuncu okulun listesine ve kayıt sayısına eklensin. Okul yöneticisi kendi oyuncusunun ailesine ayrı takip daveti oluşturabilsin.
+- [x] Aile kendi çocuğunun tamamladığı dersleri, quiz sonuçlarını, oyun ve maç istatistiklerini, aktif kullanım süresini ve uygulama içi gelişimini görüntüleyebilsin.
+- [x] Aile erişimini salt okunur ve bağlı oyuncuyla sınırlı tut. Okul yetkisini kendi öğrenci listesiyle sınırla. Aynı oyuncu daveti iki kayıt açamasın. Münferit kayıt ve aile takibini gerçek Auth ile uçtan uca doğrula.
+- [ ] Kullanıcının fiziksel telefon ve masaüstü denemesini kaydet. Eski yerel profilleri ana oyuncu hesabına bağlama veya taşıma gerekiyorsa açık sahiplik ve kapsamla değerlendir. [Platform testi](TEST_STRATEGY.md)
+
 ## P0 — Güvenli yayın öncesi
 
 - [x] Üyelik ve tek kullanımlık daveti, iptali, oran sınırını, iki aile arası erişimi ve eski şema geçişini yalıtılmış sentetik Supabase’de doğrula. [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
 - [x] Claude Code bağımsız incelemesi. Denetlenen `8fc1647` için P0 bulunmadı ve yayın kararı NO-GO. P1-1 ve kalan doğrulamalar teslim raporunda. [Denetim takibi](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
-- [ ] Ayrı staging’de iki migration, gerçek şema yetkileri, SMTP/OTP, anonim kayıt koruması, günlük saklama işi ve geri dönüş tatbikatı. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
-- [ ] Eski aile sahipliği doğrulama, arşiv saklama ve pilot kapsamını kararlaştır. Yayın ve canlı veri geçişi için kullanıcı onayı al. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
+- [x] Ayrı Supabase test projesinde iki migration, gerçek şema yetkileri, sentetik SMTP/OTP, anonim cihaz erişimi, günlük saklama ve geri dönüş provası. [Prova sonuçları](RELEASE_PHASE_2B_2.md#3-aralık-2026-ayrı-supabase-yayın-provası)
+- [ ] Yayın ayarlarında altı haneli OTP’yi, onaylı SMTP ile bir pilot posta kutusuna teslimi ve anonim Auth korumasını doğrula. Yetkili operatörle bağımsız veritabanı yedeği ve geri yükleme yolunu onayla. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+- [ ] Canlı Supabase bakımını ve ilk Platform Admin kimliğini onayla. Arşiv sahipliğini yalnız bağımsız kanıtı doğrulanmış aile vakalarında aktar. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
 - [ ] Yayın adayında gerçek iOS ve Android ile kurulum, yatay/dikey, çevrimdışı ders, ses, joystick ve pası dene. Bir çocukla gözetimli akış ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
 
 ## P1 — Faz 2B.1 sonrası takip
@@ -40,5 +50,7 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 ## Faz 5–7 ve P2 iyileştirmeler
 
 - [ ] Karakter ve takım seçimi, forma/ayakkabı, kariyer, yerel çok oyunculu ve diğer modlar. [Yol haritası](DEVELOPMENT_ROADMAP.md)
-- [ ] Gerçek kimlikler, veli-çocuk, roller, takım/kurum yetkileri, atamalar ve panel. Aile verisi göçü, izin testleri, denetim, yedek ve veri yaşam döngüsü.
+- [ ] Takım yönetimi, koç yetkileri, atamalar, denetim ve veri yaşam döngüsü. Oyuncu, okul ve aile kayıtları için [güncel ürün önceliğini](#ürün-önceliği--yönetici-paneli-ve-oyuncu-kaydı) izle.
 - [ ] Kilitli araç sürümlerini bakım çalışmasında değerlendir.
+- [ ] Aile giriş ekranını desteklenen OTP uzunlukları için test et. Supabase varsayılanı değiştiğinde form ve yönergenin uyumunu koru.
+- [ ] Sonraki yayın provaları için sentetik kayıt kurulumunu ve geçici telefon önizlemesini tekrarlanabilir hale getir.

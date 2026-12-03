@@ -9,9 +9,14 @@ import { PlayPlayer } from '../components/PlayPlayer';
 import { PlayFavButton, RelatedLessons } from './WatchList';
 import { href } from '../lib/router';
 import { lt, t } from '../i18n';
+import { useRef } from 'react';
+import { useAppState } from '../state/AppState';
+import { recordPlatformEvent } from '../platform/outbox';
 
 export function WatchPlay({ id }: { id: string }) {
   const [mine] = useMyPlays();
+  const { profile } = useAppState();
+  const watched = useRef('');
   const builtin = findBuiltin(id);
   const play = builtin ?? mine.find((p) => p.id === id);
   if (!play) {
@@ -31,7 +36,12 @@ export function WatchPlay({ id }: { id: string }) {
         <h1>{lt(play.title)}</h1>
         <PlayFavButton id={play.id} />
       </div>
-      <PlayPlayer play={play} />
+      <PlayPlayer play={play} onWatch={() => {
+        if (builtin && watched.current !== id) {
+          watched.current = id;
+          recordPlatformEvent(profile?.id ?? null, { kind: 'tactic', ref: id });
+        }
+      }} />
       <a className="btn btn-lab" href={href('izle', 'lab', play.id)}>🧪 {t('lab.open')}</a>
       <RelatedLessons playId={play.id} />
       <details className="card">

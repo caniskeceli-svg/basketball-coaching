@@ -1,5 +1,33 @@
 # Devir Kaydı
 
+## 3 Aralık 2026 · Codex · Ana yayın hazırlığı
+
+- **Git** Başlangıç `0d7b300` ve geliştirme dalı `claude/basket-taktik-app-kme8nv`. Canlıda `7d6f69a` ve bu commit adayın atası. [Mevcut Pages yayını](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46509324004)
+- **Aday doğrulaması** Tip denetimi, lint ve derleme başarılı. 763 Vitest, 33 Playwright, 12 aile servisi ve 7 platform servisi/tarayıcı testi geçti. Beş Playwright koşulu klavye ve dokunma ayrımı nedeniyle karşı profilde atlandı. 315 ders, 80 taktik ve 52 senaryo doğrulandı. Önceki PWA’dan güncelleme, çevrimdışı açılış ve geri dönüş sentetik yerel veriyi korudu.
+- **Ayrı Supabase** Adayın HTTPS paketinde altı haneli test e-postasıyla yönetici, okul ve veli girişi geçti. Okul kapsamı, mobil veli gelişim raporu ve velinin yönetici ekranına erişiminin reddi doğrulandı. Üretim paketinde test hesabı, parolası ve test Supabase adresi bulunmadı.
+- **Canlı ön inceleme** Salt okunur denetimde 366 eski aile kaydı, 167 yedek, açık dört eski RPC, sekiz haneli OTP ve kapalı anonim giriş bulundu. Özel SMTP ve yönetilen yedek yok. Aile ve platform şemaları henüz uygulanmamış.
+- **Yayın kapısı** Canlı Supabase için özel onay, saklı yedek ve geri yükleme kontrolü, altı haneli canlı e-posta teslimi, ilk yönetici ve fiziksel telefon doğrulaması bekliyor. Kullanıcı bu oturumda koşullar sağlandığında `main` ve Pages yayınına onay verdi. Sorunda iki API kapatma betiği ve `local_only` Pages paketi hazır. [Yayın sırası](SECURITY_AND_PRIVACY.md#yayın-sırası-ve-geri-dönüş)
+
+## 3 Aralık 2026 · Codex · Platform yönetimi test teslimi
+
+- **Başlangıç** `0d7b300`, `claude/basket-taktik-app-kme8nv`. Platform uygulaması ve migration’lar çalışma ağacında. Uzak dalın bu başlangıçtaki [CI koşusu](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47054031625) başarılı.
+- **Teslim** Platform Admin, münferit oyuncu, okul yöneticisi, kayıt ve cihaz daveti, çoklu veli, erişim iptali ve gelişim raporları. Ayrı sentetik Supabase projesine yalnız `platform` migration’ları uygulandı. Test parolası girişi sadece bu derlemenin `VITE_PLATFORM_TEST_LOGIN` ayarında etkin.
+- **Doğrulama** Gerçek Auth ve PostgREST ile iki okul, okul değişimi, yedek cihaz, birden fazla veli, gerçek ders ilerlemesi ve salt okunur takip. Yerel Chrome testinde çevrimdışı ders daha sonra sunucuya ulaştı. HTTPS önizlemesinde yönetici, okul yöneticisi ve mobil boyutta veli raporu açıldı. [Test kapsamı](TEST_STRATEGY.md)
+- **Sıradaki** Kullanıcının masaüstü ve fiziksel telefon denemesini kaydet. Eski bir yerel profili kalıcı hesaba bağlamak gerekirse sahipliği ve kapsamı doğrula. Koç ve yardımcı koç ekranları mevcut yol haritasında. Canlı yayın, veri geçişi ve `main` için ayrı onay gerekir.
+
+## 3 Aralık 2026 · Codex · Yönetici paneli ve kayıt önceliği
+
+- **Başlangıç** `0d7b300`, `claude/basket-taktik-app-kme8nv`.
+- **Ürün kararı** Önce platform yöneticisi paneli, münferit oyuncu kaydı ve aile takibi. Aynı oyuncu hesabı modeliyle basketbol okulu kaydı, okulun tek kullanımlık oyuncu daveti, ayrı aile takibi ve yöneticiye okul bazında öğrenci sayısı. [Ürün önceliği](BACKLOG.md#ürün-önceliği--yönetici-paneli-ve-oyuncu-kaydı)
+- **Doğrulanan mevcut kapsam** Faz 2B.2 daveti çocuğun cihazını veli tarafından açılmış aileye bağlar. Yerel ders, cevap ve oyun kayıtları var. Oyuncu ve okul hesabı, yönetici paneli, aileye özel takip ekranı ve aktif süre ölçümü açık. Ayrı test projesinin aile eşitlemesi provası tamamlandı. Canlı aile eşitlemesi için ayrı yayın onayı bekliyor.
+
+## 3 Aralık 2026 · Codex · Faz 2B.2 yayın provası
+
+- **Başlangıç** `0d7b300e2233c9ba0ade2ffbf687199e34b52d0e`, `claude/basket-taktik-app-kme8nv`. Yerel repo `C:/basket-taktik/basketball-coaching`. [Aday CI koşusu](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47054031625)
+- **Kapsam** Kullanıcı ayrı test projesini ve telefon önizlemesini onayladı. Ücretsiz `basket-taktik-2b2-test` projesinde sentetik kayıtlar, Ethereal test e-postası ve günlük saklama işi kullanıldı. Ürün kodu aynı adayda. Güncel değişiklikler prova ve backlog belgelerinde yerel çalışma ağacında.
+- **Doğrulama** Her iki migration ve tekrar, arşiv ve sahiplik vakası, etkin veli ve anonim cihaz, erişim iptali, sürümlü yedek, günlük temizlik ve güvenli geri dönüş kanıtlandı. Yerel PostgreSQL yedeği bağımsız veritabanına geri yüklendi. İki eski paketle PWA geçişi ve geri dönüş sınandı. HTTPS önizlemesi mobil boyutta Chrome ile eşleştirme, çevrimdışı açılış, cihaz iptali ve arayüzden veli OTP girişini geçti. [Prova sonuçları](RELEASE_PHASE_2B_2.md#3-aralık-2026-ayrı-supabase-yayın-provası)
+- **Sıradaki** Fiziksel cihaz kontrolünü kaydet. Canlı yayın için sağlayıcı SMTP teslimi, altı haneli OTP ve anonim giriş korumasını onayla. Gerçek sahiplik vakası süreci, saklama politikası, canlı yedek ve açık yayın onayı bekliyor. **Canlı yayın NO-GO.**
+
 ## 3 Aralık 2026 · Codex · Faz 2B.2 denetim takibi
 
 - **Repo** `basketball-coaching`. Yerel klasör `C:/basket-taktik/basketball-coaching`.

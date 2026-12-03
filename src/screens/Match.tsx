@@ -14,6 +14,7 @@ import { PixelRenderer } from '../match/render/PixelRenderer';
 import { ModernRenderer } from '../match/render/ModernRenderer';
 import { TacticalRenderer } from '../match/render/TacticalRenderer';
 import type { ViewId } from '../match/render/types';
+import { recordPlatformEvent } from '../platform/outbox';
 
 type Length = 'short' | 'normal';
 type Mode = 'training' | 'free';
@@ -123,6 +124,13 @@ function MatchRun({ setup, onSetup, onExit, onRestart }: { setup: Setup; onSetup
   const s = state.current;
   const ended = s.phase === 'ended';
   const teaching = !!s.teach;
+  const resultRecorded = useRef(false);
+  useEffect(() => {
+    if (ended && !resultRecorded.current) {
+      resultRecorded.current = true;
+      recordPlatformEvent(profile?.id ?? null, { kind: 'match', ref: setup.format, value: s.score.home, details: { against: s.score.away } });
+    }
+  }, [ended, profile?.id, setup.format, s.score.home, s.score.away]);
 
   // Maç sırasında (özellikle telefonda yatay) üst/alt menüleri gizlemek için.
   useEffect(() => {

@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { managedWorkspace } from '../platform/workspace';
 
 const STORAGE_KEY = 'basket-taktik.family-auth.v2';
 const url = () => (import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '');
 const key = () => import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
 
-export function syncConfigured(): boolean {
+export function supabaseConfigured(): boolean {
   try {
     const endpoint = new URL(url());
     return !!key() && (endpoint.protocol === 'https:' || (endpoint.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname)));
@@ -13,16 +14,20 @@ export function syncConfigured(): boolean {
   }
 }
 
+export const syncConfigured = () => !managedWorkspace && supabaseConfigured();
+
 export type FamilyFailure = 'access' | 'unavailable' | 'limited' | 'missing' | 'linked' | 'storage' | 'invalid' | 'network' | 'conflict';
 export class FamilyError extends Error {
   constructor(readonly kind: FamilyFailure) { super(kind); }
 }
 
-let client: Promise<SupabaseClient> | undefined;
-function sdk() {
-  if (!syncConfigured()) throw new FamilyError('network');
-  return client ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(url(), key(), {
-    auth: { storageKey: STORAGE_KEY, detectSessionInUrl: false, persistSession: true },
+const clients = new Map<string, Promise<SupabaseClient>>();
+export function sessionClient(storageKey: string) {
+  if (!supabaseConfigured()) throw new FamilyError('network');
+  const existing = clients.get(storageKey);
+  if (existing) return existing;
+  const client = import('@supabase/supabase-js').then(({ createClient }) => createClient(url(), key(), {
+    auth: { storageKey, detectSessionInUrl: false, persistSession: true },
     global: {
       fetch: (input, options) => {
         const timeout = AbortSignal.timeout(12_000);
@@ -31,9 +36,16 @@ function sdk() {
       },
     },
   })).catch(() => {
-    client = undefined;
+    clients.delete(storageKey);
     throw new FamilyError('network');
   });
+  clients.set(storageKey, client);
+  return client;
+}
+
+function sdk() {
+  if (!syncConfigured()) throw new FamilyError('network');
+  return sessionClient(STORAGE_KEY);
 }
 
 function authFailure(error: { status?: number; code?: string }): never {

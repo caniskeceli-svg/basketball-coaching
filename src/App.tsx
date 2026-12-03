@@ -12,6 +12,7 @@ import { NAV } from './nav';
 import { t } from './i18n';
 import { Loading } from './components/Loading';
 import { PwaUpdateNotice } from './components/PwaUpdateNotice';
+import { managedPlayer, managedWorkspace, portalUrl } from './platform/workspace';
 
 const TacticsLab = lazy(() => import('./screens/TacticsLab').then((m) => ({ default: m.TacticsLab })));
 const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })));
@@ -44,6 +45,8 @@ const Films = lazy(() => import('./screens/Films').then((m) => ({ default: m.Fil
 const Match = lazy(() => import('./screens/Match').then((m) => ({ default: m.Match })));
 const WhoIsPlaying = lazy(() => import('./screens/WhoIsPlaying').then((m) => ({ default: m.WhoIsPlaying })));
 const FamilyJoin = lazy(() => import('./screens/FamilyJoin').then((m) => ({ default: m.FamilyJoin })));
+const PlatformPortal = lazy(() => import('./platform/Portal').then(m => ({ default: m.PlatformPortal })));
+const PlayerSync = lazy(() => import('./platform/PlayerSync').then(m => ({ default: m.PlayerSync })));
 
 function screenFor(route: string[]): ReactNode {
   const [a, b, c] = route;
@@ -130,8 +133,12 @@ function AppRoutes() {
     document.documentElement.dataset.theme = settings.theme;
     document.title = t('app.name');
   }, [settings.theme]);
-  useSyncEngine();
-  if (route[0] === 'aile') return <FamilyJoin legacyLink={route[1] === 'legacy'} onJoined={() => { markPicked(); setNeedPick(false); }} />;
+  useSyncEngine(route[0] !== 'platform');
+  if (route[0] === 'platform') return <PlatformPortal route={route.slice(1)} />;
+  if (managedWorkspace && (!managedPlayer || !profile)) {
+    return <div className="page center"><a className="btn btn-big" href={portalUrl('oyuncu')}>{t('platform.playerAccess')}</a></div>;
+  }
+  if (!managedWorkspace && route[0] === 'aile') return <FamilyJoin legacyLink={route[1] === 'legacy'} onJoined={() => { markPicked(); setNeedPick(false); }} />;
   if (!profile) {
     if (route[0] === 'p' && route[1]) return <SharedPlay payload={route[1]} />;
     if (route[0] === 'ayarlar') return <><a className="btn" href={href()}>{t('common.back')}</a><Settings /></>;
@@ -142,7 +149,7 @@ function AppRoutes() {
     </>;
   }
   // Paylaşım linkiyle gelindiyse soru sormadan aç.
-  if (needPick && profiles.length > 1 && route[0] !== 'p') {
+  if (!managedWorkspace && needPick && profiles.length > 1 && route[0] !== 'p') {
     return <WhoIsPlaying onDone={() => { markPicked(); setNeedPick(false); }} />;
   }
   return (
@@ -159,9 +166,10 @@ function AppRoutes() {
           <a className="icon-btn" href={href('ayarlar')} aria-label={t('settings.title')}>
             <Icon name="gear" />
           </a>
-          <button className="icon-btn" onClick={() => setPicker(true)} aria-label={t('profiles.switch', { name: profile.name || t('profiles.noName') })}>
+          {managedWorkspace ? <a className="icon-btn" href={portalUrl('oyuncu')} aria-label={t('platform.playerAccess')}><Avatar profile={profile} size={34}/></a>
+          : <button className="icon-btn" onClick={() => setPicker(true)} aria-label={t('profiles.switch', { name: profile.name || t('profiles.noName') })}>
             <Avatar profile={profile} size={34} />
-          </button>
+          </button>}
         </div>
       </header>
       {banner && (
@@ -171,6 +179,7 @@ function AppRoutes() {
         </div>
       )}
       {writeFailed && <div className="banner banner-warn" role="alert">{t('data.writeFailed')}</div>}
+      {managedWorkspace && <Suspense fallback={null}><PlayerSync section={route[0]}/></Suspense>}
       <main><Suspense fallback={<Loading />}>{screenFor(route)}</Suspense></main>
       <nav className="bottomnav">
         <a href={href()} className={route.length === 0 ? 'active' : ''} aria-current={route.length === 0 ? 'page' : undefined}>

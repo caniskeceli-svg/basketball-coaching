@@ -1,5 +1,22 @@
 # Geliştirme Durumu
 
+## 2026-12-03 · Codex · Ana yayın adayı
+
+Platform yönetimi, okul ve münferit oyuncu kaydı ile veli takibi aynı yayın adayında. Ayrı Supabase’de son paketin e-posta koduyla girişleri ve rol kapsamları geçti. Önceki Pages paketiyle PWA geçişi ve platform erişimini veri korunarak kapatma provası başarılı. Canlı şema, yedek, posta sağlayıcısı ve fiziksel telefon kontrolü yayın için açık. [Ana yayın kontrolü](RELEASE_PHASE_2B_2.md#3-aralık-2026-ana-yayın-adayı)
+
+## 2026-12-03 · Codex · Platform yönetimi ve oyuncu kayıtları
+
+`#/platform/admin`, `#/platform/okul`, `#/platform/oyuncu` ve `#/platform/veli` çalışıyor. Yönetici münferit oyuncu ve okul açabilir. Okul kendi öğrencileri için kayıt ve veli daveti verebilir. Oyuncu cihazı e-posta gerektirmeden bağlanır. Okul değişiminde oyuncunun kimliği ve gelişim geçmişi korunur. Veli yalnız bağlı oyuncunun raporunu okur.
+
+- Tamamlanan ders, quiz, IQ, oyun, taktik ve maç kayıtları, aktif süre ve davet durumları gerçek veriden hesaplanır. Ölçümü henüz olmayan alanlar açıkça gösterilir.
+- Ayrı test Supabase’inde sentetik yönetici, okul, oyuncu ve veli doğrulandı. Yerel tarayıcı, kayıt ve davetleri, çevrimdışı dersin sonradan veliye yansımasını ve okul listesini doğruladı. [Test kapsamı](TEST_STRATEGY.md)
+- Platform sunucu ve tarayıcı koşusunda 6, önceki aile güvenliği koşusunda 12 ve Vitest’te 763 test geçti. Mevcut uygulamanın Playwright regresyonunda 33 test geçti. Klavye ve dokunma eşleşmesi nedeniyle beş koşul karşı ortamda atlandı. Tip denetimi, lint ve derleme başarılı. Yerel regresyon paketi ortam dosyaları kapatılarak derlendi ve Supabase adresi içermediği doğrulandı.
+- Geçici HTTPS test önizlemesi ve sentetik girişler teslimde paylaşılır. Üretim erişimi ve dağıtımı ayrı kullanıcı onayı gerektirir. Faz 2B.2 yayın kararı canlı aile eşitlemesiyle sınırlıdır.
+
+## 2026-12-03 · Codex · Faz 2B.2 yayın provası
+
+`0d7b300` adayı ücretsiz ve ayrı `basket-taktik-2b2-test` Supabase projesinde sentetik verilerle doğrulandı. Eski kayıt ve günlük yedek arşivde korundu. Bulut SMTP kodu, aile izolasyonu, cihaz iptali, yedek ve geri dönüş adımları geçti. Telefon denemesi için ayrı bir HTTPS önizlemesi hazırlandı. Fiziksel cihaz sonuçları, yayın e-postası ve üretim onayı açık. [Prova sonuçları](RELEASE_PHASE_2B_2.md#3-aralık-2026-ayrı-supabase-yayın-provası)
+
 ## 2026-12-03 · Faz 2B.2 · Bağımsız denetim takibi
 
 Claude Code, `8fc1647` için açık P0 bulmadı. P1-1 ve eksik üretim benzeri kanıtlar nedeniyle **NO-GO** verdi. Codex, aile yazımında iç veri doğrulamasını ve bozuk güncel kayıttan veli yedeği kurtarmasını ekledi. `7d6f69a` paketiyle yerel PWA geçişi ve geri dönüşü ile eski ve yeni uçları kapatan geri dönüş SQL’i doğrulandı. Üretim benzeri staging ve cihaz denemeleri yayın öncesi açık. [Denetim ve test kanıtı](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)

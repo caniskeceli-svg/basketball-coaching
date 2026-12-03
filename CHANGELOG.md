@@ -4,6 +4,9 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış — Feature dalı
 
+- Platform yöneticisi münferit oyuncu ve basketbol okulu kaydı açabilir. Okul yöneticisi kendi öğrencilerinin kayıt davetlerini ve veli takip kodlarını yönetebilir.
+- Oyuncu e-posta kullanmadan davetle etkinleşebilir ve cihaz eşleştirmesiyle gelişimine devam eder. Veli paneli bağlı oyuncunun ders, quiz, oyun, maç, taktik ve aktif kullanım raporlarını gösterir.
+
 - Sunucudaki aile kaydı okunamadığında veli geçerli bir aile yedeğini geri yükleyebilir. Geçersiz kayıt yapısıyla gelen eşitleme yazımları reddedilir.
 
 - Veliler e-posta koduyla aile oluşturabilir veya ailesine geri dönebilir. Çocuk cihazları kısa süreli davetle bağlanır. Veli, bağlı cihazları ve günlük aile yedeklerini yönetebilir.

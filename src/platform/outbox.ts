@@ -1,0 +1,91 @@
+import { managedPlayer } from './workspace';
+
+export type EventKind = 'lesson_open' | 'lesson_done' | 'progress' | 'answer' | 'game' | 'match' | 'tactic';
+export type ActivityEvent = { id: string; kind: EventKind; ref: string; at: number; value?: number; details?: object };
+type EventEntry = { key: string; player: string; event: ActivityEvent };
+type TimeEntry = { key: string; player: string; second: number };
+export type Entry = EventEntry | TimeEntry;
+export const OUTBOX_EVENT = 'basket-taktik:platform-outbox';
+
+let db: Promise<IDBDatabase> | undefined;
+let saveFailed = false;
+export const outboxSaveFailed = () => saveFailed;
+
+function open() {
+  if (db) return db;
+  db = new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open('basket-taktik-platform', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('outbox', { keyPath: 'key' }).createIndex('player', 'player');
+    request.onsuccess = () => {
+      request.result.onversionchange = () => { request.result.close(); db = undefined; };
+      resolve(request.result);
+    };
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('outbox'));
+  }).catch((error) => { db = undefined; throw error; });
+  return db;
+}
+
+function complete(tx: IDBTransaction) {
+  return new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onabort = tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function put(entry: Entry) {
+  const tx = (await open()).transaction('outbox', 'readwrite');
+  const done = complete(tx);
+  tx.objectStore('outbox').put(entry);
+  await done;
+}
+
+function enqueue(entry: Entry) {
+  void put(entry).then(() => { saveFailed = false; }).catch(() => { saveFailed = true; })
+    .finally(() => window.dispatchEvent(new Event(OUTBOX_EVENT)));
+}
+
+const refPattern = /^[A-Za-z0-9][A-Za-z0-9:_.+-]{0,119}$/;
+export function recordPlatformEvent(profileId: string | null, event: Omit<ActivityEvent, 'id' | 'at'> & Partial<Pick<ActivityEvent, 'id' | 'at'>>) {
+  if (!managedPlayer || managedPlayer.id !== profileId || !refPattern.test(event.ref)) return;
+  const value = { ...event, id: event.id ?? crypto.randomUUID(), at: event.at ?? Date.now() };
+  enqueue({ key: managedPlayer.id + ':e:' + value.id, player: managedPlayer.id, event: value });
+}
+
+export function recordActiveSecond(second: number) {
+  if (!managedPlayer) return;
+  enqueue({ key: managedPlayer.id + ':t:' + second, player: managedPlayer.id, second });
+}
+
+export async function nextBatch(player: string): Promise<Entry[]> {
+  const tx = (await open()).transaction('outbox');
+  return new Promise((resolve, reject) => {
+    const req = tx.objectStore('outbox').index('player').getAll(player, 200);
+    req.onsuccess = () => resolve(req.result as Entry[]);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function acknowledged(entries: Entry[]) {
+  const tx = (await open()).transaction('outbox', 'readwrite');
+  const done = complete(tx);
+  const store = tx.objectStore('outbox');
+  for (const entry of entries) store.delete(entry.key);
+  await done;
+}
+
+export function batchPayload(entries: Entry[]) {
+  const events: ActivityEvent[] = [];
+  const minutes = new Map<number, string[]>();
+  for (const entry of entries) {
+    if ('event' in entry) {
+      events.push(entry.event);
+    } else {
+      const minute = Math.floor(entry.second / 60) * 60000;
+      const mask = minutes.get(minute) ?? Array<string>(60).fill('0');
+      mask[entry.second % 60] = '1';
+      minutes.set(minute, mask);
+    }
+  }
+  return { p_events: events, p_minutes: [...minutes].map(([at, mask]) => ({ at, mask: mask.join('') })) };
+}

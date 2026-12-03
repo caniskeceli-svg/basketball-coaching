@@ -1,5 +1,19 @@
 # Veritabanı Mimarisi
 
+## Platform yönetimi ve kalıcı oyuncu hesabı
+
+| Alan | Sorumluluk |
+|---|---|
+| `platform_private.players`, `enrollments` | Kalıcı oyuncu UUID’si ve tarihli okul üyelikleri. Etkin okul ilişkisi tekil. Okul değişiminde oyuncu ve geçmiş korunur. |
+| `platform_private.admins`, `staff` | Doğrulanmış Auth kimliğiyle platform yöneticisi ve okul yetkisi. Koç ve yardımcı koç rol değerleri ayrıdır. |
+| `platform_private.parents`, `devices` | Bir oyuncuya birden çok salt okunur veli ve anonim Auth kimliğiyle birden çok oyuncu cihazı. Erişim ayrı iptal edilir. |
+| `platform_private.invites` | Oyuncu kaydı, veli takibi, okul yöneticisi ve cihaz eşleştirme türleri. Kodun özeti, alıcı özeti, süre, tüketim ve iptal zamanı. |
+| `platform_private.events`, `minutes` | Oyuncuya bağlı ders, cevap, oyun, maç ve taktik olayları. Etkin saniyeler dakika başına bit maskesiyle birleşir. |
+
+Dışarıya sadece `platform_*` RPC işlevleri açılır. Auth oturumu her çağrıda doğrulanır. Cihaz yazımı kalıcı oyuncu ve cihaz kimliğini birlikte denetler. Olay anahtarı oyuncu ve olay kimliğine bağlıdır. Tekrar gönderim sayıları artırmaz. Veli ve okul yöneticisi gelişim verisini okur. Okul raporu yalnız o okulun etkin kayıt dönemini kapsar. Oyuncu, veli ve platform yöneticisi kapsam dahilindeki tam geçmişi görür.
+
+Başlangıç platform yöneticisi, doğrulanmış Auth hesabına veritabanı operatörünce atanır. Uygulama içinden yönetici rolü talep edilemez. İki yeni migration, mevcut aile şeması ve sınırlandırma yardımcılarını kullanır. [İzinler](SECURITY_AND_PRIVACY.md)
+
 ## Faz 2B.2 aile erişimi
 
 | Alan | Sahibi ve işlevi |

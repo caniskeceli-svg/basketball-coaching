@@ -2,6 +2,20 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-03 — Yönetici paneli ve oyuncu kaydı önceliği
+
+**Durum** Yönetici, okul, oyuncu ve veli akışları sentetik testte çalışıyor. [Doğrulama](DEVELOPMENT_STATUS.md)
+
+**Bağlam** Mevcut aile eşitlemesi veli hesabı ve davet edilen çocuk cihazı üzerinden çalışıyor. Kullanıcı kayıt ve takibin yönetici panelinden başlamasını istiyor.
+
+**Karar** İlk akış platform yöneticisinin münferit oyuncu kaydı açması ve aileye takip daveti vermesidir. Basketbol okulu yöneticisi tek kullanımlık oyuncu daveti ve ayrı aile takip daveti oluşturur. Platform yöneticisi okul bazında kayıtlı öğrenci sayısını görür. Aile yalnız bağlı oyuncunun uygulama içi gelişimini, istatistiklerini ve aktif kullanım süresini görüntüler. [Ürün önceliği](BACKLOG.md#ürün-önceliği--yönetici-paneli-ve-oyuncu-kaydı)
+
+**Gerekçe** Aynı oyuncu hesabı modeli münferit ve okul kayıtlarını destekler. Oyuncu kaydı ile aile takibi farklı erişim izinleri gerektirir.
+
+**Uygulama** Oyuncu kimliği cihaz ve okul üyeliğinden bağımsız UUID’dir. Çocuk e-posta adresi kullanmadan davetle etkinleşir. Veli ve okul yöneticisi doğrulanmış e-posta ile giriş yapar. Oyuncu ve veli davetleri iki gün, cihaz eşleştirme kodu on dakika geçerlidir. Veli ve okul yönetici daveti, doğrulanan alıcı adresine bağlıdır. Aktif kullanım saniyeleri UTC dakika içinde saklanır ve yinelenen saniyeler bir kez sayılır.
+
+**Yeniden değerlendirme** İlk münferit akış ve okul pilotunda davet, öğrenci sayısı ve aile ekranı kabul ölçütleri sınanır.
+
 ## 2026-12-03 — Aile verisi doğrulaması ve yedekten kurtarma
 
 **Durum** Faz 2B.2 denetim takibi, yerelde doğrulandı. Canlı yayın NO-GO.

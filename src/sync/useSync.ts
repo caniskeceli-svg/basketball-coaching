@@ -10,13 +10,13 @@ const DEBOUNCE_MS = 1_200;
  * sekmeye geri dönülünce, internet gelince ve 20 sn'de bir.
  * Yeni aileyi kullanıcı Ayarlar'dan başlatır. Mevcut bağlantılar otomatik eşitlenir.
  */
-export function useSyncEngine() {
+export function useSyncEngine(enabled = true) {
   useEffect(() => {
-    if (syncConfigured()) void syncNow();
-  }, []);
+    if (enabled && syncConfigured()) void syncNow();
+  }, [enabled]);
 
   useEffect(() => {
-    if (!syncConfigured()) return;
+    if (!enabled || !syncConfigured()) return;
     let timer = 0;
     const soon = () => {
       if (isApplyingRemote()) return;
@@ -45,7 +45,7 @@ export function useSyncEngine() {
       window.removeEventListener('storage', onStorage);
       unobserve();
     };
-  }, []);
+  }, [enabled]);
 }
 
 export function useSyncStatus(): SyncStatus {

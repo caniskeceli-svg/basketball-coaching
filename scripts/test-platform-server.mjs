@@ -1,0 +1,345 @@
+/* global document */
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import postgres from 'postgres';
+import { connect, emailOtp, settings, until } from './native-supabase-test.mjs';
+
+const root = new URL('../', import.meta.url);
+const nonce = randomUUID().slice(0, 6);
+const email = (type) => 'platform-'+nonce+'-'+type+'@example.test';
+const id = () => randomUUID();
+
+function okay(result, label) {
+  assert.ok(!result.error, label + ' ' + (result.error?.code ?? '') + ' ' + (result.error?.message ?? ''));
+  return result.data;
+}
+
+const request = (client, fn, args) => client.rpc('platform_'+fn,args??{});
+const rpc = async (client, fn, args) => okay(await request(client,fn,args),fn);
+async function denies(client, fn, args) {
+  const result = await request(client,fn,args);
+  assert.ok(result.error && [401,403].includes(result.status),fn + ' must deny access');
+}
+async function adult(config, label) {
+  const client=connect(config);
+  const address=email(label);
+  okay(await client.auth.signInWithOtp({email:address}),'email request');
+  const data=okay(await client.auth.verifyOtp({email:address,token:await emailOtp(config,address),type:'email'}),'email verify');
+  assert.ok(data.user.email_confirmed_at);
+  return {client,address,user:data.user.id};
+}
+async function child(config) {
+  const client=connect(config);
+  const data=okay(await client.auth.signInAnonymously(),'anonymous device');
+  assert.equal(data.user.is_anonymous,true);
+  return client;
+}
+const redeem = (client, invite, kind, extra={}) => rpc(client,'invite_redeem',{p_code:invite.code,p_kind:kind,...extra});
+const issue = (client, kind, flags={}) => rpc(client,'invite_issue',{p_kind:kind,...flags});
+const target = (binding) => ({ p_player:binding.player, p_device:binding.device });
+
+async function applyMigrations(sql) {
+  for (const file of ['20261203000200_platform_accounts.sql','20261203000300_platform_progress.sql']) {
+    await sql.unsafe(await readFile(new URL('supabase/migrations/'+file,root),'utf8')).simple();
+  }
+}
+
+test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150_000}, async context=>{
+  const config=settings();
+  const sql=postgres(config.db.href,{onnotice:()=>{},connect_timeout:5});
+  context.after(()=>sql.end({timeout:3}));
+  await applyMigrations(sql);
+  const admin=await adult(config,'admin');
+  const schoolA=await adult(config,'school-a');
+  const schoolB=await adult(config,'school-b');
+  const parentA=await adult(config,'parent-a');
+  const parentB=await adult(config,'parent-b');
+  const noSession=connect(config);
+  await sql.unsafe('insert into platform_private.admins(user_id) values($1)',[admin.user]);
+  const school={};
+  const example={};
+
+  await context.test('verified platform administrator; no self-promotion or raw table access',async()=>{
+    assert.equal((await rpc(admin.client,'context')).admin,true);
+    assert.equal((await rpc(schoolA.client,'context')).admin,false);
+    okay(await schoolA.client.auth.updateUser({data:{role:'platform_admin',platform_admin:true}}),'user metadata edit');
+    await denies(schoolA.client,'player_create',{p_name:'Synthetic unsafe'});
+    await denies(noSession,'overview');
+    assert.ok((await admin.client.schema('platform_private').from('players').select('id')).error);
+    assert.ok((await schoolA.client.schema('platform_private').from('admins').insert({user_id:schoolA.user})).error);
+  });
+
+  await context.test('independent player, one-time activation and email-bound read-only parent',async()=>{
+    example.id=await rpc(admin.client,'player_create',{p_name:'Bağımsız '+nonce});
+    const invite=await issue(admin.client,'player',{p_player:example.id});
+    const a=await child(config), b=await child(config);
+    const accepted=await Promise.all([redeem(a,invite,'player'),redeem(b,invite,'player')]);
+    assert.equal(accepted.filter(item=>item.state==='accepted').length,1);
+    assert.equal(accepted.filter(item=>item.state==='unavailable').length,1);
+    const index=accepted.findIndex(item=>item.state==='accepted');
+    example.client=[a,b][index];example.binding=accepted[index];
+    assert.equal(example.binding.player,example.id);
+    const guardian=await issue(admin.client,'parent',{p_player:example.id,p_email:parentA.address});
+    assert.equal((await redeem(parentB.client,guardian,'parent')).state,'unavailable');
+    assert.equal((await redeem(parentA.client,guardian,'player')).state,'unavailable');
+    assert.equal((await redeem(parentA.client,guardian,'parent')).state,'accepted');
+    assert.equal((await redeem(parentA.client,guardian,'parent')).state,'unavailable');
+    assert.equal((await rpc(parentA.client,'player_report',{p_player:example.id})).player.id,example.id);
+    await denies(parentA.client,'record',{...target(example.binding),p_events:[],p_minutes:[]});
+    await denies(parentB.client,'player_report',{p_player:example.id});
+    assert.ok((await rpc(admin.client,'roster',{p_search:nonce,p_status:'individual'})).rows.some(row=>row.id===example.id));
+  });
+
+  await context.test('two schools; invitation status, player and parent isolation',async()=>{
+    school.a=await rpc(admin.client,'school_create',{p_name:'Okul A '+nonce});
+    school.b=await rpc(admin.client,'school_create',{p_name:'Okul B '+nonce});
+    const adminA=await issue(admin.client,'school_admin',{p_school:school.a,p_email:schoolA.address});
+    const adminB=await issue(admin.client,'school_admin',{p_school:school.b,p_email:schoolB.address});
+    assert.equal((await redeem(schoolB.client,adminA,'school_admin')).state,'unavailable');
+    assert.equal((await redeem(schoolA.client,adminA,'school_admin')).state,'accepted');
+    assert.equal((await redeem(schoolB.client,adminB,'school_admin')).state,'accepted');
+    await denies(schoolA.client,'roster',{p_school:school.b});
+    await denies(schoolA.client,'overview',{p_school:school.b});
+    await denies(schoolA.client,'invite_issue',{p_kind:'player',p_school:school.b});
+    await denies(schoolA.client,'invite_issue',{p_kind:'parent',p_player:example.id,p_email:parentB.address});
+    const cancelled=await issue(schoolA.client,'player',{p_school:school.a});
+    assert.equal(await rpc(schoolA.client,'invite_cancel',{p_invite:cancelled.id}),true);
+    const expired=await issue(schoolA.client,'player',{p_school:school.a});
+    await sql.unsafe('update platform_private.invites set expires_at=now()-interval \'1 second\' where id=$1',[expired.id]);
+    const entryA=await issue(schoolA.client,'player',{p_school:school.a});
+    const entryB=await issue(schoolB.client,'player',{p_school:school.b});
+    const a=await child(config), b=await child(config);
+    assert.equal((await redeem(a,cancelled,'player',{p_name:'Synthetic'})).state,'unavailable');
+    assert.equal((await redeem(a,expired,'player',{p_name:'Synthetic'})).state,'unavailable');
+    school.playerA=await redeem(a,entryA,'player',{p_name:'A Oyuncu '+nonce});
+    school.playerB=await redeem(b,entryB,'player',{p_name:'B Oyuncu '+nonce});
+    assert.equal(school.playerA.state,'accepted');assert.equal(school.playerB.state,'accepted');
+    school.clientA=a;school.clientB=b;
+    const invite=await issue(schoolB.client,'parent',{p_player:school.playerB.player,p_email:parentB.address});
+    assert.equal((await redeem(parentB.client,invite,'parent')).state,'accepted');
+    await denies(parentA.client,'player_report',{p_player:school.playerB.player});
+    await denies(schoolA.client,'player_report',{p_player:school.playerB.player});
+    const list=await rpc(schoolA.client,'invites',{p_school:school.a,p_limit:100});
+    for (const [ticket,status] of [[cancelled,'revoked'],[expired,'expired'],[entryA,'used']]) {
+      assert.equal(list.rows.find(row=>row.id===ticket.id)?.status,status);
+    }
+    assert.equal(list.rows.find(row=>row.id===entryA.id)?.player,'A Oyuncu '+nonce);
+    assert.deepEqual((await rpc(schoolA.client,'roster',{p_school:school.a})).rows.map(row=>row.id),[school.playerA.player]);
+    assert.equal((await rpc(admin.client,'overview',{p_school:school.a})).registered,1);
+  });
+
+  await context.test('retries, concurrent active seconds, school transfer and device recovery preserve progress',async()=>{
+    const at=Date.now(), minute=Math.floor(at/60000)*60000;
+    const events=[
+      {id:id(),kind:'lesson_open',ref:'bosluk',at},
+      {id:id(),kind:'lesson_done',ref:'bosluk',at},
+      {id:id(),kind:'answer',ref:'iq:bosluk:1',at,value:1,details:{s:'quiz',k:'off',p:1}},
+      {id:id(),kind:'game',ref:'pas-yolu',at,value:11},
+      {id:id(),kind:'match',ref:'1v1',at,value:7,details:{against:4}},
+      {id:id(),kind:'tactic',ref:'02-bosluk',at},
+      {id:id(),kind:'progress',ref:'ak:stars:bosluk',at,value:2},
+    ];
+    const payload={...target(example.binding),p_events:events,p_minutes:[{at:minute,mask:'111'+'0'.repeat(57)}]};
+    await Promise.all([
+      rpc(example.client,'record',payload),
+      rpc(example.client,'record',{...payload,p_minutes:[{at:minute,mask:'00111'+'0'.repeat(55)}]}),
+    ]);
+    const report=await rpc(parentA.client,'player_report',{p_player:example.id});
+    assert.equal(report.lessons.length,1);assert.equal(report.games[0].played,1);
+    assert.equal(report.iq.correct,1);assert.equal(report.matches.wins,1);
+    assert.equal(report.stars.bosluk,2);assert.equal(report.days[0].seconds,5);
+    await denies(school.clientA,'record',payload);
+    assert.equal(await rpc(admin.client,'player_update',{p_player:example.id,p_name:'Bağımsız '+nonce,p_school:school.a,p_enabled:true}),true);
+    assert.equal((await rpc(parentA.client,'player_report',{p_player:example.id})).lessons.length,1);
+    assert.equal((await rpc(schoolA.client,'player_report',{p_player:example.id})).lessons.length,0);
+    await rpc(admin.client,'player_update',{p_player:example.id,p_name:'Bağımsız '+nonce,p_school:school.b,p_enabled:true});
+    await denies(schoolA.client,'player_report',{p_player:example.id});
+    const code=await issue(example.client,'device',{p_player:example.id});
+    const restored=await child(config), binding=await redeem(restored,code,'device',{p_label:'Yeni cihaz'});
+    assert.equal(binding.player,example.id);
+    const history=await rpc(restored,'history',target(binding));
+    assert.equal(history.progress.bosluk,at);
+    assert.equal(history.games['pas-yolu'].played,1);
+    const secondParent=await issue(admin.client,'parent',{p_player:example.id,p_email:parentB.address});
+    assert.equal((await redeem(parentB.client,secondParent,'parent')).state,'accepted');
+    assert.equal((await rpc(parentB.client,'context')).children.length,2);
+    await rpc(admin.client,'access_revoke',{p_kind:'device',p_player:example.id,p_subject:example.binding.device});
+    await denies(example.client,'history',target(example.binding));
+    await denies(example.client,'record',payload);
+    await rpc(admin.client,'access_revoke',{p_kind:'parent',p_player:example.id,p_subject:parentA.user});
+    await denies(parentA.client,'player_report',{p_player:example.id});
+    assert.equal((await rpc(parentB.client,'player_report',{p_player:example.id})).lessons.length,1);
+    assert.ok((await rpc(restored,'history',target(binding))).progress.bosluk);
+  });
+
+  await context.test('production rollback closes public RPCs and keeps player progress', async () => {
+    const args = { p_player: example.id };
+    const original = await rpc(parentB.client, 'player_report', args);
+    const disable = await readFile(new URL('supabase/operations/disable_platform_api.sql', root), 'utf8');
+    await sql.unsafe(disable).simple();
+    await sql.unsafe(disable).simple();
+
+    await denies(admin.client, 'context');
+    await denies(parentB.client, 'player_report', args);
+    await denies(example.client, 'context');
+    const [permissions] = await sql`select count(*)::int as callable
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and starts_with(p.proname, 'platform_')
+        and (has_function_privilege('anon', p.oid, 'execute')
+          or has_function_privilege('authenticated', p.oid, 'execute')
+          or has_function_privilege('service_role', p.oid, 'execute'))`;
+    assert.equal(permissions.callable, 0);
+
+    await applyMigrations(sql);
+    assert.deepEqual(await rpc(parentB.client, 'player_report', args), original);
+    await denies(parentA.client, 'player_report', args);
+  });
+});
+
+test('Browser administration, player activation and parent progress', {timeout:180_000,skip:process.env.PLATFORM_BROWSER!=='1'},async context=>{
+  const { chromium, expect } = await import('@playwright/test');
+  const { build, preview } = await import('vite');
+  const config=settings();
+  const sql=postgres(config.db.href,{onnotice:()=>{},connect_timeout:5});
+  context.after(()=>sql.end({timeout:3}));
+  await applyMigrations(sql);
+  const outDir='node_modules/.basket-platform-test/dist';
+  await build({
+    envFile:false,logLevel:'silent',base:'/',build:{outDir,emptyOutDir:true},
+    define:{
+      'import.meta.env.VITE_SUPABASE_URL':JSON.stringify(config.api.origin),
+      'import.meta.env.VITE_SUPABASE_ANON_KEY':JSON.stringify(config.publicKey),
+    },
+  });
+  const vite=await preview({envFile:false,base:'/',build:{outDir},preview:{host:'127.0.0.1',port:0,strictPort:true}});
+  context.after(()=>new Promise(resolve=>vite.httpServer.close(resolve)));
+  const base=vite.resolvedUrls.local[0];
+  const browser=await chromium.launch({executablePath:process.env.PW_CHROMIUM || undefined});
+  context.after(()=>browser.close());
+  const errors=[];
+  const createPage=async viewport=>{
+    const device=await browser.newContext({viewport,locale:'tr-TR'});
+    await device.addInitScript(()=>{
+      localStorage.setItem('basket-taktik.lang','tr');
+      localStorage.setItem('basket-taktik.device-test-marker','local-device-copy');
+    });
+    const page=await device.newPage();
+    page.on('pageerror',error=>errors.push(error.message));
+    return {device,page};
+  };
+  const admin=await createPage({width:1360,height:920});
+  const parent=await createPage({width:390,height:844});
+  const school=await createPage({width:1024,height:768});
+  const login=async (page, route, address, isAdmin=false)=>{
+    await page.goto(base+'#/platform/'+route);
+    await page.getByLabel('E-posta adresi').fill(address);
+    await page.getByRole('button',{name:'E-posta kodu gönder',exact:true}).click();
+    const code=await emailOtp(config,address);
+    if (isAdmin) {
+      await sql.unsafe('insert into platform_private.admins(user_id) select id from auth.users where email=$1',[address]);
+    }
+    await page.getByLabel('E-postadaki doğrulama kodu').fill(code);
+    await page.getByRole('button',{name:'Kodu doğrula',exact:true}).click();
+  };
+  const screenshot=async (page,file)=>{
+    if (process.env.PLATFORM_SCREENSHOT_DIR) {
+      await page.screenshot({path:[process.env.PLATFORM_SCREENSHOT_DIR,file].join('/'),fullPage:true});
+    }
+  };
+  await login(admin.page,'admin',email('browser-admin'),true);
+  await expect(admin.page.getByRole('heading',{name:'Genel bakış',exact:true})).toBeVisible();
+  await screenshot(admin.page,'01-admin.png');
+  await admin.page.getByRole('link',{name:'Münferit oyuncu oluştur'}).click();
+  const playerName='Tarayıcı '+nonce;
+  await admin.page.getByLabel('Oyuncunun adı').fill(playerName);
+  await admin.page.getByRole('button',{name:'Münferit oyuncu oluştur',exact:true}).click();
+  await expect(admin.page.getByRole('heading',{name:playerName,exact:true})).toBeVisible();
+  const playerId=new URL(admin.page.url()).hash.split('/').at(-1);
+  await admin.page.getByRole('button',{name:'Oyuncu kayıt daveti oluştur',exact:true}).click();
+  const playerCode=await admin.page.locator('.bt-secret').first().innerText();
+  await admin.page.getByLabel('Davet edilecek kişinin e-postası').fill(email('browser-parent'));
+  await admin.page.getByRole('button',{name:'Veli takip kodu oluştur',exact:true}).click();
+  await expect(admin.page.locator('.bt-secret')).toHaveCount(2);
+  const parentCode=await admin.page.locator('.bt-secret').last().innerText();
+  assert.ok(playerCode && parentCode && playerCode!==parentCode);
+  await login(parent.page,'veli',email('browser-parent'));
+  await parent.page.getByLabel('Davet kodu').fill(parentCode);
+  await parent.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
+  await expect(parent.page.getByRole('heading',{name:playerName,exact:true})).toBeVisible();
+
+  const player=await createPage({width:393,height:852});
+  await player.page.goto(base+'#/platform/oyuncu');
+  await player.page.getByLabel('Davet kodu').fill(playerCode);
+  await player.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
+  await player.page.getByRole('button',{name:'Oyuncu uygulamasını aç',exact:true}).click();
+  await player.page.waitForURL('**/?oyuncu=1#/');
+  await expect(player.page.locator('.home h1')).toBeVisible();
+  await player.page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state==='activated');
+  const managed=new URL(player.page.url());
+  managed.hash='#/ogren/r-mini-kurallar';
+  await player.page.close();
+  player.page=await player.device.newPage();
+  player.page.on('pageerror',error=>errors.push(error.message));
+  await player.page.goto(managed.href);
+  const lessonTitle=await player.page.locator('main h1').innerText();
+  await player.page.locator('.learn-card .btn-primary').first().waitFor();
+  await player.device.setOffline(true);
+  const offlinePage=await player.page.reload({waitUntil:'domcontentloaded'});
+  assert.ok(offlinePage?.ok() && offlinePage.fromServiceWorker());
+  for (let i=0;i<2;i++) await player.page.locator('.learn-card .btn-primary').click();
+  for (const [correct,wrong] of [
+    ['Ligden lige değişir, koça soralım','Evet, her yerde aynıdır'],
+    ['Oyunun basit kuralı, resmî kural değil','Resmî basketbol kuralı'],
+  ]) {
+    await expect(player.page.locator('.choice:not([disabled])')).toHaveCount(2);
+    await player.page.getByRole('button',{name:wrong,exact:true}).click();
+    await player.page.getByRole('button',{name:correct,exact:true}).click();
+    await player.page.locator('.feedback button').click();
+  }
+  await expect(player.page.locator('.lesson-review')).toBeVisible();
+  await until(async()=>{
+    const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done'",[playerId]);
+    return rows[0]?.n===0;
+  },'Offline completion must not already be on the server');
+  await expect(player.page.getByText('Çevrimdışı çalışıyorsun.',{exact:false})).toBeVisible();
+  await player.device.setOffline(false);
+  await until(async()=>{
+    const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done'",[playerId]);
+    return rows[0]?.n===1;
+  },'Offline completion must be uploaded to the persistent player');
+  await parent.page.reload();
+  await expect(parent.page.getByText(lessonTitle,{exact:true}).first()).toBeVisible();
+  assert.ok(await parent.page.evaluate(()=>document.documentElement.scrollWidth<=document.defaultView.innerWidth+1));
+  await screenshot(parent.page,'03-parent-mobile.png');
+  assert.equal(await player.page.evaluate(()=>localStorage.getItem('basket-taktik.device-test-marker')),'local-device-copy');
+
+  await admin.page.getByRole('link',{name:'Basketbol okulları',exact:true}).click();
+  await admin.page.getByRole('link',{name:'Basketbol okulu oluştur',exact:true}).click();
+  const schoolName='Tarayıcı Okulu '+nonce;
+  await admin.page.getByLabel('Okulun adı').fill(schoolName);
+  await admin.page.getByRole('button',{name:'Basketbol okulu oluştur',exact:true}).click();
+  await expect(admin.page.getByRole('heading',{name:schoolName,exact:true})).toBeVisible();
+  await admin.page.getByLabel('Davet edilecek kişinin e-postası').fill(email('browser-school'));
+  await admin.page.getByRole('button',{name:'Okul yöneticisi davet et',exact:true}).click();
+  const schoolCode=await admin.page.locator('.bt-secret').innerText();
+  await login(school.page,'okul',email('browser-school'));
+  await school.page.getByLabel('Davet kodu').fill(schoolCode);
+  await school.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
+  await school.page.getByRole('link',{name:'Oyuncular',exact:true}).click();
+  await school.page.getByRole('button',{name:'Oyuncu kayıt daveti oluştur',exact:true}).click();
+  const schoolPlayerCode=await school.page.locator('.bt-secret').innerText();
+  const schoolChild=await createPage({width:393,height:852});
+  await schoolChild.page.goto(base+'#/platform/oyuncu');
+  await schoolChild.page.getByLabel('Davet kodu').fill(schoolPlayerCode);
+  const schoolPlayerName='Öğrenci '+nonce;
+  await schoolChild.page.getByLabel('Oyuncunun adı').fill(schoolPlayerName);
+  await schoolChild.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
+  await expect(schoolChild.page.getByRole('heading',{name:schoolPlayerName,exact:true})).toBeVisible();
+  await school.page.reload();
+  await expect(school.page.getByRole('link',{name:schoolPlayerName,exact:true})).toBeVisible();
+  await expect(school.page.getByRole('link',{name:playerName,exact:true})).toHaveCount(0);
+  await screenshot(school.page,'02-school.png');
+  assert.deepEqual(errors,[]);
+});

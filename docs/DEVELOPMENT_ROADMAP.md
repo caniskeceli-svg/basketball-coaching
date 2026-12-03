@@ -2,6 +2,8 @@
 
 [Geliştirme durumu](DEVELOPMENT_STATUS.md) gerçekleşen teslimleri, [backlog](BACKLOG.md) açık işleri ve önerilen öncelikleri tutar. Yayımlanma kararı ayrı kullanıcı onayıyla alınır.
 
+Güncel ürün önceliği platform yönetimidir. Platform yöneticisi paneli, münferit oyuncu kaydı, basketbol okulu davetleri, veli takibi ve kullanım raporları ayrı test projesinde kullanıma hazır. Fiziksel cihaz ve pilot kullanıcı geri bildirimi sırada. Takım, koç ve görev yönetimi mevcut koçluk kapsamında bekliyor. [Kabul ölçütleri](BACKLOG.md#ürün-önceliği--yönetici-paneli-ve-oyuncu-kaydı)
+
 | Faz | Hedef | Durum |
 |---|---|---|
 | 0 | Depo incelemesi, güvenlik, rekabet ve teknik tasarım | Tamamlandı |
@@ -10,7 +12,7 @@
 | 2A | Ortak ders motoru, Rookie, gelişim ve içerik doğrulama | Kaynak ve otomasyonla doğrulandı |
 | 2B | Rising Star, All-Star, IQ Merkezi, çoklu perspektif ve Taktik Laboratuvarı | Kaynak ve otomasyonla doğrulandı. Eğitim ve gerçek cihaz incelemesi açık. |
 | 2B.1 | Mevcut ürünün veri bütünlüğü, eğitim kalitesi, performans, erişilebilirlik ve yayın hazırlığı | Yerel teslim. Aile erişimi P0 açık, canlı yayın NO-GO. [Teslim raporu](RELEASE_PHASE_2B_1.md) |
-| 2B.2 | Güvenli bireysel/aile erişimi, sentetik sunucu testi, eski aile göçü ve yayın değerlendirmesi | Yerel doğrulama. Claude Code ve staging bekliyor. Canlı yayın NO-GO. [Teslim raporu](RELEASE_PHASE_2B_2.md) |
+| 2B.2 | Veli ve çocuk cihazları arasında güvenli aile eşitlemesi, eski kayıt aktarımı ve yayın provası | Bağımsız denetim ve ayrı sentetik Supabase provası tamamlandı. Fiziksel cihaz, canlı ayarlar ve yayın onayı açık. [Teslim raporu](RELEASE_PHASE_2B_2.md) |
 | 2C | Pro ve Elite, All-Star dengesi, akademi ve eğitim deneyiminin tamamlanması | Onay bekliyor |
 | 3 | Game Center ve Game SDK | Planlandı |
 | 4 | Gelişmiş maç motoru | Planlandı |

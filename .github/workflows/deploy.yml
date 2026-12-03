@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      local_only:
+        description: Hesap bağlantıları kapalı güvenli geri dönüş paketi
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,6 +23,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VITE_PLATFORM_TEST_LOGIN: ''
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +33,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - name: Üretim derlemesi
+        if: ${{ !inputs.local_only }}
+        run: npm run build
+      - name: Yerel kullanım derlemesi
+        if: ${{ inputs.local_only }}
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ''
+          VITE_SUPABASE_ANON_KEY: ''
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
