@@ -790,6 +790,7 @@
       "ok": "Synced",
       "offline": "Offline. Your local records are available.",
       "error": "Sync is pending. Your local records are available.",
+      "invalid": "The server records could not be read. The family manager can restore a family backup.",
       "revoked": "Server access is closed for this device. Local records are still on the device.",
       "limited": "Too many sync requests. Try again in a minute."
     },
@@ -857,7 +858,7 @@
     "serverBackupsInfo": "Daily copies taken before the first change, for the last 30 days.",
     "noServerBackups": "There are no daily family backups yet.",
     "serverRestoreConfirm": "Restore this family backup? The current local records will be backed up first.",
-    "restorePending": "The backup was restored on this device. Server sync is pending."
+    "restorePending": "The server backup was restored. It could not be saved on this device."
   },
   "like": {
     "title": "Like {name}",

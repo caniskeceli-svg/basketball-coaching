@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { familyDataSchema } from '../../scripts/family-data-schema';
 import { mergeData, sameRemote, toRemote } from './merge';
-import { CONNECTION_KEY, connectionChanged, familyConnection, formatCode, getStatus, isValidCode, joinFamily, leaveFamily, normalizeCode, openOwner, resumeFamily, syncNow } from './client';
+import { CONNECTION_KEY, connectionChanged, familyConnection, formatCode, getStatus, isValidCode, joinFamily, leaveFamily, normalizeCode, openOwner, restoreServerBackup, resumeFamily, syncNow } from './client';
 import { FamilyError, gateway } from './auth';
 import * as store from '../state/store';
 import { exportBackup } from '../state/backup';
@@ -97,6 +99,13 @@ describe('aile daveti', () => {
     expect(isValidCode('ABCD-EFGH-JKLM')).toBe(false);
     expect(isValidCode(CODE + '!')).toBe(false);
   });
+});
+
+it('aile doğrulama migration’ı güncel uygulama şemalarından üretilen sözleşmeyi kullanır', () => {
+  const migration = readFileSync(new URL('../../supabase/migrations/20261203000100_validate_family_payload.sql', import.meta.url), 'utf8');
+  const schema = /\$schema\$\s*([\s\S]*?)\s*\$schema\$/.exec(migration)?.[1];
+  expect(schema).toBeDefined();
+  expect(JSON.parse(schema!)).toEqual(familyDataSchema);
 });
 
 
@@ -353,6 +362,66 @@ describe('iki cihaz arası eşitleme', () => {
     const restored = store.replaceWith(otherDevice, backup, 40);
     expect(restored.profiles.map((p) => p.name)).toEqual(['A Test Oyuncusu']);
     expect(mergeData(otherDevice, toRemote(restored)).profiles.map((p) => p.name)).toEqual(['A Test Oyuncusu']);
+  });
+
+  it('eski bozuk sunucu kaydını güvenli yerel kopyadan ayırır ve geçerli yedeği yükler', async () => {
+    const { rows } = fakeServer();
+    add('Cihazdaki oyuncu');
+    await open();
+    const initial = store.load().data;
+    const backup = row(store.upsertProfile(store.emptyData(), prof('Yedekteki oyuncu'))).data;
+    const handle = rpc.getMockImplementation()!;
+    let repaired = false;
+    rpc.mockImplementation(async (name, args, signal) => {
+      if (name === 'get_backup') return backup;
+      if (name === 'get' && !repaired) return { version: 1, data: { ...row().data, profiles: [null] } };
+      if (name === 'put') {
+        expect(args?.p_version).toBe(1);
+        repaired = true;
+      }
+      return await handle(name, args, signal);
+    });
+    expect(await syncNow()).toBe(false);
+    expect(getStatus()).toBe('invalid');
+    expect(store.load().data).toEqual(initial);
+    expect(await restoreServerBackup('2026-12-02')).toBe(true);
+    expect(rows.get(FAMILY)?.data.profiles.map((p) => p.name)).toEqual(['Yedekteki oyuncu']);
+    expect(names()).toEqual(['Yedekteki oyuncu']);
+    expect(store.listBackups()).toContainEqual(expect.objectContaining({ key: 'safety', profiles: 1 }));
+    expect(await syncNow()).toBe(true);
+  });
+
+  it('uzak sürüm değiştiğinde seçilen yedek diskteki aile kaydının üzerine yazmaz', async () => {
+    fakeServer();
+    add('Son yerel kayıt');
+    await open();
+    const initial = store.load().data;
+    const handle = rpc.getMockImplementation()!;
+    rpc.mockImplementation(async (name, args, signal) => {
+      if (name === 'get_backup') return row().data;
+      if (name === 'put') return { ok: false };
+      return await handle(name, args, signal);
+    });
+    await expect(restoreServerBackup('2026-12-02')).rejects.toMatchObject({ kind: 'conflict' });
+    expect(store.load().data).toEqual(initial);
+  });
+
+  it('veli yeni cihazdan bozuk aileyle karşılaştığında yedek kurtarmaya erişir', async () => {
+    fakeServer();
+    await open();
+    use(laptop);
+    add('Başka bir yerel oyuncu');
+    const handle = rpc.getMockImplementation()!;
+    rpc.mockImplementation(async (name, args, signal) => name === 'get'
+      ? { version: 1, data: { ...row().data, profiles: [null] } }
+      : await handle(name, args, signal));
+    await openOwner('veli@example.test', '123456', 'Yeni cihaz', false, false);
+    expect(familyConnection()).toMatchObject({ familyId: FAMILY, role: 'owner' });
+    expect(getStatus()).toBe('invalid');
+    expect(store.listBackups().some((backup) => backup.key.startsWith('family.') && backup.profiles === 1)).toBe(true);
+    rpc.mockClear();
+    expect(await syncNow()).toBe(false);
+    expect(rpc).not.toHaveBeenCalledWith('put', expect.anything(), expect.anything());
   });
 });
 

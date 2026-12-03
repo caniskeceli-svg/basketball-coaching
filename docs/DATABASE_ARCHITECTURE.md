@@ -16,6 +16,8 @@ Aile tabloları özel bir şemada RLS açık ve tablo yetkileri kapalı durur. P
 
 Okuma aile satırında paylaşımlı kilit alır. Yazma, davet, iptal ve aktarım dışlayıcı kilit alır. Üyelik kilitten sonra tekrar denetlenir. Davet kullanımı, cihaz üyeliği ve istek sayacı işlem içindedir. Yedekleme ve sürüm güncellemesi birlikte uygulanır. [Migration](../supabase/migrations/20261202000100_secure_family.sql) · [RLS belgesi](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
+`20261203000100_validate_family_payload.sql`, aile yazımı ve arşiv aktarımında profil, taktik, skor, ilerleme ve cevapların iç alanlarını doğrular. JSON Schema, uygulamanın veri şemalarından üretilir. PostgreSQL, yinelenen kimlikleri ve taktik kurallarını ayrıca denetler. Mevcut aile verisine toplu yazım yapılmaz. Bozuk bir güncel kayıt için veli geçerli bir yedeği seçer ve sunucu mevcut sürüm eşleşirse kaydı günceller. [Doğrulama migration’ı](../supabase/migrations/20261203000100_validate_family_payload.sql) · [Supabase pg_jsonschema](https://supabase.com/docs/guides/database/extensions/pg_jsonschema)
+
 ## Yerel kayıtlar ve uyumluluk
 
 `basket-taktik.data.v2` ve eski v1/yerel yedek anahtarları okunur. V2 kopyasında yerel `familyScope`, eşitleme kaynağını işaretler. `sync.v2` cihaz/aile kimliklerini ve son eşitlemeyi tutar. Supabase Auth bilgisi ayrı anahtarda tutulur. Kişisel yedek ve yayımlanan taktik biçimleri kendi izinli alanlarını içerir. Cihazın `activeId`, dil ve ses ayarı yerel kalır.

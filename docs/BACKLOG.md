@@ -5,12 +5,14 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 ## P0 — Güvenli yayın öncesi
 
 - [x] Üyelik ve tek kullanımlık daveti, iptali, oran sınırını, iki aile arası erişimi ve eski şema geçişini yalıtılmış sentetik Supabase’de doğrula. [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
-- [ ] Claude Code ile bağımsız güvenlik ve veri bütünlüğü incelemesi. Ayrı staging’de gerçek şema yetkileri, SMTP/OTP, anonim kayıt kotası, günlük saklama işi ve geri dönüş tatbikatı. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+- [x] Claude Code bağımsız incelemesi. Denetlenen `8fc1647` için P0 bulunmadı ve yayın kararı NO-GO. P1-1 ve kalan doğrulamalar teslim raporunda. [Denetim takibi](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
+- [ ] Ayrı staging’de iki migration, gerçek şema yetkileri, SMTP/OTP, anonim kayıt koruması, günlük saklama işi ve geri dönüş tatbikatı. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
 - [ ] Eski aile sahipliği doğrulama, arşiv saklama ve pilot kapsamını kararlaştır. Yayın ve canlı veri geçişi için kullanıcı onayı al. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
 - [ ] Yayın adayında gerçek iOS ve Android ile kurulum, yatay/dikey, çevrimdışı ders, ses, joystick ve pası dene. Bir çocukla gözetimli akış ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
 
 ## P1 — Faz 2B.1 sonrası takip
 
+- [x] Faz 2B.2 denetimi P1-1. Bozuk aile kayıtlarını sunucuda reddet. Önceden bozulmuş kayıtta veli yedeğine erişim, sürümlü geri yükleme ve yerel emniyet kopyasını doğrula. [Denetim takibi](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
 - [ ] Aynı anda iki sekmede yapılan yazımlar için geçişi koruyan tek işlemli depolama tasarla. Mevcut v1/v2 ve yedekleri dikkate al. İki sekmeden profil, cevap, skor ve silme yazımında çakışmayı tarayıcıda doğrula.
 - [ ] Ünite ve taktik kimliği düzeyinde talep üzerine yükleme için küçük bir arama metadata dosyası ve içerik çözümleyicisi dene. Eski ders/blok kimlikleri ve çevrimdışı rotalar için bütçe belirle. [Mimari](ARCHITECTURE.md)
 - [ ] Tüm senaryolarda ana hedef ve her alternatif için gerçek oyuncu gözlemi. Birden çok rolün aynı hedefi ne kadar öğrettiğini ve sanal koçun yaşa uygunluğunu kaydet.

@@ -252,6 +252,26 @@ test('Real local Supabase Auth + PostgREST + PostgreSQL', wait, async (context) 
     assert.deepEqual((await data(firstChild)).data, merged);
     assert.equal((await write(a, { ...merged, access_token: 'synthetic-invalid-field' }, latest.version + 1)).state, 'invalid');
     assert.equal((await write(a, { ...merged, deleted: { large: 'x'.repeat(2_000_000) } }, latest.version + 1)).state, 'invalid');
+    const established = await data(a);
+    const tactic = { ...JSON.parse(await readFile(new URL('src/plays/02-bosluk.json', root), 'utf8')), id: 'synthetic-test-play' };
+    const accepted = { ...established.data, myPlays: [tactic] };
+    assert.equal((await write(firstChild, accepted, established.version)).ok, true);
+    const checked = await data(a);
+    const shapes = [
+      { profiles: [null] },
+      { profiles: [{ ...checked.data.profiles[0], name: 24 }] },
+      { profiles: [...checked.data.profiles, checked.data.profiles[0]] },
+      { myPlays: [{ ...tactic, steps: ['invalid fixture'] }] },
+      { myPlays: [{ ...tactic, steps: [{ ...tactic.steps[0], players: { ...tactic.steps[0].players, O1: { x: 0, y: 16 } } }] }] },
+      { games: { 'synthetic-player': { 'pas-yolu': { best: 'invalid fixture', played: 1, last: 124 } } } },
+      { progress: { 'synthetic-player': { bosluk: null } } },
+      { answers: { 'synthetic-player': [checked.data.answers['synthetic-player'][0], checked.data.answers['synthetic-player'][0]] } },
+    ];
+    for (const fields of shapes) {
+      const result = await write(firstChild, { ...checked.data, ...fields }, checked.version);
+      assert.equal(result.state, 'invalid', 'The proposed nested data is rejected');
+    }
+    assert.deepEqual(await data(a), checked);
     assert.ok((await rpc(a.client, 'list_backups', familyA)).some((backup) => backup.day === day));
     assert.deepEqual(await rpc(a.client, 'get_backup', { ...familyA, p_day: day }), start.data);
     for (const actor of [firstChild.client, b.client, anon]) {
@@ -357,6 +377,8 @@ test('Real PostgreSQL legacy transition, interrupted transaction and replay', wa
   const schema = await file('supabase/schema.sql');
   const backups = await file('supabase/002_backups.sql');
   const migration = await file('supabase/migrations/20261202000100_secure_family.sql');
+  const validation = await file('supabase/migrations/20261203000100_validate_family_payload.sql');
+  const disableApi = await file('supabase/operations/disable_family_api.sql');
   await sql.unsafe(`create schema auth; create table auth.sessions(id uuid, user_id uuid);
     create table auth.users(id uuid, is_anonymous boolean, email_confirmed_at timestamptz);
     create function auth.uid() returns uuid language sql as 'select null::uuid';
@@ -378,8 +400,17 @@ test('Real PostgreSQL legacy transition, interrupted transaction and replay', wa
     to_regprocedure('public.get_family(text)') is not null as old_api,
     to_regclass('family_private.families') is not null as new_data`;
   assert.deepEqual(interrupted, { old_data: true, old_api: true, new_data: false });
+  await context.test('the rollback script seals a restored old schema and preserves its rows', async () => {
+    await sql.unsafe(disableApi).simple();
+    const [legacy] = await sql`select has_function_privilege('anon', 'public.get_family(text)', 'execute') as exposed,
+      has_function_privilege('anon', 'public.list_family_backups(text)', 'execute') as backup_exposed,
+      (select count(*)::int from public.families) as families`;
+    assert.deepEqual(legacy, { exposed: false, backup_exposed: false, families: 1 });
+  });
   await sql.unsafe(migration).simple();
   await sql.unsafe(migration).simple();
+  await sql.unsafe(validation).simple();
+  await sql.unsafe(validation).simple();
   const [archived] = await sql`select f.data, (select jsonb_agg(b) from family_private.legacy_backups b) as backups
     from family_private.legacy_families f`;
   assert.deepEqual(archived, original);
@@ -422,6 +453,15 @@ test('Real PostgreSQL legacy transition, interrupted transaction and replay', wa
       (select count(*)::int from family_private.legacy_backups) as archive`;
     assert.deepEqual(count, { live: 1, archive: 1 });
   });
+  await context.test('the rollback script closes new endpoints and can be applied twice', async () => {
+    await sql.unsafe(disableApi).simple();
+    await sql.unsafe(disableApi).simple();
+    const [policy] = await sql`select has_function_privilege('authenticated','public.family_v2_get(uuid)', 'execute') as exposed,
+      has_function_privilege('authenticated','public.family_v2_get_backup(uuid,date)', 'execute') as backup_exposed,
+      (select count(*)::int from family_private.legacy_families) as archives,
+      to_regprocedure('public.get_family(text)') is not null as legacy_rpc`;
+    assert.deepEqual(policy, { exposed: false, backup_exposed: false, archives: 1, legacy_rpc: false });
+  });
 });
 
 
@@ -429,6 +469,8 @@ test('Browser family access in Turkish and English with two tabs', { ...wait, sk
   const { chromium } = await import('@playwright/test');
   const { createServer } = await import('vite');
   const config = settings();
+  const sql = postgres(config.db.href, { onnotice: () => {}, connect_timeout: 6 });
+  context.after(() => sql.end({ timeout: 3 }));
   const vite = await createServer({
     envFile: false,
     logLevel: 'silent',
@@ -471,7 +513,7 @@ test('Browser family access in Turkish and English with two tabs', { ...wait, sk
   await invite.waitFor();
   const code = await invite.innerText();
 
-  const tablet = await prepare('en', 'Synthetic prior device data', { width: 393, height: 852 });
+  const tablet = await prepare('en', 'Prior test device', { width: 393, height: 852 });
   const childPage = await tablet.newPage();
   let secretInUrl = false;
   childPage.on('request', (request) => {
@@ -522,6 +564,34 @@ test('Browser family access in Turkish and English with two tabs', { ...wait, sk
   assert.equal((await cache()).profiles[0].name, 'Synthetic parent profile');
   await tablet.setOffline(false);
 
+  const familyId = await ownerPage.evaluate(() => JSON.parse(localStorage.getItem('basket-taktik.sync.v2')).familyId);
+  const recoveryDay = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  await sql.begin(async (tx) => {
+    await tx`insert into family_private.backups(family_id,day,data,version)
+      values (${familyId},${recoveryDay},${tx.json(snapshot('Recovered test player'))},1)`;
+    // Seed a historical damaged row through the test database, outside the public write validator.
+    await tx`update family_private.families set data=${tx.json({ ...empty, profiles: [null] })}, version=version+1 where id=${familyId}`;
+  });
+  await ownerPage.getByRole('button', { name: 'Şimdi eşitle' }).click();
+  await ownerPage.locator('.sync-invalid').waitFor();
+  await sync(childPage).click();
+  await childPage.locator('.sync-invalid').waitFor();
+  assert.equal((await cache()).profiles[0].name, 'Synthetic parent profile');
+  await ownerPage.getByRole('button', { name: 'Cihazları ve yedekleri göster' }).click();
+  const recovery = ownerPage.getByRole('listitem').filter({ hasText: recoveryDay });
+  ownerPage.once('dialog', (dialog) => dialog.accept());
+  await recovery.getByRole('button', { name: 'Geri yükle' }).click();
+  await ownerPage.locator('.sync-ok').waitFor();
+  const [restored] = await sql`select data from family_private.families where id=${familyId}`;
+  assert.equal(restored.data.profiles[0].name, 'Recovered test player');
+  assert.ok(await ownerPage.evaluate(() => {
+    const backup = JSON.parse(localStorage.getItem('basket-taktik.backup.safety'));
+    return JSON.parse(backup.raw).profiles[0].name === 'Synthetic parent profile';
+  }), 'The owner keeps the pre-restore local data');
+  await sync(childPage).click();
+  await childPage.locator('.sync-ok').waitFor();
+  assert.equal((await cache()).profiles[0].name, 'Recovered test player');
+
   await ownerPage.getByRole('button', { name: 'Cihazları ve yedekleri göster' }).click();
   const entry = ownerPage.getByRole('listitem').filter({ hasText: 'Synthetic tablet' });
   ownerPage.once('dialog', (dialog) => dialog.accept());
@@ -530,6 +600,6 @@ test('Browser family access in Turkish and English with two tabs', { ...wait, sk
   const syncButton = sync(childPage);
   if (await syncButton.isVisible()) await syncButton.click();
   await childPage.locator('.sync-revoked').waitFor();
-  assert.equal((await cache()).profiles[0].name, 'Synthetic parent profile');
+  assert.equal((await cache()).profiles[0].name, 'Recovered test player');
   assert.ok(!secretInUrl, 'No family code was sent in a URL');
 });

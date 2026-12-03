@@ -28,9 +28,10 @@ export const GAME_IDS = ['sut-ustasi', 'pas-yolu', 'slalom', 'iki-mi-uc-mu', 'ri
 export type GameId = (typeof GAME_IDS)[number];
 
 const positionSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.null()]);
+const isRecordKey = (key: string) => !['__proto__', 'constructor', 'prototype'].includes(key);
 
 export const profileSchema = z.object({
-  id: z.string().min(1).max(40),
+  id: z.string().min(1).max(40).refine(isRecordKey),
   name: z.string().max(24).catch(''),
   jersey: z.string().max(3).catch(''),
   position: positionSchema.catch(null),
@@ -130,7 +131,7 @@ export function salvage(raw: unknown): { data: AppData; dropped: unknown[] } | n
     if (v === undefined) return [];
     if (!isRecord(v)) { dropped.push(v); return []; }
     return Object.entries(v).filter(([key, value]) => {
-      if (!['__proto__', 'constructor', 'prototype'].includes(key)) return true;
+      if (isRecordKey(key)) return true;
       dropped.push(value);
       return false;
     });

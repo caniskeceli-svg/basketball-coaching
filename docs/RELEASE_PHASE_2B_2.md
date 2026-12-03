@@ -90,7 +90,7 @@ Ana sayfa JS aktarımı aynı Chrome ölçümünde gzip 141,92 kB’den 147,25 k
 
 ## 13. Canlı yayın için benim yapmam gereken işlemler
 
-1. Claude Code bağımsız güvenlik ve veri bütünlüğü incelemesini başlatmayı onayla. İnceleme sonrasında ayrı, sentetik staging projesi ve yayın adımlarını değerlendir.
+1. Claude Code’un bağımsız incelemesindeki takip maddeleri için ayrı, sentetik staging ve yayın provasını onayla.
 2. Staging Supabase Dashboard’da Authentication sayfasındaki e-posta ve anonim oturum ayarlarını, OTP şablonunu ve SMTP sağlayıcısını onayla. RLS ve açık şemalar Database/Data API bölümünden incelenir. Yerel ortam için Windows Başlat menüsünde Ubuntu açılır, test scripti ve Studio/Mailpit tarayıcıda kullanılır. Gerekiyorsa WSL2 Windows Özellikleri ve Microsoft Store üzerinden hazırlanır. [Windows WSL](https://learn.microsoft.com/windows/wsl/install) · [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
 3. Yayın öncesi yedek/geri dönüş, eski aile doğrulama prosedürü, sessiz kayıtlar için saklama takvimi ve pilot kapsamını ayrı onayla. Gerçek ailelere ait veritabanı değişikliği, ana dala birleştirme ve Pages yayını bu kararların sonrasındadır.
 
@@ -108,4 +108,19 @@ Faz 2B.1’in `b3ddb2f` commit’i feature dalında ve başarılı CI koşusuyla
 
 ## 16. GO / NO-GO değerlendirmesi
 
-**Canlı yayın NO-GO.** Yerel sentetik kanıt, bağımsız inceleme için temel oluşturur. Üretim yetkileri ve SMTP, doğrulanmış aile verisi aktarımı, geri dönüş tatbikatı, fiziksel cihazlar ve staging güvenlik kontrolleri ayrı kabul gerektirir. Faz 2B.2’nin sonraki adımı Claude Code bağımsız güvenlik/veri bütünlüğü incelemesidir.
+**Canlı yayın NO-GO.** Üretim yetkileri ve SMTP, doğrulanmış aile verisi aktarımı, staging geri dönüş tatbikatı, fiziksel cihazlar ve staging güvenlik kontrolleri ayrı kabul gerektirir.
+
+### 3 Aralık 2026 bağımsız denetim ve takip
+
+Claude Code `8fc1647` için açık P0 bulmadığını bildirdi. Kararı **NO-GO** idi. Yerel gerçek Supabase’de aile izolasyonu, cihaz iptali, davetler ve eski RPC kapanışı doğrulandı. Açık P1-1, sunucunun kabul ettiği bozuk bir iç kaydın normal eşitlemeyi ve veli yedeğini birlikte engellemesiydi. Denetim bu zincirin sunucu ve istemci parçalarını ayrı çalıştırmıştı.
+
+| Bulgu | Takip ve kanıt |
+|---|---|
+| P1-1 · Veri erişilebilirliği | Yeni migration geçersiz profil, taktik, cevap ve harita öğelerini sunucuda reddeder. Geçerli yedeğin uygulanması bozuk güncel kaydın tam ayrıştırılmasına bağlı değildir. Sürüm çakışırsa yerel aile kaydı korunur. Sentetik gerçek Chrome senaryosu velinin yedeği yüklediğini, eski yerel kopyanın kaldığını ve ikinci cihazın eşitlendiğini gösterdi. |
+| P2-1, P2-2 ve P2-4 · Üretim kontrolleri | Anonim Auth koruması, SMTP/OTP, bağımsız sahiplik vaka defteri ve pasif aile saklama işinin zamanlaması staging’de doğrulanacak. |
+| P2-3 · Geri dönüşte API kapanışı | `supabase/operations/disable_family_api.sql` eski ve yeni aile uçlarını kapatır. Eski ve güncel sentetik şemada tekrar uygulanabilirliği ve verinin korunması doğrulandı. Üretim benzeri staging tatbikatı açık. |
+| P3-1 ve P3-2 · Önceki yayımlanmış PWA | `7d6f69a` paketi kendi kilitli bağımlılıklarıyla ve eşitleme kapalı biçimde derlendi. Yeni worker eski sekme kapanınca etkinleşti. Adaydan eski pakete dönüş ve geri dönülen paketin çevrimdışı açılışı profil, ilerleme, cevap, taktik ve skorları korudu. |
+
+Takip koşusunda 12 gerçek Supabase/PostgreSQL ve Chrome sonucu, 757 Vitest ve 33 Playwright testi geçti. Beş cihaza özel Playwright testi atlandı. Üretim derlemesi, tip ve lint kontrolleri geçti. Yerel Supabase yalnız `127.0.0.1` üzerinde sentetik verilerle çalıştı ve test bitince durduruldu.
+
+**Canlı yayın NO-GO.** P1-1 düzeltmesi yerelde kanıtlandı. Kalan kanıt üretim benzeri migration ve geri dönüş provası, gerçek SMTP ve fiziksel cihaz akışı ile yetkili sahiplik doğrulaması. Faz 2B.2 kapsamında kalınır. [Güvenli yayın sırası](SECURITY_AND_PRIVACY.md#yayın-sırası-ve-geri-dönüş)

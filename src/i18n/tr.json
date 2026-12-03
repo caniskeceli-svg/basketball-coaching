@@ -790,6 +790,7 @@
       "ok": "Eşitlendi",
       "offline": "Çevrimdışı. Yerel kayıtlar kullanılabilir.",
       "error": "Eşitleme bekliyor. Yerel kayıtlar kullanılabilir.",
+      "invalid": "Sunucu kaydı okunamadı. Aile yöneticisi bir aile yedeğini geri yükleyebilir.",
       "revoked": "Cihazın sunucu erişimi kapalı. Yerel kayıtlar bu cihazda duruyor.",
       "limited": "Çok sayıda eşitleme isteği. Bir dakika sonra yeniden dene."
     },
@@ -857,7 +858,7 @@
     "serverBackupsInfo": "Son 30 günün ilk değişiklikten önceki günlük kopyaları.",
     "noServerBackups": "Henüz günlük aile yedeği yok.",
     "serverRestoreConfirm": "Bu aile yedeği geri yüklensin mi? Şu anki yerel kayıtlar önce güvenlik yedeğine alınır.",
-    "restorePending": "Yedek bu cihaza uygulandı. Sunucu eşitlemesi bekliyor."
+    "restorePending": "Sunucudaki yedek geri yüklendi. Bu cihaza kaydedilemedi."
   },
   "like": {
     "title": "Like {name}",

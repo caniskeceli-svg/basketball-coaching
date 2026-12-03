@@ -62,6 +62,8 @@ Supabase WSL içinde PATH dışında kurulduysa `FAMILY_SUPABASE_CLI` için Linu
 
 Test gerçek e-posta OTP ve anonim Auth oturumlarını alır. Aile ve rol sınırını HTTP üzerinden dener. Yarış testlerinde PostgreSQL kilidi altında iki isteğin beklediğini denetler. Geçiş provası aynı sentetik yığın içinde ayrılmış bir veritabanında eski şemayı kurar, yarım işlemi geri alır, migration’ı iki kez çalıştırır, arşiv eşitliğini ve operatör aktarımını doğrular. [Test kodu](../scripts/test-family-server.mjs) · [Supabase veritabanı testi](https://supabase.com/docs/guides/database/testing)
 
+P1-1 regresyonunda geçersiz iç kaydın sunucu sürümünü değiştiremediği, önceden bozulmuş bir sentetik aile kaydının gerçek tarayıcıda veli yedeğiyle kurtarıldığı ve diğer cihazın yeniden eşitlendiği sınanır. Operatör kapatma betiği hem eski şema hem güncel şema üzerinde veri korunarak doğrulanır. [Aile testi](../scripts/test-family-server.mjs) · [Kapatma betiği](../supabase/operations/disable_family_api.sql)
+
 ## Tarayıcı ve insan doğrulaması
 
 1. Sentetik profil ile onboarding, başlangıç sayfası ve ders haritasını aç. İlgili bir dersi tamamla. Yeniden yükleme sonrası ilerlemeyi kontrol et. Hem yanlış cevap hem alternatif geçerli karar ve yeniden deneme kullan.
@@ -78,6 +80,7 @@ Test gerçek e-posta OTP ve anonim Auth oturumlarını alır. Aile ve rol sını
 - `src/state/store.test.ts` v1 göçü, bozuk veri, karantina, yedek, eski/yeni profil ve sıfırlama davranışını sınar. `src/sync/sync.test.ts` bellek ve sahte ağ yanıtıyla istemciyi sınar. SQL/RLS ve gerçek tarayıcı aile yarışları izole aile koşusundadır.
 - `e2e/accessibility.spec.ts` modal açılış ve geri dönüş odağını, klavyeyle konumlandırmayı, sahaya dokunmayı ve 360 × 640 ile 640 × 360 düzenini sınar. `academy.spec.ts` seçenek sırası, ipucu, yeni başlatma ve derse dönüş akışlarını çalıştırır.
 - Aynı koşullarda ölçüm ve SW geçişi için eski eşitlemesiz `dist` kopyasını ayır. Yeni eşitlemesiz derlemeden sonra `node scripts/verify-release.mjs <eski-dist> dist test-results/release-2b1` çalıştır. Temiz, sentetik Chrome profilleri kullanılır ve ağ döngüsel yerel adrese sınırlandırılır. Sonuçlar, ölçüm JSON’u ve dikey/yatay/masaüstü/tablet ekranları çıktı klasöründedir.
+- Eski sürümün aynı ürün rotalarını içermediği yayın geçişi için `node scripts/verify-release.mjs <7d6f69a-dist> dist test-results/release-2b2-audit-7d6f69a --pwa-only` çalıştır. Her iki pakette de eşitleme kapalı olmalıdır. Önceki paketi kendi kilitli bağımlılıklarıyla derle. Test yeni paket, geri dönüş ve geri dönülen paketin çevrimdışı açılışında veri kopyalarını karşılaştırır.
 
 ## CI
 

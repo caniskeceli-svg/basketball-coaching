@@ -2,6 +2,16 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-03 — Aile verisi doğrulaması ve yedekten kurtarma
+
+**Durum** Faz 2B.2 denetim takibi, yerelde doğrulandı. Canlı yayın NO-GO.
+
+**Bağlam** Bozuk bir iç kayıt hem normal eşitlemeyi hem de veli yedeğinden kurtarmayı engelleyebiliyordu.
+
+**Karar** Sunucu, uygulama şemalarından üretilen JSON Schema ile yeni yazımları denetler. Veli geçerli yedeği, güncel kaydın sürümüyle eşleştirerek yükler. Yerel emniyet kopyası korunur. Geri dönüşte uçlar bir operatör betiğiyle kapatılabilir.
+
+**Yeniden değerlendirme** Yeni veri alanı veya istemci sürümü eklendiğinde şema uyumu, bozuk veri ve sürüm çakışması testleri tekrarlanır. [Denetim takibi](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
+
 ## 2026-12-02 — Ortak geliştirme ve oturum devri
 
 **Durum** Kabul edildi.

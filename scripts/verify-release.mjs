@@ -5,8 +5,10 @@ import { extname, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 
-const [baselinePath, currentPath = 'dist', evidencePath = 'test-results/release-2b1'] = process.argv.slice(2);
-if (!baselinePath) throw new Error('Usage: node scripts/verify-release.mjs <baseline-dist> [current-dist] [evidence-dir]');
+const args = process.argv.slice(2);
+const pwaOnly = args.includes('--pwa-only');
+const [baselinePath, currentPath = 'dist', evidencePath = 'test-results/release-2b1'] = args.filter((arg) => arg !== '--pwa-only');
+if (!baselinePath) throw new Error('Usage: node scripts/verify-release.mjs <baseline-dist> [current-dist] [evidence-dir] [--pwa-only]');
 const baseline = resolve(baselinePath);
 const current = resolve(currentPath);
 const evidence = resolve(evidencePath);
@@ -265,6 +267,12 @@ async function verifyPwa(browser, site, oldEntry, newEntry) {
     assert.equal(await entryOnPage(rolledBack), oldEntry);
     assert.deepEqual(await saved(rolledBack), latest);
     console.log('OK rollback to previous service worker retained profiles, progress, answers, plays and scores');
+    await context.setOffline(true);
+    await rolledBack.reload({ waitUntil: 'domcontentloaded' });
+    await homeReady(rolledBack);
+    assert.equal(await entryOnPage(rolledBack), oldEntry);
+    assert.deepEqual(await saved(rolledBack), latest);
+    console.log('OK previous release opened offline after rollback and retained player data');
   } finally { await context.close(); }
 }
 
@@ -273,18 +281,22 @@ const old = await site(baseline);
 const now = await site(current);
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
 try {
-  const data = { chrome: browser.version(), old: await assetInfo(baseline), now: await assetInfo(current), samples: { old: [], now: [] } };
-  for (let i = 0; i < 5; i++) {
-    for (const [key, origin] of (i % 2 ? [['now', now.url], ['old', old.url]] : [['old', old.url], ['now', now.url]])) {
-      data.samples[key].push(await sample(browser, origin));
+  const data = { chrome: browser.version(), old: await assetInfo(baseline), now: await assetInfo(current) };
+  if (!pwaOnly) {
+    const samples = { old: [], now: [] };
+    for (let i = 0; i < 5; i++) {
+      for (const [key, origin] of (i % 2 ? [['now', now.url], ['old', old.url]] : [['old', old.url], ['now', now.url]])) {
+        samples[key].push(await sample(browser, origin));
+      }
     }
+    const medians = (runs) => Object.fromEntries(Object.keys(runs[0]).map((k) => [k, runs.map((r) => r[k]).sort((a, b) => a - b)[2]]));
+    data.samples = samples;
+    data.medians = { old: medians(samples.old), now: medians(samples.now) };
+    console.log(JSON.stringify({ old: data.old, now: data.now, medians: data.medians }, null, 2));
+    await screenshots(browser, old.url, 'once');
+    await screenshots(browser, now.url, 'sonra');
   }
-  const medians = (runs) => Object.fromEntries(Object.keys(runs[0]).map((k) => [k, runs.map((r) => r[k]).sort((a, b) => a - b)[2]]));
-  data.medians = { old: medians(data.samples.old), now: medians(data.samples.now) };
   await writeFile(resolve(evidence, 'olcum.json'), JSON.stringify(data, null, 2));
-  console.log(JSON.stringify({ old: data.old, now: data.now, medians: data.medians }, null, 2));
-  await screenshots(browser, old.url, 'once');
-  await screenshots(browser, now.url, 'sonra');
 
   const v1 = await newSession(browser, now.url, {}, {
     'basket-taktik.profile': JSON.stringify(profile),

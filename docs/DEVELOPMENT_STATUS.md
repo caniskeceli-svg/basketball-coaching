@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-03 · Faz 2B.2 · Bağımsız denetim takibi
+
+Claude Code, `8fc1647` için açık P0 bulmadı. P1-1 ve eksik üretim benzeri kanıtlar nedeniyle **NO-GO** verdi. Codex, aile yazımında iç veri doğrulamasını ve bozuk güncel kayıttan veli yedeği kurtarmasını ekledi. `7d6f69a` paketiyle yerel PWA geçişi ve geri dönüşü ile eski ve yeni uçları kapatan geri dönüş SQL’i doğrulandı. Üretim benzeri staging ve cihaz denemeleri yayın öncesi açık. [Denetim ve test kanıtı](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
+
 ## 2026-12-02 · Codex · Faz 2B.2
 
 Başlangıç `b3ddb2f`. Dal `claude/basket-taktik-app-kme8nv`. Faz 2B.1’in uzak dal ucu ve CI sonucu doğrulandı. [GitHub Actions](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46886464608)

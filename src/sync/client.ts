@@ -8,7 +8,7 @@ const LOCK_KEY = 'basket-taktik.family.v2';
 
 export type Binding = { familyId: string; deviceId: string; role: 'owner' | 'device' };
 type Connection = Binding & { lastSync: number };
-export type SyncStatus = 'off' | 'syncing' | 'ok' | 'offline' | 'error' | 'revoked' | 'limited';
+export type SyncStatus = 'off' | 'syncing' | 'ok' | 'offline' | 'error' | 'invalid' | 'revoked' | 'limited';
 export type Invite = { code: string; expiresAt: string };
 export type Device = { id: string; role: Binding['role']; label: string; createdAt: string; current: boolean };
 export type ServerBackup = { day: string; profiles: number; plays: number };
@@ -84,22 +84,24 @@ function writableFamily(binding: Binding): store.AppData {
   if (!local.writable || local.data.familyScope !== binding.familyId) throw new FamilyError('storage');
   return local.data;
 }
+function salvageRemote(value: unknown) {
+  return store.isRecord(value) ? store.salvage({ ...value, version: 2 }) : null;
+}
 function readRemote(value: unknown): RemoteData {
-  if (!store.isRecord(value) || !Array.isArray(value.profiles) || !Array.isArray(value.myPlays)) throw new FamilyError('invalid');
-  const parsed = store.salvage({ ...value, version: 2 });
+  const parsed = salvageRemote(value);
   if (!parsed || parsed.dropped.length) throw new FamilyError('invalid');
   return toRemote(parsed.data);
 }
-async function getRemote(binding: Binding, signal?: AbortSignal) {
+async function getRemoteEnvelope(binding: Binding, signal?: AbortSignal) {
   const value = await gateway.rpc('get', { p_family: binding.familyId }, signal);
   if (!store.isRecord(value) || typeof value.version !== 'number' || !Number.isSafeInteger(value.version) || value.version < 1) {
     throw new FamilyError('invalid');
   }
-  return { version: value.version, data: readRemote(value.data) };
+  return { version: value.version, data: value.data };
 }
-function applyRemote(run: () => void) {
+function applyRemote<T>(run: () => T): T {
   applyingRemote = true;
-  try { run(); }
+  try { return run(); }
   finally { applyingRemote = false; }
 }
 
@@ -109,10 +111,11 @@ async function exchange(binding: Binding, signal: AbortSignal): Promise<boolean>
   writableFamily(binding);
   setStatus('syncing');
   for (let attempt = 0; attempt < 4; attempt++) {
-    const remote = await getRemote(binding, signal);
+    const remote = await getRemoteEnvelope(binding, signal);
     assertCurrent(binding, signal);
-    const merged = toRemote(mergeData(writableFamily(binding), remote.data));
-    if (!sameRemote(merged, remote.data)) {
+    const data = readRemote(remote.data);
+    const merged = toRemote(mergeData(writableFamily(binding), data));
+    if (!sameRemote(merged, data)) {
       const put = await gateway.rpc('put', { p_family: binding.familyId, p_data: merged, p_version: remote.version }, signal);
       assertCurrent(binding, signal);
       if (!store.isRecord(put) || put.ok !== true) continue;
@@ -141,7 +144,7 @@ export function syncNow(): Promise<boolean> {
     .catch((error) => {
       if (!controller.signal.aborted && current(binding)) {
         const kind = familyFailure(error);
-        setStatus(kind === 'access' ? 'revoked' : kind === 'limited' ? 'limited' : globalThis.navigator?.onLine === false ? 'offline' : 'error');
+        setStatus(kind === 'access' ? 'revoked' : kind === 'limited' || kind === 'invalid' ? kind : globalThis.navigator?.onLine === false ? 'offline' : 'error');
       }
       return false;
     }).finally(() => { if (activeSync?.controller === controller) activeSync = null; });
@@ -163,16 +166,20 @@ function canConnect(signal?: AbortSignal) {
 }
 
 async function attach(binding: Binding, keepCurrent: boolean, signal?: AbortSignal) {
-  const { data } = await getRemote(binding, signal);
+  const { data } = await getRemoteEnvelope(binding, signal);
   canConnect(signal);
+  const parsed = salvageRemote(data);
+  const damaged = !parsed || parsed.dropped.length > 0;
+  if (damaged && binding.role !== 'owner') throw new FamilyError('invalid');
   applyRemote(() => {
-    const target = mergeData(store.emptyData(), data);
+    // Veli yeni cihazdan da yedek yönetimine ulaşabilsin. Normal eşitleme bozuk veriyi yazmaz.
+    const target = parsed ? mergeData(store.emptyData(), toRemote(parsed.data)) : store.emptyData();
     if (!store.switchFamilyData(binding.familyId, target, keepCurrent && !store.load().data.familyScope)) {
       throw new FamilyError('storage');
     }
-    saveConnection(binding, Date.now());
+    saveConnection(binding, damaged ? 0 : Date.now());
   });
-  setStatus('ok');
+  setStatus(damaged ? 'invalid' : 'ok');
 }
 
 export const requestOwnerCode = (email: string) => gateway.emailCode(email.trim());
@@ -265,19 +272,30 @@ export const listServerBackups = () => ownerAction(async (binding): Promise<Serv
   return result;
 });
 
-export async function restoreServerBackup(day: string): Promise<boolean> {
-  await ownerAction(async (binding) => {
+export function restoreServerBackup(day: string): Promise<boolean> {
+  return ownerAction(async (binding) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new FamilyError('invalid');
     const raw = await gateway.rpc('get_backup', { p_family: binding.familyId, p_day: day });
     assertCurrent(binding);
     const target = { ...store.emptyData(), ...readRemote(raw), familyScope: binding.familyId };
-    const remote = await getRemote(binding);
+    const remote = await getRemoteEnvelope(binding);
     assertCurrent(binding);
+    const local = writableFamily(binding);
+    const parsed = salvageRemote(remote.data);
+    const replacement = store.replaceWith(parsed ? mergeData(local, toRemote(parsed.data)) : local, target);
+    if (!store.safetySnapshot('before-server-restore')) throw new FamilyError('storage');
+    // Sürüm güncelse seçilen yedeği yaz. Güncel aile kaydındaki bozuk öğeler bu yazıyı engellemez.
+    const put = await gateway.rpc('put', { p_family: binding.familyId, p_data: toRemote(replacement), p_version: remote.version });
+    assertCurrent(binding);
+    if (!store.isRecord(put) || put.ok !== true) throw new FamilyError('conflict');
     writableFamily(binding);
-    applyRemote(() => {
-      if (!store.restoreData((data) => data.familyScope === binding.familyId
-        ? store.replaceWith(mergeData(data, remote.data), target) : data, 'before-server-restore')) throw new FamilyError('storage');
-    });
+    const saved = applyRemote(() => store.restoreData((data) => data.familyScope === binding.familyId ? replacement : data, 'before-server-restore'));
+    if (!saved) {
+      setStatus('error');
+      return false;
+    }
+    saveConnection(binding, Date.now());
+    setStatus('ok');
+    return true;
   });
-  return await syncNow();
 }

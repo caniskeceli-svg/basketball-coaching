@@ -287,7 +287,7 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 /* Eşitleme */
 .sync-status { font-weight: 800; }
 .sync-ok { color: var(--good); }
-.sync-error, .sync-offline, .sync-revoked, .sync-limited { color: #b45309; }
+.sync-error, .sync-invalid, .sync-offline, .sync-revoked, .sync-limited { color: #b45309; }
 .family-page { max-width: 640px; }
 .family-modes { display: flex; flex-wrap: wrap; gap: 6px; }
 .family-form { display: grid; gap: 10px; }
