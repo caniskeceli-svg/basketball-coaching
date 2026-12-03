@@ -70,6 +70,6 @@ export async function emailOtp(config, address) {
     const message = await fetch(new URL('/api/v1/message/' + row.ID, config.mail), { signal: AbortSignal.timeout(5_000) });
     assert.ok(message.ok, 'Mailpit message unavailable');
     const { Text, HTML } = await message.json();
-    return `${Text ?? ''} ${HTML ?? ''}`.match(/\b\d{6}\b/)?.[0];
+    return `${Text ?? ''} ${HTML ?? ''}`.match(/\b\d{6,8}\b/)?.[0];
   }, 'Synthetic email code was not received');
 }

@@ -1,5 +1,12 @@
 # Devir Kaydı
 
+## 3 Aralık 2026 · Codex · Canlı e-posta uyumu
+
+- **Başlangıç** `c157ae7` ve geliştirme dalı `claude/basket-taktik-app-kme8nv`. Canlı Pages commit’i `7d6f69a`.
+- **Canlı e-posta** Kullanıcı Brevo göndericisini doğruladı ve canlı SMTP’yi kaydetti. Kayıt ve tekrar giriş şablonları doğrulama kodu gönderiyor. İlk yöneticiye özel kodun e-posta sağlayıcısında teslimi görüldü. Yönetici oturumu ayrı doğrulanacak.
+- **Düzeltme ve prova** Aile giriş ekranı mevcut sekiz haneli üretim kodunu ve altı haneli test kodunu kabul eder. Gerçek sekiz haneli Auth koduyla 12 sentetik aile sunucu ve Chrome testi geçti. Tip denetimi, lint ve 763 Vitest başarılı. Telefon önizlemesi ayrı test projesine bağlı güncel paketi sunuyor.
+- **Kalan yayın koşulları** Canlı aile yedeğini ayrı yerel veritabanında doğrula. İlk yöneticinin doğrulanmış kimliğini ve fiziksel telefon sonucunu kaydet. Eski eşitleme kapanınca yalnız sunucuda kalan gelişim geçmişi bağımsız sahiplik kontrolünden sonra yeni aileye aktarılır. [Yayın sırası](SECURITY_AND_PRIVACY.md#yayın-sırası-ve-geri-dönüş)
+
 ## 3 Aralık 2026 · Codex · Ana yayın hazırlığı
 
 - **Git** Başlangıç `0d7b300` ve geliştirme dalı `claude/basket-taktik-app-kme8nv`. Canlıda `7d6f69a` ve bu commit adayın atası. [Mevcut Pages yayını](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/46509324004)

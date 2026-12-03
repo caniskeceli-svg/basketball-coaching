@@ -816,7 +816,7 @@
     "ownerHint": "Verify your email to manage the family. Children can join by invitation.",
     "enterCode": "Invite code",
     "email": "Parent email address",
-    "emailCode": "6-digit email code",
+    "emailCode": "Email verification code",
     "changeEmail": "Change email or request a new code",
     "deviceName": "Device name (optional)",
     "seed": "Add this device’s records to the family I create",

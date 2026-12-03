@@ -431,7 +431,9 @@ test('Browser family access in Turkish and English with two tabs', { ...wait, sk
   const address = `basket-${nonce}-browser@example.test`;
   await ownerPage.getByLabel('Veli e-posta adresi').fill(address);
   await ownerPage.getByRole('button', { name: 'E-posta kodu gönder' }).click();
-  await ownerPage.getByLabel('E-postadaki 6 haneli kod').fill(await emailOtp(config, address));
+  const otp = await emailOtp(config, address);
+  context.diagnostic(`Aile giriş ekranında ${otp.length} haneli gerçek e-posta kodu kullanıldı.`);
+  await ownerPage.getByLabel('E-postadaki doğrulama kodu').fill(otp);
   await ownerPage.getByLabel('Cihaz adı (isteğe bağlı)').fill('Synthetic laptop');
   const seed = ownerPage.getByRole('checkbox', { name: 'Bu cihazdaki kayıtları oluşturduğum aileye ekle' });
   assert.equal(await seed.isChecked(), false);

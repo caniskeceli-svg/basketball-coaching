@@ -99,7 +99,7 @@ export function FamilyJoin({ legacyLink, onJoined }: { legacyLink: boolean; onJo
                       <label className="field">
                         <span>{t('sync.emailCode')}</span>
                         <input required inputMode="numeric" autoComplete="one-time-code" value={otp}
-                          onChange={(e) => setOtp(e.target.value)} maxLength={6} disabled={busy} />
+                          onChange={(e) => setOtp(e.target.value)} maxLength={8} disabled={busy} />
                       </label>
                       <button type="button" className="btn btn-small" disabled={busy} onClick={() => { setSent(false); setOtp(''); }}>
                         {t('sync.changeEmail')}
@@ -121,7 +121,7 @@ export function FamilyJoin({ legacyLink, onJoined }: { legacyLink: boolean; onJo
                 </label>
               )}
               <p className="hint">{t('sync.localArchiveHint')}</p>
-              <button className="btn btn-primary" type="submit" disabled={busy || (mode === 'device' ? !isValidCode(code) : sent && !/^\d{6}$/.test(otp))}>
+              <button className="btn btn-primary" type="submit" disabled={busy || (mode === 'device' ? !isValidCode(code) : sent && !/^\d{6,8}$/.test(otp))}>
                 {t(busy ? 'sync.working' : mode === 'device' ? 'sync.connect' : sent ? 'sync.verify' : 'sync.sendCode')}
               </button>
             </form>

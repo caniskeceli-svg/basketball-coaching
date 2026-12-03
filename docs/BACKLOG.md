@@ -16,7 +16,7 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [x] Üyelik ve tek kullanımlık daveti, iptali, oran sınırını, iki aile arası erişimi ve eski şema geçişini yalıtılmış sentetik Supabase’de doğrula. [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
 - [x] Claude Code bağımsız incelemesi. Denetlenen `8fc1647` için P0 bulunmadı ve yayın kararı NO-GO. P1-1 ve kalan doğrulamalar teslim raporunda. [Denetim takibi](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
 - [x] Ayrı Supabase test projesinde iki migration, gerçek şema yetkileri, sentetik SMTP/OTP, anonim cihaz erişimi, günlük saklama ve geri dönüş provası. [Prova sonuçları](RELEASE_PHASE_2B_2.md#3-aralık-2026-ayrı-supabase-yayın-provası)
-- [ ] Yayın ayarlarında altı haneli OTP’yi, onaylı SMTP ile bir pilot posta kutusuna teslimi ve anonim Auth korumasını doğrula. Yetkili operatörle bağımsız veritabanı yedeği ve geri yükleme yolunu onayla. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
+- [ ] Yayın ayarlarındaki sekiz haneli OTP’yi, onaylı SMTP ile bir pilot posta kutusuna teslimi ve anonim Auth korumasını doğrula. Yetkili operatörle bağımsız veritabanı yedeği ve geri yükleme yolunu onayla. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
 - [ ] Canlı Supabase bakımını ve ilk Platform Admin kimliğini onayla. Arşiv sahipliğini yalnız bağımsız kanıtı doğrulanmış aile vakalarında aktar. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
 - [ ] Yayın adayında gerçek iOS ve Android ile kurulum, yatay/dikey, çevrimdışı ders, ses, joystick ve pası dene. Bir çocukla gözetimli akış ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
 

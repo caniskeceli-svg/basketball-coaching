@@ -816,7 +816,7 @@
     "ownerHint": "Ailenin yönetimi için e-posta adresini doğrula. Çocuklar davetle bağlanır.",
     "enterCode": "Davet kodu",
     "email": "Veli e-posta adresi",
-    "emailCode": "E-postadaki 6 haneli kod",
+    "emailCode": "E-postadaki doğrulama kodu",
     "changeEmail": "E-postayı değiştir veya yeniden kod iste",
     "deviceName": "Cihaz adı (isteğe bağlı)",
     "seed": "Bu cihazdaki kayıtları oluşturduğum aileye ekle",
