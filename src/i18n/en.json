@@ -4,6 +4,7 @@
   },
   "common": {
     "loading": "Loading…",
+    "offlineReady": "Ready for offline use.",
     "updateReady": "An update is ready.",
     "updateAction": "Update",
     "close": "Close",

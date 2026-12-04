@@ -1,6 +1,24 @@
 import { expect, test } from '@playwright/test';
 import { collectErrors, onboard } from './helpers';
 
+test('ilk sekmede yenileme yapmadan internetsiz ders açılır', async ({ page, context }) => {
+  const errors = collectErrors(page);
+  await onboard(page);
+  await expect(page.getByRole('status').filter({ hasText: 'Çevrimdışı kullanım hazır.' })).toBeVisible();
+  const firstDocument = await page.evaluate(() => performance.timeOrigin);
+  expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+
+  await context.setOffline(true);
+  await page.goto('./#/ogren/r-mini-kurallar');
+  await expect(page.locator('.learn-card')).toBeVisible();
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(firstDocument);
+
+  const reload = await page.reload();
+  expect(reload?.fromServiceWorker()).toBe(true);
+  await expect(page.locator('.learn-card')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('akademi ana ekranı: 5 akademi, Rookie/Rising/All-Star 105 ders, Pro ve Elite hazırlanıyor', async ({ page }) => {
   const errs = collectErrors(page);
   await onboard(page);

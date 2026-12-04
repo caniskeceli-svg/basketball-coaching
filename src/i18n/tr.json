@@ -4,6 +4,7 @@
   },
   "common": {
     "loading": "Yükleniyor…",
+    "offlineReady": "Çevrimdışı kullanım hazır.",
     "updateReady": "Yeni sürüm hazır.",
     "updateAction": "Güncelle",
     "close": "Kapat",

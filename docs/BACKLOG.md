@@ -53,4 +53,5 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [ ] Takım yönetimi, koç yetkileri, atamalar, denetim ve veri yaşam döngüsü. Oyuncu, okul ve aile kayıtları için [güncel ürün önceliğini](#ürün-önceliği--yönetici-paneli-ve-oyuncu-kaydı) izle.
 - [ ] Kilitli araç sürümlerini bakım çalışmasında değerlendir.
 - [ ] Aile giriş ekranını desteklenen OTP uzunlukları için test et. Supabase varsayılanı değiştiğinde form ve yönergenin uyumunu koru.
+- [ ] E-posta koduyla giriş tamamlandıktan sonra yönetim servisi kullanılamıyorsa servis durumunu göster. Kurulum bekleyen paneldeki genel kod uyarısını düzelt.
 - [ ] Sonraki yayın provaları için sentetik kayıt kurulumunu ve geçici telefon önizlemesini tekrarlanabilir hale getir.

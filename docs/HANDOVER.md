@@ -1,5 +1,18 @@
 # Devir Kaydı
 
+## 4 Aralık 2026 · Codex · Telefonda ilk çevrimdışı açılış
+
+- **Sorun** `a368387` adayında çevrimiçi ilk giriş çalıştı. Telefonda bağlantı kesilince ders açılmadı. Aynı HTTPS önizlemesinde etkin servis çalışanı ilk sekmeyi henüz denetlemiyordu. İlk çevrimdışı dokunuş başarısız oldu, yenilenen sekmede ders açıldı.
+- **Düzeltme** Önbellek kurulumu bitince servis çalışanı ilk sekmenin isteklerini de karşılar. Hazır bildirimi denetim başladıktan sonra görünür. Bekleyen sürümün etkinleşmesi için güncelleme düğmesi korunur.
+- **Doğrulama** Aynı HTTPS önizlemesinde temiz mobil Chrome profili, ilk sekmede internetsiz dersi açıp yeniledi. Önceki paketten güncellenen sentetik profil korundu ve internetsiz açıldı. `7d6f69a` ile yerel PWA güncellemesi, geri dönüş ve veri koruması geçti. Fiziksel telefon sonucu ve düzeltilmiş adayın CI koşusu bekleniyor.
+
+## 4 Aralık 2026 · Codex · Canlı giriş ve yedek doğrulaması
+
+- **Aday** `a368387` ve geliştirme dalı `claude/basket-taktik-app-kme8nv`. Canlı Pages `7d6f69a`. [Adayın CI koşusu](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47125465828)
+- **Yedek** Üretimden alınan şifreli kopya Windows'ta yalıtılmış veritabanına geri yüklendi. 366 aile, 167 yedek ve içerik özetleri kaynakla eşleşti. Geri yükleme kopyasında eski dört RPC'nin istemci izinleri kapalıydı. Geçici veritabanı durduruldu. Üretim bakımında son yazıları kapsayan yedek alınır.
+- **Canlı e-posta girişi** İlk yönetici için onaylanan hesap yeni kodla giriş yaptı. Salt okunur sunucu kontrolü doğrulanmış e-postayı ve kod gönderiminden sonra açılan oturumu gösterdi. Panelin `platform_context` işlevi ve yönetici tablosu henüz kurulmadığı için giriş sonrasında genel kod uyarısı gösterildi.
+- **Kalan** Kullanıcının fiziksel telefon denemesi bekleniyor. Ardından onay koşullarıyla canlı geçiş, doğrulanmış hesaba ilk yönetici yetkisi ve Pages yayını yapılacak. Eski aile koduyla eşitleme kapanır. Yalnız sunucudaki gelişim geçmişi, bağımsız sahiplik doğrulamasından sonra aktarılır. [Yayın sırası](SECURITY_AND_PRIVACY.md#yayın-sırası-ve-geri-dönüş)
+
 ## 3 Aralık 2026 · Codex · Canlı e-posta uyumu
 
 - **Başlangıç** `c157ae7` ve geliştirme dalı `claude/basket-taktik-app-kme8nv`. Canlı Pages commit’i `7d6f69a`.
