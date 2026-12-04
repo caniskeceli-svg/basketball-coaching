@@ -9,16 +9,17 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [x] Okul yöneticisi tek kullanımlık oyuncu daveti oluşturabilsin. Daveti kullanan oyuncu okulun listesine ve kayıt sayısına eklensin. Okul yöneticisi kendi oyuncusunun ailesine ayrı takip daveti oluşturabilsin.
 - [x] Aile kendi çocuğunun tamamladığı dersleri, quiz sonuçlarını, oyun ve maç istatistiklerini, aktif kullanım süresini ve uygulama içi gelişimini görüntüleyebilsin.
 - [x] Aile erişimini salt okunur ve bağlı oyuncuyla sınırlı tut. Okul yetkisini kendi öğrenci listesiyle sınırla. Aynı oyuncu daveti iki kayıt açamasın. Münferit kayıt ve aile takibini gerçek Auth ile uçtan uca doğrula.
-- [ ] Kullanıcının fiziksel telefon ve masaüstü denemesini kaydet. Eski yerel profilleri ana oyuncu hesabına bağlama veya taşıma gerekiyorsa açık sahiplik ve kapsamla değerlendir. [Platform testi](TEST_STRATEGY.md)
+- [x] Kullanıcının fiziksel telefon çevrimdışı denemesini ve doğrulanmış canlı yönetici hesabının masaüstü kontrolünü kaydet. [Yayın kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın)
+- [ ] Eski bir yerel profili ana oyuncu hesabına bağlama veya taşıma talebi gelirse sahipliği ve aktarım kapsamını doğrula.
 
 ## P0 — Güvenli yayın öncesi
 
 - [x] Üyelik ve tek kullanımlık daveti, iptali, oran sınırını, iki aile arası erişimi ve eski şema geçişini yalıtılmış sentetik Supabase’de doğrula. [Faz 2B.2 teslimi](RELEASE_PHASE_2B_2.md)
 - [x] Claude Code bağımsız incelemesi. Denetlenen `8fc1647` için P0 bulunmadı ve yayın kararı NO-GO. P1-1 ve kalan doğrulamalar teslim raporunda. [Denetim takibi](RELEASE_PHASE_2B_2.md#3-aralık-2026-bağımsız-denetim-ve-takip)
 - [x] Ayrı Supabase test projesinde iki migration, gerçek şema yetkileri, sentetik SMTP/OTP, anonim cihaz erişimi, günlük saklama ve geri dönüş provası. [Prova sonuçları](RELEASE_PHASE_2B_2.md#3-aralık-2026-ayrı-supabase-yayın-provası)
-- [ ] Yayın ayarlarındaki sekiz haneli OTP’yi, onaylı SMTP ile bir pilot posta kutusuna teslimi ve anonim Auth korumasını doğrula. Yetkili operatörle bağımsız veritabanı yedeği ve geri yükleme yolunu onayla. [Güvenlik ve Gizlilik](SECURITY_AND_PRIVACY.md)
-- [ ] Canlı Supabase bakımını ve ilk Platform Admin kimliğini onayla. Arşiv sahipliğini yalnız bağımsız kanıtı doğrulanmış aile vakalarında aktar. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
-- [ ] Yayın adayında gerçek iOS ve Android ile kurulum, yatay/dikey, çevrimdışı ders, ses, joystick ve pası dene. Bir çocukla gözetimli akış ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
+- [x] Canlı sekiz haneli e-posta doğrulamasını, cihaz giriş kotasını ve ayrı veritabanına geri yüklemeyi doğrula. [Yayın kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın)
+- [x] Onayla canlı Supabase geçişini uygula. İlk Platform Admin kimliğini doğrula ve eski kayıtları özel arşivde koru. [Geçiş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
+- [x] Kullanıcının fiziksel telefonunda yeni paketin açılışını, internetsiz dersi ve internetsiz sayfa yenilemeyi doğrula. [Yayın kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın)
 
 ## P1 — Faz 2B.1 sonrası takip
 
@@ -26,6 +27,7 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [ ] Aynı anda iki sekmede yapılan yazımlar için geçişi koruyan tek işlemli depolama tasarla. Mevcut v1/v2 ve yedekleri dikkate al. İki sekmeden profil, cevap, skor ve silme yazımında çakışmayı tarayıcıda doğrula.
 - [ ] Ünite ve taktik kimliği düzeyinde talep üzerine yükleme için küçük bir arama metadata dosyası ve içerik çözümleyicisi dene. Eski ders/blok kimlikleri ve çevrimdışı rotalar için bütçe belirle. [Mimari](ARCHITECTURE.md)
 - [ ] Tüm senaryolarda ana hedef ve her alternatif için gerçek oyuncu gözlemi. Birden çok rolün aynı hedefi ne kadar öğrettiğini ve sanal koçun yaşa uygunluğunu kaydet.
+- [ ] iOS ve Android’de kurulum, yatay/dikey görünüm, ses, joystick ve pası kapsayan cihaz denemelerini genişlet. Gözetimli çocuk akışını ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
 - [ ] Depo ve eski kopyalarda kişisel referans geçmişi için görünürlük ve dağıtım kararı al. [Gizlilik](SECURITY_AND_PRIVACY.md)
 
 ## Faz 2C — Kullanıcı onayı bekliyor

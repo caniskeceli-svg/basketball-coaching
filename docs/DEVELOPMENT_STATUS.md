@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-04 · Codex · Canlı yayın
+
+`4fda491` GitHub Pages’te canlı. Mevcut Akademi, oyunlar, 80 taktik, 52 senaryo, Basketbol IQ Merkezi, Taktik Laboratuvarı ve maç simülatörü aynı adreste. Platform Admin, münferit oyuncu, basketbol okulu, oyuncu daveti ve veli takibi etkin. Fiziksel telefonda internetsiz ders ve yenileme, canlıda eski paket geçişi ve mevcut doğrulanmış yönetici oturumu kontrol edildi. Eski eşitleme kayıtları ve günlük yedekleri özel arşivde korunuyor. [Canlı uygulama](https://caniskeceli-svg.github.io/basketball-coaching/) · [Yayın kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın)
+
 ## 2026-12-03 · Codex · Ana yayın adayı
 
 Platform yönetimi, okul ve münferit oyuncu kaydı ile veli takibi aynı yayın adayında. Ayrı Supabase’de son paketin e-posta koduyla girişleri ve rol kapsamları geçti. Önceki Pages paketiyle PWA geçişi ve platform erişimini veri korunarak kapatma provası başarılı. Canlı şema, yedek, posta sağlayıcısı ve fiziksel telefon kontrolü yayın için açık. [Ana yayın kontrolü](RELEASE_PHASE_2B_2.md#3-aralık-2026-ana-yayın-adayı)

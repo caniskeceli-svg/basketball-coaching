@@ -1,5 +1,14 @@
 # Devir Kaydı
 
+## 4 Aralık 2026 · Codex · Canlı yayın
+
+- **Yayın** `4fda491` güvenli biçimde `7d6f69a` üzerinden `main` dalına ilerletildi. Pages dağıtımı ve canlı paketin açılışı doğrulandı. [Canlı uygulama](https://caniskeceli-svg.github.io/basketball-coaching/) · [Dağıtım](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47321613645)
+- **Canlı veri** Dört migration tek işlemde uygulandı. Özel arşivde 366 eşitleme kaydı ve 168 günlük yedek, ayrı veritabanında geri yüklenen şifreli kopyayla içerik düzeyinde eşleşti. Eski dört RPC kaldırıldı. Canlı Data API eski okuma isteğini ve özel arşiv erişimini reddetti.
+- **Kimlik ve panel** Onaylanan doğrulanmış hesap tek Platform Admin olarak etkinleştirildi. E-posta onayı açık ve davetli cihaz girişinde anonim oturum açık. Yetkisiz yönetici çağrısı reddedildi. Mevcut doğrulanmış oturumla canlı backend üzerinde genel bakış, münferit oyuncu ve okul oluşturma formları ve veli ekranı açıldı. Canlıya sentetik hesap veya kayıt eklenmedi. [Platform Admin](https://caniskeceli-svg.github.io/basketball-coaching/#/platform/admin)
+- **Kanıt** Son adayın GitHub koşusunda 763 birim testi ve 35 tarayıcı testi geçti. Beş tarayıcı koşulu karşı cihaz profilinde atlandı. Önceki ayrı projede kayıt ve veli raporu uçtan uca geçti. Kullanıcı fiziksel telefonda internetsiz ders açılışını ve yenilemeyi doğruladı. Gerçek Pages adresinde eski sekme kapatılıp açıldığında yeni paket ve geçiş duyurusu yüklendi. [Aday kontrolleri](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47320558665)
+- **Eski aileler** Geçiş duyurusu eski aile bağlantısında ve Ayarlar’da eski kaydı olan cihazlarda gösterilir. Yerel kayıtlar cihazda kullanılabilir. Yalnız bulut geçmişi bağımsız sahiplik doğrulanınca yeni aileye aktarılır. Açılmış aktarım vakası yok. [Güvenli aktarım ve geri dönüş](SECURITY_AND_PRIVACY.md#eski-ailelerin-aktarımı)
+- **Sıradaki** Yalnız gerçek kayıt ve davetlerle ilk kullanımı izle. Kritik sorunda aile ve platform API’lerini kapat, Pages’i `local_only` girdisiyle yayınla ve özel arşivleri koru. Geçici telefon test bağlantıları artık erişilemiyor. Ücretsiz sentetik Supabase projesi ve test girişleri duraklatıldı.
+
 ## 4 Aralık 2026 · Codex · Telefonda ilk çevrimdışı açılış
 
 - **Sorun** `a368387` adayında çevrimiçi ilk giriş çalıştı. Telefonda bağlantı kesilince ders açılmadı. Aynı HTTPS önizlemesinde etkin servis çalışanı ilk sekmeyi henüz denetlemiyordu. İlk çevrimdışı dokunuş başarısız oldu, yenilenen sekmede ders açıldı.

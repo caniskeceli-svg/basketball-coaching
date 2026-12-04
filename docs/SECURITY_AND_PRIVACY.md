@@ -2,7 +2,7 @@
 
 ## Yayın kapısı
 
-Canlı aile eşitlemesi için yayın kararı **NO-GO**. Claude Code `8fc1647` üzerinde açık P0 bulmadı. P1-1 düzeltmesi `0d7b300` adayında sınandı. Ayrı Supabase projesinde sentetik aktarım, test posta kutusuna kod teslimi ve geri dönüş geçti. Fiziksel cihaz, canlı e-posta ve giriş ayarları, yedek kapsamı ve açık yayın onayı bekliyor. Sahiplik doğrulaması taşınacak eski aile kayıtları için uygulanır. [Güncel prova sonuçları](RELEASE_PHASE_2B_2.md#3-aralık-2026-ayrı-supabase-yayın-provası)
+**4 Aralık 2026 · Yayında.** `4fda491` için fiziksel telefon, gerçek e-posta, güncel yedekten geri yükleme ve otomatik kontroller tamamlandı. Canlı geçişte 366 eski eşitleme kaydı ve 168 günlük yedek özel arşivde içerikleriyle birlikte korundu. Eski dört RPC kaldırıldı. İlk yönetici yalnız onaylanan doğrulanmış hesaba verildi. Eski bulut geçmişi bağımsız sahiplik doğrulamasından sonra aktarılır. [Yayın ve doğrulama kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın)
 
 ## Platform erişimi ve kullanım kayıtları
 
