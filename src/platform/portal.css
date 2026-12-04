@@ -177,3 +177,8 @@
 @media (prefers-reduced-motion: reduce) {
   .bt-portal *, .bt-portal *::before, .bt-portal *::after { scroll-behavior: auto!important; transition: none!important; }
 }
+.bt-review-form { margin-top: 18px; }
+.bt-review-history { display: grid; gap: 12px; list-style: none; padding: 0; }
+.bt-review-history li { padding: 12px 0; border-top: 1px solid #d4dfe8; overflow-wrap: anywhere; }
+.bt-review-history li > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bt-review-history p { margin: 5px 0; white-space: pre-wrap; }

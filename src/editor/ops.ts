@@ -4,7 +4,7 @@ import type { CourtKind } from '../court/dimensions';
 import { placeManToMan } from '../engine/manToMan';
 import { BASE_FORMATION } from '../engine/spots';
 import {
-  DEFENSE_IDS, OFFENSE_IDS, isOffense, matchupOf,
+  DEFENSE_IDS, OFFENSE_IDS, isOffense, matchupOf, portablePlay,
   type Arrow, type ArrowType, type OffenseId, type Play, type PlayerId, type Step,
 } from '../plays/schema';
 
@@ -20,7 +20,7 @@ export function blankPlay(id: string, court: CourtKind, title: string): Play {
 }
 
 export function copyOf(play: Play, id: string, title: string): Play {
-  return { ...structuredClone(play), id, title };
+  return { ...structuredClone(portablePlay(play)), id, title };
 }
 
 export function setPlayerPos(play: Play, i: number, id: PlayerId, p: Point): Play {

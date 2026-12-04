@@ -1,8 +1,8 @@
 # Akademi Müfredatı (Faz 2)
 
-Faz 2B.1 doğrulamasında **Rookie, Rising Star ve All-Star akademilerinin her biri 105 gerçek ders** içerir (toplam 315). Pro ve Elite için planlanan içerik “Dersler hazırlanıyor” olarak gösterilir. Toplam hedef en az 525 ders. Destek içerik 80 taktik animasyonu ve 52 maç motoru senaryosudur (Rookie 21, Rising 15, All-Star 16). 67 dersin incelemesi, 42 yeni alıştırma ve FIBA 2026 dayanakları [Ders İncelemesi](LESSON_QUALITY_REVIEW.md) belgesindedir.
+Faz 2C adayında **537 tamamlanabilir ders, 110 taktik animasyonu ve 74 oynanabilir senaryo** vardır. Rookie ve Rising Star 105’er, All-Star 117, Pro ve Elite 105’er ders içerir. Yeni senaryolardan 13’ü Pro, 9’u Elite içindir. Önceki 315 dersin kimliği, 80 taktik ve 52 senaryo korunur. Sayılar ve eğitim modülleri [Faz 2C tesliminde](RELEASE_PHASE_2C.md) kayıtlıdır.
 
-“Gerçek ders”, kodda öğretim, kazanım, etkileşim ve değerlendirme içeren çalışma sayısını verir. Uzman doğrulaması, insanla tamamlanabilirlik ve farklı saha durumuna aktarım ayrı kanıtlardır. Faz 2C için seçenek konumu yanlılığı, All-Star uygulama dengesi ve kaynak sürümü [backlog'da](BACKLOG.md) izlenir.
+“Gerçek ders” öğretim, kazanım, etkileşim ve değerlendirme içeren çalışmayı ifade eder. Otomatik kontroller içerik tutarlılığını, ilk ve alternatif senaryo hedeflerinden en az birine motorla ulaşılabildiğini ve dersin uygulamada tamamlanabildiğini sınar. Uzman koç incelemesi ile gerçek saha gözlemi backlog’da açık. [Önceki ders incelemesi](LESSON_QUALITY_REVIEW.md) · [Güncel backlog](BACKLOG.md)
 
 ## İlkeler
 - Yaşlar yalnızca **önerilen başlangıçtır**; hiçbir akademi ya da ders kilitli değildir. Ön koşullar rehberdir. Fiziksel antrenmanlarda `minAge` önerisi ayrıca gösterilir.
@@ -10,7 +10,7 @@ Faz 2B.1 doğrulamasında **Rookie, Rising Star ve All-Star akademilerinin her b
 - Her derste en az bir anlamlı etkileşim ve en az bir değerlendirme sorusu vardır (doğrulama aracı zorunlu tutar).
 - Yanlış cevapta yalnızca "yanlış" yazılmaz: her seçeneğin kendi açıklaması vardır ve doğru alternatif söylenir. Birden fazla doğru olabilen durumlarda çok seçimli sorular ve senaryolarda "alternatif başarı" kullanılır.
 - Kurallar kaynaklarına göre ayrılır: resmî (FIBA), küçük yaş (mini basketbol, lige göre değişir), uygulamanın maç oyunu (resmî değil). Maç oyununun basit kuralları resmî kural gibi öğretilmez.
-- Hiçbir ders uzman onaylı değildir: inceleme durumu `internal`. Doğrulama aracı `expert` işaretini reddeder.
+- Kaynak katalogda dersler iç inceleme durumuyla gelir. Yetkili antrenörün veritabanında kayıtlı kararı yalnız incelediği sürümü onaylar. Bu teslimde gerçek uzman onayı bulunmuyor.
 
 ## Kaynaklar (src/academy/sources.ts)
 FIBA Resmî Basketbol Kuralları; FIBA mini-basketbol kuralları (ülkeye ve yıla göre değişir: ör. 10 yaş altı için 2,60 m pota ve 3–5 numara top farklı belgelerde farklı geçer); Jr. NBA / USA Basketball çocuk basketbolu kılavuzları; oyuncu gelişim müfredatları (USA Basketball, Canada Basketball); uygulamanın adam adama kural motoru; Basket Taktik ekibi. Kaynak, konunun genel dayanağıdır; ders metinleri bu kaynaklardan kelime kelime alınmamıştır ve bu oturumda belgelerin tamamı okunmamıştır.
@@ -18,23 +18,23 @@ FIBA Resmî Basketbol Kuralları; FIBA mini-basketbol kuralları (ülkeye ve yı
 Kural kaydı, 1 Ekim 2026’da yürürlüğe giren FIBA 5’e 5 v1.1’i kullanır. Kural dersi, varsa madde numarası ve organizasyon bağlamıyla yayımlanır. Yaş ligi için yerel organizasyonun sezon talimatına bak. [FIBA kural kitabı](https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf) · [Ders incelemesi](LESSON_QUALITY_REVIEW.md)
 
 ## Kategori dağılımı (ders sayısı)
-| Kategori | Rookie (gerçek) | Rising Star (gerçek) | All-Star (gerçek) | Pro (plan) | Elite (plan) |
+| Kategori | Rookie | Rising Star | All-Star | Pro | Elite |
 |---|---|---|---|---|---|
 | Kurallar ve saha | 10 | 8 | 8 | 6 | 5 |
-| Temel beceriler | 10 | 11 | 2 | 8 | 7 |
+| Temel beceriler | 10 | 11 | 10 | 8 | 7 |
 | Pas ve karar | 11 | 11 | 10 | 8 | 7 |
 | Topsuz oyun ve boş alan | 16 | 11 | 12 | 9 | 8 |
 | Hücum | 13 | 10 | 8 | 13 | 13 |
 | Savunma | 12 | 11 | 17 | 14 | 14 |
-| Set oyunları | 5 | 8 | 6 | 12 | 13 |
+| Set oyunları | 5 | 8 | 10 | 12 | 13 |
 | Top çıkarma ve baskı | 8 | 8 | 8 | 7 | 7 |
 | Hızlı hücum ve geçiş | 7 | 9 | 8 | 9 | 9 |
 | Basketbol zekâsı | 4 | 7 | 13 | 10 | 13 |
 | Fiziksel gelişim | 5 | 6 | 4 | 4 | 4 |
 | Mental gelişim ve takım | 4 | 5 | 9 | 5 | 5 |
-| **Toplam** | **105** | **105** | **105** | **105** | **105** |
+| **Toplam** | **105** | **105** | **117** | **105** | **105** |
 
-Plandan sapma (dürüst not): All-Star'da "Temel beceriler" 2 derste kaldı (plan 10). Bu yaşta bireysel beceriler Rising Star'da yoğun işlendi; All-Star takım sistemlerine odaklandı ve beceri çalışmaları (kilit, sürüş pası, kısa adım closeout) ilgili takım derslerinin içinde. "Savunma" ve "Basketbol zekâsı" plandan fazladır (perde savunması, rotasyon, oyun yönetimi). Set oyunları 6'dır (plan 10); diziliş ve perde hareketleri ayrıca "Hücum" ve "Topsuz oyun" altında sayıldı.
+All-Star’daki temel beceriler ve set oyunları 10’ar derse ulaştı. İki önceki perde dersine de yeni saha uygulaması eklendi. Ek bloklar eski cevap sırasından sonra gelir. Pro ve Elite dersleri 12 kategoride kasıtlı olarak farklı okuma ve kararlar çalışır.
 
 Rookie'de topsuz oyun ağırlıklıdır, çünkü hedef kullanıcının asıl soruları ("top bende değilken ne yapmalıyım, nerede durmalıyım") buradadır. Ayrıca birçok "Hücum" ve "Pas" dersi de topsuz kararları içerir.
 
@@ -55,9 +55,11 @@ Rookie'de topsuz oyun ağırlıklıdır, çünkü hedef kullanıcının asıl so
 
 ## Üniteler
 - **Rising Star (gerçek, 11 ünite):** Kurallar: ihlaller ve fauller (10) · İki elle top hâkimiyeti (11) · Doğru zamanda kat etmek (11) · Pas açıları ve kararlar (11) · İki ve üç kişilik oyun (11) · Top–sen–adam üçgeni (8) · Yardım ve dönüş (8) · Hızlı hücum ve geri dönüş (10) · Top çıkarma ve baskıdan kurtulma (9) · Basit set oyunları (9) · Oyunu okumak (7)
-- **All-Star (gerçek, 12 ünite):** Kurallar ve sportmenlik (8) · Top dolaşımı ve pas (10) · Hücum dizilişleri (7) · Topsuz perdeler (10) · Pick and roll ailesi (9) · Takım savunması ve rotasyon (9) · Perde savunması (9) · Alan savunması ve pres (9) · Top oyuna sokma setleri (8) · Geçiş oyunu (9) · Oyun yönetimi (9) · Beden, zihin ve liderlik (8)
-- **Pro (plan):** Kural farkları: FIBA, okul, kulüp · Savunmayı okuma · 4-out ve 5-out · Pick and roll okuma · Closeout ve şut seçimi · Bölge savunmasına karşı · Savunmada iletişim ve değişim · Son saniye oyunları · Fiziksel hazırlık temelleri · Baskı altında karar
-- **Elite (plan):** Maç yönetimi kuralları · Rotasyonları manipüle etmek · Avantaj yaratma ve sürdürme · Set oyunu aileleri · Savunma planları ve eşleşmeler · Geçiş oyununun ileri prensipleri · Özel durumlar · Video ile rakip analizi · Performans ve toparlanma · Takım kültürü ve liderlik
+- **All-Star (14 ünite):** İlk 12 ünitenin ardından Baskı altında temel beceriler (8) ve Setlerde ikinci seçenek (4) gelir.
+- **Pro (12 ünite):** Kural farkları, yakalama ve ayak işi, pas açıları, topsuz perde okumaları, 4-out ve 5-out, perde savunmaları, özgün set aileleri, pres, geçiş, süre yönetimi, fiziksel hazırlık ve takım iletişimi.
+- **Elite (12 ünite):** Özel durum kuralları, baskıda bitiriş, rotasyon arkasındaki paslar, topsuz etki, ikinci taraf hücumu, görev takasları, ATO ve set karşılıkları, pres okuma, tempo, film ve analitik, toparlanma, liderlik.
+
+Ders kimlikleri, sıraları, öğrenme blokları ve çalışma sayıları için `npm run academy:report -- test-results/phase-2c-academy.md` kullanılır. Aşağıdaki 315 ders tablosu Faz 2B.1 kayıtlarını saklar.
 
 Alan savunması (2-3, 3-2) ve tam saha pres dersleri, bazı yaş gruplarında ve organizasyonlarda bunların kısıtlı ya da yasak olduğunu söyler; doğrulayıcı bu notu zorunlu tutar.
 

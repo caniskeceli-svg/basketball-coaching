@@ -1,7 +1,7 @@
 import { lt } from '../i18n';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import {
-  ARROW_TYPES, CATEGORIES, PLAYER_IDS, playSchema,
+  ARROW_TYPES, CATEGORIES, PLAYER_IDS, playSchema, portablePlay,
   type Arrow, type LocalizedText, type Play, type PlayerPositions, type Step,
 } from '../plays/schema';
 
@@ -99,7 +99,7 @@ export function fromCompact(c: CPlay, id = 'paylasilan-oyun'): Play | null {
 
 export function encodePlay(play: Play): string {
   // Önce şemadan geçir: bilinmeyen alanlar (kişisel veri olabilir) atılır.
-  const clean = playSchema.parse(play);
+  const clean = playSchema.parse(portablePlay(play));
   return VERSION + '.' + compressToEncodedURIComponent(JSON.stringify(toCompact(clean)));
 }
 

@@ -30,10 +30,13 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [ ] iOS ve Android’de kurulum, yatay/dikey görünüm, ses, joystick ve pası kapsayan cihaz denemelerini genişlet. Gözetimli çocuk akışını ve antrenör/hakemle kural doğrulamasını kaydet. [Manuel kontrol](RELEASE_PHASE_2B_1.md)
 - [ ] Depo ve eski kopyalarda kişisel referans geçmişi için görünürlük ve dağıtım kararı al. [Gizlilik](SECURITY_AND_PRIVACY.md)
 
-## Faz 2C — Kullanıcı onayı bekliyor
+## Faz 2C — Yayın adayı ve izleme
 
-- [ ] All-Star temel beceri ve set uygulamasını iyileştir. Pro 105 ve Elite 105 dersi, ayrıca en az 30 yeni özgün taktiği ünite dilimleri halinde yaz, doğrula ve uzman incelemesiyle ilerlet.
-- [ ] Film Room, Match Day, kişisel antrenman planı, seviye belirleme ve etkileşimli sözlük. Sahne, beceri, karar ve tekrar referanslarını yeniden kullan. Gerçek maç ve taktik sahnesi kabiliyetlerini uygun etiketle.
+- [x] All-Star’ı 117 derse çıkar. İki ileri akademiye 105’er ders, 30 özgün taktik ve 22 oynanabilir senaryo ekle.
+- [x] Film Room, Maça Hazırlan, Kişisel Antrenman, Seviye Önerisi ve etkileşimli sözlüğü ortak ilerleme kaydıyla bağla.
+- [x] Ders sürümüne bağlı, yetkili antrenörce kullanılabilen inceleme akışını ve Platform raporlarına yeni çalışma sayılarını ekle.
+- [ ] İlk antrenörün kimliğini üretimden önce doğrula ve öncelikli Pro/Elite derslerini bağımsız olarak incelet. Kural, senaryo ve gerçek saha aktarımı üzerine bulguları ders sürümüyle kaydet.
+- [ ] Faz 2C adayında fiziksel telefonda çevrimdışı yeni ders ve film, yatay senaryo ve mevcut PWA’dan güncelleme provası. [Yayın kontrolü](RELEASE_PHASE_2C.md)
 
 ## Faz 3 — Game Center
 
@@ -48,6 +51,7 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [ ] Kutu/stack, güvenlik oyuncusu, sayıdan sonra dip çizgi hareketi. Hücum ribaundu ve geri dönüşü takım kuralıyla ölç.
 - [ ] Kural profilleri, takım faulü, son saniye faulü, hücum faulü, adımlama, blok, smaç ve alley-oop.
 - [ ] Replay Center ve koç için olay/girdi kaydı. 3'e 3 karşılaştırma akışları, 5'e 5 kare ölçümü ve özgün sanat/ses. Maçtan uygun derse ve tekrar çalışmasına köprü.
+- [ ] Maç Analiz Odasına izinli görüntü bağlamak için kaynak oturumu, zaman kodları ve kullanım izni kaydı. Kişisel görüntüleri ve oyuncu verisini birbirinden bağımsız yetkilendir.
 
 ## Faz 5–7 ve P2 iyileştirmeler
 

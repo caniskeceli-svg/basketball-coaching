@@ -41,7 +41,8 @@ const issue = (client, kind, flags={}) => rpc(client,'invite_issue',{p_kind:kind
 const target = (binding) => ({ p_player:binding.player, p_device:binding.device });
 
 async function applyMigrations(sql) {
-  for (const file of ['20261203000200_platform_accounts.sql','20261203000300_platform_progress.sql']) {
+  for (const file of ['20261203000200_platform_accounts.sql','20261203000300_platform_progress.sql',
+    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql']) {
     await sql.unsafe(await readFile(new URL('supabase/migrations/'+file,root),'utf8')).simple();
   }
 }
@@ -69,6 +70,53 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     await denies(noSession,'overview');
     assert.ok((await admin.client.schema('platform_private').from('players').select('id')).error);
     assert.ok((await schoolA.client.schema('platform_private').from('admins').insert({user_id:schoolA.user})).error);
+  });
+
+  await context.test('coach-only decisions, version history, and sanitized public approval',async()=>{
+    const coach=await adult(config,'coach');
+    const lesson='synthetic-review-'+nonce;
+    const review=(client,version,status,expected,notes='Synthetic editorial observation') =>
+      request(client,'academy_review_write',{p_lesson:lesson,p_version:version,p_status:status,p_notes:notes,p_expected:expected});
+    const approved=(version)=>rpc(noSession,'academy_review_public',{p_lesson:lesson,p_version:version});
+    const read=(client)=>rpc(client,'academy_review_read',{p_lesson:lesson});
+
+    await denies(noSession,'academy_review_read',{p_lesson:lesson});
+    await denies(parentA.client,'academy_review_read',{p_lesson:lesson});
+    await denies(schoolA.client,'academy_review_read',{p_lesson:lesson});
+    await denies(await child(config),'academy_review_read',{p_lesson:lesson});
+    assert.ok((await admin.client.schema('platform_private').from('academy_reviewers').select('user_id')).error);
+    assert.ok((await review(coach.client,1,'pending',null)).error);
+    assert.equal(okay(await review(admin.client,1,'pending',null),'request review'),true);
+    const first=(await read(admin.client)).events[0];
+    assert.equal(first.status,'pending');
+    assert.ok((await review(admin.client,1,'approved',first.id)).error);
+    assert.ok((await review(coach.client,1,'approved',first.id)).error);
+    assert.equal(await approved(1),false);
+
+    await sql`insert into platform_private.academy_reviewers(user_id,display_name) values(${coach.user},'Synthetic Coach')`;
+    assert.equal((await read(coach.client)).canReview,true);
+    assert.ok((await review(coach.client,1,'approved',first.id,' ')).error);
+    assert.equal(okay(await review(coach.client,1,'revision',first.id),'request revision'),true);
+    assert.equal(await approved(1),false);
+    assert.equal(okay(await review(admin.client,2,'pending',null),'request updated version'),true);
+    const second=(await read(coach.client)).events[0];
+    assert.ok((await review(coach.client,1,'approved',first.id)).error);
+    const outcomes=await Promise.all([
+      review(coach.client,2,'approved',second.id),
+      review(coach.client,2,'approved',second.id),
+    ]);
+    assert.equal(outcomes.filter(({error})=>!error).length,1);
+    assert.equal((await read(admin.client)).events[0].reviewerName,'Synthetic Coach');
+    assert.equal(await approved(1),false);
+    assert.equal(await approved(2),true);
+    assert.equal(okay(await review(admin.client,3,'pending',null),'request third version'),true);
+    assert.equal(await approved(2),false);
+    const third=(await read(coach.client)).events[0];
+    await sql`update platform_private.academy_reviewers set revoked_at=now() where user_id=${coach.user}`;
+    await denies(coach.client,'academy_review_read',{p_lesson:lesson});
+    await denies(coach.client,'academy_review_write',{
+      p_lesson:lesson,p_version:3,p_status:'approved',p_expected:third.id,p_notes:'Previously authenticated reviewer',
+    });
   });
 
   await context.test('independent player, one-time activation and email-bound read-only parent',async()=>{
@@ -172,6 +220,27 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     await denies(parentA.client,'player_report',{p_player:example.id});
     assert.equal((await rpc(parentB.client,'player_report',{p_player:example.id})).lessons.length,1);
     assert.ok((await rpc(restored,'history',target(binding))).progress.bosluk);
+  });
+
+  await context.test('academy activity uses the same player, school and parent scopes',async()=>{
+    const at=Date.now();
+    const refs=['ak:training:completed:match','ak:film:ilk-acik-pas','ak:scenario:elite-second-action'];
+    const args={...target(school.playerB),
+      p_events:refs.map(ref=>({id:id(),kind:'progress',ref,at,value:at})),p_minutes:[]};
+    await rpc(school.clientB,'record',args);
+    await rpc(school.clientB,'record',args);
+    const player={p_player:school.playerB.player};
+    const expected={plans:1,films:1,scenarios:1};
+    assert.deepEqual(await rpc(parentB.client,'academy_activity',player),expected);
+    assert.deepEqual(await rpc(schoolB.client,'academy_activity',{p_school:school.b}),expected);
+    assert.deepEqual(await rpc(admin.client,'academy_activity',{p_school:school.b}),expected);
+    assert.deepEqual(await rpc(schoolA.client,'academy_activity',{p_school:school.a}),{plans:0,films:0,scenarios:0});
+    await denies(schoolA.client,'academy_activity',player);
+    await denies(parentA.client,'academy_activity',player);
+    await denies(parentB.client,'academy_activity',{p_school:school.b});
+    await denies(school.clientB,'academy_activity',player);
+    const history=await rpc(school.clientB,'history',target(school.playerB));
+    assert.ok(refs.every(ref=>history.progress[ref]===at));
   });
 
   await context.test('production rollback closes public RPCs and keeps player progress', async () => {
@@ -315,6 +384,26 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await screenshot(parent.page,'03-parent-mobile.png');
   assert.equal(await player.page.evaluate(()=>localStorage.getItem('basket-taktik.device-test-marker')),'local-device-copy');
 
+  const film=new URL(managed);
+  film.hash='#/ogren/film/ilk-acik-pas';
+  await player.device.setOffline(true);
+  await player.page.goto(film.href);
+  await player.page.getByRole('button',{name:'Kareyi incele'}).click();
+  await player.page.getByRole('button',{name:'Kare 2',exact:true}).click();
+  await player.page.getByRole('button',{name:'2 numara',exact:true}).click();
+  await player.page.getByRole('button',{name:'Boş kanada pas'}).click();
+  await player.page.getByRole('button',{name:'Yakın el üzerinden şut'}).click();
+  await player.page.getByRole('button',{name:'Analizi bitir'}).click();
+  await expect(player.page.getByText(/Analiz tamamlandı/)).toBeVisible();
+  await player.device.setOffline(false);
+  await until(async()=> {
+    const rows=await sql`select count(*)::int as n from platform_private.events
+      where player_id=${playerId} and kind='progress' and ref='ak:film:ilk-acik-pas'`;
+    return rows[0]?.n===1;
+  },'Offline film completion must reach the existing player event stream');
+  await parent.page.reload();
+  await expect(parent.page.locator('.bt-metric').filter({hasText:'Tamamlanan film analizi'}).locator('strong')).toHaveText('1');
+
   await admin.page.getByRole('link',{name:'Basketbol okulları',exact:true}).click();
   await admin.page.getByRole('link',{name:'Basketbol okulu oluştur',exact:true}).click();
   const schoolName='Tarayıcı Okulu '+nonce;
@@ -341,5 +430,23 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await expect(school.page.getByRole('link',{name:schoolPlayerName,exact:true})).toBeVisible();
   await expect(school.page.getByRole('link',{name:playerName,exact:true})).toHaveCount(0);
   await screenshot(school.page,'02-school.png');
+
+  await admin.page.goto(base+'#/platform/admin/inceleme/pro-cember-14');
+  await admin.page.getByLabel('İnceleme notu').fill('Sentetik antrenör inceleme isteği');
+  await admin.page.getByRole('button',{name:'İncelemeye gönder',exact:true}).click();
+  await expect(admin.page.getByRole('heading',{name:'Uzman incelemesi bekliyor',exact:true})).toBeVisible();
+  await expect(admin.page.getByRole('button',{name:'Bu sürümü onayla',exact:true})).toHaveCount(0);
+  const coach=await createPage({width:1024,height:768});
+  const coachEmail=email('browser-coach');
+  const coachName='Sentetik Antrenör '+nonce;
+  await login(coach.page,'inceleme/pro-cember-14',coachEmail);
+  await expect(coach.page.getByRole('alert')).toBeVisible();
+  await sql`insert into platform_private.academy_reviewers(user_id,display_name)
+    select id,${coachName} from auth.users where email=${coachEmail}`;
+  await coach.page.reload();
+  await coach.page.getByLabel('İnceleme notu').fill('Sentetik veri ile bu sürüm kontrol edildi.');
+  await coach.page.getByRole('button',{name:'Bu sürümü onayla',exact:true}).click();
+  await expect(coach.page.getByRole('heading',{name:'Uzman onaylı',exact:true})).toBeVisible();
+  await expect(coach.page.locator('.bt-review-history > li').first().getByText(coachName,{exact:true})).toBeVisible();
   assert.deepEqual(errors,[]);
 });

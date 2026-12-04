@@ -14,6 +14,12 @@ Dışarıya sadece `platform_*` RPC işlevleri açılır. Auth oturumu her çağ
 
 Başlangıç platform yöneticisi, doğrulanmış Auth hesabına veritabanı operatörünce atanır. Uygulama içinden yönetici rolü talep edilemez. İki yeni migration, mevcut aile şeması ve sınırlandırma yardımcılarını kullanır. [İzinler](SECURITY_AND_PRIVACY.md)
 
+## Faz 2C ders incelemesi ve öğrenme olayları
+
+`platform_private.academy_reviewers` doğrulanmış yetişkin antrenörün yetkisini, `academy_review_events` ders kimliği, sürümü, karar, not, inceleme zamanı ve yetkili aktörü tutar. Platform Admin review talebi açabilir. Uzman kararı için özel listede etkin yetki gerekir. İşlem aynı ders üzerindeki güncel kayıtla karşılaştırılır, gecikmiş veya eşzamanlı eski karar reddedilir. Dışarıya yalnız belirli ders sürümünün onay biti döner.
+
+`platform_academy_activity` plan, film ve senaryo sayılarını mevcut oyuncu olaylarından okur. Oyuncu, okul ve veli kapsamı mevcut rapor izinleri ve başlangıç tarihleriyle aynı kuralları kullanır. Yeni taktiklerin kütüphane etiketi kişisel kayıtta bulunmadığı için aile verisi şeması canlı tabanla uyumludur. [Faz 2C geçişi](RELEASE_PHASE_2C.md#main-yayını-için)
+
 ## Faz 2B.2 aile erişimi
 
 | Alan | Sahibi ve işlevi |

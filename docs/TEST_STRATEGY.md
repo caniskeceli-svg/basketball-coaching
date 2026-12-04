@@ -10,7 +10,7 @@ Son koşumun sayıları ve ortamı [Geliştirme Durumu](DEVELOPMENT_STATUS.md) v
 | Lint | `npm run lint`. ESLint ve React Hooks, uyarılar da çıkış kodunu etkiler. |
 | Birim ve modül entegrasyonu | `npm test`. Vitest Node ortamı, `src/**/*.test.ts`. Motor, kurallar, ilerleme, i18n, eski veri, yedekleme, paylaşım ve sahte RPC yanıtıyla eşitleme. |
 | Aile güvenliği | `npm run test:family-server`. Yerel Supabase Auth, PostgREST, Mailpit ve gerçek PostgreSQL. İsteğe bağlı Chromium aile akışı. |
-| Platform yönetimi | `npm run test:platform-server`. Native Supabase ile panel yetkisi, oyuncu ve okul kaydı, davetler, veli kapsamı, zaman birleştirme ve ilerleme korunumu. `PLATFORM_BROWSER=1` ile gerçek tarayıcı kayıt akışı, çevrimdışı ders ve veli raporu. |
+| Platform yönetimi | `npm run test:platform-server`. Native Supabase ile panel yetkisi, oyuncu ve okul kaydı, davetler, veli kapsamı, zaman birleştirme, uzman incelemesi ve ilerleme korunumu. `PLATFORM_BROWSER=1` ile yönetici ve antrenör girişleri, çevrimdışı ders ve film analizi ve veli raporu. |
 | İçerik | `npm run academy:report` ve Vitest. Ders, senaryo, taktik, dil ve bağlantı kuralları. Taktik şeması ve zaman çizelgesi her adımın sonunu kontrol eder. |
 | Üretim derlemesi | `npm run build`. Tip denetimi, Vite paketi, manifest ve Workbox çıktısı. Boyut ve precache uyarılarını kaydet. |
 | Tarayıcı | `npm run test:e2e`. Playwright, üretim önizlemesinde Pixel 5 emülasyonu ve 1280 px masaüstü. Cihaza özel tekrarlar yapılandırmada atlanır. |

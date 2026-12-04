@@ -452,7 +452,7 @@ test('Browser family access in Turkish and English with two tabs', { ...wait, sk
     if (request.url().includes(code) || request.url().includes('SYNTHETIC001')) secretInUrl = true;
   });
   await childPage.goto(app + '#/aile/SYNTHETIC001');
-  await childPage.getByText('This older family link has expired.', { exact: false }).waitFor();
+  await childPage.getByText('Cloud sync with older family codes has ended.', { exact: false }).waitFor();
   assert.ok(childPage.url().endsWith('#/aile'));
   await childPage.getByLabel('Invite code').fill(code);
   await childPage.getByLabel('Device name (optional)').fill('Synthetic tablet');

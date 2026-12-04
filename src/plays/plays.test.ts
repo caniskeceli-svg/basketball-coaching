@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BUILTIN_PLAYS } from './index';
+import { BUILTIN_PLAYS, findBuiltin } from './index';
 import { lintBuiltinPlay, sentenceCount } from './lint';
 import { playSchema } from './schema';
 import { buildTimeline, finalFrame, sampleTimeline } from '../anim/timeline';
 import { dist } from '../lib/geom';
+import { copyOf } from '../editor/ops';
+import { decodePlay, encodePlay } from '../share/link';
 
 const base = {
   id: 'deneme',
@@ -33,6 +35,15 @@ describe('oyun şeması', () => {
     const p = playSchema.parse(base);
     expect(p.team).toBe('offense');
     expect(p.steps[0]!.arrows).toEqual([]);
+  });
+  it('yeni kütüphane taktikleri eski kayıt ve paylaşım biçimlerine sığar', () => {
+    const original = findBuiltin('elite-xout')!;
+    expect(original.academy).toBe('elite');
+    const copied = copyOf(original, 'benim-ters-kapanis', 'Ters kapanış');
+    expect(playSchema.parse(copied).academy).toBeUndefined();
+    const shared = decodePlay(encodePlay(original));
+    expect(shared).not.toBeNull();
+    expect(shared?.steps).toHaveLength(original.steps.length);
   });
   it('bilinmeyen alanları atar (kişisel veri sızmasın)', () => {
     const p = playSchema.parse({ ...base, owner: 'Ali' }) as Record<string, unknown>;

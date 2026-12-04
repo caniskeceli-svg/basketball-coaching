@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { go, href } from '../lib/router';
 import { contextSchema, platform, portalAuth, portalConfigured, PortalError, redeemedSchema, reportSchema, type PortalContext } from './api';
 import { AcceptAdultInvite, AccessList, InvitationList, InviteForm } from './invitations';
@@ -6,16 +6,21 @@ import { OperatorPlayers, PortalOverview, SchoolDirectory } from './operator';
 import { ReportBody } from './reports';
 import { Brand, Feedback, Header, Panel, Request, type SideLink, ui, useAction, useResource, useSession, Workspace } from './ui';
 import { playerAppUrl, savePlayerBinding, type PlayerBinding } from './workspace';
+import { t } from '../i18n';
 import './portal.css';
 
-type Mode = 'admin' | 'okul' | 'veli' | 'oyuncu';
-const modes: Mode[] = ['admin','okul','veli','oyuncu'];
-const roleKeys: Record<Mode,string> = {admin:'admin',okul:'schoolAdmin',veli:'parent',oyuncu:'player'};
+const AcademyReview = lazy(() => import('./academyReview').then((m) => ({ default: m.AcademyReview })));
+
+type Mode = 'admin' | 'okul' | 'veli' | 'oyuncu' | 'inceleme';
+const modes: Mode[] = ['admin','okul','veli','oyuncu','inceleme'];
+const roleKeys: Record<Exclude<Mode,'inceleme'>,string> = {admin:'admin',okul:'schoolAdmin',veli:'parent',oyuncu:'player'};
+const reviewTitle = () => t('learning.review.title');
+const roleName = (mode: Mode) => mode === 'inceleme' ? reviewTitle() : ui(roleKeys[mode]);
 
 function RoleLinks({ mode, context }: { mode: Mode; context?: PortalContext }) {
-  const available=modes.filter(item=>!context || item!=='admin' || context.admin);
+  const available=modes.filter(item=>item==='inceleme' ? mode==='inceleme' : (!context || item!=='admin' || context.admin));
   return <nav className="bt-role-links" aria-label={ui('menu')}>{available.map(item=>
-    <a key={item} href={href('platform',item)} aria-current={item===mode?'page':undefined}>{ui(roleKeys[item])}</a>
+    <a key={item} href={href('platform',item)} aria-current={item===mode?'page':undefined}>{roleName(item)}</a>
   )}</nav>;
 }
 
@@ -24,7 +29,7 @@ function LoginFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
     <div className="bt-entry-brand"><Brand /></div>
     <div className="bt-entry">
       <div className="bt-entry-info">
-        <h1>{ui(roleKeys[mode])}</h1>
+        <h1>{roleName(mode)}</h1>
         <p>{ui(mode==='oyuncu'?'playerIntro':mode==='veli'?'parentIntro':'dashboardHelp')}</p>
         <div className="bt-court" aria-hidden="true"><span /><b /><i /></div>
       </div>
@@ -144,6 +149,7 @@ function links(base: string[], route: string | undefined, admin: boolean): SideL
     {to:base,label:ui('overview'),icon:'home',current:route===undefined},
     {to:[...base,'oyuncular'],label:ui('players'),icon:'ball',current:route==='oyuncular'},
     ...(admin?[{to:[...base,'okullar'],label:ui('schools'),icon:'learn' as const,current:route==='okullar'}]:[]),
+    ...(admin?[{to:[...base,'inceleme'],label:reviewTitle(),icon:'book' as const,current:route==='inceleme'}]:[]),
     {to:[...base,'davetler'],label:ui('invites'),icon:'share',current:route==='davetler'},
     {to:[...base,'kullanim'],label:ui('analytics'),icon:'legend',current:route==='kullanim'},
   ];
@@ -156,6 +162,7 @@ function Operator({ base, school, navigation, menu, context, title }: { base: st
     {page==='oyuncular' ? <OperatorPlayers base={base} sub={sub} school={school}/>
       : page==='okullar' && !school ? <SchoolDirectory base={base} sub={sub}/>
       : page==='davetler' ? <><Header title={ui('invites')}/><InvitationList school={school} revision={0}/></>
+      : page==='inceleme' && !school ? <Suspense fallback={<p role="status">{ui('loading')}</p>}><AcademyReview base={[...base,'inceleme']} id={sub}/></Suspense>
       : <PortalOverview base={base} school={school} detailed={page==='kullanim'}/>}
   </Workspace>;
 }
@@ -169,6 +176,9 @@ function AdultContext({ mode, parts }: { mode: Exclude<Mode,'oyuncu'>; parts: st
       if (!data.admin) return <LoginFrame mode={mode}><Feedback error={ui('accessNeeded')}/><Exit/></LoginFrame>;
       return <Operator base={['platform','admin']} navigation={parts} context={data} title={ui('admin')}/>;
     }
+    if (mode==='inceleme') return <Workspace role={reviewTitle()} links={[]} footer={<><RoleLinks mode="inceleme" context={data}/><Exit/></>}>
+      <Suspense fallback={<p role="status">{ui('loading')}</p>}><AcademyReview base={['platform','inceleme']} id={parts[0]}/></Suspense>
+    </Workspace>;
     if (mode==='veli') return <Workspace role={ui('parentRead')} links={[]} footer={<><RoleLinks mode="veli" context={data}/><Exit/></>}>
       {data.children.length ? <ParentReport children={data.children} selected={parts[0]??''}/>
         : <Header title={ui('parent')} caption={ui('noChildren')}/>}

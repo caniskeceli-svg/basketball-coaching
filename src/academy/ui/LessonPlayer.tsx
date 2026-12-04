@@ -14,6 +14,7 @@ import type { Outcome } from './blocks';
 import { LearnBlock } from './LearnBlock';
 
 const InteractiveBlock = lazy(() => import('./blocks').then((m) => ({ default: m.InteractiveBlock })));
+const LessonApproval = lazy(() => import('../../platform/academyReview').then((m) => ({ default: m.LessonApproval })));
 
 const ORDER: Record<Phase, number> = { learn: 0, watch: 1, decide: 2, practice: 3, assess: 4, review: 5 };
 
@@ -45,6 +46,7 @@ function LessonRun({ lesson, onContinue }: { lesson: LessonInfo; onContinue?: ()
   const blocks = useMemo(() => orderedBlocks(lesson.blocks), [lesson]);
   const [pos, setPos] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
+  const [showSources, setShowSources] = useState(false);
   const started = useRef(Date.now());
   const finished = pos >= blocks.length;
   const unit = UNITS.find((u) => u.id === lesson.unit);
@@ -122,7 +124,7 @@ function LessonRun({ lesson, onContinue }: { lesson: LessonInfo; onContinue?: ()
               <p className="hint">{t('academy.toReviewNote')}</p>
             </div>
           )}
-          <details className="lesson-sources">
+          <details className="lesson-sources" onToggle={(event) => setShowSources(event.currentTarget.open)}>
             <summary>{t('academy.sources')}</summary>
             <ul>{lesson.src.map((id) => {
               const source = findSource(id);
@@ -133,7 +135,7 @@ function LessonRun({ lesson, onContinue }: { lesson: LessonInfo; onContinue?: ()
                 {source?.note && <p>{lt(source.note)}</p>}
               </li>;
             })}</ul>
-            <p className="hint">{t('academy.reviewStatus.internal')}</p>
+            {showSources && <Suspense fallback={null}><LessonApproval id={lesson.id} version={lesson.v} enabled={showSources} /></Suspense>}
           </details>
           <div className="btn-row">
             {onContinue ? <button className="btn btn-primary btn-big" onClick={onContinue}>{t('learn.continue')}</button> : <>

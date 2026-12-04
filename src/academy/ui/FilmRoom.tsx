@@ -8,12 +8,10 @@ import { recordPlatformEvent } from '../../platform/outbox';
 import { useAppState } from '../../state/AppState';
 import { findAcademy } from '../academies';
 import { simulate } from '../branch';
-import { tx as T } from '../content/kit';
 import { FILM_CLIPS, loadFilm, type FilmClip } from '../film';
 import { sceneFrame } from '../scene';
 import { ACADEMY_IDS, type AcademyId } from '../types';
 import { BranchView, SceneCourt } from './blocks';
-import { LEARNING_LINKS } from './LearningLinks';
 
 export function FilmRoom({ id }: { id?: string }) {
   const { profile } = useAppState();
@@ -22,11 +20,11 @@ export function FilmRoom({ id }: { id?: string }) {
   if (clip) return <FilmRun key={clip.id + ':' + (profile?.id ?? '')} clip={clip} />;
   return <section className="page academy-feature-head film-room">
     <a href={href('ogren')} className="training-back">{t('academy.title')}</a>
-    <h1>{lt(LEARNING_LINKS[2]!.title)}</h1>
-    <p className="lead">{lt(LEARNING_LINKS[2]!.detail)}</p>
+    <h1>{t('learning.filmRoom')}</h1>
+    <p className="lead">{t('learning.filmDetail')}</p>
     <label className="field film-level">{t('academy.academies')}
       <select value={level} onChange={(e) => setLevel(e.target.value as AcademyId | 'all')}>
-        <option value="all">{lt(T('Bütün seviyeler', 'All levels'))}</option>
+        <option value="all">{t('learning.allLevels')}</option>
         {ACADEMY_IDS.map((key) => <option key={key} value={key}>{lt(findAcademy(key)?.title)}</option>)}
       </select>
     </label>
@@ -78,29 +76,28 @@ function FilmRun({ clip }: { clip: FilmClip }) {
     setDone(true);
   };
   return <section className="page page-player film-run">
-    <a href={href('ogren', 'film')} className="training-back">{lt(LEARNING_LINKS[2]!.title)}</a>
+    <a href={href('ogren', 'film')} className="training-back">{t('learning.filmRoom')}</a>
     <h1>{lt(clip.title)}</h1>
     {watching ? <>
       <PlayPlayer play={play} stopAt={clip.source.kind === 'tactic' ? clip.decision : undefined} onStop={watched} />
-      <button className="btn btn-primary btn-big" onClick={watched}>{lt(T('Kareyi incele', 'Analyze the frame'))}</button>
+      <button className="btn btn-primary btn-big" onClick={watched}>{t('learning.analyze')}</button>
     </> : <>
       <section className="card film-analysis">
         <div className="film-controls">
-          <button className="btn btn-small" onClick={() => setWatching(true)}><Icon name="replay" size={18} />{lt(T('Tekrar izle', 'Play again'))}</button>
+          <button className="btn btn-small" onClick={() => setWatching(true)}><Icon name="replay" size={18} />{t('learning.replay')}</button>
           <div className="seg" role="group" aria-label={t('watch.side')}>
             {clip.roles.map((item, index) => <button key={item.player} aria-pressed={index === view} className={index === view ? 'selected' : ''}
               onClick={() => { setView(index); setResult(undefined); }}>{index === 0 ? t('watch.sideOffense') : t('watch.sideDefense')} · {item.player.slice(1)}</button>)}
           </div>
         </div>
         <h2>{lt(clip.momentQuestion)}</h2>
-        <div className="film-frames" role="group" aria-label={lt(T('Karar kareleri', 'Decision frames'))}>
+        <div className="film-frames" role="group" aria-label={t('learning.frameGroup')}>
           {frames.map((_, index) => <button className="btn btn-small" key={index} aria-pressed={moment === index}
-            onClick={() => setMoment(index)}>{lt(T('Kare', 'Frame'))} {index + 1}</button>)}
+            onClick={() => setMoment(index)}>{t('learning.frame')} {index + 1}</button>)}
         </div>
         {moment !== undefined && <>
           <p className={'feedback ' + (moment === clip.moment ? 'ok' : 'bad')} role="status">{moment === clip.moment ? lt(clip.momentFeedback)
-            : lt(T('Pas veya sürüşten önce savunmacıların konumunu tekrar karşılaştır.',
-              'Compare defender positions again at the pass or drive.'))}</p>
+            : t('learning.wrongFrame')}</p>
           {moment !== clip.moment && <SceneCourt scene={frames[moment]!} you={role.player} />}
         </>}
         {moment === clip.moment && <>
@@ -125,11 +122,11 @@ function FilmRun({ clip }: { clip: FilmClip }) {
             </div>
           </>}
           {target !== undefined && <p className={'feedback ' + (target === task.open ? 'ok' : 'bad')} role="status">{target === task.open ? lt(clip.targetFeedback)
-            : lt(T('Yardım savunmasının bıraktığı alanı tekrar ara.', 'Look again at the space left by help.'))}</p>}
+            : t('learning.wrongTarget')}</p>}
         </>}
       </section>
       {target === task.open && moment === clip.moment && <section className="card film-compare">
-        <h2>{lt(T('Kararları karşılaştır', 'Compare decisions'))}</h2>
+        <h2>{t('learning.compare')}</h2>
         <p>{lt(role.task)}</p>
         <div className="film-alternatives">{role.choices.map((choice, index) => {
           const outcome = simulate(frame, choice.actions).outcomes.at(-1);
@@ -142,9 +139,8 @@ function FilmRun({ clip }: { clip: FilmClip }) {
           <BranchView key={view + ':' + result} scene={scene} act={decision.actions} you={role.player} />
         </>}
         {compared.includes(view + ':0') && compared.includes(view + ':1') && !done &&
-          <button className="btn btn-primary btn-big" onClick={finish}>{lt(T('Analizi bitir', 'Finish analysis'))}</button>}
-        {done && <p className="feedback ok" role="status">{lt(T('Analiz tamamlandı. Aynı kareyi diğer oyuncunun açısından da inceleyebilirsin.',
-          'Analysis complete. You can also review the frame from the other player’s perspective.'))}</p>}
+          <button className="btn btn-primary btn-big" onClick={finish}>{t('learning.finishFilm')}</button>}
+        {done && <p className="feedback ok" role="status">{t('learning.filmDone')}</p>}
       </section>}
     </>}
   </section>;

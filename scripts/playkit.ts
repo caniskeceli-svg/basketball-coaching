@@ -5,7 +5,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { placeManToMan } from '../src/engine/manToMan';
-import { DEFENSE_IDS, OFFENSE_IDS, playSchema, type Arrow, type OffenseId, type DefenseId, type PlayerId, type Play, type LocalizedText } from '../src/plays/schema';
+import { DEFENSE_IDS, OFFENSE_IDS, builtinPlaySchema, type Arrow, type OffenseId, type DefenseId, type PlayerId, type Play, type LocalizedText } from '../src/plays/schema';
 
 /** İki dilli metin. */
 export const T = (tr: string, en: string): LocalizedText => ({ tr, en });
@@ -58,7 +58,7 @@ export function build(file: string, meta: Meta, defs: StepDef[]): void {
     };
   });
   const { defense: _d, ...rest } = meta;
-  const play = playSchema.parse({ team: 'offense', ...rest, steps });
+  const play = builtinPlaySchema.parse({ team: 'offense', ...rest, steps });
   writeFileSync(new URL(`../src/plays/${file}.json`, import.meta.url), JSON.stringify(play, null, 2) + '\n');
 }
 

@@ -2,7 +2,7 @@
 
 [Geliştirme durumu](DEVELOPMENT_STATUS.md) gerçekleşen teslimleri, [backlog](BACKLOG.md) açık işleri ve önerilen öncelikleri tutar. Yayımlanma kararı ayrı kullanıcı onayıyla alınır.
 
-Güncel ürün önceliği platform yönetimidir. Platform yöneticisi paneli, münferit oyuncu kaydı, basketbol okulu davetleri, veli takibi ve kullanım raporları ayrı test projesinde kullanıma hazır. Fiziksel cihaz ve pilot kullanıcı geri bildirimi sırada. Takım, koç ve görev yönetimi mevcut koçluk kapsamında bekliyor. [Kabul ölçütleri](BACKLOG.md#ürün-önceliği--yönetici-paneli-ve-oyuncu-kaydı)
+Platform yönetimi, münferit oyuncu, okul davetleri ve veli takibi `4fda491` sürümüyle canlıda. Faz 2C’nin güncel ürün önceliği Akademi ve öğrenme modüllerinin incelenmesi. Ayrı geliştirme dalındaki aday, yayın onayına sunulur. [Canlı yayın kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın) · [Faz 2C teslimi](RELEASE_PHASE_2C.md)
 
 | Faz | Hedef | Durum |
 |---|---|---|
@@ -12,8 +12,8 @@ Güncel ürün önceliği platform yönetimidir. Platform yöneticisi paneli, m�
 | 2A | Ortak ders motoru, Rookie, gelişim ve içerik doğrulama | Kaynak ve otomasyonla doğrulandı |
 | 2B | Rising Star, All-Star, IQ Merkezi, çoklu perspektif ve Taktik Laboratuvarı | Kaynak ve otomasyonla doğrulandı. Eğitim ve gerçek cihaz incelemesi açık. |
 | 2B.1 | Mevcut ürünün veri bütünlüğü, eğitim kalitesi, performans, erişilebilirlik ve yayın hazırlığı | Yerel teslim. Aile erişimi P0 açık, canlı yayın NO-GO. [Teslim raporu](RELEASE_PHASE_2B_1.md) |
-| 2B.2 | Veli ve çocuk cihazları arasında güvenli aile eşitlemesi, eski kayıt aktarımı ve yayın provası | Bağımsız denetim ve ayrı sentetik Supabase provası tamamlandı. Fiziksel cihaz, canlı ayarlar ve yayın onayı açık. [Teslim raporu](RELEASE_PHASE_2B_2.md) |
-| 2C | Pro ve Elite, All-Star dengesi, akademi ve eğitim deneyiminin tamamlanması | Onay bekliyor |
+| 2B.2 | Veli ve çocuk cihazları arasında güvenli aile eşitlemesi, eski kayıt aktarımı ve yayın provası | 4 Aralık 2026’da `4fda491` ile canlıya alındı. [Canlı yayın kaydı](HANDOVER.md#4-aralık-2026--codex--canlı-yayın) |
+| 2C | Pro ve Elite, All-Star dengesi, akademi ve eğitim deneyiminin tamamlanması | Geliştirme dalında 537 ders, 110 taktik, 74 senaryo ve yeni eğitim modülleri. [Teslim](RELEASE_PHASE_2C.md) |
 | 3 | Game Center ve Game SDK | Planlandı |
 | 4 | Gelişmiş maç motoru | Planlandı |
 | 5 | Oyuncu, takım ve kariyer modları | Planlandı |
@@ -39,7 +39,7 @@ Faz 2B.1, 315 ders, 80 taktik ve 52 senaryonun kalitesine odaklanır. Sonraki g�
 
 - Pro ve Elite için ayrı ayrı en az 105 özgün ve tamamlanabilir ders. Önceki akademilerle en az 525 gerçek ders. Toplam en az 110 özgün taktik animasyonu. All-Star temel beceri ve set kapsamının iyileştirilmesi.
 - Gelişmiş sahne kararları ve desteklenen maç senaryoları, Film Room, Match Day, kişiselleştirilmiş çalışma planı, seviye belirleme, etkileşimli sözlük ve uzman içerik incelemesi.
-- Önerilen sıra, önce değerlendirme güvenilirliği, güncel kural kaynakları, içerik inceleme kaydı ve offline yükleme bütçesi üzerinde anlaşmak, sonra Pro ve Elite ünitelerini küçük dikey dilimler halinde doğrulamaktır. Film Room, Match Day, seviye belirleme ve öneriler için ortak beceri ve içerik referansları kullanılmalıdır. Tam saha ve 5'e 5 konuları taktik ve karar sahneleriyle öğretilebilir. Bunların canlı oynanabilirliği Faz 4 kabiliyetine bağlıdır.
+- Çalışma sırası All-Star, Pro, Elite, öğrenme modülleri ve Platform entegrasyonu olarak tamamlandı. Öğrenme modülleri ortak ders, beceri, karar ve tekrar kayıtlarıyla çalışır. Tam saha ve 5’e 5 konuları taktik animasyonları ve Taktik Laboratuvarı ile çalışılır. Maç motoru genişletmeleri Faz 4 kapsamındadır.
 
 ## Faz 3–5 — Oyun ve kariyer
 

@@ -1,4 +1,4 @@
-import { CATEGORIES, playSchema, type Category, type LocalizedText, type Play } from './schema';
+import { CATEGORIES, builtinPlaySchema, type Category, type LocalizedText, type Play } from './schema';
 import PLAYS_EN from '../i18n/plays.en.json';
 
 /**
@@ -26,7 +26,7 @@ const modules = import.meta.glob<{ default: unknown }>('./*.json', { eager: true
 export const BUILTIN_PLAYS: Play[] = Object.keys(modules)
   .sort()
   .map((path) => {
-    const res = playSchema.safeParse(modules[path]!.default);
+    const res = builtinPlaySchema.safeParse(modules[path]!.default);
     if (!res.success) throw new Error(`${path}: ${res.error.message}`);
     return localize(res.data);
   });

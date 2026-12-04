@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Modal } from '../../components/Modal';
-import { getLang, lt } from '../../i18n';
+import { getLang, lt, t } from '../../i18n';
 import { href } from '../../lib/router';
 import { findBuiltin } from '../../plays';
-import { tx as T } from '../content/kit';
 import { termsIn, type DictionaryEntry } from '../dictionary';
 import { findLesson } from '../index';
 
@@ -18,7 +17,7 @@ export function TermDefinition({ item }: { item: DictionaryEntry }) {
     {lt(item.name) !== item.name[otherLang] && <p className="term-other"><strong lang={otherLang}>{item.name[otherLang]}</strong></p>}
     <p>{lt(item.definition)}</p>
     {item.definition[otherLang] !== lt(item.definition) && <details className="term-translation">
-      <summary>{otherLang === 'en' ? 'English' : 'Türkçe'}</summary>
+      <summary>{t(otherLang === 'en' ? 'learning.english' : 'learning.turkish')}</summary>
       <p lang={otherLang}>{item.definition[otherLang]}</p>
       {item.example && <p lang={otherLang}>{item.example[otherLang]}</p>}
     </details>}
@@ -44,7 +43,7 @@ export function TermText({ value }: { value: string }) {
   return <>{parts}{value.slice(from)}
     {open && <Modal title={lt(open.name)} onClose={() => setOpen(undefined)}>
       <TermDefinition item={open} />
-      <a href={href('sozluk', open.id)} className="btn">{lt(T('Sözlükte aç', 'Open in dictionary'))}</a>
+      <a href={href('sozluk', open.id)} className="btn">{t('learning.glossaryOpen')}</a>
     </Modal>}
   </>;
 }

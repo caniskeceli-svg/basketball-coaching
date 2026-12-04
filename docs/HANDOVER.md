@@ -1,5 +1,12 @@
 # Devir Kaydı
 
+## 4 Aralık 2026 · Codex · Faz 2C
+
+- **Aday** `codex/faz-2c-akademi`. Canlı taban `4fda491`, önceki Claude dalı `85e968c`. 537 ders, 110 özgün taktik ve mevcut maç motorunda 74 senaryo. Önceki ders kimlikleri ve ilerleme biçimi korunuyor.
+- **Yeni akışlar** Akademi ünite görünümü, Film Room, Maça Hazırlan, Kişisel Antrenman, Seviye Önerisi, ders içi sözlük, antrenör incelemesi ve Platform çalışma sayıları. [Teslim](RELEASE_PHASE_2C.md)
+- **Kanıt** Yerelde 934 Vitest, 41 Playwright, 12 aile ve 9 Platform testi geçti. Beş Playwright koşulu karşı cihaz profilinde atlandı. Yerel Chrome’da güncelleme ve önceki PWA’ya dönüşle v1/v2 kayıtları korundu.
+- **Sıradaki** Canlı yayın için adayın fiziksel telefon kontrolünü ve ayrı kullanıcı onayını kaydet. Üretim geçişi iki yeni migration gerektirir. İlk gerçek inceleyici yetkisi ve dersin antrenör onayı ayrı kayıtlardır. [Yayın işlemleri](RELEASE_PHASE_2C.md#main-yayını-için)
+
 ## 4 Aralık 2026 · Codex · Canlı yayın
 
 - **Yayın** `4fda491` güvenli biçimde `7d6f69a` üzerinden `main` dalına ilerletildi. Pages dağıtımı ve canlı paketin açılışı doğrulandı. [Canlı uygulama](https://caniskeceli-svg.github.io/basketball-coaching/) · [Dağıtım](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47321613645)

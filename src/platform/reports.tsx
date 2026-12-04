@@ -1,11 +1,12 @@
+import { z } from 'zod';
 import { ACADEMIES } from '../academy/academies';
 import { findLesson } from '../academy';
 import { academyProgress, levelOf, parseQ, xpOf } from '../academy/progress';
-import { getLang, lt, tDyn } from '../i18n';
+import { getLang, lt, t, tDyn } from '../i18n';
 import { findBuiltin } from '../plays';
 import { GAMES } from '../games/registry';
 import type { Overview, PlayerReport } from './api';
-import { duration, Empty, Metric, number, Panel, ui, dateTime } from './ui';
+import { duration, Empty, Metric, number, Panel, Request, ui, dateTime, useResource } from './ui';
 
 const lessonName = (ref: string) => lt(findLesson(ref)?.title) || ref;
 const tacticName = (ref: string) => lt(findBuiltin(ref)?.title) || ref;
@@ -18,6 +19,21 @@ const answerName = (ref: string) => {
   return parsed ? lessonName(parsed.lesson) + ' · ' + (parsed.block + 1) : ref;
 };
 const pct = (correct: number | null, total: number) => correct === null || !total ? null : Math.round(correct*100/total) + '%';
+
+const activitySchema = z.object({
+  plans: z.number().int().nonnegative(), films: z.number().int().nonnegative(), scenarios: z.number().int().nonnegative(),
+});
+
+function AcademyActivity({ player, school }: { player?: string; school?: string }) {
+  const activity = useResource('academy_activity', activitySchema, { p_player: player, p_school: school });
+  return <Panel title={t('learning.activity')}>
+    <Request resource={activity}>{(data) => <div className="bt-statrow">
+      <Metric label={t('learning.plans')} value={data.plans} />
+      <Metric label={t('learning.films')} value={data.films} />
+      <Metric label={t('learning.scenarios')} value={data.scenarios} />
+    </div>}</Request>
+  </Panel>;
+}
 
 export function OverviewPanel({ data, detailed = false }: { data: Overview; detailed?: boolean }) {
   const totalInvites = Object.values(data.invites).reduce((sum,count) => sum + count,0);
@@ -56,6 +72,7 @@ export function OverviewPanel({ data, detailed = false }: { data: Overview; deta
       <Metric label={ui('accuracy')} value={pct(data.learning.correct,data.learning.attempts)} icon="quiz" />
     </div>
     {detailed && <>
+      <AcademyActivity school={data.school?.id} />
       <p className="bt-caption">{ui('usageHelp')}</p>
       <Panel title={ui('lessonUsage')}>
         {!data.lessonUsage.length ? <Empty/> : <div className="bt-scroll"><table className="bt-table">
@@ -124,6 +141,7 @@ export function ReportBody({ report }: { report: PlayerReport }) {
       <Metric label={ui('quiz')} icon="quiz" value={pct(report.quiz.correct,report.quiz.total)}/>
       <Metric label={ui('iq')} icon="learn" value={pct(report.iq.correct,report.iq.total)}/>
     </div>
+    <AcademyActivity player={report.player.id} />
     <div className="bt-split bt-even">
       <Panel title={ui('progressPct')}>
         <ul className="bt-bars">{ACADEMIES.map(academy => {

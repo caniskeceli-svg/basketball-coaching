@@ -8,21 +8,11 @@ import { findScenario } from '../../match/scenario';
 import { recordPlatformEvent } from '../../platform/outbox';
 import { answerId } from '../../stats/answers';
 import { CATEGORIES, findAcademy } from '../academies';
-import { tx as T } from '../content/kit';
 import { findLesson } from '../index';
 import { qKey, type ProgressMap } from '../progress';
 import { DURATIONS, GOALS, placementKey, placementResult, PLACEMENT_ITEMS, startingAcademy, TOPICS, trainingPlan, type Duration, type Topic, type TrainingGoal, type TrainingStep } from '../training';
-import { LEARNING_LINKS } from './LearningLinks';
 import { BlockView, LessonScreen } from './LessonPlayer';
 import { ScenarioRun } from './ScenarioRun';
-
-const GOAL_TEXT = {
-  general: T('Genel gelişim', 'General development'), topic: T('Belirli konu', 'Specific topic'),
-  review: T('Hataları tekrar et', 'Review mistakes'), tactic: T('Yeni taktik', 'Learn a new play'), match: T('Maça hazırlık', 'Game preparation'),
-};
-const KIND = {
-  lesson: T('Ders', 'Lesson'), play: T('Taktik', 'Play'), iq: T('IQ sorusu', 'IQ question'), scenario: T('Saha görevi', 'On-court scenario'),
-};
 
 function lastPreference<T extends number | string>(progress: ProgressMap, prefix: string, options: readonly T[], fallback: T): T {
   const sorted = [...options].sort((a, b) => (progress[prefix + b] ?? 0) - (progress[prefix + a] ?? 0));
@@ -93,7 +83,7 @@ function TrainingRun({ match }: { match: boolean }) {
   const [run, setRun] = useState<ReturnType<typeof trainingPlan>>();
   const [position, setPosition] = useState(0);
   const [showSchedule, setShowSchedule] = useState(false);
-  const name = LEARNING_LINKS[match ? 0 : 1]!.title;
+  const name = t(match ? 'learning.matchDay' : 'learning.personal');
   const forMatch = match || goal === 'match';
   const reset = () => { setRun(undefined); setPosition(0); setShowSchedule(false); };
   const start = () => {
@@ -117,44 +107,44 @@ function TrainingRun({ match }: { match: boolean }) {
   return <section className="training-page">
     <header className="page academy-feature-head">
       <a href={href('ogren')} className="training-back">{t('academy.title')}</a>
-      <h1>{lt(name)}</h1>
-      {!run && <p className="lead">{lt(LEARNING_LINKS[match ? 0 : 1]!.detail)}</p>}
+      <h1>{name}</h1>
+      {!run && <p className="lead">{t(match ? 'learning.matchDetail' : 'learning.personalDetail')}</p>}
       {run && <div className="training-meter">
-        <progress value={position} max={run.steps.length} aria-label={lt(T('Plan ilerlemesi', 'Plan progress'))} />
-        <button className="btn btn-small" aria-expanded={showSchedule} onClick={() => setShowSchedule(!showSchedule)}>{lt(T('Çalışma sırası', 'Session plan'))}</button>
+        <progress value={position} max={run.steps.length} aria-label={t('learning.progress')} />
+        <button className="btn btn-small" aria-expanded={showSchedule} onClick={() => setShowSchedule(!showSchedule)}>{t('learning.schedule')}</button>
       </div>}
       {showSchedule && run && <ol className="training-tasks">
         {run.steps.map((item, index) => <li key={index} aria-current={index === position ? 'step' : undefined}>
-          <b>{lt(KIND[item.kind])}</b> <span>{stepTitle(item)}</span>
+          <b>{t(`learning.kind.${item.kind}`)}</b> <span>{stepTitle(item)}</span>
         </li>)}
       </ol>}
     </header>
     {!run && <div className="page">
       <form className="card training-setup" onSubmit={(event) => { event.preventDefault(); start(); }}>
-        <fieldset><legend>{lt(T('Kaç dakikan var?', 'How much time do you have?'))}</legend>
+        <fieldset><legend>{t('learning.duration')}</legend>
           <div className="seg">{DURATIONS.map((duration) => <button type="button" key={duration} aria-pressed={minutes === duration}
             className={minutes === duration ? 'selected' : ''} onClick={() => setMinutes(duration)}>{t('academy.minutes', { n: duration })}</button>)}</div>
         </fieldset>
-        {!match && <fieldset><legend>{lt(T('Bugünkü hedefin', 'Your goal today'))}</legend>
+        {!match && <fieldset><legend>{t('learning.goalToday')}</legend>
           <div className="training-focus">{GOALS.map((option) => <button type="button" className={'btn' + (goal === option ? ' btn-primary' : '')}
-            aria-pressed={goal === option} key={option} onClick={() => setGoal(option)}>{lt(GOAL_TEXT[option])}</button>)}</div>
+            aria-pressed={goal === option} key={option} onClick={() => setGoal(option)}>{t(`learning.goal.${option}`)}</button>)}</div>
         </fieldset>}
-        {goal === 'topic' && <label className="field">{lt(T('Çalışacağın konu', 'Practice topic'))}
+        {goal === 'topic' && <label className="field">{t('learning.topic')}
           <select value={topic} onChange={(e) => setTopic(e.target.value as Topic)}>
             {TOPICS.map((value) => <option key={value} value={value}>{tDyn('academy.tag.' + value)}</option>)}
           </select>
         </label>}
-        <button className="btn btn-primary btn-big" type="submit">{lt(T('Planı başlat', 'Start plan'))}</button>
+        <button className="btn btn-primary btn-big" type="submit">{t('learning.startPlan')}</button>
       </form>
     </div>}
     {active && <PlanActivity key={position} step={active} onNext={next} />}
     {run && !active && <div className="page">
       <section className="card training-finish" role="status">
-        <h2>{lt(T('Çalışma tamamlandı', 'Session complete'))}</h2>
+        <h2>{t('learning.complete')}</h2>
         {forMatch
-          ? <><h3>{lt(T('Maçta aklında kalsın', 'Remember in the game'))}</h3><ol>{run.tips.map((tip) => <li key={tip.tr}>{lt(tip)}</li>)}</ol></>
+          ? <><h3>{t('learning.tips')}</h3><ol>{run.tips.map((tip) => <li key={tip.tr}>{lt(tip)}</li>)}</ol></>
           : <p>{tDyn('academy.tag.' + run.focus)}</p>}
-        <button className="btn" onClick={reset}>{lt(T('Yeni plan seç', 'Choose another plan'))}</button>
+        <button className="btn" onClick={reset}>{t('learning.newPlan')}</button>
       </section>
     </div>}
   </section>;
@@ -181,10 +171,9 @@ function PlacementRun() {
   };
   return <section className="page page-player placement-page">
     <a href={href('ogren')} className="training-back">{t('academy.title')}</a>
-    <h1>{lt(LEARNING_LINKS[3]!.title)}</h1>
+    <h1>{t('learning.placement')}</h1>
     {!started && <div className="card training-setup">
-      <p>{lt(T('12 pozisyon ve kural sorusuyla kendine bir başlangıç yolu seç. Beş akademiye de istediğin zaman girebilirsin.',
-        'Try 12 rules and game situations to find a starting path. All five academies are open at any time.'))}</p>
+      <p>{t('learning.placementIntro')}</p>
       <button className="btn btn-primary btn-big" onClick={() => setStarted(true)}>{t('games.start')}</button>
     </div>}
     {started && item && <>
@@ -196,11 +185,10 @@ function PlacementRun() {
       }} />
     </>}
     {outcome && <section className="card training-finish" role="status">
-      <h2>{lt(T('Önerilen başlangıç', 'Suggested starting point'))} · {lt(findAcademy(outcome.academy)?.title)}</h2>
-      <p>{lt(T('Bu öneri bu oturumdaki kararlarına dayanır. Sahadaki becerini antrenörünle ayrıca değerlendirebilirsin.',
-        'This suggestion uses your decisions in this session. Review your on-court skills with your coach.'))}</p>
+      <h2>{t('learning.placementResult')} · {lt(findAcademy(outcome.academy)?.title)}</h2>
+      <p>{t('learning.placementBasis')}</p>
       {outcome.topics.length > 0 && <>
-        <h3>{lt(T('Tekrar edebileceğin konular', 'Topics to revisit'))}</h3>
+        <h3>{t('learning.topicsToReview')}</h3>
         <ul className="placement-topics">{outcome.topics.map((topic) => <li key={topic}><a href={href('ogren', 'liste', 'kategori', topic)}>{lt(CATEGORIES[topic].title)}</a></li>)}</ul>
       </>}
       <a className="btn btn-primary btn-big" href={href('ogren', 'a', outcome.academy)}>{lt(findAcademy(outcome.academy)?.title)}</a>

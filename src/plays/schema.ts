@@ -89,7 +89,7 @@ export const stepSchema = z.object({
 });
 export type Step = z.infer<typeof stepSchema>;
 
-export const playSchema = z
+const playFields = z
   .object({
     id: z.string().regex(/^[a-z0-9][a-z0-9-]{1,63}$/),
     title: localizedTextSchema,
@@ -102,20 +102,28 @@ export const playSchema = z
     steps: z.array(stepSchema).min(1).max(20),
     /** Perspektif: oyuncu başına görev açıklamaları (O1–O5, D1–D5). */
     roles: z.partialRecord(playerIdSchema, roleSchema).optional(),
-    /** Bu taktiği öğreten akademi (müfredat bağlantısı). */
-    academy: z.enum(ACADEMY_IDS).optional(),
-  })
-  .superRefine((p, ctx) => {
-    if (p.court === 'half') {
-      p.steps.forEach((s, i) => {
-        for (const [id, pos] of Object.entries(s.players)) {
-          if (pos && pos.y > 14.5) ctx.addIssue({ code: 'custom', path: ['steps', i, 'players', id], message: 'yarım sahada y ≤ 14' });
-        }
-      });
+  });
+
+function courtLimit(play: z.infer<typeof playFields>, ctx: z.RefinementCtx) {
+  if (play.court !== 'half') return;
+  play.steps.forEach((s, i) => {
+    for (const [id, pos] of Object.entries(s.players)) {
+      if (pos && pos.y > 14.5) ctx.addIssue({ code: 'custom', path: ['steps', i, 'players', id], message: 'yarım sahada y ≤ 14' });
     }
   });
-export type Play = z.infer<typeof playSchema>;
+}
+
+/** Kayıt ve aile yedeği sözleşmesi önceki istemcilerle uyumludur. */
+export const playSchema = playFields.extend({ academy: z.enum(['rookie', 'rising', 'allstar']).optional() }).superRefine(courtLimit);
+export const builtinPlaySchema = playFields.extend({ academy: z.enum(ACADEMY_IDS).optional() }).superRefine(courtLimit);
+export type Play = z.infer<typeof builtinPlaySchema>;
 export type PlayInput = z.input<typeof playSchema>;
+
+/** Kütüphane sınıflandırması, kişisel kopyanın aile yedeği biçimini değiştirmez. */
+export function portablePlay(play: Play): z.infer<typeof playSchema> {
+  const { academy, ...geometry } = play;
+  return academy === 'pro' || academy === 'elite' ? geometry : { ...geometry, ...(academy ? { academy } : {}) };
+}
 
 export const isOffense = (id: PlayerId): id is OffenseId => id.startsWith('O');
 export const numberOf = (id: PlayerId): Position => Number(id.slice(1)) as Position;

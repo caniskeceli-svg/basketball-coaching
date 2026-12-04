@@ -8,7 +8,7 @@ import { acknowledged, batchPayload, nextBatch, OUTBOX_EVENT, outboxSaveFailed, 
 import { managedPlayer, portalUrl } from './workspace';
 
 type Status = 'ok' | 'offline' | 'error' | 'access';
-const measuredRoutes = new Set(['ogren', 'iq', 'quiz', 'oyunlar', 'izle', 'mac', 'senaryo', 'pozisyonlar', 'ciz']);
+const measuredRoutes = new Set(['ogren', 'iq', 'quiz', 'oyunlar', 'izle', 'mac', 'senaryo', 'pozisyonlar', 'ciz', 'sozluk']);
 
 function useActiveSeconds(section: string | undefined) {
   useEffect(() => {
