@@ -8,12 +8,13 @@ describe('akademi içeriği', () => {
     const issues = validateLessons(LESSONS);
     expect(issues.map((i) => `${i.lesson}: ${i.msg}`)).toEqual([]);
   });
-  it('Rookie ve Rising 105, All-Star 117 tamamlanabilir ders içeriyor', () => {
+  it('Rookie, Rising ve Pro 105, All-Star 117 tamamlanabilir ders içeriyor', () => {
     const r = academyReport(LESSONS);
     expect(r.find((x) => x.id === 'rookie')).toMatchObject({ total: 105, real: 105 });
     expect(r.find((x) => x.id === 'rising')).toMatchObject({ total: 105, real: 105 });
     expect(r.find((x) => x.id === 'allstar')).toMatchObject({ total: 117, real: 117 });
-    for (const a of r.filter((x) => x.id === 'pro' || x.id === 'elite')) expect(a.total).toBe(0);
+    expect(r.find((x) => x.id === 'pro')).toMatchObject({ total: 105, real: 105 });
+    expect(r.find((x) => x.id === 'elite')?.total).toBe(0);
   });
   it('All-Star eklerinde sekiz temel beceri, dört set ve ayrı değerlendirme bulunur', () => {
     const added = lessonsOf('allstar').filter((lesson) => ['as13', 'as14'].includes(lesson.unit));

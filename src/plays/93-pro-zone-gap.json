@@ -1,0 +1,255 @@
+{
+  "id": "pro-zone-gap",
+  "title": {
+    "tr": "2-3 arasına dirsek bağlantısı",
+    "en": "Elbow connection against 2-3"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Kanat pası üst çizgiyi açar; içerideki alıcı alt savunmanın ilk adımını okur.",
+    "en": "A wing pass stretches the top and the inside receiver reads the low step."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 11
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 7.5
+        },
+        "O4": {
+          "x": 12,
+          "y": 2
+        },
+        "O5": {
+          "x": 7.2,
+          "y": 4.8
+        },
+        "D1": {
+          "x": 5.8,
+          "y": 8.1
+        },
+        "D2": {
+          "x": 9.2,
+          "y": 8
+        },
+        "D3": {
+          "x": 3.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 11.1,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "2-3’ün iki üstü dar. O5 içeride arayı kolluyor.",
+        "en": "The top two stay narrow; O5 waits inside the gap."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 11
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 7.5
+        },
+        "O4": {
+          "x": 12,
+          "y": 2
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 6.3
+        },
+        "D1": {
+          "x": 5.7,
+          "y": 8.3
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 7.5
+        },
+        "D3": {
+          "x": 3.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 11.5,
+          "y": 4
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 3
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Kanat pası D2’yi dışa çeker ve O5 dirsekte görünür.",
+        "en": "The wing entry pulls D2 wide and reveals O5 at the elbow."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 11
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 7.5
+        },
+        "O4": {
+          "x": 12,
+          "y": 2
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 6.3
+        },
+        "D1": {
+          "x": 5.7,
+          "y": 8.3
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 7.5
+        },
+        "D3": {
+          "x": 3.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 10.1,
+          "y": 4
+        },
+        "D5": {
+          "x": 8.1,
+          "y": 5.1
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "O5 içeride alır. D5 yukarı, D4 orta yardıma döner.",
+        "en": "O5 catches inside. D5 steps up and D4 shrinks middle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 11
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 7.5
+        },
+        "O4": {
+          "x": 12,
+          "y": 2
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 6.3
+        },
+        "D1": {
+          "x": 5.7,
+          "y": 8.3
+        },
+        "D2": {
+          "x": 11.4,
+          "y": 7.5
+        },
+        "D3": {
+          "x": 3.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 10.8,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 5.5
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "O5 bağımsız açıdaki kısa köşeye pası taşır.",
+        "en": "O5 passes to the short corner on a separate angle."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "İki üst oyuncu ayrılınca dirsekte pas göster.",
+        "en": "Show at the elbow once both top defenders widen."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "İç topa çıkarken alçak alıcıyı takımına çağır.",
+        "en": "Call the low target as you step to the high catch."
+      }
+    }
+  },
+  "academy": "pro"
+}

@@ -1,0 +1,280 @@
+{
+  "id": "pro-double-drag",
+  "title": {
+    "tr": "Erken hücumda Double Drag",
+    "en": "Double Drag in early offense"
+  },
+  "category": "hizli-hucum",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İlk perde çembere yuvarlanır, ikinci perde yayda ayrı bir tehdit bırakır.",
+    "en": "One screener rolls and the second presents a separate pop threat."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 3.8,
+          "y": 11.5
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 7.3
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 6.7
+        },
+        "D1": {
+          "x": 4.5,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 3
+        },
+        "D3": {
+          "x": 2.3,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 6.2,
+          "y": 6.9
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 5.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O4 ve O5 savunma yerleşmeden farklı derinliklerde gelir.",
+        "en": "O4 and O5 arrive at different depths before the defense sets."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 9.8
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 5.8,
+          "y": 9.5
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 8.9
+        },
+        "D1": {
+          "x": 6.3,
+          "y": 10.5
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 3
+        },
+        "D3": {
+          "x": 2.3,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 5.9,
+          "y": 8.5
+        },
+        "D5": {
+          "x": 9.1,
+          "y": 7.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "order": 2
+        },
+        {
+          "type": "screen",
+          "from": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O1 ilk perdeyi geçerken ikinci perde hazır olur.",
+        "en": "The second screen sets as O1 clears the first."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.2,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 6,
+          "y": 3
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 11.5
+        },
+        "D1": {
+          "x": 10.3,
+          "y": 8.7
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 3
+        },
+        "D3": {
+          "x": 2.3,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 6.9,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 9.9,
+          "y": 5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 9.9,
+              "y": 9.3
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O4 çembere iner. D5 de aşağı bakınca O5 yayda ayrılır.",
+        "en": "O4 rolls. D5 sinks, so O5 separates at the arc."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.2,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 6,
+          "y": 3
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 11.5
+        },
+        "D1": {
+          "x": 10.9,
+          "y": 8.5
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 3
+        },
+        "D3": {
+          "x": 2.3,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 6.9,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 7.5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "O1 ikinci perdeciye üstten çıkış pasını verir.",
+        "en": "O1 finds the popping second screener."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "İlk perdeden sonra çember hattını al.",
+        "en": "Roll to the rim off the first screen."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "İkinci perdeden sonra yayda görün.",
+        "en": "Show at the arc after the second screen."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Roll’e çökerken dışarıdaki tehdidi çağır.",
+        "en": "Call the outside threat as you sink to the roll."
+      }
+    }
+  },
+  "academy": "pro"
+}

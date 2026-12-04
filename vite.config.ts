@@ -16,7 +16,7 @@ export default defineConfig({
         onlyExplicitManualChunks: true,
         manualChunks(id) {
           if (/\/node_modules\/(?:@supabase\/|iceberg-js\/)/.test(id)) return 'supabase-client';
-          const academy = /\/src\/academy\/content\/(rookie|rising|allstar)\//.exec(id)?.[1];
+          const academy = /\/src\/academy\/content\/(rookie|rising|allstar|pro|elite)\//.exec(id)?.[1];
           if (academy) return 'lessons-' + academy;
         },
       },

@@ -1,4 +1,4 @@
-import type { Academy, AcademyId, CategoryId, Tx, Unit } from './types';
+import { CATEGORY_IDS, type Academy, type AcademyId, type CategoryId, type Tx, type Unit } from './types';
 
 const T = (tr: string, en: string): Tx => ({ tr, en });
 
@@ -28,6 +28,27 @@ export const CATEGORIES: Record<CategoryId, { title: Tx; icon: string }> = {
   physical: { title: T('Fiziksel gelişim', 'Physical development'), icon: '💪' },
   mental: { title: T('Mental gelişim ve takım', 'Mindset and teamwork'), icon: '💬' },
 };
+
+const PRO_QUESTIONS: Record<CategoryId, Tx> = {
+  rules: T('Hangi sürenin veya temas kuralının geçerli olduğunu nasıl anlarım?', 'Which clock or contact rule applies?'),
+  skills: T('Topu alırken bedenimi sonraki karara nasıl hazırlarım?', 'How do I prepare for the next decision on the catch?'),
+  passing: T('İlk pencere kapanınca hangi pası görmeliyim?', 'What pass opens when the first window closes?'),
+  offball: T('Perdeyi kullanırken savunmacının yolunu nasıl okurum?', 'How do I read the defender’s path around a screen?'),
+  offense: T('Rakibin yer değiştirmesi hangi hücum seçeneğini açar?', 'Which option opens when a defender moves?'),
+  defense: T('Topa iki kişi çıktığında arka taraf nasıl korunur?', 'Who covers behind pressure on the ball?'),
+  sets: T('İlk hareket kapanınca set hangi ikinci hareketi sunar?', 'What is the counter when the first action is denied?'),
+  inbound: T('İlk baskı çizgisini pasla nasıl aşarız?', 'How do we pass beyond the first line of pressure?'),
+  transition: T('Hangi anda hızlanır, ne zaman düzen kurarız?', 'When do we push, and when do we organize?'),
+  iq: T('Skor, saat ve rakibin eğilimi kararımı nasıl değiştirir?', 'How do margin, clock and opponent tendencies change my choice?'),
+  physical: T('Hız ve dengeyi antrenmanda nasıl birlikte geliştiririm?', 'How can I practise pace and balance together?'),
+  mental: T('Hata, düdük ya da moladan sonra takıma nasıl yardım ederim?', 'How can I help the team after a mistake, call or timeout?'),
+};
+
+function advancedUnits(academy: 'pro' | 'elite', questions: Record<CategoryId, Tx>): Unit[] {
+  return CATEGORY_IDS.map((cat) => ({
+    ...CATEGORIES[cat], id: academy + '-' + cat, academy, question: questions[cat],
+  }));
+}
 
 /** Rookie üniteleri: her ünite bir çocuk sorusuna cevap verir. */
 export const UNITS: Unit[] = [
@@ -69,6 +90,7 @@ export const UNITS: Unit[] = [
   { id: 'as12', academy: 'allstar', icon: '💪', title: T('Beden, zihin ve liderlik', 'Body, mind and leadership'), question: T('Hazır, sakin ve lider bir oyuncu nasıl olurum?', 'How do I become a ready, calm leader on the court?') },
   { id: 'as13', academy: 'allstar', icon: '🏀', title: T('Baskı altında temel beceriler', 'Fundamentals under pressure'), question: T('Savunma yaklaşınca dengemi, topu ve açıyı nasıl korurum?', 'How do I keep my balance, the ball, and my angles when pressure arrives?') },
   { id: 'as14', academy: 'allstar', icon: '📋', title: T('Setlerde ikinci seçenek', 'Second options in set plays'), question: T('Koçun ilk seçeneği kapanırsa oyun nasıl devam eder?', 'How does the play continue when the coach’s first option is denied?') },
+  ...advancedUnits('pro', PRO_QUESTIONS),
 ];
 
 /**

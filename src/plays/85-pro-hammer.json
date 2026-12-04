@@ -1,0 +1,267 @@
+{
+  "id": "pro-hammer",
+  "title": {
+    "tr": "Hammer: dip sürüş ve ters köşe",
+    "en": "Hammer baseline drive and far corner"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İç yardım sürüşteyken ters köşe perdesi pas penceresi oluşturur.",
+    "en": "A far-corner screen forms a window as the low helper rotates to the drive."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 12.8,
+          "y": 6.5
+        },
+        "O2": {
+          "x": 8.2,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 3,
+          "y": 6
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 4
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 4.9
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 6
+        },
+        "D2": {
+          "x": 8.4,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 4.7,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 3.6
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 3.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O1 dipten, O3 ters kanattan başlayacak.",
+        "en": "O1 prepares the baseline drive while O3 starts far side."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.3,
+          "y": 3.6
+        },
+        "O2": {
+          "x": 8.2,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 3,
+          "y": 6
+        },
+        "O4": {
+          "x": 4,
+          "y": 4.8
+        },
+        "O5": {
+          "x": 8.4,
+          "y": 4.9
+        },
+        "D1": {
+          "x": 12.4,
+          "y": 4.5
+        },
+        "D2": {
+          "x": 8.4,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 5.1,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 3.6
+        },
+        "D5": {
+          "x": 9.6,
+          "y": 3.1
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "screen",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "O1 dipte avantaj alır. O4 ters tarafta perdeyi oturtur.",
+        "en": "O1 wins the baseline; O4 sets on the far side."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 1.7
+        },
+        "O2": {
+          "x": 8.2,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 1.2,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 4,
+          "y": 4.8
+        },
+        "O5": {
+          "x": 8,
+          "y": 5.7
+        },
+        "D1": {
+          "x": 12,
+          "y": 2.3
+        },
+        "D2": {
+          "x": 8.4,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 4.7,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 3.6
+        },
+        "D5": {
+          "x": 9.3,
+          "y": 2.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "via": [
+            {
+              "x": 2.7,
+              "y": 4.6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "D5 çembere yardım eder; O3 perdenin dip tarafından köşeye çıkar.",
+        "en": "D5 protects the rim while O3 exits toward the corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 1.7
+        },
+        "O2": {
+          "x": 8.2,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 1.2,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 4,
+          "y": 4.8
+        },
+        "O5": {
+          "x": 8,
+          "y": 5.7
+        },
+        "D1": {
+          "x": 12,
+          "y": 2.3
+        },
+        "D2": {
+          "x": 8.4,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 3.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.1,
+          "y": 3.6
+        },
+        "D5": {
+          "x": 9.3,
+          "y": 2.6
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "O1 çizgi içinde pası bırakır. O3 kapanıştan önce hazır.",
+        "en": "O1 releases the pass in bounds. O3 is ready before the closeout."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "Perdeyi bekleyip ters köşeyi doldur.",
+        "en": "Wait for the screen and fill the far corner."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Yardım verip köşeye çıkış yolunu koru.",
+        "en": "Show help and preserve a path back to the corner."
+      }
+    }
+  },
+  "academy": "pro"
+}

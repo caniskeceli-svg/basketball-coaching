@@ -1,0 +1,272 @@
+{
+  "id": "pro-dho-turn",
+  "title": {
+    "tr": "Teslimden dip sürüşü",
+    "en": "Handoff into the baseline"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Omuz omuza teslim, alçak yardımın dipten gelişini açığa çıkarır.",
+    "en": "A tight handoff reveals the low defender’s rotation."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 11,
+          "y": 6
+        },
+        "O2": {
+          "x": 9,
+          "y": 8.2
+        },
+        "O3": {
+          "x": 2,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 8
+        },
+        "O5": {
+          "x": 7.4,
+          "y": 4
+        },
+        "D1": {
+          "x": 10.4,
+          "y": 5
+        },
+        "D2": {
+          "x": 9,
+          "y": 9.1
+        },
+        "D3": {
+          "x": 3.1,
+          "y": 2.7
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 7.4
+        },
+        "D5": {
+          "x": 6.5,
+          "y": 3.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O1 toplu dirsekte, O2 dışarıdan yaklaşıyor.",
+        "en": "O1 holds on the extended elbow; O2 approaches."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11,
+          "y": 6
+        },
+        "O2": {
+          "x": 11.7,
+          "y": 5.5
+        },
+        "O3": {
+          "x": 2,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 8
+        },
+        "O5": {
+          "x": 7.4,
+          "y": 4
+        },
+        "D1": {
+          "x": 11,
+          "y": 4.5
+        },
+        "D2": {
+          "x": 10.8,
+          "y": 7.1
+        },
+        "D3": {
+          "x": 3.1,
+          "y": 2.7
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 7.4
+        },
+        "D5": {
+          "x": 6.5,
+          "y": 3.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 11.5,
+              "y": 7.4
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O2 omzun yanından teslimi alır; D2 arkada kalır.",
+        "en": "O2 collects shoulder to shoulder; D2 trails."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11,
+          "y": 6
+        },
+        "O2": {
+          "x": 9.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 8
+        },
+        "O5": {
+          "x": 7.8,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 11,
+          "y": 4.5
+        },
+        "D2": {
+          "x": 11.1,
+          "y": 3.5
+        },
+        "D3": {
+          "x": 7.6,
+          "y": 2.3
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 7.4
+        },
+        "D5": {
+          "x": 7.2,
+          "y": 4.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O2",
+          "via": [
+            {
+              "x": 12.7,
+              "y": 3.6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "O2 dipte döner. D3 çembere gelir, O3 köşede açık kalır.",
+        "en": "O2 turns baseline. D3 rotates to the rim, leaving O3 in the corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11,
+          "y": 6
+        },
+        "O2": {
+          "x": 9.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 2,
+          "y": 1.6
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 8
+        },
+        "O5": {
+          "x": 7.8,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 11,
+          "y": 4.5
+        },
+        "D2": {
+          "x": 11.1,
+          "y": 3.5
+        },
+        "D3": {
+          "x": 5.8,
+          "y": 2.1
+        },
+        "D4": {
+          "x": 3.8,
+          "y": 5.2
+        },
+        "D5": {
+          "x": 7.2,
+          "y": 4.4
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "Dipten ters köşeye pas, kapanıştan önce yakalanır.",
+        "en": "The baseline skip reaches the corner before recovery."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Teslimden sonra koridoru ve alçak yardımı oku.",
+        "en": "Read the lane and low helper after the catch."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Çembere yardım et, ardından köşeyi geri al.",
+        "en": "Protect the rim, then recover to the corner."
+      }
+    }
+  },
+  "academy": "pro"
+}

@@ -18,6 +18,11 @@ import { as1, as2, as3, as4 } from './content/allstar/a';
 import { as5, as6, as7, as8 } from './content/allstar/b';
 import { as9, as10, as11, as12 } from './content/allstar/c';
 import { foundationLessons, foundationPractice, setLessons } from './content/allstar/foundations';
+import { proFoundation } from './content/pro/foundation';
+import { proOffense } from './content/pro/offense';
+import { proDefense } from './content/pro/defense';
+import { proGame } from './content/pro/game';
+import { proTeam } from './content/pro/team';
 import { PRACTICE } from './content/practice';
 import type { AcademyId, Lesson, LessonInfo } from './types';
 
@@ -27,7 +32,13 @@ export const lessonXp = (l: Lesson) => 10 * l.diff + 2 * Math.min(l.min, 6);
 /** Eski dersleri ünitelerine, belirtilen dersten sonra yerleştirir. */
 function assemble(): LessonInfo[] {
   const byUnit = new Map<string, Lesson[]>();
-  for (const l of [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rs10, rs11, as1, as2, as3, as4, as5, as6, as7, as8, as9, as10, as11, as12, foundationLessons, setLessons].flat()) {
+  const levels = [
+    u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11,
+    rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rs10, rs11,
+    as1, as2, as3, as4, as5, as6, as7, as8, as9, as10, as11, as12, foundationLessons, setLessons,
+    proFoundation, proOffense, proDefense, proGame, proTeam,
+  ];
+  for (const l of levels.flat()) {
     if (!byUnit.has(l.unit)) byUnit.set(l.unit, []);
     byUnit.get(l.unit)!.push(l);
   }

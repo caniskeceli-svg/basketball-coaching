@@ -18,6 +18,8 @@ function bot(sc: MatchScenario, s: MatchState, t: number, mem: { screenAt: numbe
   const want = (k: string) => conds.some((c) => c.k === k);
   const mine = s.ball.kind === 'held' && s.ball.holder === me.id;
   const best = (): Player | undefined => [...mates].sort((a, b) => nearestOpponentDist(s, b) + laneClearance(s, me, b) - (nearestOpponentDist(s, a) + laneClearance(s, me, a)))[0];
+  if (want('rebound') && s.ball.kind === 'shot') return { ...idle, move: toward(me.pos, s.ball.reboundSpot), sprint: true };
+  if (want('rebound') && s.ball.kind === 'loose') return { ...idle, move: toward(me.pos, s.ballPos), sprint: true };
   if (s.possession === 'away' && sc.offense === 'away') {
     if (want('denyCatch')) {
       // Pas yolunu kapat: adamla top arasında, adama yakın.
@@ -32,6 +34,11 @@ function bot(sc: MatchScenario, s: MatchState, t: number, mem: { screenAt: numbe
   if (s.ball.kind === 'shot' || s.ball.kind === 'loose') return { ...idle, move: toward(me.pos, s.ballPos), sprint: true };
   if (mine) {
     const b = best();
+    const target = conds.find((c) => c.k === 'passOpen' && c.to);
+    if (target?.k === 'passOpen') {
+      const receiver = mates.find((p) => p.id === target.to)!;
+      return { ...idle, move: toward(me.pos, receiver.pos), pass: laneClearance(s, me, receiver) >= 1 && nearestOpponentDist(s, receiver) >= 1.5 };
+    }
     if (want('feedPost')) {
       const low = [...mates].sort((a, b) => dist(a.pos, BASKET) - dist(b.pos, BASKET))[0]!;
       return { ...idle, move: toward(me.pos, low.pos), pass: t > 0.4 };

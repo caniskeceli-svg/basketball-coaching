@@ -1,0 +1,280 @@
+{
+  "id": "pro-press-middle",
+  "title": {
+    "tr": "Tam saha presine orta bağlantı",
+    "en": "Middle release against full-court pressure"
+  },
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Kısa alıcı baskıyı kenara çeker, orta pas iki tarafta yeni çıkış üretir.",
+    "en": "A short catch draws the press wide and a middle pass gives two new exits."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 28.6
+        },
+        "O2": {
+          "x": 12.5,
+          "y": 24.4
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 20
+        },
+        "O4": {
+          "x": 10.7,
+          "y": 13.1
+        },
+        "O5": {
+          "x": 7.2,
+          "y": 21.6
+        },
+        "D1": {
+          "x": 8.8,
+          "y": 26.7
+        },
+        "D2": {
+          "x": 11.2,
+          "y": 23.4
+        },
+        "D3": {
+          "x": 5.4,
+          "y": 21.8
+        },
+        "D4": {
+          "x": 9.9,
+          "y": 15.5
+        },
+        "D5": {
+          "x": 6.1,
+          "y": 19.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Dip çıkışında kısa, orta ve derin üç farklı yükseklik hazır.",
+        "en": "The baseline inbound has short, middle and deep levels."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.8,
+          "y": 26.9
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 23.8
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 20
+        },
+        "O4": {
+          "x": 10.7,
+          "y": 13.1
+        },
+        "O5": {
+          "x": 7.2,
+          "y": 21.6
+        },
+        "D1": {
+          "x": 11.3,
+          "y": 25.6
+        },
+        "D2": {
+          "x": 12.6,
+          "y": 22.9
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 21
+        },
+        "D4": {
+          "x": 9.9,
+          "y": 15.5
+        },
+        "D5": {
+          "x": 6.1,
+          "y": 19.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 3
+        }
+      ],
+      "text": {
+        "tr": "Kısa pas kenar baskısını çeker. Çıkaran oyuncu geri destek olur.",
+        "en": "The short pass draws the sideline pressure; the inbounder becomes safety."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.8,
+          "y": 26.9
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 23.8
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 20
+        },
+        "O4": {
+          "x": 10.7,
+          "y": 13.1
+        },
+        "O5": {
+          "x": 8.1,
+          "y": 20.5
+        },
+        "D1": {
+          "x": 12.2,
+          "y": 25
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 22.7
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 21
+        },
+        "D4": {
+          "x": 9.9,
+          "y": 15.5
+        },
+        "D5": {
+          "x": 7,
+          "y": 18.5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O5 ilk baskı çizgisinin arkasında ortada yakalar.",
+        "en": "O5 catches in the middle behind the first line."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 8.8,
+          "y": 26.9
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 23.8
+        },
+        "O3": {
+          "x": 3,
+          "y": 16.9
+        },
+        "O4": {
+          "x": 11.4,
+          "y": 11.4
+        },
+        "O5": {
+          "x": 8.1,
+          "y": 20.5
+        },
+        "D1": {
+          "x": 12.2,
+          "y": 25
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 22.7
+        },
+        "D3": {
+          "x": 4.1,
+          "y": 19.3
+        },
+        "D4": {
+          "x": 9.1,
+          "y": 14.6
+        },
+        "D5": {
+          "x": 7.8,
+          "y": 17.1
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Orta alıcı ters kanadı bulur, savunma artık geriye koşar.",
+        "en": "The middle connector finds the far wing and the defense must retreat."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Çıkarınca çizgiden içeri gir ve geri destek ver.",
+        "en": "Step in after the inbound and show as safety."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "İlk savunma çizgisinin arkasında ortayı doldur.",
+        "en": "Fill the middle behind the first line of pressure."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Kenar sıkışmasında orta hattı açık bırakma.",
+        "en": "Do not abandon the middle during the sideline trap."
+      }
+    }
+  },
+  "academy": "pro"
+}

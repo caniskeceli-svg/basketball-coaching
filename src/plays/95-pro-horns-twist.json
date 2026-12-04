@@ -1,0 +1,281 @@
+{
+  "id": "pro-horns-twist",
+  "title": {
+    "tr": "Horns Twist: iki dirsek, ters açı",
+    "en": "Horns Twist: two elbows, opposite angle"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İlk dirseğe yönelen savunmanın ağırlığı ikinci açıyı boşaltır.",
+    "en": "The first elbow draws commitment and opens the second angle."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 11
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.5
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 6.7
+        },
+        "O5": {
+          "x": 9.9,
+          "y": 6.5
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 9.9
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 2.8
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.5,
+          "y": 5.7
+        },
+        "D5": {
+          "x": 10.4,
+          "y": 5.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Horns: iki dirsek ve iki derin köşe. O1 iki yolu da görür.",
+        "en": "Horns shows both elbows and two deep corners."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.7,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.5
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 6.7
+        },
+        "O5": {
+          "x": 9.1,
+          "y": 9.2
+        },
+        "D1": {
+          "x": 8.7,
+          "y": 10.1
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 2.8
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.8,
+          "y": 6.2
+        },
+        "D5": {
+          "x": 9.8,
+          "y": 7.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O1 sağ perdeyi tehdit eder. D1 ve D5 sağa yüklenir.",
+        "en": "O1 threatens right. D1 and D5 load that side."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.2,
+          "y": 9
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.5
+        },
+        "O4": {
+          "x": 6.5,
+          "y": 9.2
+        },
+        "O5": {
+          "x": 10.9,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 2.8
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.7,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 10.2,
+          "y": 7.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 8.2,
+              "y": 10.8
+            },
+            {
+              "x": 6.1,
+              "y": 10.2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "O4 ters perdeyi kurar; O1 ağırlığı dönmüş D1’in öbür yanından çıkar.",
+        "en": "O4 flips the angle and O1 exits on the other side of the committed guard."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 4.6,
+          "y": 7.9
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.5
+        },
+        "O4": {
+          "x": 6.2,
+          "y": 4.2
+        },
+        "O5": {
+          "x": 10.9,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 5.2,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 2.8
+        },
+        "D3": {
+          "x": 3.1,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 4.9,
+          "y": 6.6
+        },
+        "D5": {
+          "x": 10.2,
+          "y": 7.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D4 topa yanaşınca O4 iç boşluğa devrilir.",
+        "en": "D4 contains the ball, leaving O4 rolling inside."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "İlk yolu tehdit et ve orta açılırsa geri dön.",
+        "en": "Threaten the first side, then reverse if middle opens."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Ayaklarını kilitlemeden ilk perdeyi karşıla.",
+        "en": "Meet the first screen without locking your feet."
+      }
+    }
+  },
+  "academy": "pro"
+}

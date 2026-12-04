@@ -1,0 +1,269 @@
+{
+  "id": "pro-spain-late",
+  "title": {
+    "tr": "Spain: devril ve arka perdeden açıl",
+    "en": "Spain: roll and pop behind the back screen"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Arka perde devrilmeyi açar; savunma devrileni aldığında tepedeki ikinci hedef oluşur.",
+    "en": "The back screen frees the roll; when the low defender covers it the top becomes open."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 10
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 5.2,
+          "y": 6.2
+        },
+        "O4": {
+          "x": 1.3,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 5.9,
+          "y": 8.4
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 8.9
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 2.7
+        },
+        "D3": {
+          "x": 4.4,
+          "y": 5.1
+        },
+        "D4": {
+          "x": 2.4,
+          "y": 3.5
+        },
+        "D5": {
+          "x": 6.9,
+          "y": 7.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O5 top perdesine, O3 arka perdeye hazırlanır.",
+        "en": "O5 prepares the ball screen; O3 prepares the back screen."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 7.5
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 7.1,
+          "y": 6.2
+        },
+        "O4": {
+          "x": 1.3,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 8.6,
+          "y": 8.5
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 8.1
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 2.7
+        },
+        "D3": {
+          "x": 5.6,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 2.4,
+          "y": 3.5
+        },
+        "D5": {
+          "x": 7.8,
+          "y": 7.1
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 9.3,
+              "y": 9.5
+            }
+          ],
+          "order": 2
+        },
+        {
+          "type": "screen",
+          "from": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O1 dıştan dönerken O3, D5’in arkasına perdeyi kurar.",
+        "en": "As O1 turns the corner, O3 sets the back screen on D5."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 7.5
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 6.1,
+          "y": 8.9
+        },
+        "O4": {
+          "x": 1.3,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 3.3
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 8.1
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 2.7
+        },
+        "D3": {
+          "x": 7.5,
+          "y": 3.7
+        },
+        "D4": {
+          "x": 3.5,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 8.2,
+          "y": 5.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D3 devrileni devralır. O3 üst boşluğa açılır.",
+        "en": "D3 takes the roller. O3 pops into the vacant slot."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.5,
+          "y": 7.5
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2.2
+        },
+        "O3": {
+          "x": 6.1,
+          "y": 8.9
+        },
+        "O4": {
+          "x": 1.3,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 8.2,
+          "y": 3.3
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 8.1
+        },
+        "D2": {
+          "x": 12.4,
+          "y": 2.7
+        },
+        "D3": {
+          "x": 7.1,
+          "y": 5.2
+        },
+        "D4": {
+          "x": 3.5,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 7.3,
+          "y": 6.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "Pas tepeye gelir. O3 kapanış gelmeden dengeli yakalar.",
+        "en": "The pass goes up top. O3 catches balanced before recovery."
+      }
+    }
+  ],
+  "roles": {
+    "O3": {
+      "task": {
+        "tr": "D5’e arka perdeyi kur, sonra boş tepeye açıl.",
+        "en": "Back screen D5 and pop to the open top."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Devrileni devralırsan açılan perdecinin yerini çağır.",
+        "en": "If you take the roller, call the popping screener."
+      }
+    }
+  },
+  "academy": "pro"
+}

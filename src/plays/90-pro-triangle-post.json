@@ -1,0 +1,260 @@
+{
+  "id": "pro-triangle-post",
+  "title": {
+    "tr": "Yandaki üçgen: posttan yeni çıkış",
+    "en": "Triangle: find the post outlet"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Köşe post girişini açar, ikinci savunmacı geldiğinde üst kanat boşalır.",
+    "en": "The corner unlocks the post entry; the second defender opens the high release."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 12.5,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 2.1,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 10.5,
+          "y": 3.1
+        },
+        "D1": {
+          "x": 7.7,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 11.7,
+          "y": 6.4
+        },
+        "D3": {
+          "x": 12.7,
+          "y": 3
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 5.4
+        },
+        "D5": {
+          "x": 10.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": {
+        "tr": "Kanat, köşe ve post üç farklı açı tutar. D5 önde.",
+        "en": "Wing, corner and post hold distinct angles. D5 denies high."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 11.9,
+          "y": 7.8
+        },
+        "O3": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 2.1,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 10.6,
+          "y": 2.7
+        },
+        "D1": {
+          "x": 7.7,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 11.1,
+          "y": 7.3
+        },
+        "D3": {
+          "x": 13,
+          "y": 2.8
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 5.4
+        },
+        "D5": {
+          "x": 10.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Köşe pası D5’in arkasındaki omuzda açı açar.",
+        "en": "The corner pass changes the angle to the other shoulder."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 11.9,
+          "y": 7.8
+        },
+        "O3": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 2.1,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 10.6,
+          "y": 2.7
+        },
+        "D1": {
+          "x": 8.3,
+          "y": 8.7
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 4.2
+        },
+        "D3": {
+          "x": 11.5,
+          "y": 2.8
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 5.4
+        },
+        "D5": {
+          "x": 10.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O3",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "Post alır. D3 çiftlemeye dönerken D2 köşeye iner.",
+        "en": "The post catches. D3 doubles and D2 rotates to the corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 11.1,
+          "y": 8.2
+        },
+        "O3": {
+          "x": 13.6,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 2.1,
+          "y": 5.6
+        },
+        "O5": {
+          "x": 10.6,
+          "y": 2.7
+        },
+        "D1": {
+          "x": 9.3,
+          "y": 8.5
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 3.4
+        },
+        "D3": {
+          "x": 11.5,
+          "y": 2.8
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 5.4
+        },
+        "D5": {
+          "x": 10.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Boş üst kanat görünür olur; O5 sıkışmadan pas verir.",
+        "en": "The high wing shows and O5 releases the pass out of the trap."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Açık omza el göster, ikili yardım gelince dışarıyı tara.",
+        "en": "Show the open hand and scan outside as the double arrives."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Köşe devralındığında üst pası kimin koruyacağını bildir.",
+        "en": "Call who has the high outlet after the corner rotates."
+      }
+    }
+  },
+  "academy": "pro"
+}

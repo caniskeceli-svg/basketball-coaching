@@ -1,0 +1,261 @@
+{
+  "id": "pro-princeton-chin",
+  "title": {
+    "tr": "Princeton: dirsek pası ve arka kat",
+    "en": "Princeton elbow hub and backdoor"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Yüksek post iki tarafı görür. Reddedilen kanat arka kata dönerek ilk boşluğu alır.",
+    "en": "The elbow hub sees both sides. The denied wing cuts behind to exploit the opening."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.4,
+          "y": 10
+        },
+        "O2": {
+          "x": 12.8,
+          "y": 6.7
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 9
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 9
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 7
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 2.6
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 8.3
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 4.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O5 dirsekte hedef, D2 kanat pasını yukarıdan reddediyor.",
+        "en": "O5 shows at the elbow; D2 denies the high wing lane."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6,
+          "y": 7.8
+        },
+        "O2": {
+          "x": 12.5,
+          "y": 6.1
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 9
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 7.2
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 2.6
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 8.3
+        },
+        "D5": {
+          "x": 8,
+          "y": 5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O5 yakalar ve yüzünü çembere çevirir; O1 alanı boşaltır.",
+        "en": "O5 catches facing the rim, and O1 clears."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6,
+          "y": 7.8
+        },
+        "O2": {
+          "x": 9.2,
+          "y": 2.5
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 9
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 10.9,
+          "y": 4.4
+        },
+        "D3": {
+          "x": 3.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 8.3
+        },
+        "D5": {
+          "x": 8,
+          "y": 5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 12.2,
+              "y": 4.4
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O2 üst reddetmeden dipte D2’nin arkasına kaçar.",
+        "en": "O2 reverses behind the high denial."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6,
+          "y": 7.8
+        },
+        "O2": {
+          "x": 9.2,
+          "y": 2.5
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 9
+        },
+        "O5": {
+          "x": 8.5,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 10.1,
+          "y": 3.7
+        },
+        "D3": {
+          "x": 3.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 8.3
+        },
+        "D5": {
+          "x": 8,
+          "y": 5
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "Alçak yardım yetişmeden dirsekten kesiciye pas çıkar.",
+        "en": "The elbow pass reaches the cutter before low help."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Dirsekte yüzünü potaya çevir ve alçak yardımı kontrol et.",
+        "en": "Face the rim at the elbow and check low help."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Kanadı reddederken arkadaki çemberi görüşte tut.",
+        "en": "Deny the wing while keeping the rim behind you in view."
+      }
+    }
+  },
+  "academy": "pro"
+}

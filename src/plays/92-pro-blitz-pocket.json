@@ -1,0 +1,264 @@
+{
+  "id": "pro-blitz-pocket",
+  "title": {
+    "tr": "Blitz ve kısa devrilme çıkışı",
+    "en": "Blitz and the pocket release"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İki kişi topa çıkar, kısa devrilen topu baskının arkasına taşır ve düşük yardımı çeker.",
+    "en": "Two jump the ball; a short roll releases the pressure and draws low help."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 10.9,
+          "y": 10
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 5.3
+        },
+        "O3": {
+          "x": 3.1,
+          "y": 7.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 2.2
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 8.2
+        },
+        "D1": {
+          "x": 10.2,
+          "y": 9.2
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 5.1
+        },
+        "D3": {
+          "x": 4.2,
+          "y": 7.1
+        },
+        "D4": {
+          "x": 4.1,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 8.3,
+          "y": 7.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O5 top perdesine gelir. D5 yukarı basmaya hazır.",
+        "en": "O5 approaches for a ball screen. D5 prepares to jump."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.2,
+          "y": 11
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 5.3
+        },
+        "O3": {
+          "x": 3.1,
+          "y": 7.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 2.2
+        },
+        "O5": {
+          "x": 9.2,
+          "y": 8.8
+        },
+        "D1": {
+          "x": 10.9,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 5.1
+        },
+        "D3": {
+          "x": 4.2,
+          "y": 7.1
+        },
+        "D4": {
+          "x": 5,
+          "y": 3.6
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 10.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D1 ve D5 topa çıkar. O5 sırtlarının arkasındaki cebi görür.",
+        "en": "D1 and D5 blitz the ball. O5 sees the pocket behind them."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.2,
+          "y": 11
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 5.3
+        },
+        "O3": {
+          "x": 3.1,
+          "y": 7.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 2.2
+        },
+        "O5": {
+          "x": 7.1,
+          "y": 5.9
+        },
+        "D1": {
+          "x": 10.9,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 5.1
+        },
+        "D3": {
+          "x": 4.7,
+          "y": 6.9
+        },
+        "D4": {
+          "x": 5.9,
+          "y": 4.8
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 10.2
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O5 kısa durup topu faul çizgisine yakın alır.",
+        "en": "O5 stops short and catches near the foul line."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.2,
+          "y": 11
+        },
+        "O2": {
+          "x": 13.3,
+          "y": 5.3
+        },
+        "O3": {
+          "x": 3.1,
+          "y": 7.8
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 7.1,
+          "y": 5.9
+        },
+        "D1": {
+          "x": 10.9,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 5.1
+        },
+        "D3": {
+          "x": 4.7,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 6.6,
+          "y": 5.1
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 10.2
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O4",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D4 öne çıkar; O5 alçak arkada O4’ü bulur.",
+        "en": "D4 commits up; O5 finds O4 behind the low help."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Devirmeyi kısa tut, O4’ün savunmacısını oku.",
+        "en": "Roll short and read O4’s defender."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Kısa pencerede yardım ederken dipteki alıcıyı seslendir.",
+        "en": "Help on the short roll and call the low receiver."
+      }
+    }
+  },
+  "academy": "pro"
+}

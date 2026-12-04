@@ -1,4 +1,4 @@
-import type { Tx } from '../../academy/types';
+import type { AcademyId, Tx } from '../../academy/types';
 import { dist, type Point } from '../../lib/geom';
 import { laneClearance, nearestOpponentDist, defenseSpot } from '../engine/ai';
 import { BASKET } from '../engine/court';
@@ -12,7 +12,7 @@ import type { Difficulty, Format, GameEvent, Input, MatchState, Player, PlayerId
  */
 export type Cond =
   /** Kullanıcının pası boştaki arkadaşa ulaştı (atıldığı anda pas yolu ve alıcı açıktı). */
-  | { k: 'passOpen' }
+  | { k: 'passOpen'; to?: PlayerId }
   /** Kullanıcı pas aldı (isteğe bağlı: potaya şu kadar yakınken). */
   | { k: 'catch'; near?: number; short?: true }
   /** Kullanıcı ya da takımı sayı attı (isteğe bağlı: senaryonun ilk `within` saniyesinde). */
@@ -69,7 +69,7 @@ export type FailCond = { k: 'turnover' } | { k: 'oppScore' } | { k: 'contestedSh
 export type MatchScenario = {
   id: string;
   /** Hangi akademi için (müfredatla bağlantı). */
-  academy?: 'rookie' | 'rising' | 'allstar';
+  academy?: AcademyId;
   title: Tx;
   goal: Tx;
   /** Koç metinleri: başlangıç, yarı sürede ipucu, başarı. Başarısızlık mesajı GERÇEKLEŞEN olaydan üretilir (failKey). */
@@ -88,6 +88,8 @@ export type MatchScenario = {
   missedShot?: PlayerId;
   /** Başlangıç hücum süresi (oyun yönetimi senaryoları). */
   shotClock?: number;
+  /** Son hücum gibi maç bağlamlarında ekranda görünen başlangıç skoru. */
+  score?: MatchState['score'];
   /** Bu yapay zekâ hücumcuları yerlerinde kalır (pivot kilidi, pota altı perdesi sonrası). */
   anchors?: PlayerId[];
   /** Kullanıcının seçebileceği oyuncular (perspektif). İlki varsayılandır; verilmezse h1. */
@@ -143,6 +145,7 @@ export function startScenario(sc: MatchScenario, seed = 1, userId?: PlayerId): {
   const uid = userId && scenarioRoles(sc).includes(userId) ? userId : scenarioRoles(sc)[0]!;
   const s = createMatch({ format: sc.format, difficulty: sc.opp, coach: 'intermediate', targetScore: 99, gameSeconds: sc.seconds + 30, shotClock: 24, seed, rules: 'arcade', switching: false });
   s.possession = sc.offense;
+  if (sc.score) s.score = { ...sc.score };
   s.phase = 'live';
   s.next = null;
   for (const p of s.players) {
@@ -230,6 +233,7 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
           const pass = mem.pass;
           if (pass?.at === e.startedAt && pass.open) {
             f.add('passOpen');
+            f.add('passOpen:' + e.to);
             mem.openLengths.push(dist(e.start, e.end));
             if (dist(e.end, BASKET) < 3.2) f.add('feedPost');
             if (pass.drove) f.add('driveKick');
@@ -327,7 +331,7 @@ export function evaluate(sc: MatchScenario, s: MatchState, mem: ScenarioMem): Sc
   const expired = elapsed >= sc.seconds;
   const has = (c: Cond): boolean => {
     switch (c.k) {
-      case 'passOpen': return f.has('passOpen');
+      case 'passOpen': return f.has(c.to ? 'passOpen:' + c.to : 'passOpen');
       case 'catch': return mem.catches.some((e) => (c.near === undefined || dist(e.end, BASKET) < c.near) && (!c.short || dist(e.start, e.end) <= 6.5));
       case 'score':
         return mem.scores.some((e) => (c.by === 'team' || mine(e.by))

@@ -1,0 +1,263 @@
+{
+  "id": "pro-floppy",
+  "title": {
+    "tr": "Floppy: tek perdeden çık",
+    "en": "Floppy: take the single exit"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Dipteki şutör, çift tarafın üstten kapanmasına tekli çıkışla cevap verir.",
+    "en": "The low shooter answers a top lock to the double by taking the single."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 11
+        },
+        "O2": {
+          "x": 7.2,
+          "y": 2
+        },
+        "O3": {
+          "x": 11.5,
+          "y": 4
+        },
+        "O4": {
+          "x": 10.9,
+          "y": 6.1
+        },
+        "O5": {
+          "x": 4.2,
+          "y": 4.3
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "D2": {
+          "x": 8.3,
+          "y": 3.6
+        },
+        "D3": {
+          "x": 12.5,
+          "y": 3.9
+        },
+        "D4": {
+          "x": 10.1,
+          "y": 5.1
+        },
+        "D5": {
+          "x": 4.8,
+          "y": 3.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O2 dipte. Sağda çift, solda tek perde var.",
+        "en": "O2 is low with a double exit on the right and a single on the left."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 11
+        },
+        "O2": {
+          "x": 6.4,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 11.5,
+          "y": 4
+        },
+        "O4": {
+          "x": 10.9,
+          "y": 6.1
+        },
+        "O5": {
+          "x": 4,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "D2": {
+          "x": 8.4,
+          "y": 4.5
+        },
+        "D3": {
+          "x": 12.5,
+          "y": 3.9
+        },
+        "D4": {
+          "x": 10.1,
+          "y": 5.1
+        },
+        "D5": {
+          "x": 4.8,
+          "y": 3.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": {
+        "tr": "D2 sağ çıkışa yüklenir. O2 sol alt koridoru görür.",
+        "en": "D2 commits to the double. O2 sees the left low path."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 11
+        },
+        "O2": {
+          "x": 2.1,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 11.5,
+          "y": 4
+        },
+        "O4": {
+          "x": 10.9,
+          "y": 6.1
+        },
+        "O5": {
+          "x": 4,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "D2": {
+          "x": 4.1,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 12.5,
+          "y": 3.9
+        },
+        "D4": {
+          "x": 10.1,
+          "y": 5.1
+        },
+        "D5": {
+          "x": 4.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 3.1,
+              "y": 2.8
+            },
+            {
+              "x": 2.4,
+              "y": 4.8
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O2 soldan çıkar, D2 perdenin etrafında uzun yol alır.",
+        "en": "O2 uses the left exit while D2 makes the longer recovery."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 11
+        },
+        "O2": {
+          "x": 2.1,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 11.5,
+          "y": 4
+        },
+        "O4": {
+          "x": 10.9,
+          "y": 6.1
+        },
+        "O5": {
+          "x": 4,
+          "y": 3.5
+        },
+        "D1": {
+          "x": 7.5,
+          "y": 10
+        },
+        "D2": {
+          "x": 3.6,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 12.5,
+          "y": 3.9
+        },
+        "D4": {
+          "x": 10.1,
+          "y": 5.1
+        },
+        "D5": {
+          "x": 4.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "Tepeden temiz atış cebi bulunur.",
+        "en": "The top pass reaches a clear shooting pocket."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Her iki yolu gör; savunmacının önceden kapatmadığı yolu seç.",
+        "en": "See both exits and choose the one not denied early."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Çift perdeyi önden kapatırsan şutörün ters yönünü gör.",
+        "en": "If you top-lock the double, track the reverse exit."
+      }
+    }
+  },
+  "academy": "pro"
+}

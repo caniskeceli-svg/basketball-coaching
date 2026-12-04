@@ -1,0 +1,270 @@
+{
+  "id": "pro-ice-baseline",
+  "title": {
+    "tr": "ICE: kenarda orta yolu reddet",
+    "en": "ICE: send the side screen away from the middle"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Top savunmacısı orta omzu alır, uzun dip yolu karşılar. Ters perde yeni yön oluşturabilir.",
+    "en": "The guard denies middle and the big contains baseline. A re-screen can change the route."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 12.6,
+          "y": 8
+        },
+        "O2": {
+          "x": 13.9,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 8.6
+        },
+        "O5": {
+          "x": 9.8,
+          "y": 7.2
+        },
+        "D1": {
+          "x": 11.4,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 12.7,
+          "y": 2.4
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 2.7
+        },
+        "D4": {
+          "x": 3.9,
+          "y": 8
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 5.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "D1 kenar perdesinin orta tarafında durur; D5 aşağıda.",
+        "en": "D1 sits on the middle shoulder while D5 stays below."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.1,
+          "y": 6.3
+        },
+        "O2": {
+          "x": 13.9,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 8.6
+        },
+        "O5": {
+          "x": 11,
+          "y": 7.1
+        },
+        "D1": {
+          "x": 12,
+          "y": 7
+        },
+        "D2": {
+          "x": 12.7,
+          "y": 2.4
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 2.7
+        },
+        "D4": {
+          "x": 3.9,
+          "y": 8
+        },
+        "D5": {
+          "x": 12,
+          "y": 4.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D1 orta yönü alır. O1 dipte D5’i önünde bulur.",
+        "en": "D1 denies middle. O1 sees D5 waiting below the drive."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.5,
+          "y": 8.4
+        },
+        "O2": {
+          "x": 13.9,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 8.6
+        },
+        "O5": {
+          "x": 12.6,
+          "y": 7.4
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 8.2
+        },
+        "D2": {
+          "x": 12.7,
+          "y": 2.4
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 2.7
+        },
+        "D4": {
+          "x": 3.9,
+          "y": 8
+        },
+        "D5": {
+          "x": 11.6,
+          "y": 5.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "screen",
+          "from": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O1 geri çıkar, O5 ters açıyla sabitlenir.",
+        "en": "O1 retreats; O5 sets a new stationary angle."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.1,
+          "y": 9.5
+        },
+        "O2": {
+          "x": 13.9,
+          "y": 1.6
+        },
+        "O3": {
+          "x": 1.4,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3,
+          "y": 8.6
+        },
+        "O5": {
+          "x": 12.6,
+          "y": 7.4
+        },
+        "D1": {
+          "x": 11.1,
+          "y": 9.2
+        },
+        "D2": {
+          "x": 12.7,
+          "y": 2.4
+        },
+        "D3": {
+          "x": 2.6,
+          "y": 2.7
+        },
+        "D4": {
+          "x": 3.9,
+          "y": 8
+        },
+        "D5": {
+          "x": 10.6,
+          "y": 6.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 12.4,
+              "y": 9.4
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "Yeni üst açı savunmayı yeniden yön değiştirmeye zorlar.",
+        "en": "The flipped angle makes the defense change direction again."
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "Orta omuz önünde kal, dip yardımını duy.",
+        "en": "Hold the middle shoulder and hear baseline help."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Dip sürüşünü çizgi içinde önden karşıla.",
+        "en": "Contain the baseline drive from inside the floor."
+      }
+    },
+    "O5": {
+      "task": {
+        "tr": "Top geri çıkarsa sabit yeni açı kur.",
+        "en": "Set a stationary new angle if the guard retreats."
+      }
+    }
+  },
+  "academy": "pro"
+}

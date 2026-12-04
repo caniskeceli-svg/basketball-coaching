@@ -1,0 +1,278 @@
+{
+  "id": "pro-stagger-read",
+  "title": {
+    "tr": "Stagger: takipçinin arkasına kıvrıl",
+    "en": "Stagger: curl when chased"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İki ayrı perde arasında savunmacının yönü kesicinin çıkışını belirler.",
+    "en": "The chaser’s route through two separated screens selects the exit."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "O2": {
+          "x": 2.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 13.3,
+          "y": 4.2
+        },
+        "O4": {
+          "x": 4,
+          "y": 3.2
+        },
+        "O5": {
+          "x": 5.2,
+          "y": 6.5
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 2.3,
+          "y": 3.4
+        },
+        "D3": {
+          "x": 12.3,
+          "y": 4.7
+        },
+        "D4": {
+          "x": 4.8,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 6,
+          "y": 5.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O2 iki farklı yükseklikteki perdenin altından başlar.",
+        "en": "O2 starts below screens at two different depths."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "O2": {
+          "x": 3.4,
+          "y": 5.4
+        },
+        "O3": {
+          "x": 13.3,
+          "y": 4.2
+        },
+        "O4": {
+          "x": 3.8,
+          "y": 3.9
+        },
+        "O5": {
+          "x": 4.9,
+          "y": 6.8
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 2.8,
+          "y": 4.6
+        },
+        "D3": {
+          "x": 12.3,
+          "y": 4.7
+        },
+        "D4": {
+          "x": 4.6,
+          "y": 3.7
+        },
+        "D5": {
+          "x": 6,
+          "y": 5.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        },
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 2.8,
+              "y": 4.2
+            }
+          ],
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O2 ilk perdeyi döner, D2 arkasından devam eder.",
+        "en": "O2 clears the first screen with D2 trailing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "O2": {
+          "x": 6.4,
+          "y": 5
+        },
+        "O3": {
+          "x": 13.3,
+          "y": 4.2
+        },
+        "O4": {
+          "x": 2.5,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 4.9,
+          "y": 6.8
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 4.2,
+          "y": 6
+        },
+        "D3": {
+          "x": 12.3,
+          "y": 4.7
+        },
+        "D4": {
+          "x": 3.5,
+          "y": 2.9
+        },
+        "D5": {
+          "x": 5.7,
+          "y": 6.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 4,
+              "y": 7.2
+            },
+            {
+              "x": 5.7,
+              "y": 7.4
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "İkinci perdede O2 içeri kıvrılır, ilk perdeci dipten çıkar.",
+        "en": "O2 curls around the second screen as the first screener clears low."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "O2": {
+          "x": 6.4,
+          "y": 5
+        },
+        "O3": {
+          "x": 13.3,
+          "y": 4.2
+        },
+        "O4": {
+          "x": 2.5,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 4.9,
+          "y": 6.8
+        },
+        "D1": {
+          "x": 7.6,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 5.6,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 12.3,
+          "y": 4.7
+        },
+        "D4": {
+          "x": 3.5,
+          "y": 2.9
+        },
+        "D5": {
+          "x": 5.4,
+          "y": 7.3
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "O1 pası pota yönüne çıkan O2’ye gönderir.",
+        "en": "O1 leads O2 toward the rim."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "D2 arkadaysa ikinci perdenin içine kıvrıl.",
+        "en": "Curl inside the second screen if D2 trails."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Perde yolunu çağır; kesiciye arkadan temas etme.",
+        "en": "Call the screen and avoid contact from behind."
+      }
+    }
+  },
+  "academy": "pro"
+}

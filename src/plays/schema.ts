@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ACADEMY_IDS } from '../academy/types';
 
 export const OFFENSE_IDS = ['O1', 'O2', 'O3', 'O4', 'O5'] as const;
 export const DEFENSE_IDS = ['D1', 'D2', 'D3', 'D4', 'D5'] as const;
@@ -101,8 +102,8 @@ export const playSchema = z
     steps: z.array(stepSchema).min(1).max(20),
     /** Perspektif: oyuncu başına görev açıklamaları (O1–O5, D1–D5). */
     roles: z.partialRecord(playerIdSchema, roleSchema).optional(),
-    /** Faz 2B: bu taktiği öğreten akademi (müfredat bağlantısı). */
-    academy: z.enum(['rookie', 'rising', 'allstar']).optional(),
+    /** Bu taktiği öğreten akademi (müfredat bağlantısı). */
+    academy: z.enum(ACADEMY_IDS).optional(),
   })
   .superRefine((p, ctx) => {
     if (p.court === 'half') {

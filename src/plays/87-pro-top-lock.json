@@ -1,0 +1,259 @@
+{
+  "id": "pro-top-lock",
+  "title": {
+    "tr": "Top lock’a arka kat",
+    "en": "Back cut against top lock"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Savunmacı üst çıkışı reddedince kesici perdenin altında yön değiştirir.",
+    "en": "The cutter reverses underneath when the defender denies the high exit."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 6.9,
+          "y": 9.8
+        },
+        "O2": {
+          "x": 12.7,
+          "y": 2.8
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3.6,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 11.2,
+          "y": 6.7
+        },
+        "D1": {
+          "x": 7,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 12.7,
+          "y": 4
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 2.8
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "D2 O2 ile planlanan üst çıkışın arasına girer.",
+        "en": "D2 sits between O2 and the expected high exit."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.9,
+          "y": 9.8
+        },
+        "O2": {
+          "x": 11.7,
+          "y": 3.4
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3.6,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 11.8,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 7,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 12.1,
+          "y": 4.5
+        },
+        "D3": {
+          "x": 3.5,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": {
+        "tr": "O2 üstü gösterir. D2 savunma yönünü çıkışa kilitler.",
+        "en": "O2 shows high. D2 stays committed to that exit."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.9,
+          "y": 9.8
+        },
+        "O2": {
+          "x": 8.6,
+          "y": 2.3
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3.6,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 11.8,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 7,
+          "y": 8.8
+        },
+        "D2": {
+          "x": 10.7,
+          "y": 3.4
+        },
+        "D3": {
+          "x": 4.7,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 10.8,
+              "y": 2.5
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O2 dipten savunmanın arkasına keser.",
+        "en": "O2 cuts low behind the denial."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.9,
+          "y": 9.8
+        },
+        "O2": {
+          "x": 8.6,
+          "y": 2.3
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 1.8
+        },
+        "O4": {
+          "x": 3.6,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 11.8,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 7.2,
+          "y": 7.3
+        },
+        "D2": {
+          "x": 9.9,
+          "y": 3
+        },
+        "D3": {
+          "x": 4.7,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "D5": {
+          "x": 10.5,
+          "y": 6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "O1 kesiciyi boşalan alçak hatta bulur.",
+        "en": "O1 finds the cutter in the free low seam."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "D2 üst hattı tutarsa kısa aldatmayla dipten kata dön.",
+        "en": "If D2 denies high, show high briefly and reverse low."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Üst hattı kaparken çember tarafına dönüşünü hazır tut.",
+        "en": "Deny high with a stance ready to turn toward the rim."
+      }
+    }
+  },
+  "academy": "pro"
+}
