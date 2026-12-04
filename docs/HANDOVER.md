@@ -4,7 +4,8 @@
 
 - **Sorun** `a368387` adayında çevrimiçi ilk giriş çalıştı. Telefonda bağlantı kesilince ders açılmadı. Aynı HTTPS önizlemesinde etkin servis çalışanı ilk sekmeyi henüz denetlemiyordu. İlk çevrimdışı dokunuş başarısız oldu, yenilenen sekmede ders açıldı.
 - **Düzeltme** Önbellek kurulumu bitince servis çalışanı ilk sekmenin isteklerini de karşılar. Hazır bildirimi denetim başladıktan sonra görünür. Bekleyen sürümün etkinleşmesi için güncelleme düğmesi korunur.
-- **Doğrulama** Aynı HTTPS önizlemesinde temiz mobil Chrome profili, ilk sekmede internetsiz dersi açıp yeniledi. Önceki paketten güncellenen sentetik profil korundu ve internetsiz açıldı. `7d6f69a` ile yerel PWA güncellemesi, geri dönüş ve veri koruması geçti. Fiziksel telefon sonucu ve düzeltilmiş adayın CI koşusu bekleniyor.
+- **Doğrulama** Aynı HTTPS önizlemesinde temiz mobil Chrome profili, ilk sekmede internetsiz dersi açıp yeniledi. Önceki paketten güncellenen sentetik profil korundu ve internetsiz açıldı. `7d6f69a` ile yerel PWA güncellemesi, geri dönüş ve veri koruması geçti. Kullanıcı fiziksel telefonda uçak modunda ders açılışını ve sayfa yenilemeyi doğruladı. [Düzeltme CI koşusu](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47297852404)
+- **Geçiş öncesi** Güncel şifreli kopya 366 eşitleme kaydı ve 168 günlük yedekle ayrı veritabanına geri yüklendi. İlk doğrulamadaki 167 yedeğin tamamı yeni kopyada aynı içerikle duruyor. Kullanıcı arşivi, eski eşitlemenin kapatılmasını, ilk yönetici yetkisini ve Pages yayınını onayladı. Eski bağlantı ve cihaz uyarıları, yedekleme ve kanıtlı bulut geçmişi aktarımını Türkçe ve İngilizce anlatır.
 
 ## 4 Aralık 2026 · Codex · Canlı giriş ve yedek doğrulaması
 
