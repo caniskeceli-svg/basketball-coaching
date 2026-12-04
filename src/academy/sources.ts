@@ -54,6 +54,20 @@ export const SOURCES: Source[] = [
     note: { tr: 'Top–adam–pota üçgeni gibi yaygın antrenör kuralları; kod: src/engine/manToMan.ts', en: 'Common coaching rules like the ball–man–basket triangle; code: src/engine/manToMan.ts' },
   },
   {
+    id: 'wabc',
+    kind: 'coaching',
+    name: { tr: 'FIBA WABC antrenör eğitim kılavuzları', en: 'FIBA WABC coaching manuals' },
+    url: 'https://about.fiba.basketball/en/wabc-documents',
+    note: { tr: 'Saha becerileri ve takım prensipleri için genel dayanak. Pozisyonlar Basket Taktik için özgün yazıldı.', en: 'General basis for court skills and team principles. The plays and reads are original to Basket Taktik.' },
+  },
+  {
+    id: 'nba-stats',
+    kind: 'coaching',
+    name: { tr: 'NBA Stats istatistik sözlüğü', en: 'NBA Stats glossary' },
+    url: 'https://www.nba.com/stats/help/glossary',
+    note: { tr: 'İstatistik tanımları. Bu kaynak FIBA veya yerel lig kuralı belirlemez.', en: 'Statistical definitions. This source does not define FIBA or local competition rules.' },
+  },
+  {
     id: 'app-team',
     kind: 'app',
     name: { tr: 'Basket Taktik ekibi (iç inceleme)', en: 'Basket Taktik team (internal review)' },

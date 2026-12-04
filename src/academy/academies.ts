@@ -67,6 +67,8 @@ export const UNITS: Unit[] = [
   { id: 'as10', academy: 'allstar', icon: '⚡', title: T('Geçiş oyunu', 'Transition play'), question: T('Geçişte ne zaman koşar, ne zaman dururuz?', 'When do we run and when do we pull up in transition?') },
   { id: 'as11', academy: 'allstar', icon: '⏱️', title: T('Oyun yönetimi', 'Game management'), question: T('Skor ve süreye göre nasıl oynarız?', 'How do we play by the score and the clock?') },
   { id: 'as12', academy: 'allstar', icon: '💪', title: T('Beden, zihin ve liderlik', 'Body, mind and leadership'), question: T('Hazır, sakin ve lider bir oyuncu nasıl olurum?', 'How do I become a ready, calm leader on the court?') },
+  { id: 'as13', academy: 'allstar', icon: '🏀', title: T('Baskı altında temel beceriler', 'Fundamentals under pressure'), question: T('Savunma yaklaşınca dengemi, topu ve açıyı nasıl korurum?', 'How do I keep my balance, the ball, and my angles when pressure arrives?') },
+  { id: 'as14', academy: 'allstar', icon: '📋', title: T('Setlerde ikinci seçenek', 'Second options in set plays'), question: T('Koçun ilk seçeneği kapanırsa oyun nasıl devam eder?', 'How does the play continue when the coach’s first option is denied?') },
 ];
 
 /**
