@@ -1,0 +1,276 @@
+{
+  "id": "elite-changing-press",
+  "title": {
+    "tr": "Değişen prese karşı emniyet ve ters yön",
+    "en": "Reverse a changing full-court press"
+  },
+  "category": "pres-geri-donus",
+  "court": "full",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Birinci basınç orta hattı kapatınca emniyet dönüşü yeni slotu bulur.",
+    "en": "When the first press shifts to cover the middle, the safety pass unlocks the opposite slot."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 4.5,
+          "y": 28.5
+        },
+        "O2": {
+          "x": 2.6,
+          "y": 24.5
+        },
+        "O3": {
+          "x": 12.8,
+          "y": 19.9
+        },
+        "O4": {
+          "x": 10,
+          "y": 12.1
+        },
+        "O5": {
+          "x": 7.3,
+          "y": 21.8
+        },
+        "D1": {
+          "x": 5.2,
+          "y": 26.3
+        },
+        "D2": {
+          "x": 3.8,
+          "y": 23.2
+        },
+        "D3": {
+          "x": 8.6,
+          "y": 22.7
+        },
+        "D4": {
+          "x": 9.8,
+          "y": 14.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 18.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Pres önce ortaya oyuncu saklar ve sol çizgiye izin verir.",
+        "en": "The press hides a middle defender and allows the left entry."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.9,
+          "y": 26.1
+        },
+        "O2": {
+          "x": 2,
+          "y": 23.8
+        },
+        "O3": {
+          "x": 12.8,
+          "y": 19.9
+        },
+        "O4": {
+          "x": 10,
+          "y": 12.1
+        },
+        "O5": {
+          "x": 7.3,
+          "y": 21.8
+        },
+        "D1": {
+          "x": 3.6,
+          "y": 24.8
+        },
+        "D2": {
+          "x": 2.9,
+          "y": 22.8
+        },
+        "D3": {
+          "x": 6.7,
+          "y": 22.8
+        },
+        "D4": {
+          "x": 9.8,
+          "y": 14.7
+        },
+        "D5": {
+          "x": 7.5,
+          "y": 18.7
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O1",
+          "order": 3
+        }
+      ],
+      "text": {
+        "tr": "Kısa sol pas sıkıştırma çeker. O1 içeri girip emniyet olur.",
+        "en": "Left entry draws a trap; O1 steps in as the safety."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.9,
+          "y": 26.1
+        },
+        "O2": {
+          "x": 2,
+          "y": 23.8
+        },
+        "O3": {
+          "x": 11.8,
+          "y": 22.6
+        },
+        "O4": {
+          "x": 10,
+          "y": 12.1
+        },
+        "O5": {
+          "x": 7.6,
+          "y": 20.6
+        },
+        "D1": {
+          "x": 3.6,
+          "y": 24.8
+        },
+        "D2": {
+          "x": 2.9,
+          "y": 22.8
+        },
+        "D3": {
+          "x": 6.3,
+          "y": 21.7
+        },
+        "D4": {
+          "x": 9.8,
+          "y": 14.7
+        },
+        "D5": {
+          "x": 7.7,
+          "y": 19.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        }
+      ],
+      "text": {
+        "tr": "Orta kapanınca O2 geri emniyete verir, O3 karşı slotu doldurur.",
+        "en": "The middle closes. O2 returns the ball and O3 fills the far slot."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 5.9,
+          "y": 26.1
+        },
+        "O2": {
+          "x": 2,
+          "y": 23.8
+        },
+        "O3": {
+          "x": 11.8,
+          "y": 22.6
+        },
+        "O4": {
+          "x": 10,
+          "y": 12.1
+        },
+        "O5": {
+          "x": 7.6,
+          "y": 20.6
+        },
+        "D1": {
+          "x": 5.1,
+          "y": 22.2
+        },
+        "D2": {
+          "x": 2.9,
+          "y": 22.8
+        },
+        "D3": {
+          "x": 7.8,
+          "y": 18.4
+        },
+        "D4": {
+          "x": 10.8,
+          "y": 13.3
+        },
+        "D5": {
+          "x": 7.7,
+          "y": 19.5
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "Ters pas presi aşar. Savunma birlikte arka hattına döner.",
+        "en": "The reversal beats the press and the defense retreats together."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Çizgi dolarsa orta yerine önce emniyeti bul.",
+        "en": "Use safety when the line and middle close."
+      }
+    },
+    "D3": {
+      "task": {
+        "tr": "Takım geri çekilirse tek başına sıkıştırma yapma.",
+        "en": "Do not keep trapping alone when the team retreats."
+      }
+    }
+  },
+  "academy": "elite"
+}

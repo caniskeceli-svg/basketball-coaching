@@ -1,0 +1,277 @@
+{
+  "id": "elite-after-timeout",
+  "title": {
+    "tr": "Mola sonrası: alçak yem, yüksek çıkış",
+    "en": "After timeout: low decoy, high release"
+  },
+  "category": "cizgi-disi",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Savunma potaya yüklendiğinde çizgi atıcısı ikinci dalga dış pası tanır.",
+    "en": "When the defense loads low, the inbounder finds the second-wave perimeter release."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 15.4,
+          "y": 6.5
+        },
+        "O2": {
+          "x": 10.8,
+          "y": 4
+        },
+        "O3": {
+          "x": 8.4,
+          "y": 6.7
+        },
+        "O4": {
+          "x": 6.3,
+          "y": 4.1
+        },
+        "O5": {
+          "x": 8,
+          "y": 9.1
+        },
+        "D1": {
+          "x": 14.5,
+          "y": 5.7
+        },
+        "D2": {
+          "x": 10.2,
+          "y": 3.5
+        },
+        "D3": {
+          "x": 9.1,
+          "y": 6.1
+        },
+        "D4": {
+          "x": 6.8,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 8.8,
+          "y": 8.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Çizgi atıcısının içinde iki kesici, üstte bağımsız emniyet var.",
+        "en": "Two cutters are inside the inbounder, with distinct safety high."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 15.4,
+          "y": 6.5
+        },
+        "O2": {
+          "x": 7.6,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 9.2,
+          "y": 6.8
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 3
+        },
+        "O5": {
+          "x": 8,
+          "y": 9.1
+        },
+        "D1": {
+          "x": 14.5,
+          "y": 5.7
+        },
+        "D2": {
+          "x": 9.4,
+          "y": 2.8
+        },
+        "D3": {
+          "x": 9.1,
+          "y": 6.1
+        },
+        "D4": {
+          "x": 8.4,
+          "y": 2.3
+        },
+        "D5": {
+          "x": 7.8,
+          "y": 6.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        }
+      ],
+      "text": {
+        "tr": "İlk kesişe iki savunmacı eğilir.",
+        "en": "Two defenders lean toward the low cut."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 15.4,
+          "y": 6.5
+        },
+        "O2": {
+          "x": 7.6,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 12.1,
+          "y": 9.2
+        },
+        "O4": {
+          "x": 8.8,
+          "y": 3
+        },
+        "O5": {
+          "x": 7,
+          "y": 10.2
+        },
+        "D1": {
+          "x": 14.5,
+          "y": 5.7
+        },
+        "D2": {
+          "x": 9.4,
+          "y": 2.8
+        },
+        "D3": {
+          "x": 10.8,
+          "y": 8.2
+        },
+        "D4": {
+          "x": 8.4,
+          "y": 2.3
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 7.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O3",
+          "via": [
+            {
+              "x": 10.2,
+              "y": 7.1
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O3 geç yükselir. Çıkaran ilk kalabalığın üstünden onu bulur.",
+        "en": "O3 lifts late, and the inbounder finds the high window."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 13.6,
+          "y": 6.4
+        },
+        "O2": {
+          "x": 7.6,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 12.1,
+          "y": 9.2
+        },
+        "O4": {
+          "x": 11,
+          "y": 8.4
+        },
+        "O5": {
+          "x": 7,
+          "y": 10.2
+        },
+        "D1": {
+          "x": 13.2,
+          "y": 5.5
+        },
+        "D2": {
+          "x": 8.2,
+          "y": 3.1
+        },
+        "D3": {
+          "x": 11.9,
+          "y": 8.4
+        },
+        "D4": {
+          "x": 10.9,
+          "y": 6.9
+        },
+        "D5": {
+          "x": 8.6,
+          "y": 7.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "screen",
+          "from": "O4"
+        }
+      ],
+      "text": {
+        "tr": "O1 içeri girer, O4 ikinci perdeyi kurar.",
+        "en": "O1 steps in while O4 sets the next screen."
+      }
+    }
+  ],
+  "roles": {
+    "O1": {
+      "task": {
+        "tr": "Kesişi tara, atışı sakince yüksek hedefe çevir.",
+        "en": "Scan the first cutter, then find the high target."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "İlk kesişi aldığında üstteki boşluğu çağır.",
+        "en": "Call the high vacancy when you take the first cut."
+      }
+    }
+  },
+  "academy": "elite"
+}

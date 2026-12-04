@@ -44,6 +44,21 @@ const PRO_QUESTIONS: Record<CategoryId, Tx> = {
   mental: T('Hata, düdük ya da moladan sonra takıma nasıl yardım ederim?', 'How can I help the team after a mistake, call or timeout?'),
 };
 
+const ELITE_QUESTIONS: Record<CategoryId, Tx> = {
+  rules: T('Son pozisyonu süre ve yeniden başlama kuralları nasıl belirler?', 'How do clock and restart rules shape the last possession?'),
+  skills: T('Hızlı oyunda ayaklarımı ve bakışımı nasıl hazırlamalıyım?', 'How do I prepare my feet and vision at game speed?'),
+  passing: T('Yardımı hareket ettirip onun arkasına nasıl pas veririm?', 'How do I move help and pass behind it?'),
+  offball: T('Topa dokunmadan takımın avantajını nasıl sürdürürüm?', 'How do I sustain the team’s advantage without a touch?'),
+  offense: T('İlk eşleşme kapanınca avantajı ikinci tarafa nasıl taşırım?', 'How do I carry an edge to the second side after the first read closes?'),
+  defense: T('Yardım sonrası eşleşmeleri nasıl yeniden paylaşırız?', 'How do we exchange matchups behind the first helper?'),
+  sets: T('Erken değişime, reddetmeye ve yardıma karşı seti nasıl uyarlarım?', 'How can I adapt a set to an early switch, denial or help?'),
+  inbound: T('Rakibin çizgi dışı planı değiştiğinde ikinci seçenek nerede?', 'Where is the second outlet when inbound coverage changes?'),
+  transition: T('İlk koşu avantajını hangi yön ve tempoyla sürdürürüz?', 'Which angle and pace preserve the early edge?'),
+  iq: T('Film ve sayılar maç içi kararı nasıl aydınlatır?', 'How can film and numbers inform an in-game read?'),
+  physical: T('Hareket kalitemi ve toparlanmayı nasıl gözlemlerim?', 'How do I observe movement quality and recovery?'),
+  mental: T('Ortak çağrı ve somut geri bildirim takım kararını nasıl geliştirir?', 'How do shared calls and specific feedback improve team decisions?'),
+};
+
 function advancedUnits(academy: 'pro' | 'elite', questions: Record<CategoryId, Tx>): Unit[] {
   return CATEGORY_IDS.map((cat) => ({
     ...CATEGORIES[cat], id: academy + '-' + cat, academy, question: questions[cat],
@@ -91,6 +106,7 @@ export const UNITS: Unit[] = [
   { id: 'as13', academy: 'allstar', icon: '🏀', title: T('Baskı altında temel beceriler', 'Fundamentals under pressure'), question: T('Savunma yaklaşınca dengemi, topu ve açıyı nasıl korurum?', 'How do I keep my balance, the ball, and my angles when pressure arrives?') },
   { id: 'as14', academy: 'allstar', icon: '📋', title: T('Setlerde ikinci seçenek', 'Second options in set plays'), question: T('Koçun ilk seçeneği kapanırsa oyun nasıl devam eder?', 'How does the play continue when the coach’s first option is denied?') },
   ...advancedUnits('pro', PRO_QUESTIONS),
+  ...advancedUnits('elite', ELITE_QUESTIONS),
 ];
 
 /**

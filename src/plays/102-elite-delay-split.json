@@ -1,0 +1,263 @@
+{
+  "id": "elite-delay-split",
+  "title": {
+    "tr": "Delay: tepede merkez ve split",
+    "en": "Delay: split off the high hub"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Yüksek merkez dışarıda top tutarken iki oyuncu ayrı derinliklere gider.",
+    "en": "The high hub holds outside while two attackers split to different depths."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 4.8,
+          "y": 8.6
+        },
+        "O2": {
+          "x": 11.4,
+          "y": 8.8
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 13.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "D1": {
+          "x": 5.2,
+          "y": 7.7
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 8.3
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 12.3,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 7.4,
+          "y": 9.7
+        }
+      },
+      "ball": "O5",
+      "arrows": [],
+      "text": {
+        "tr": "O5 tepede merkez, iki kanat split için yaklaşır.",
+        "en": "O5 is the high hub and both wings approach the split."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 7.6
+        },
+        "O2": {
+          "x": 8.6,
+          "y": 7.4
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 13.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "D1": {
+          "x": 6.9,
+          "y": 8.5
+        },
+        "D2": {
+          "x": 9.2,
+          "y": 8.3
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 12.3,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 7.4,
+          "y": 9.7
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        }
+      ],
+      "text": {
+        "tr": "D1 ve D2 üst çıkışı birlikte kapatır.",
+        "en": "D1 and D2 deny the high exit together."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 4.6,
+          "y": 9.3
+        },
+        "O2": {
+          "x": 8,
+          "y": 4.1
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 13.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "D1": {
+          "x": 6.1,
+          "y": 8.9
+        },
+        "D2": {
+          "x": 8.6,
+          "y": 6.7
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 11.7,
+          "y": 3.8
+        },
+        "D5": {
+          "x": 7.4,
+          "y": 9.7
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 9.1,
+              "y": 6
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O1 dış emniyet, O2 alçak kesici olur.",
+        "en": "O1 becomes the outside release while O2 cuts low."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 4.6,
+          "y": 9.3
+        },
+        "O2": {
+          "x": 8,
+          "y": 4.1
+        },
+        "O3": {
+          "x": 1.7,
+          "y": 2.4
+        },
+        "O4": {
+          "x": 13.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 7.5,
+          "y": 10.7
+        },
+        "D1": {
+          "x": 6.1,
+          "y": 8.9
+        },
+        "D2": {
+          "x": 8.6,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 10.6,
+          "y": 3.9
+        },
+        "D5": {
+          "x": 7.4,
+          "y": 9.7
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "D4 uzaktayken merkez topu kesiciye indirir.",
+        "en": "The hub feeds the cutter while D4 is still too far away."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Top yukarıda kalırken ilk reddetmeyi oku.",
+        "en": "Read the first denial while holding high."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Üstteki değişimi erken çağır ve alçak hareketi gör.",
+        "en": "Call an early switch and check the low cut."
+      }
+    }
+  },
+  "academy": "elite"
+}

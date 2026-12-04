@@ -1,0 +1,259 @@
+{
+  "id": "elite-zone-overload",
+  "title": {
+    "tr": "Yüklü bölgeden kısa ters bloğa",
+    "en": "Zone overload into the weak block"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Üç farklı derinlik savunmayı bir yana çeker ve içeride ters blok boşalır.",
+    "en": "Three levels of spacing shift the zone and open the opposite low block."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.8,
+          "y": 11.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7.3
+        },
+        "O3": {
+          "x": 13.9,
+          "y": 2
+        },
+        "O4": {
+          "x": 4.9,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 9,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 9.2
+        },
+        "D2": {
+          "x": 10.4,
+          "y": 7.8
+        },
+        "D3": {
+          "x": 4.9,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 10.9,
+          "y": 3.5
+        },
+        "D5": {
+          "x": 7.3,
+          "y": 3.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Üst, kanat ve köşe ayrı pas seviyeleri oluşturur.",
+        "en": "Top, wing and corner give three levels of entry."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.8,
+          "y": 11.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7.3
+        },
+        "O3": {
+          "x": 13.9,
+          "y": 2
+        },
+        "O4": {
+          "x": 4.9,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 9,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 9
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 7.5
+        },
+        "D3": {
+          "x": 4.9,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 12.1,
+          "y": 3.9
+        },
+        "D5": {
+          "x": 8,
+          "y": 3.7
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        }
+      ],
+      "text": {
+        "tr": "Sağ kanat yakalar. Alan savunmasının iki hattı kayar.",
+        "en": "The right wing catches and the zone shifts both layers."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.8,
+          "y": 11.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7.3
+        },
+        "O3": {
+          "x": 13.9,
+          "y": 2
+        },
+        "O4": {
+          "x": 5.8,
+          "y": 2.8
+        },
+        "O5": {
+          "x": 9.9,
+          "y": 5.5
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 9
+        },
+        "D2": {
+          "x": 11.3,
+          "y": 6.5
+        },
+        "D3": {
+          "x": 5.8,
+          "y": 6.1
+        },
+        "D4": {
+          "x": 12.3,
+          "y": 2.9
+        },
+        "D5": {
+          "x": 8.9,
+          "y": 4.8
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Orta oyuncu O5’e çıkar. O4 ters blokta görünür.",
+        "en": "The middle steps to O5 and O4 shows on the weak block."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.8,
+          "y": 11.2
+        },
+        "O2": {
+          "x": 12.6,
+          "y": 7.3
+        },
+        "O3": {
+          "x": 13.9,
+          "y": 2
+        },
+        "O4": {
+          "x": 5.8,
+          "y": 2.8
+        },
+        "O5": {
+          "x": 9.9,
+          "y": 5.5
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 9
+        },
+        "D2": {
+          "x": 11.3,
+          "y": 6.5
+        },
+        "D3": {
+          "x": 6.5,
+          "y": 4.8
+        },
+        "D4": {
+          "x": 12.3,
+          "y": 2.9
+        },
+        "D5": {
+          "x": 9.1,
+          "y": 4.3
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "O5 kısa ters pası kullanır; uzun köşe pası daha riskliydi.",
+        "en": "O5 uses the short weak-side pass instead of the longer skip."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Dirsekten topu çembere dönük alıp ters bloğu tara.",
+        "en": "Catch facing the rim and scan the weak block."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Köşeye çıkınca düşük bloğun kime kaldığını çağır.",
+        "en": "Call the low-block responsibility when you close to the corner."
+      }
+    }
+  },
+  "academy": "elite"
+}

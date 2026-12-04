@@ -1,0 +1,275 @@
+{
+  "id": "elite-veer",
+  "title": {
+    "tr": "Veer: top perdesinden kanat perdesine",
+    "en": "Veer from the ball screen to the wing"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İlk perdeci devrilme izlenimi verip yükselen şutörün takipçisine yeniden yerleşir.",
+    "en": "The first screener shows a roll before screening the lifting shooter’s chaser."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.6,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2
+        },
+        "O3": {
+          "x": 1.6,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 7.5
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 12.7,
+          "y": 3
+        },
+        "D3": {
+          "x": 2.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.2,
+          "y": 7
+        },
+        "D5": {
+          "x": 9.5,
+          "y": 6.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Top tepede, O2 sağ dipte şut tehdidi.",
+        "en": "Ball high with O2 deep as a right-side shooter."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.2,
+          "y": 8.2
+        },
+        "O2": {
+          "x": 13.5,
+          "y": 2
+        },
+        "O3": {
+          "x": 1.6,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "O5": {
+          "x": 8.9,
+          "y": 9.5
+        },
+        "D1": {
+          "x": 8.9,
+          "y": 10.3
+        },
+        "D2": {
+          "x": 12.1,
+          "y": 3.7
+        },
+        "D3": {
+          "x": 2.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.2,
+          "y": 7
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 6.1
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 10.1,
+              "y": 10
+            }
+          ],
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O1 perdeden döner, D5 devrilme bekleyip aşağıda kalır.",
+        "en": "O1 turns the corner and D5 sinks toward the expected roll."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.2,
+          "y": 8.2
+        },
+        "O2": {
+          "x": 13.4,
+          "y": 7.1
+        },
+        "O3": {
+          "x": 1.6,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "O5": {
+          "x": 11.4,
+          "y": 5.3
+        },
+        "D1": {
+          "x": 9.9,
+          "y": 9.4
+        },
+        "D2": {
+          "x": 12.3,
+          "y": 4.4
+        },
+        "D3": {
+          "x": 2.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.2,
+          "y": 7
+        },
+        "D5": {
+          "x": 9.7,
+          "y": 5.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 13.7,
+              "y": 4.3
+            }
+          ],
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O5 dış perde kurar. O2 koşuyla kanada çıkar.",
+        "en": "O5 veers into the off-ball screen and O2 lifts to the wing."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.2,
+          "y": 8.2
+        },
+        "O2": {
+          "x": 13.4,
+          "y": 7.1
+        },
+        "O3": {
+          "x": 1.6,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 4.2,
+          "y": 7.6
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 3.7
+        },
+        "D1": {
+          "x": 9.9,
+          "y": 9.4
+        },
+        "D2": {
+          "x": 12,
+          "y": 5.6
+        },
+        "D3": {
+          "x": 2.7,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 5.2,
+          "y": 7
+        },
+        "D5": {
+          "x": 11.3,
+          "y": 6.4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Kanat pası önde. D5 erken değişirse O5’in çember yolu açılır.",
+        "en": "The wing receives. If D5 switches early, O5 has a rim lane."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Önce topa perde ol, sonra ayrı alanda topsuz perde kur.",
+        "en": "Set the ball screen, then establish a separate off-ball screen."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Devrilme yoksa yeni tehdidi çağır.",
+        "en": "If there is no roll, communicate the new threat."
+      }
+    }
+  },
+  "academy": "elite"
+}

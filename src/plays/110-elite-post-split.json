@@ -1,0 +1,275 @@
+{
+  "id": "elite-post-split",
+  "title": {
+    "tr": "Post split: üst ret, alçak karşılık",
+    "en": "Post split: counter high denial with a cut"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Post topu alınca iki dış oyuncu ayrı seviyede kalır; erken değişimi alttan keser.",
+    "en": "The two perimeter players separate on a post catch and cut behind an early switch."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 12.4,
+          "y": 7.4
+        },
+        "O2": {
+          "x": 8.9,
+          "y": 9.6
+        },
+        "O3": {
+          "x": 2,
+          "y": 2
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 8.3
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 3.3
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 6.4
+        },
+        "D2": {
+          "x": 8.5,
+          "y": 8.4
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.8
+        },
+        "D5": {
+          "x": 9.2,
+          "y": 3.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Kanat yüksek post elini görür; O2 split için hazır.",
+        "en": "Wing sees the post target and O2 prepares to split."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.6,
+          "y": 7.3
+        },
+        "O2": {
+          "x": 10.5,
+          "y": 8.9
+        },
+        "O3": {
+          "x": 2,
+          "y": 2
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 8.3
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 3.3
+        },
+        "D1": {
+          "x": 11.5,
+          "y": 7.7
+        },
+        "D2": {
+          "x": 9.5,
+          "y": 8.9
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.8
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 3.5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5"
+        },
+        {
+          "type": "screen",
+          "from": "O1",
+          "order": 2
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O5 yakalar. İki dış savunmacı split’i üstten değişir.",
+        "en": "O5 catches and both perimeter defenders move high to switch the split."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.8,
+          "y": 8.8
+        },
+        "O2": {
+          "x": 8.1,
+          "y": 4.5
+        },
+        "O3": {
+          "x": 2,
+          "y": 2
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 8.3
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 3.3
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 9.2,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 4.3,
+          "y": 3.8
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.8
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 3.5
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 9.7,
+              "y": 6.2
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O2 alt keser, O1 dış emniyete çıkar.",
+        "en": "O2 cuts low while O1 shows as the outside release."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.8,
+          "y": 8.8
+        },
+        "O2": {
+          "x": 7.6,
+          "y": 2.8
+        },
+        "O3": {
+          "x": 2,
+          "y": 2
+        },
+        "O4": {
+          "x": 3.4,
+          "y": 8.3
+        },
+        "O5": {
+          "x": 10.1,
+          "y": 3.3
+        },
+        "D1": {
+          "x": 11.8,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 8.5,
+          "y": 4.9
+        },
+        "D3": {
+          "x": 5.2,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 4.2,
+          "y": 7.8
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 3.2
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Alçak yardım yetişmeden post, kesicinin önüne pas verir.",
+        "en": "The post leads the cutter before low help arrives."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Çiftlemeyi görürken kat ve dış açıyı sırayla tara.",
+        "en": "Scan the cut and outlet as you see the double."
+      }
+    },
+    "D2": {
+      "task": {
+        "tr": "Split’e değişirken alçak yardımı çağır.",
+        "en": "Call the low helper when switching the split."
+      }
+    }
+  },
+  "academy": "elite"
+}

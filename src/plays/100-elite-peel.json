@@ -1,0 +1,264 @@
+{
+  "id": "elite-peel",
+  "title": {
+    "tr": "Peel: sürücü ve gerideki oyuncuyu paylaş",
+    "en": "Peel: exchange the drive and outlet"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Yardım sürüşü tamamen alır, geçilen savunmacı boş dış oyuncuyu devralır.",
+    "en": "The helper takes over the ball and the beaten defender takes the vacated shooter."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 12.2,
+          "y": 7.5
+        },
+        "O2": {
+          "x": 9.1,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 13.5,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 2.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 6.1,
+          "y": 5
+        },
+        "D1": {
+          "x": 11.4,
+          "y": 6.8
+        },
+        "D2": {
+          "x": 8.8,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 11.9,
+          "y": 3.8
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 6.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "D1 öndedir, D3 hem dip sürüşü hem köşeyi izler.",
+        "en": "D1 starts in front; D3 sees the baseline and corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 12.8,
+          "y": 4.8
+        },
+        "O2": {
+          "x": 9.1,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 13.5,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 2.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 6.1,
+          "y": 5
+        },
+        "D1": {
+          "x": 12.2,
+          "y": 6
+        },
+        "D2": {
+          "x": 8.8,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 11.8,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 6.8,
+          "y": 4.2
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 13,
+              "y": 6.4
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O1 dış omuzdan D1’i geçer.",
+        "en": "O1 wins outside D1’s hip."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.7,
+          "y": 3.4
+        },
+        "O2": {
+          "x": 9.1,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 13.5,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 2.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 6.1,
+          "y": 5
+        },
+        "D1": {
+          "x": 13,
+          "y": 3.1
+        },
+        "D2": {
+          "x": 8.8,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 10.8,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 7.9,
+          "y": 3.8
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D3 sürücüyü karşılar. D1 onu kovalamayı bırakıp köşeyi alır.",
+        "en": "D3 contains the drive. D1 peels away to take the corner."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 11.7,
+          "y": 3.4
+        },
+        "O2": {
+          "x": 9.1,
+          "y": 10.2
+        },
+        "O3": {
+          "x": 13.5,
+          "y": 2.1
+        },
+        "O4": {
+          "x": 2.5,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 6.1,
+          "y": 5
+        },
+        "D1": {
+          "x": 12.8,
+          "y": 2.6
+        },
+        "D2": {
+          "x": 8.8,
+          "y": 9.2
+        },
+        "D3": {
+          "x": 10.5,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 3.6,
+          "y": 3.3
+        },
+        "D5": {
+          "x": 7.9,
+          "y": 3.8
+        }
+      },
+      "ball": "O3",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O3"
+        }
+      ],
+      "text": {
+        "tr": "Köşe pası açık şuta dönüşmez çünkü D1 yeni görevinde.",
+        "en": "The kick does not create a free shot because D1 recovered to the new job."
+      }
+    }
+  ],
+  "roles": {
+    "D3": {
+      "task": {
+        "tr": "Geçilen sürücüyü önde karşıla ve değişimi çağır.",
+        "en": "Contain the drive in front and call the exchange."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Yardım gelince koşuyu dış oyuncuya çevir.",
+        "en": "Redirect your run toward the vacated shooter."
+      }
+    }
+  },
+  "academy": "elite"
+}

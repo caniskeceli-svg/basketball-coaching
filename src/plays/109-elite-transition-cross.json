@@ -1,0 +1,285 @@
+{
+  "id": "elite-transition-cross",
+  "title": {
+    "tr": "Geçişte çember ve top arasında görev değişimi",
+    "en": "Cross-match the rim and ball in transition"
+  },
+  "category": "hizli-hucum",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İlk dönen çemberi, ikinci oyuncu topu alır. Üçüncü savunmacı çizgiler arasında paylaşımı tamamlar.",
+    "en": "The first back takes rim, the next takes ball, and a third completes the match behind them."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 8.9,
+          "y": 13.3
+        },
+        "O2": {
+          "x": 13,
+          "y": 10.4
+        },
+        "O3": {
+          "x": 2.5,
+          "y": 9.7
+        },
+        "O4": {
+          "x": 5.3,
+          "y": 5.8
+        },
+        "O5": {
+          "x": 11.3,
+          "y": 13.2
+        },
+        "D1": {
+          "x": 6.9,
+          "y": 12
+        },
+        "D2": {
+          "x": 11.3,
+          "y": 8.8
+        },
+        "D3": {
+          "x": 6.1,
+          "y": 6.8
+        },
+        "D4": {
+          "x": 2.9,
+          "y": 12.9
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 13.9
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "İlk dönen D3. Kanatlar geniş, O4 çembere yakın.",
+        "en": "D3 is first back. Two wings run wide and O4 is nearest the basket."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 6.9
+        },
+        "O4": {
+          "x": 6.1,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 11.3,
+          "y": 13.2
+        },
+        "D1": {
+          "x": 8.9,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 11.9,
+          "y": 6.1
+        },
+        "D3": {
+          "x": 6.9,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 3.1,
+          "y": 9.8
+        },
+        "D5": {
+          "x": 10.7,
+          "y": 11.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D1"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        }
+      ],
+      "text": {
+        "tr": "D3 çemberi, D1 sürücüyü alır. Diğerleri geriye kapanır.",
+        "en": "D3 covers the rim and D1 takes the handler. Others recover behind."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 2.8,
+          "y": 7.4
+        },
+        "O4": {
+          "x": 6.1,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 9.2,
+          "y": 10.8
+        },
+        "D1": {
+          "x": 8.9,
+          "y": 8.6
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 6.9,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 3.7,
+          "y": 7.9
+        },
+        "D5": {
+          "x": 10.2,
+          "y": 9.7
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2"
+        },
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D2"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": {
+        "tr": "D2 dış pası karşılar. D4 ters alıcıya döner.",
+        "en": "D2 takes the outside pass while D4 matches the far receiver."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.5,
+          "y": 9.6
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 6.8
+        },
+        "O3": {
+          "x": 2.8,
+          "y": 7.4
+        },
+        "O4": {
+          "x": 6.1,
+          "y": 2.7
+        },
+        "O5": {
+          "x": 9.2,
+          "y": 10.8
+        },
+        "D1": {
+          "x": 9.3,
+          "y": 8.4
+        },
+        "D2": {
+          "x": 12.8,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 6.9,
+          "y": 3.6
+        },
+        "D4": {
+          "x": 3.7,
+          "y": 7.9
+        },
+        "D5": {
+          "x": 10,
+          "y": 10
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O5"
+        }
+      ],
+      "text": {
+        "tr": "Hızlı bitiriş kalmadı. Top arkadaki oyuncu ile yeni tarafa geçebilir.",
+        "en": "The quick finish is gone; the trailer can reset to the next side."
+      }
+    }
+  ],
+  "roles": {
+    "D3": {
+      "task": {
+        "tr": "İlk dönüşte ortadan çembere koş.",
+        "en": "Recover first through the middle to the rim."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Çember alındıysa toplu oyuncuyu durdur.",
+        "en": "Contain the ball once the rim is covered."
+      }
+    }
+  },
+  "academy": "elite"
+}

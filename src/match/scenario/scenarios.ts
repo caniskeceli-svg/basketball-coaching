@@ -2,6 +2,7 @@ import type { Tx } from '../../academy/types';
 import type { Point } from '../../lib/geom';
 import type { MatchScenario } from './index';
 import { PRO_SCENARIOS } from './pro';
+import { ELITE_SCENARIOS } from './elite';
 
 const T = (tr: string, en: string): Tx => ({ tr, en });
 const P = (x: number, y: number): Point => ({ x, y });
@@ -384,5 +385,8 @@ export const ALLSTAR_SCENARIOS: MatchScenario[] = [
   },
 ];
 
-export const SCENARIOS: MatchScenario[] = [...ROOKIE_SCENARIOS.map((s) => ({ ...s, academy: s.academy ?? ('rookie' as const) })), ...RISING_SCENARIOS, ...ALLSTAR_SCENARIOS, ...PRO_SCENARIOS];
+export const SCENARIOS: MatchScenario[] = [
+  ...ROOKIE_SCENARIOS.map((s) => ({ ...s, academy: s.academy ?? ('rookie' as const) })),
+  ...RISING_SCENARIOS, ...ALLSTAR_SCENARIOS, ...PRO_SCENARIOS, ...ELITE_SCENARIOS,
+];
 export const findScenario = (id: string) => SCENARIOS.find((s) => s.id === id);

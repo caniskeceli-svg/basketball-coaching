@@ -172,13 +172,12 @@ describe('maç motoru eğitim senaryoları', () => {
     }
   });
 
-  it('Faz 2B hedefleri: toplam ≥ 51, Rising ve All-Star her biri ≥ 15', () => {
-    expect(SCENARIOS.length).toBeGreaterThanOrEqual(51);
+  it('en az 72 gerçek senaryo, mevcut Rising ve All-Star yolları korunuyor', () => {
+    expect(SCENARIOS.length).toBeGreaterThanOrEqual(72);
     expect(SCENARIOS.filter((s) => s.academy === 'rising').length).toBeGreaterThanOrEqual(15);
     expect(SCENARIOS.filter((s) => s.academy === 'allstar').length).toBeGreaterThanOrEqual(15);
   });
-  it('en az 20 senaryo, kimlikler benzersiz', () => {
-    expect(SCENARIOS.length).toBeGreaterThanOrEqual(20);
+  it('tüm senaryo kimlikleri benzersiz', () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
   for (const sc of SCENARIOS) {

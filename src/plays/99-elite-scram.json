@@ -1,0 +1,257 @@
+{
+  "id": "elite-scram",
+  "title": {
+    "tr": "Scram: postta geçici eşleşmeyi çıkar",
+    "en": "Scram out of the post mismatch"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Kısa savunmacı post pası gelmeden uzuna işi devredip çevreye çıkar.",
+    "en": "The guard releases to the perimeter before the entry as the big takes the post."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 9,
+          "y": 9.2
+        },
+        "O2": {
+          "x": 13,
+          "y": 6.6
+        },
+        "O3": {
+          "x": 2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 7
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 9.1,
+          "y": 3.8
+        },
+        "D2": {
+          "x": 12,
+          "y": 6.4
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 6.5
+        },
+        "D5": {
+          "x": 8.1,
+          "y": 8.7
+        }
+      },
+      "ball": "O2",
+      "arrows": [],
+      "text": {
+        "tr": "Değişim sonrası D1 postta, D5 dışarıda. Top kanatta.",
+        "en": "After a switch D1 is the post defender and D5 is outside."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.1,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 13,
+          "y": 6.6
+        },
+        "O3": {
+          "x": 2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 7
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 9.4,
+          "y": 4.1
+        },
+        "D2": {
+          "x": 12,
+          "y": 6.4
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 6.5
+        },
+        "D5": {
+          "x": 8.4,
+          "y": 5.6
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O1"
+        },
+        {
+          "type": "cut",
+          "from": "D5"
+        }
+      ],
+      "text": {
+        "tr": "Giriş pasından önce D5 içeriyi çağırarak yaklaşır.",
+        "en": "Before the entry, D5 calls the post and approaches."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.1,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 13,
+          "y": 6.6
+        },
+        "O3": {
+          "x": 2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 7
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 8,
+          "y": 7.8
+        },
+        "D2": {
+          "x": 11.8,
+          "y": 6.5
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 6.5
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 4
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "D5"
+        },
+        {
+          "type": "cut",
+          "from": "D1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D5 postu alır. D1 üstte boşalacak oyuncuya çıkar.",
+        "en": "D5 takes the post and D1 releases to the high attacker."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.1,
+          "y": 9.4
+        },
+        "O2": {
+          "x": 13,
+          "y": 6.6
+        },
+        "O3": {
+          "x": 2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 3.5,
+          "y": 7
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 3
+        },
+        "D1": {
+          "x": 7.4,
+          "y": 8.5
+        },
+        "D2": {
+          "x": 11.3,
+          "y": 6.6
+        },
+        "D3": {
+          "x": 3.2,
+          "y": 2.9
+        },
+        "D4": {
+          "x": 4.4,
+          "y": 6.5
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 4
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O2",
+          "to": "O1"
+        }
+      ],
+      "text": {
+        "tr": "Kanat posta zorlamaz; üst pas da zamanında karşılanır.",
+        "en": "The wing avoids the denied post; the high pass is also contested."
+      }
+    }
+  ],
+  "roles": {
+    "D1": {
+      "task": {
+        "tr": "D5 çağırınca dış eşleşmeyi hemen devral.",
+        "en": "Take D5’s outside player on the call."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Top hâlâ dışardayken giriş hattında erken ol.",
+        "en": "Get to the entry line while the ball is still outside."
+      }
+    }
+  },
+  "academy": "elite"
+}

@@ -1,0 +1,277 @@
+{
+  "id": "elite-xout",
+  "title": {
+    "tr": "Ters köşede X-out ve üçüncü pas",
+    "en": "X-out to the far corner and the third pass"
+  },
+  "category": "savunma",
+  "court": "half",
+  "team": "defense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Çapraz geri dönüş iki dış hattı doldurur; hücum aradaki dirsek boşluğunu okur.",
+    "en": "Cross-recovery covers two perimeter lanes while the offense reads the interior gap."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 11,
+          "y": 5.9
+        },
+        "O2": {
+          "x": 8.9,
+          "y": 10.6
+        },
+        "O3": {
+          "x": 2.8,
+          "y": 6.7
+        },
+        "O4": {
+          "x": 1.1,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 7,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 10.3,
+          "y": 5
+        },
+        "D2": {
+          "x": 8.5,
+          "y": 9.7
+        },
+        "D3": {
+          "x": 3.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 7.2,
+          "y": 4.4
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "Sürücü sağda, iki ters alıcı farklı yükseklikte.",
+        "en": "The driver is on the right with two off-ball threats at different heights."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.5,
+          "y": 2.9
+        },
+        "O2": {
+          "x": 8.9,
+          "y": 10.6
+        },
+        "O3": {
+          "x": 3.3,
+          "y": 8.4
+        },
+        "O4": {
+          "x": 1.1,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 7,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 10.1,
+          "y": 4.3
+        },
+        "D2": {
+          "x": 8.5,
+          "y": 9.7
+        },
+        "D3": {
+          "x": 3.8,
+          "y": 5.7
+        },
+        "D4": {
+          "x": 7.5,
+          "y": 2.9
+        },
+        "D5": {
+          "x": 7.6,
+          "y": 4.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "dribble",
+          "from": "O1",
+          "via": [
+            {
+              "x": 11.5,
+              "y": 4
+            }
+          ],
+          "order": 1
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": {
+        "tr": "D4 potaya yardıma gelir. O3 tepede, O4 derin köşede kalır.",
+        "en": "D4 rotates to the rim. O3 lifts and O4 stays deep."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.5,
+          "y": 2.9
+        },
+        "O2": {
+          "x": 8.9,
+          "y": 10.6
+        },
+        "O3": {
+          "x": 3.3,
+          "y": 8.4
+        },
+        "O4": {
+          "x": 1.1,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 7,
+          "y": 5.8
+        },
+        "D1": {
+          "x": 10.1,
+          "y": 4.3
+        },
+        "D2": {
+          "x": 8.5,
+          "y": 9.7
+        },
+        "D3": {
+          "x": 2.3,
+          "y": 3.2
+        },
+        "D4": {
+          "x": 5.2,
+          "y": 5.7
+        },
+        "D5": {
+          "x": 7.6,
+          "y": 4.6
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "D3"
+        },
+        {
+          "type": "cut",
+          "from": "D4"
+        }
+      ],
+      "text": {
+        "tr": "Köşe pasında D3 aşağı, D4 açık üst alıcıya koşar.",
+        "en": "D3 closes low on the skip, while D4 crosses to the high receiver."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 9.5,
+          "y": 2.9
+        },
+        "O2": {
+          "x": 8.9,
+          "y": 10.6
+        },
+        "O3": {
+          "x": 3.3,
+          "y": 8.4
+        },
+        "O4": {
+          "x": 1.1,
+          "y": 2.1
+        },
+        "O5": {
+          "x": 5.8,
+          "y": 5.4
+        },
+        "D1": {
+          "x": 10.1,
+          "y": 4.3
+        },
+        "D2": {
+          "x": 8.5,
+          "y": 9.7
+        },
+        "D3": {
+          "x": 2,
+          "y": 2.8
+        },
+        "D4": {
+          "x": 4.1,
+          "y": 7.5
+        },
+        "D5": {
+          "x": 7.7,
+          "y": 4.4
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "pass",
+          "from": "O4",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "İki dış hedef tutulurken O5 dirsekten üçüncü açı olur.",
+        "en": "With both perimeter targets covered, O5 appears in the elbow gap."
+      }
+    }
+  ],
+  "roles": {
+    "D3": {
+      "task": {
+        "tr": "Uzak köşeye yakınsan ilk kapanışı çağır.",
+        "en": "Call the first closeout if you are nearer the far corner."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Çemberden çıkınca D3’ün bıraktığı üst alıcıyı al.",
+        "en": "Take the high receiver left by D3 as you leave the rim."
+      }
+    }
+  },
+  "academy": "elite"
+}

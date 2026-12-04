@@ -1,0 +1,256 @@
+{
+  "id": "elite-ghost",
+  "title": {
+    "tr": "Ghost ve değişim finti",
+    "en": "Ghost screen against early switch"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Temas olmadan açılan perdeci, savunmanın erken değişim kararını görünür kılar.",
+    "en": "A ghost without contact exposes the defense’s early switch."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 7.5,
+          "y": 10.8
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 11.1,
+          "y": 8.2
+        },
+        "O5": {
+          "x": 5.6,
+          "y": 4
+        },
+        "D1": {
+          "x": 7.8,
+          "y": 9.7
+        },
+        "D2": {
+          "x": 12.5,
+          "y": 3.1
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3
+        },
+        "D4": {
+          "x": 10.3,
+          "y": 7.5
+        },
+        "D5": {
+          "x": 6.5,
+          "y": 3.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O4 top perdesine gidiyormuş gibi yürür.",
+        "en": "O4 approaches as if to screen the ball."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 7.2,
+          "y": 11.1
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 9.1,
+          "y": 9.8
+        },
+        "O5": {
+          "x": 5.6,
+          "y": 4
+        },
+        "D1": {
+          "x": 8.4,
+          "y": 10.5
+        },
+        "D2": {
+          "x": 12.5,
+          "y": 3.1
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3
+        },
+        "D4": {
+          "x": 9.4,
+          "y": 8.8
+        },
+        "D5": {
+          "x": 6.5,
+          "y": 3.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "dribble",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "D1 yaklaşan perdeye yüklenir. O4 henüz temasa girmedi.",
+        "en": "D1 loads toward the screen before any contact."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.2,
+          "y": 9.7
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 11.3,
+          "y": 9.5
+        },
+        "O5": {
+          "x": 5.6,
+          "y": 4
+        },
+        "D1": {
+          "x": 7.3,
+          "y": 10.1
+        },
+        "D2": {
+          "x": 12.5,
+          "y": 3.1
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3
+        },
+        "D4": {
+          "x": 8.7,
+          "y": 9.5
+        },
+        "D5": {
+          "x": 6.5,
+          "y": 3.6
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "dribble",
+          "from": "O1"
+        }
+      ],
+      "text": {
+        "tr": "O4 dışa kaçar; D4 bir an daha topa bakar.",
+        "en": "O4 ghosts to the arc; D4 watches the ball for another beat."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.2,
+          "y": 9.7
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 2.4
+        },
+        "O3": {
+          "x": 1.5,
+          "y": 2.6
+        },
+        "O4": {
+          "x": 11.3,
+          "y": 9.5
+        },
+        "O5": {
+          "x": 5.6,
+          "y": 4
+        },
+        "D1": {
+          "x": 6.9,
+          "y": 8.5
+        },
+        "D2": {
+          "x": 12.5,
+          "y": 3.1
+        },
+        "D3": {
+          "x": 2.9,
+          "y": 3
+        },
+        "D4": {
+          "x": 10.3,
+          "y": 9.1
+        },
+        "D5": {
+          "x": 6.5,
+          "y": 3.6
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "O1 dışarı bırakır. D4 erken dönseydi O1 ters sürüşe gidebilirdi.",
+        "en": "O1 finds the pop. An earlier D4 recovery would have opened the reject."
+      }
+    }
+  ],
+  "roles": {
+    "O4": {
+      "task": {
+        "tr": "Temas aramadan açık yay noktasına çık.",
+        "en": "Pop to the open arc without making contact."
+      }
+    },
+    "D1": {
+      "task": {
+        "tr": "Perde çağrısını duy ama topu teslim etmeden önce rolü doğrula.",
+        "en": "Hear the screen call and confirm the switch before releasing the ball."
+      }
+    }
+  },
+  "academy": "elite"
+}

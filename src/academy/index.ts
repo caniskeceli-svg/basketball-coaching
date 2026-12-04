@@ -23,6 +23,11 @@ import { proOffense } from './content/pro/offense';
 import { proDefense } from './content/pro/defense';
 import { proGame } from './content/pro/game';
 import { proTeam } from './content/pro/team';
+import { eliteFoundation } from './content/elite/foundation';
+import { eliteOffense } from './content/elite/offense';
+import { eliteDefense } from './content/elite/defense';
+import { eliteGame } from './content/elite/game';
+import { eliteAnalysis } from './content/elite/analysis';
 import { PRACTICE } from './content/practice';
 import type { AcademyId, Lesson, LessonInfo } from './types';
 
@@ -37,6 +42,7 @@ function assemble(): LessonInfo[] {
     rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rs10, rs11,
     as1, as2, as3, as4, as5, as6, as7, as8, as9, as10, as11, as12, foundationLessons, setLessons,
     proFoundation, proOffense, proDefense, proGame, proTeam,
+    eliteFoundation, eliteOffense, eliteDefense, eliteGame, eliteAnalysis,
   ];
   for (const l of levels.flat()) {
     if (!byUnit.has(l.unit)) byUnit.set(l.unit, []);

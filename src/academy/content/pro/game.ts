@@ -139,7 +139,7 @@ export const proGame = [
       T('FIBA’da takım bir periyotta dört takım faulünden sonra ceza durumuna girer. Sonraki şut dışı kişisel faullerde, hücum kontrol faulü istisnasıyla serbest atış riski vardır.', 'Under FIBA a team enters the penalty after four team fouls in the quarter. A subsequent personal foul away from a shot can yield free throws, subject to the team-control exception.'),
       T('Dört takım faulün var, top oyuncusu uzakta. Savunma tercihin?', 'Your team has four fouls and the ball is away from the rim. What defensive choice?'),
       [T('Ayakla karşıla ve pası zorlaştır.', 'Contain with feet and challenge the pass.'), T('Dengeli duruş gereksiz serbest atış riskini azaltır.', 'A balanced stance avoids giving away free throws unnecessarily.')],
-      [T('Topa arkadan uzan.', 'Reach across from behind.'), T('Temas faulü rakibe şut çekmeden sayı şansı verebilir.', 'Contact can grant free throws without a field-goal attempt.')], { articles: '41.1, 41.2' }),
+      [T('Topa arkadan uzan.', 'Reach across from behind.'), T('Temas faulü rakibe şut çekmeden sayı şansı verebilir.', 'Contact can grant free throws without a field-goal attempt.')], { articles: '42.1, 42.2' }),
     d('yardim-sahte-goz', T('Yardım adımı gerçek mi?', 'Did the helper actually commit?'),
       T('Savunma fintini ve gövdeyle tamamlanan yardımı ayırır.', 'Distinguish a stunt from fully committed help.'),
       T('El ve baş gösterişi bir pası erken çıkarmaya zorlayabilir. Yardımın gerçek olup olmadığını gövde ve iki ayağın sürüş hattına geçmesinden oku.', 'A hand or head fake may bait a premature pass. See whether the helper’s torso and feet actually enter the driving lane.'),

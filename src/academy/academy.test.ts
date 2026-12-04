@@ -8,13 +8,13 @@ describe('akademi içeriği', () => {
     const issues = validateLessons(LESSONS);
     expect(issues.map((i) => `${i.lesson}: ${i.msg}`)).toEqual([]);
   });
-  it('Rookie, Rising ve Pro 105, All-Star 117 tamamlanabilir ders içeriyor', () => {
+  it('dört akademi 105, All-Star 117 tamamlanabilir ders içeriyor', () => {
     const r = academyReport(LESSONS);
     expect(r.find((x) => x.id === 'rookie')).toMatchObject({ total: 105, real: 105 });
     expect(r.find((x) => x.id === 'rising')).toMatchObject({ total: 105, real: 105 });
     expect(r.find((x) => x.id === 'allstar')).toMatchObject({ total: 117, real: 117 });
     expect(r.find((x) => x.id === 'pro')).toMatchObject({ total: 105, real: 105 });
-    expect(r.find((x) => x.id === 'elite')?.total).toBe(0);
+    expect(r.find((x) => x.id === 'elite')).toMatchObject({ total: 105, real: 105 });
   });
   it('All-Star eklerinde sekiz temel beceri, dört set ve ayrı değerlendirme bulunur', () => {
     const added = lessonsOf('allstar').filter((lesson) => ['as13', 'as14'].includes(lesson.unit));
@@ -36,5 +36,12 @@ describe('akademi içeriği', () => {
     const rk = lessonsOf('rookie');
     expect(rk.map((l) => l.order)).toEqual(rk.map((_, i) => i + 1));
     expect(new Set(rk.map((l) => l.cat)).size).toBe(12);
+  });
+  it.each(['pro', 'elite'] as const)('%s 12 konu ve çeşitli etkileşimler içeriyor', (academy) => {
+    const list = lessonsOf(academy);
+    expect(new Set(list.map((lesson) => lesson.cat)).size).toBe(12);
+    expect(list.map((lesson) => lesson.order)).toEqual(list.map((_, index) => index + 1));
+    const types = new Set(list.flatMap((lesson) => lesson.blocks.map((block) => block.t)));
+    expect([...types]).toEqual(expect.arrayContaining(['learn', 'watch', 'choice', 'order', 'pass', 'scenario', 'drill']));
   });
 });

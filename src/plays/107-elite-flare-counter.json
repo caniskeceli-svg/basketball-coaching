@@ -1,0 +1,265 @@
+{
+  "id": "elite-flare-counter",
+  "title": {
+    "tr": "Flare değişimine alttan kesiş",
+    "en": "Cut below an early flare switch"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "Dış çıkışa yüklenen iki savunmacının arkasında iç kat penceresi oluşur.",
+    "en": "Two defenders load toward the outside exit and expose the cut behind them."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 6.4,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 9.7,
+          "y": 8.6
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 12.7,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 11.3,
+          "y": 7.5
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 9.2,
+          "y": 7.5
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 11.6,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 12,
+          "y": 7
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O5 dış açılmaya perde kurmaya hazırlanır.",
+        "en": "O5 prepares a flare screen for the outside exit."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.4,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 10,
+          "y": 9.9
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 12.7,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 10.9,
+          "y": 8.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 10.6,
+          "y": 10.2
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 11.6,
+          "y": 3.1
+        },
+        "D5": {
+          "x": 12,
+          "y": 8.7
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "D2 ve D5 dış koridorda erken eşleşmeye yönelir.",
+        "en": "D2 and D5 step toward an early exchange outside."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.4,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 8.8,
+          "y": 5
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 12.7,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 10.9,
+          "y": 8.8
+        },
+        "D1": {
+          "x": 6.6,
+          "y": 9.6
+        },
+        "D2": {
+          "x": 9.9,
+          "y": 8.5
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 10,
+          "y": 3.4
+        },
+        "D5": {
+          "x": 11.4,
+          "y": 7.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2",
+          "via": [
+            {
+              "x": 9.1,
+              "y": 8.1
+            }
+          ],
+          "order": 1
+        }
+      ],
+      "text": {
+        "tr": "O2 üst çıkışı bırakıp alttaki boş bölgeye yönelir.",
+        "en": "O2 leaves the high exit and cuts into the low gap."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 6.4,
+          "y": 10.6
+        },
+        "O2": {
+          "x": 8.3,
+          "y": 3.1
+        },
+        "O3": {
+          "x": 2.2,
+          "y": 2.3
+        },
+        "O4": {
+          "x": 12.7,
+          "y": 2.6
+        },
+        "O5": {
+          "x": 10.9,
+          "y": 8.8
+        },
+        "D1": {
+          "x": 7.1,
+          "y": 8.5
+        },
+        "D2": {
+          "x": 9.9,
+          "y": 8.5
+        },
+        "D3": {
+          "x": 3.4,
+          "y": 3.1
+        },
+        "D4": {
+          "x": 9.1,
+          "y": 3.5
+        },
+        "D5": {
+          "x": 11.4,
+          "y": 7.5
+        }
+      },
+      "ball": "O2",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O2"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O2",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "Top savunmanın sırtına iner, düşük yardım dönmeye çalışır.",
+        "en": "The pass drops behind the coverage and low help tries to recover."
+      }
+    }
+  ],
+  "roles": {
+    "O2": {
+      "task": {
+        "tr": "Dış rotayı göster, üst yük gelirse alttan kes.",
+        "en": "Show the flare and cut below the early switch."
+      }
+    },
+    "D5": {
+      "task": {
+        "tr": "Dış değişimde üçüncü oyuncuya iç boşluğu söyle.",
+        "en": "Call interior help if you switch to the flare."
+      }
+    }
+  },
+  "academy": "elite"
+}

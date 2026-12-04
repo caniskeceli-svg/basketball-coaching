@@ -1,0 +1,267 @@
+{
+  "id": "elite-short-roll-lob",
+  "title": {
+    "tr": "Kısa devrilmeden dipte ikiye bir",
+    "en": "Short roll into a low two-on-one"
+  },
+  "category": "set",
+  "court": "half",
+  "team": "offense",
+  "difficulty": 3,
+  "summary": {
+    "tr": "İlk baskı aşılınca kısa devrilen, düşük yardımın adımına göre şut ya da dip pası görür.",
+    "en": "The short roller beats pressure and reads the low defender for a finish or a dump-off."
+  },
+  "steps": [
+    {
+      "players": {
+        "O1": {
+          "x": 8,
+          "y": 10.5
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 5.7
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 7.1
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 2.3
+        },
+        "O5": {
+          "x": 9.1,
+          "y": 8.6
+        },
+        "D1": {
+          "x": 8.1,
+          "y": 9.5
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.3
+        },
+        "D4": {
+          "x": 5.8,
+          "y": 3.2
+        },
+        "D5": {
+          "x": 9.4,
+          "y": 7.5
+        }
+      },
+      "ball": "O1",
+      "arrows": [],
+      "text": {
+        "tr": "O4 dipte ayrışır; O5 top perdesine hazırlanır.",
+        "en": "O4 holds the low spot while O5 prepares to screen."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.7,
+          "y": 10.3
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 5.7
+        },
+        "O3": {
+          "x": 2.1,
+          "y": 7.1
+        },
+        "O4": {
+          "x": 5.2,
+          "y": 2.3
+        },
+        "O5": {
+          "x": 9.6,
+          "y": 9.5
+        },
+        "D1": {
+          "x": 9.2,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 3.6,
+          "y": 6.3
+        },
+        "D4": {
+          "x": 6.3,
+          "y": 3.8
+        },
+        "D5": {
+          "x": 10.4,
+          "y": 9.3
+        }
+      },
+      "ball": "O1",
+      "arrows": [
+        {
+          "type": "screen",
+          "from": "O5"
+        },
+        {
+          "type": "dribble",
+          "from": "O1",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "İki savunmacı topa çıkınca düşük alan iki tehdit kalır.",
+        "en": "Two defenders jump the ball, creating two threats low."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.7,
+          "y": 10.3
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 5.7
+        },
+        "O3": {
+          "x": 2.9,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 5,
+          "y": 1.9
+        },
+        "O5": {
+          "x": 7.6,
+          "y": 5
+        },
+        "D1": {
+          "x": 9.2,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 4.1,
+          "y": 5.8
+        },
+        "D4": {
+          "x": 6.9,
+          "y": 4.1
+        },
+        "D5": {
+          "x": 10.4,
+          "y": 9.3
+        }
+      },
+      "ball": "O5",
+      "arrows": [
+        {
+          "type": "cut",
+          "from": "O5"
+        },
+        {
+          "type": "cut",
+          "from": "O4"
+        },
+        {
+          "type": "cut",
+          "from": "O3"
+        },
+        {
+          "type": "pass",
+          "from": "O1",
+          "to": "O5",
+          "order": 2
+        }
+      ],
+      "text": {
+        "tr": "O5 yüzü çembere dönük yakalar. D4 onu karşılamak için yükselir.",
+        "en": "O5 catches facing the rim. D4 steps up to meet the ball."
+      }
+    },
+    {
+      "players": {
+        "O1": {
+          "x": 10.7,
+          "y": 10.3
+        },
+        "O2": {
+          "x": 13.7,
+          "y": 5.7
+        },
+        "O3": {
+          "x": 2.9,
+          "y": 5.6
+        },
+        "O4": {
+          "x": 5,
+          "y": 1.9
+        },
+        "O5": {
+          "x": 7.6,
+          "y": 5
+        },
+        "D1": {
+          "x": 9.2,
+          "y": 10.4
+        },
+        "D2": {
+          "x": 12.2,
+          "y": 5.3
+        },
+        "D3": {
+          "x": 4.3,
+          "y": 4.3
+        },
+        "D4": {
+          "x": 7.2,
+          "y": 4.4
+        },
+        "D5": {
+          "x": 10.4,
+          "y": 9.3
+        }
+      },
+      "ball": "O4",
+      "arrows": [
+        {
+          "type": "pass",
+          "from": "O5",
+          "to": "O4"
+        }
+      ],
+      "text": {
+        "tr": "Dipteki O4 D4’ün arkasına kısa pas alır.",
+        "en": "O4 receives low behind the helper."
+      }
+    }
+  ],
+  "roles": {
+    "O5": {
+      "task": {
+        "tr": "Topu alırken çembere bak ve son yardımı oku.",
+        "en": "Catch facing the rim and read the last helper."
+      }
+    },
+    "D4": {
+      "task": {
+        "tr": "Çıkarken alçak alıcıyı çağır.",
+        "en": "Call the low receiver as you step up."
+      }
+    }
+  },
+  "academy": "elite"
+}

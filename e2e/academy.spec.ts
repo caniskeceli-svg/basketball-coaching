@@ -19,19 +19,16 @@ test('ilk sekmede yenileme yapmadan internetsiz ders açılır', async ({ page, 
   expect(errors).toEqual([]);
 });
 
-test('akademi yolları genişleyen All-Star ve Pro derslerini gösterir', async ({ page }) => {
+test('beş akademinin tamamı erişilebilir ve dersleri gösterir', async ({ page }) => {
   const errs = collectErrors(page);
   await onboard(page);
   await page.goto('./#/ogren');
   await expect(page.locator('.academy-card')).toHaveCount(5);
   await expect(page.locator('.academy-card').first()).toContainText('0/105');
-  await expect(page.locator('.academy-planned')).toHaveCount(1);
-  for (const [a, total] of [['rookie', 105], ['rising', 105], ['allstar', 117], ['pro', 105]] as const) {
+  for (const [a, total] of [['rookie', 105], ['rising', 105], ['allstar', 117], ['pro', 105], ['elite', 105]] as const) {
     await page.goto(`./#/ogren/a/${a}`);
     await expect(page.locator('.path-nodes .node')).toHaveCount(total);
   }
-  await page.goto('./#/ogren/a/elite');
-  await expect(page.locator('.planned')).toBeVisible();
   expect(errs).toEqual([]);
   const scrollW = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(scrollW).toBeLessThanOrEqual(1);

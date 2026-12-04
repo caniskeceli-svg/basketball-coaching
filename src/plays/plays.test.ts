@@ -22,10 +22,12 @@ const base = {
 };
 
 describe('oyun şeması', () => {
-  it('Faz 2B hedefi: en az 75 hazır taktik (Rising ≥ 15, All-Star ≥ 15 yeni)', () => {
-    expect(BUILTIN_PLAYS.length).toBeGreaterThanOrEqual(75);
+  it('en az 110 benzersiz taktik ve iki ileri akademiye 30 yeni animasyon', () => {
+    expect(BUILTIN_PLAYS.length).toBeGreaterThanOrEqual(110);
+    expect(new Set(BUILTIN_PLAYS.map((play) => play.id)).size).toBe(BUILTIN_PLAYS.length);
     expect(BUILTIN_PLAYS.filter((p) => p.academy === 'rising').length).toBeGreaterThanOrEqual(15);
     expect(BUILTIN_PLAYS.filter((p) => p.academy === 'allstar').length).toBeGreaterThanOrEqual(15);
+    expect(BUILTIN_PLAYS.filter((p) => p.academy === 'pro' || p.academy === 'elite')).toHaveLength(30);
   });
   it('geçerli bir oyunu kabul eder ve varsayılanları doldurur', () => {
     const p = playSchema.parse(base);
