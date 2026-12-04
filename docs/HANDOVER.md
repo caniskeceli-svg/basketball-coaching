@@ -1,5 +1,13 @@
 # Devir Kaydı
 
+## 4 Aralık 2026 · Claude Code · Faz 3 Game Center
+
+- **Araç ve dal** Claude Code, bulut kapsayıcısı. `claude/faz-3-game-center`, başlangıç `a27753e`. `main`, Pages ve canlı Supabase'e dokunulmadı. Gerçek kullanıcı verisi ve gizli anahtar kullanılmadı.
+- **Değişiklik** `#/oyunlar` Oyun Salonu oldu. Ortak Game SDK (`src/gamecenter/`), 21 yeni oyun (7 arcade/sokak, 8 taktik, 6 beceri), eski 9 mini oyun ve Sen Savun salona bağlandı; toplam 31 ayrı oyun. Kayıtlar `progress` içinde `gc:` anahtarlarıyla, platform olayları oturum UUID'siyle tutulur. Duraklatılmış ve arka plandaki süre aktif süreye sayılmaz. Retro Hoops hoops88 (MIT) mekaniğinden uyarlandı; lonski67/hoops kullanılmadı. [Faz 3 teslimi](RELEASE_PHASE_3.md) · [Karar](DECISIONS.md#2026-12-04--game-center-kayıtları-ve-lisans-sınırı)
+- **Test** Vitest 994, Playwright 49 (5 atlandı), Platform sunucu 10 (tarayıcı dahil), aile sunucu 11 (1 atlandı). 537 ders, 110 taktik, 74 senaryo doğrulandı. Platform tarayıcı testindeki servis çalışanı beklemesinin gerçekte beklemediği bulundu ve düzeltildi. Kod adayı `1f06bc5` için GitHub Actions başarılı. [CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47351759400) Fiziksel telefon, gerçek ses ve PWA güncelleme bildirimi provası yapılmadı.
+- **Önizleme** Gizli claude.ai önizlemesi, sentetik yerel veri, Supabase bağlantısı yok: https://claude.ai/artifact/2mWac9JGnGJGdETjRfW46r
+- **Sıradaki** Faz 3 yayın değerlendirmesi kullanıcıda. Kabul ölçütleri: fiziksel telefonda dokunma tuşları, yatay düzen ve ses; Faz 2C üretim yedeği ve migration kararıyla birlikte yayın sırası; eski beceri oyunlarının iç mekanik iyileştirmesi ve tuval metinlerinin İngilizcesi isteğe bağlı takip. Faz 4 ve 5 başlatılmadı.
+
 ## 4 Aralık 2026 · Codex · Faz 2C yayın beklemesi ve Faz 3 devri
 
 - **Yayın durumu** Kullanıcı fiziksel telefon denemesini erteledi ve Faz 2C canlı yayınını beklemeye aldı. Canlı `main` ve Pages `4fda491`. Üretimde şema, izin veya veri değişikliği yapılmadı. [Önceki Pages dağıtımı](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47321613645)

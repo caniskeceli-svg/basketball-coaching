@@ -90,6 +90,7 @@ Ticari oyunlardan kod, karakter, görsel, ses, marka veya seviye alınmadı. Adl
 
 | Kontrol | Sonuç |
 |---|---|
+| GitHub Actions | Kod adayı `1f06bc5`: tip, lint, Vitest, derleme ve Playwright başarılı. [Koşu](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47351759400) |
 | `npx tsc --noEmit`, `npm run lint` | Temiz |
 | Vitest | 33 dosya, 994 test geçti. Yeni: her SDK oyunu iki tohumla botla sonuna kadar oynanır; boşta oynama düşük puan alır; 2 kişilik modlar başlar ve biter; kayıt tekilliği, cihazlar arası toplama, eski rekor uyumu, favori ve sunucu birleştirme. |
 | Akademi envanteri | 537 ders (105 + 105 + 117 + 105 + 105), 110 taktik, 74 maç senaryosu, doğrulama temiz |
@@ -100,6 +101,10 @@ Ticari oyunlardan kod, karakter, görsel, ses, marka veya seviye alınmadı. Adl
 | Ekran kontrolü | 21 oyun 360 px dikey telefonda, 3 oyun yatay telefonda, salon ve 3 oyun masaüstünde görüntülendi; taşma ve sayfa hatası yok |
 
 Platform tarayıcı testindeki düzeltme: servis çalışanı beklemesi `async` koşul kullandığı için fiilen beklemiyordu; yeni oyun dosyalarıyla önbellek kurulumu uzayınca yarış görünür oldu. Koşul eşzamanlı hale getirildi. Başlangıç commit'inde aynı test geçiyordu, değişiklikten sonra iki ardışık koşuda geçti.
+
+## Önizleme
+
+Gizli claude.ai önizlemesi: https://claude.ai/artifact/2mWac9JGnGJGdETjRfW46r. Paket `BASE_PATH=./` ve boş Supabase değişkenleriyle derlendi; üretim adresi ve anahtarı pakette yok. Veriler yalnız tarayıcıda, sentetik profille tutulur. Bağlantı yalnız sahibine açıktır; başkasıyla paylaşmak claude.ai paylaşım menüsünden yapılır.
 
 ## Bilinen sınırlar
 
