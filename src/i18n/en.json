@@ -1065,7 +1065,11 @@
       }
     },
     "replay": "Play again",
-    "flowBest": "Your best in this flow: {n}%"
+    "flowBest": "Your best in this flow: {n}%",
+    "now": "Now {n}%.",
+    "stars": "{n} stars",
+    "level": "Level: {level}.",
+    "levelUp": "Play at normal speed without the hint to count as hard."
   },
   "tour": {
     "title": "Let's meet the positions",
@@ -2157,6 +2161,303 @@
       "off": "Offensive positioning",
       "def": "Defensive positioning",
       "karar": "Decision-making"
+    }
+  },
+  "gc": {
+    "title": "Game Center",
+    "lead": "Tactics, skills, arcade, street and two-player games. Play, beat your best, discover new games.",
+    "gamesCount": "games",
+    "xpShort": "game XP",
+    "achShort": "achievements",
+    "xpNote": "XP and achievements are in-game feedback, not a measure of real athletic ability.",
+    "search": "Search games",
+    "searchPh": "Search games…",
+    "categories": "Categories",
+    "recent": "Recently played",
+    "suggest": "Suggested for you",
+    "featured": "Featured",
+    "records": "My records",
+    "allGames": "All games",
+    "noFav": "No favorites yet: add some with ☆ on the cards.",
+    "noMatch": "No game matches your search.",
+    "new": "New",
+    "bestShort": "Best {n}",
+    "playedShort": "{n}×",
+    "fav": "Add to favorites",
+    "unfav": "Remove from favorites",
+    "likeDesc": "Story mode: chapter-by-chapter shooting adventures.",
+    "funderDesc": "A space match story: shooting chapter by chapter.",
+    "notFound": "Game not found.",
+    "back": "Back to the Game Center",
+    "how": "How to play",
+    "space": "Space",
+    "p2": "player 2",
+    "difficulty": "Difficulty",
+    "players": "Players",
+    "statsLine": "Your best {best} · played {played} times",
+    "loadError": "The game could not load. Check your connection and try again.",
+    "start": "Start",
+    "loading": "Loading…",
+    "pause": "Pause",
+    "paused": "Paused",
+    "resume": "Resume",
+    "restart": "Restart",
+    "quit": "Back to Game Center",
+    "score": "{n} points",
+    "winner": "Player {n} wins!",
+    "won": "You won!",
+    "lost": "Not this time, try again!",
+    "newRecord": "New personal best!",
+    "xp": "+{n} game XP",
+    "again": "Play again",
+    "cat": {
+      "all": "All",
+      "fav": "Favorites",
+      "taktik": "Tactics",
+      "beceri": "Skills",
+      "arcade": "Arcade",
+      "sokak": "Street",
+      "ikiKisilik": "Two players"
+    },
+    "diff": {
+      "1": "Easy",
+      "2": "Medium",
+      "3": "Hard"
+    },
+    "playersN": {
+      "1": "1 player",
+      "2": "2 players"
+    },
+    "hud": {
+      "p1": "Player 1",
+      "p2": "Player 2",
+      "time": "Time",
+      "score": "Score",
+      "combo": "Combo",
+      "us": "Us",
+      "them": "Them",
+      "shot": "Shot clock",
+      "you": "You",
+      "rival": "Rival",
+      "boss": "Boss",
+      "mod": "Rule",
+      "balls": "Balls",
+      "mult": "Multiplier",
+      "rally": "Rally",
+      "round": "Round",
+      "steals": "Steals",
+      "spot": "Spot",
+      "wins": "Wins",
+      "makes": "Makes",
+      "streak": "Streak"
+    },
+    "action": {
+      "left": "left",
+      "right": "right",
+      "up": "up",
+      "down": "down",
+      "shoot": "shoot",
+      "a": "pass / crossover / steal",
+      "b": "shoot / block",
+      "c": "turbo",
+      "s": "special move",
+      "ok": "confirm",
+      "launch": "launch",
+      "smash": "smash hit",
+      "pass": "pass",
+      "drive": "drive",
+      "finish": "finish at the rim",
+      "m1": "pass to 2",
+      "m2": "pass to 3",
+      "m3": "pass to 4",
+      "d1": "defender 1",
+      "d2": "defender 2",
+      "d3": "defender 3",
+      "d4": "defender 4",
+      "d5": "defender 5",
+      "o1": "player 1",
+      "o2": "player 2",
+      "o3": "player 3",
+      "o4": "player 4",
+      "o5": "player 5",
+      "go": "use the screen",
+      "roll": "pass to the roller",
+      "pull": "pull-up jumper",
+      "reject": "reject the screen",
+      "stay": "stay",
+      "chance": "chance",
+      "focus": "focus / shoot",
+      "box": "box out",
+      "jump": "jump",
+      "p1": "jump + arm",
+      "p2": "jump + arm"
+    },
+    "stat": {
+      "p1": "Player 1",
+      "p2": "Player 2",
+      "makes": "Makes",
+      "shots": "Shots",
+      "supers": "Super shots",
+      "bestCombo": "Best combo",
+      "points": "Points",
+      "against": "Points against",
+      "dunks": "Dunks",
+      "steals": "Steals",
+      "threes": "Deep makes",
+      "ankles": "Ankle-breakers",
+      "specials": "Special moves",
+      "bosses": "Bosses beaten",
+      "missions": "Missions",
+      "hoops": "Hoop targets",
+      "multiplier": "Multiplier",
+      "bestRally": "Longest rally",
+      "smashes": "Smash hits",
+      "goodSpots": "Perfect spots",
+      "correct": "Correct calls",
+      "rounds": "Rounds",
+      "passes": "Passes",
+      "helps": "Correct helps",
+      "recovers": "Correct rotations",
+      "bestStreak": "Best streak",
+      "perfectTiming": "Perfect timing",
+      "allowed": "Man left open",
+      "lettersYou": "Your letters",
+      "lettersRival": "Rival letters",
+      "spots": "Spots",
+      "chances": "Chance shots",
+      "wins": "Won",
+      "cases": "Cases",
+      "rebounds": "Rebounds",
+      "boxOutSeconds": "Box-out (s)",
+      "catches": "Catches",
+      "fakesIgnored": "Fakes ignored",
+      "errors": "Errors"
+    },
+    "ach": {
+      "gc-first": "First game",
+      "gc-ten": "Played 10 games",
+      "gc-fifty": "Played 50 games",
+      "gc-explorer": "Explorer: 5 different games",
+      "gc-allcats": "A game from every category",
+      "gc-record": "Beat a personal best",
+      "gc-hard": "Strong game on hard",
+      "jam-onfire": "On fire!",
+      "jam-dunk3": "3 dunks in one game",
+      "street-ankle": "Ankle-breaker",
+      "street-shutout": "11 to nothing",
+      "crazy-sweep": "A crazy 5-0 win",
+      "retro-super": "Super shot",
+      "retro-combo5": "5x combo",
+      "pinball-basket": "Pinball hoop",
+      "pong-rally": "A 12-hit rally",
+      "boss-all": "Beat all three bosses"
+    },
+    "games": {
+      "jam-arena": {
+        "title": "Jam Arena",
+        "desc": "Original 2-on-2 arcade: turbo, dunks, catching fire!",
+        "how": "A 2-minute game. Run with the arrows, ⇄ passes to your teammate or steals on defense, ● shoots or jumps to block, ⚡ is turbo. Hold turbo near the rim and press ● to DUNK. Score 3 in a row and you CATCH FIRE: better shooting and speed. After a change of possession, clear the ball past the arc first."
+      },
+      "street-battle": {
+        "title": "Street Battle",
+        "desc": "1-on-1 street ball: crossovers, ankle-breakers, special move.",
+        "how": "Play to 11: 1 inside, 2 from deep; the scorer keeps the ball. ⇄ crossover: if the defender in front bites, they stumble and your Street meter fills. When it is full, ★ is your special move: the defender falls. Difficulty picks the rival: Wind (fast), Wall (shot blocker), Tiger (ball thief)."
+      },
+      "crazy-basket": {
+        "title": "Crazy Basketball",
+        "desc": "One-button, physics-based silly basketball. Two players can play.",
+        "how": "Each player has one button: press → jump and raise your arm. Touch the ball with your arm up to grab it; it flies when the arm reaches the top or you let go. The release moment decides the shot. After each basket a surprise rule kicks in (moon gravity, giant ball, bouncy ball, fast arms). First to 5 wins."
+      },
+      "retro-hoops": {
+        "title": "Retro Hoops",
+        "desc": "Neon retro shooting cabinet: power meter, super shot, combos.",
+        "how": "60 seconds. Walk with ◀ ▶, set the arc with ⤴ ⤵, hold ● (the power meter swings) and release. A swish is 3, a regular basket 2; bank it off a side wall for a SUPER SHOT +5. Makes in a row grow your combo and the hoop starts sliding. In the 2-player duel you share one hoop."
+      },
+      "basket-pinball": {
+        "title": "Basket Pinball",
+        "desc": "Basketball pinball: flippers, bumpers, a hoop target.",
+        "how": "Hold ▼ and release to launch. ◀ ▶ are the flippers (or tap the left/right half of the screen). Bumpers score; dropping the ball through the top hoop scores big and builds a combo. Light all B-A-S-K-E-T lanes to raise the multiplier. You have 3 balls."
+      },
+      "basket-pong": {
+        "title": "Basketball Pong",
+        "desc": "Fast reflexes: slide your defender and keep the ball away from your hoop.",
+        "how": "Slide your defender with ◀ ▶ (or drag). If the ball gets past you into your hoop, your opponent scores. Press ● as you hit it for a smash: faster with a sharper angle. Hitting with the edge sends the ball at an angle. First to 7 wins."
+      },
+      "boss-battle": {
+        "title": "Boss Battle",
+        "desc": "Three boss rivals, three different missions.",
+        "how": "Three 1-on-1 boss fights in a row, first to 5. Each of your baskets drains the boss's health. The Thief keeps coming for the ball (mission: at most 2 turnovers), the Giant guards the rim (mission: 2 outside makes), the Shadow mirrors you (mission: make him stumble once). Controls are the same as Street Battle."
+      },
+      "bos-alan": {
+        "title": "Open Space Hunter",
+        "desc": "Off-ball positioning: find space, open the passing lane.",
+        "how": "You are the player with the yellow ring. Drag and drop him before time runs out (or use the arrows and ✔). Points come from the court: at least 3.5 m from teammates, an open passing lane from the ball, outside the paint. In “drive coming” rounds you must also clear the driver's lane. Your defender follows you."
+      },
+      "pas-sut-surus": {
+        "title": "Pass, Shoot or Drive?",
+        "desc": "Make the right call against a moving defense.",
+        "how": "You have the ball and the defenders are moving. ● Shoot: if the closest defender is far and you are in range. ⇧ Drive: if no defender is in the lane to the rim. ➶ Pass: to an open teammate (tap to choose). You are scored on the situation at the moment you decide; early, correct decisions earn a bonus."
+      },
+      "sayisal-ustunluk": {
+        "title": "Numbers Advantage",
+        "desc": "2-on-1 and 3-on-2: read the defender, decide at the right moment.",
+        "how": "You have the ball and you are heading to the rim. The defender commits at some moment (the ! mark). If he comes to you, pass to your runner (tap the teammate or ➶). If he goes to the runner, finish at the rim (tap the basket or ●). Decide too early and the defender reads you."
+      },
+      "baskidan-kurtul": {
+        "title": "Beat the Press",
+        "desc": "Inbound the ball safely under pressure.",
+        "how": "You are inbounding from the baseline. Teammates cut while defenders deny the lanes. Before 5 seconds run out, tap a teammate whose lane is open (green line). A pass into a closed lane is a turnover. Short and safe is best."
+      },
+      "takimini-kurtar": {
+        "title": "Save Your Team",
+        "desc": "Help defense and recovery: who helps, who rotates?",
+        "how": "You are the blue team. An attacker has beaten his man and is driving. 1) Pick the right helper (the help-side defender closest to the drive). 2) When the ball goes to the player the helper left, rotate the defender closest to him. Tap or use keys 1–5."
+      },
+      "seti-hatirla": {
+        "title": "Remember the Set",
+        "desc": "Watch a real play, then rebuild its moves in order.",
+        "how": "One of the app's real plays runs; watch closely (▶ skips). Then tap, in order, the player who makes each next move (pass, cut, drive, screen). Three mistakes end the set. On easy, the type of move is shown as a hint."
+      },
+      "perde-ustasi": {
+        "title": "Screen Master",
+        "desc": "Pick and roll: timing and reading the defense.",
+        "how": "Wait while the screener comes. When the screen is set and the green ring lights up, press ●: go early and the screen is moving, go late and the defender gets over it. Then read the defense: HEDGE → pass to the roller (➶), DROP → pull-up jumper (◎), SWITCH → drive (⇧), side closed (ice) → reject the screen (↺)."
+      },
+      "pas-arasi": {
+        "title": "Interception",
+        "desc": "Read the passer, jump the lane, but don't lose your man.",
+        "how": "You are guarding your man on the wing (yellow ring). Before passing, the ball handler gives away the target (yellow arrow). Jump into the lane and intercept to score, but if you leave your man and the pass goes to him, you lose points. Drag or use the arrows. 45 seconds."
+      },
+      "horse": {
+        "title": "HORSE",
+        "desc": "Turn-based shooting duel: first to spell H-O-R-S-E loses.",
+        "how": "The leader taps the court to pick a spot and shoots: release ● in the green zone of the meter. If it goes in, the other player must make the same shot or take a letter. If the leader misses, the lead passes over. Far spots are risky but hard to copy. Against the computer or with 2 players."
+      },
+      "around-world": {
+        "title": "Around the World",
+        "desc": "Go around 7 spots in order; after a miss, take a chance or stay.",
+        "how": "At each spot release ● in the green zone; a make moves you to the next spot. After a miss, choose: ↻ Stay (shoot again from the same spot) or 🎲 Chance (an immediate second shot: make it and you advance, miss and you go back to the start). Finish within 75 seconds for a time bonus."
+      },
+      "buzzer-beater": {
+        "title": "Buzzer Beater",
+        "desc": "Final seconds: catch, decide, shoot before the buzzer.",
+        "how": "Each case shows the time left and the points you need. When the pass arrives, press ● as it reaches your hands (an early or late catch costs time). Then drive with ▲ or press ● to start the shot meter and release in the green. The shot must be away before the buzzer; if you need a three, stay outside the arc."
+      },
+      "serbest-atis": {
+        "title": "Free Throw Contest",
+        "desc": "A routine under pressure: breathe, focus, shoot.",
+        "how": "For each shot, first hold ● and keep the shaking focus line in the calm middle zone: the calmer you stay, the wider your shooting zone. Let go and the shot meter starts; press ● again to stop it in the green. 10 shots; pressure and crowd noise rise near the end."
+      },
+      "ribaund-savasi": {
+        "title": "Rebound Battle",
+        "desc": "Read where the ball falls, box out, jump.",
+        "how": "The shot bounces off the rim. Move with ◀ ▶ to where it will drop, hold ■ to box out while your rival pushes, then jump with ● as the ball comes down. On easy the landing spot is marked. First to 10 rebounds or 75 seconds."
+      },
+      "refleks": {
+        "title": "Reflex Challenge",
+        "desc": "React to the real pass in time; don't fall for fakes.",
+        "how": "One of your four teammates is about to pass: when the ball flies, press that direction (arrow key or tap the teammate). Some of them pump-fake; stay still and you score, react and you lose points. Reacting too early is also a mistake. 45 seconds; quick reactions and streaks score more."
+      }
     }
   }
 }

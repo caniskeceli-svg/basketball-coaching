@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CourtView } from '../court/CourtView';
 import { PositionSwitcher } from '../components/PositionSwitcher';
 import { placeManToMan } from '../engine/manToMan';
@@ -11,6 +11,15 @@ import { useAppState } from '../state/AppState';
 import { flowBestKey } from '../state/store';
 import { href } from '../lib/router';
 import { t, tDyn } from '../i18n';
+import { setGameActivity } from '../gamecenter/activity';
+import { categoriesOf } from '../gamecenter/catalog';
+import type { ApplyResult } from '../gamecenter/progress';
+import type { Difficulty } from '../gamecenter/types';
+
+const newSession = () => (globalThis.crypto?.randomUUID?.() ?? 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+/** Sen Savun seviyesi: ipucu kullanıldıysa kolay, yavaş hızda kaldıysa orta, normal hız ve ipucusuz zor. */
+export const defendLevel = (usedHint: boolean, usedSlow: boolean): Difficulty => (usedHint ? 1 : usedSlow ? 2 : 3);
+export const defendStars = (pct: number) => (pct >= 85 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0);
 import { roleLong, roleShort } from './Scenario';
 
 export type LiveMode = 'izle' | 'savun';
@@ -56,7 +65,7 @@ export function LiveList() {
 
 export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
   const flow = LIVE_FLOWS.find((f) => f.id === flowId) ?? LIVE_FLOWS[0]!;
-  const { profile, recordGame, recordFlowBest } = useAppState();
+  const { profile, recordGameSession, recordFlowBest } = useAppState();
   // Sabit pozisyon seçiliyse o; "Her pozisyon"da bu akışta savunmacısı en çok yer değiştiren pozisyon.
   const focus = useMemo(() => flowFocus(flow), [flow]);
   const [myPos, setMyPos] = useState<Position>(profile?.position ?? focus);
@@ -69,7 +78,15 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
   const [hint, setHint] = useState(false);
   const [myDef, setMyDef] = useState<Point | null>(null);
   const [result, setResult] = useState<number | null>(null);
-  const acc = useRef({ counted: 0, good: 0 });
+  const acc = useRef({ counted: 0, good: 0, active: 0, hint: false, slow: false });
+  const [applied, setApplied] = useState<ApplyResult | null>(null);
+  const [level, setLevel] = useState<Difficulty>(3);
+  const defending = mode === 'savun' && started && result === null;
+  useEffect(() => {
+    if (!defending) return;
+    setGameActivity(playing ? 'running' : 'paused');
+    return () => setGameActivity('none');
+  }, [defending, playing]);
 
   const s = sampleFlow(flow, Math.min(time, total));
   const placement = useMemo(() => placeManToMan({ offense: s.offense, ball: s.holder }), [s.offense, s.holder]);
@@ -84,6 +101,9 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
       const tick = scoreTick(mine, placement[me].pos, nt, s.lastBallChange);
       acc.current.counted += tick.counted * dt;
       acc.current.good += tick.good * dt;
+      acc.current.active += dt;
+      if (speed < 1) acc.current.slow = true;
+      if (hint) acc.current.hint = true;
     }
     if (nt >= total) {
       setTime(total);
@@ -91,7 +111,16 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
       if (mode === 'savun') {
         const pct = acc.current.counted > 0 ? Math.round((acc.current.good / acc.current.counted) * 100) : 0;
         setResult(pct);
-        recordGame('canli-savun', pct);
+        const lv = defendLevel(acc.current.hint, acc.current.slow);
+        setLevel(lv);
+        setApplied(recordGameSession('canli-savun', {
+          id: newSession(),
+          outcome: { score: pct, rating: pct / 100, won: pct >= 70 },
+          difficulty: lv,
+          activeSeconds: acc.current.active,
+          at: Date.now(),
+          categories: categoriesOf('canli-savun'),
+        }, categoriesOf, 'canli-savun'));
         recordFlowBest(flow.id, pct);
       } else setResult(100);
     } else setTime(nt);
@@ -103,7 +132,8 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
     // "Sen savun"da savunmacın sadece sen sürüklersen hareket eder: başlangıç yerinde durur.
     const s0 = sampleFlow(flow, 0);
     setMyDef(mode === 'savun' ? placeManToMan({ offense: s0.offense, ball: s0.holder })[me].pos : null);
-    acc.current = { counted: 0, good: 0 };
+    acc.current = { counted: 0, good: 0, active: 0, hint: false, slow: false };
+    setApplied(null);
     setStarted(true);
     setPlaying(true);
   };
@@ -182,7 +212,15 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
         ) : (
           <div className="feedback ok" role="status">
             <b>{mode === 'savun' ? t('live.score', { n: result }) : t('live.done')}</b>
-            {mode === 'savun' && <p>{result >= 80 ? t('live.great') : result >= 50 ? t('live.good') : t('live.tryAgain')}</p>}
+            {mode === 'savun' && (
+              <>
+                <p className="live-stars" aria-label={t('live.stars', { n: defendStars(result) })}>{'★'.repeat(defendStars(result))}{'☆'.repeat(3 - defendStars(result))}</p>
+                <p>{result >= 80 ? t('live.great') : result >= 50 ? t('live.good') : t('live.tryAgain')}</p>
+                <p className="hint">{t('live.level', { level: tDyn(`gc.diff.${level}`) })}{level < 3 ? ' ' + t('live.levelUp') : ''}</p>
+                {applied?.record && <p className="gc-record">🏆 {t('gc.newRecord')}</p>}
+                {applied && applied.xp > 0 && <p>{t('gc.xp', { n: applied.xp })}</p>}
+              </>
+            )}
             <div className="btn-row">
               <button className="btn btn-primary" onClick={restart}>{t('live.replay')}</button>
               {mode === 'izle' && <a className="btn" href={href('senaryo', 'savun', flow.id)}>{t('live.defendNow')}</a>}
@@ -190,7 +228,12 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
             </div>
           </div>
         )}
-        {mode === 'savun' && started && result === null && <p className="hint center">{t('live.defendHow')}</p>}
+        {defending && (
+          <p className="hint center">
+            {acc.current.counted > 0 && <b className="live-now">{t('live.now', { n: Math.round((acc.current.good / acc.current.counted) * 100) })} </b>}
+            {t('live.defendHow')}
+          </p>
+        )}
         <ul className="legend-mini" aria-hidden={mode !== 'savun'}>
           {mode === 'savun' && (
             <>

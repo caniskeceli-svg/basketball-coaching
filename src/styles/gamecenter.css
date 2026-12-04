@@ -1,0 +1,71 @@
+/* Oyun Salonu (Faz 3) */
+.gc-summary { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.gc-summary span { background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 6px 12px; font-weight: 800; }
+.gc-search { display: block; margin: 12px 0 8px; }
+.gc-search input { width: 100%; min-height: 48px; border-radius: 14px; border: 2px solid var(--border); padding: 0 14px; font: inherit; background: var(--surface); color: var(--text); }
+.gc-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.gc-filters button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
+.gc-filters button.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.gc-hall section h2 { font-size: 1.15rem; margin: 18px 0 8px; }
+.gc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.gc-card { position: relative; display: flex; border-radius: var(--radius); background: var(--surface); border: 2px solid var(--border); overflow: hidden; }
+.gc-card-main { flex: 1; display: flex; gap: 12px; align-items: flex-start; padding: 12px 48px 12px 12px; color: inherit; text-decoration: none; min-height: 88px; }
+.gc-card-main:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.gc-card-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; background: #ffedd5; }
+.gc-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gc-card-text b { font-size: 1.05rem; }
+.gc-card-text small { color: var(--muted); }
+.gc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.gc-tag { font-style: normal; font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+.gc-tag.gc-new { background: #dcfce7; color: #166534; }
+.gc-tag.gc-best { background: #fef9c3; color: #854d0e; }
+.gc-fav { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.4rem; cursor: pointer; color: var(--muted); border-radius: 12px; }
+.gc-fav.on { color: #eab308; }
+.gc-style-arcade .gc-card-icon { background: #ede9fe; }
+.gc-style-taktik .gc-card-icon { background: #dbeafe; }
+.gc-style-beceri .gc-card-icon { background: #dcfce7; }
+.gc-style-sokak .gc-card-icon { background: #fee2e2; }
+.gc-records { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.gc-records th, .gc-records td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.gc-records td:last-child, .gc-records th:last-child { text-align: right; }
+
+/* Oyun ekranı */
+.gc-keys { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.9rem; }
+.gc-keys li { background: #f1f5f9; color: #334155; border-radius: 10px; padding: 4px 8px; }
+.gc-keys kbd { font-family: inherit; font-weight: 900; }
+.gc-seg { margin: 10px 0; }
+.gc-seg button.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.gc-play { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.gc-hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #0f172a; color: #fff; border-radius: 14px; padding: 6px 8px 6px 12px; }
+.gc-hud span { display: flex; flex-direction: column; line-height: 1.1; min-width: 52px; }
+.gc-hud small { font-size: 0.7rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.03em; }
+.gc-hud b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.gc-pause { margin-left: auto; min-width: 48px; min-height: 44px; }
+.gc-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gc-canvas { display: block; width: 100%; max-width: min(100%, calc((100dvh - 230px) * 1.6)); max-height: calc(100dvh - 230px); height: auto; border-radius: 12px; background: #0f172a; touch-action: none; user-select: none; -webkit-user-select: none; object-fit: contain; }
+.gc-pads { width: 100%; display: flex; justify-content: space-between; gap: 12px; }
+.gc-pad { display: flex; flex-wrap: wrap; gap: 8px; }
+.gc-pad-p2 { justify-content: flex-end; margin-left: auto; }
+.gc-btn { min-width: 56px; min-height: 56px; border-radius: 16px; border: 0; background: #1e293b; color: #fff; font-size: 1.4rem; font-weight: 900; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; box-shadow: 0 3px 0 #020617; }
+.gc-btn:active, .gc-btn.down { transform: translateY(2px); box-shadow: 0 1px 0 #020617; background: var(--primary); }
+.gc-pad-p2 .gc-btn { background: #1e3a8a; }
+.gc-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: grid; place-items: center; padding: 16px; z-index: 40; }
+.gc-overlay .card { max-width: 420px; width: 100%; }
+.gc-result .btn-row, .gc-overlay .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.gc-record { font-weight: 900; color: #a16207; font-size: 1.15rem; }
+.gc-ach { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gc-ach li { background: #fef9c3; color: #854d0e; border-radius: 999px; padding: 4px 10px; font-weight: 800; }
+.gc-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; margin: 12px 0; text-align: left; }
+.gc-stats div { background: #f8fafc; border-radius: 10px; padding: 6px 10px; }
+.gc-stats dt { font-size: 0.78rem; color: var(--muted); }
+.gc-stats dd { margin: 0; font-weight: 900; font-size: 1.1rem; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .gc-player .title-row { display: none; }
+  .gc-play { flex-direction: column; }
+  .gc-canvas { max-height: calc(100dvh - 140px); max-width: calc((100dvh - 140px) * 1.7); }
+  .gc-pads { position: fixed; left: 0; right: 0; bottom: 8px; padding: 0 10px; pointer-events: none; }
+  .gc-pad { pointer-events: auto; max-width: 40vw; }
+  .gc-btn { opacity: 0.88; }
+}
+@media (prefers-reduced-motion: reduce) { .gc-btn:active { transform: none; } }
+.live-stars { font-size: 1.8rem; color: #eab308; letter-spacing: 4px; margin: 4px 0; }

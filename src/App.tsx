@@ -24,8 +24,8 @@ const Quiz = lazy(() => import('./screens/Quiz').then((m) => ({ default: m.Quiz 
 const EditorRoute = lazy(() => import('./screens/EditorHome').then((m) => ({ default: m.EditorRoute })));
 const SharedPlay = lazy(() => import('./screens/SharedPlay').then((m) => ({ default: m.SharedPlay })));
 const Glossary = lazy(() => import('./screens/Glossary').then((m) => ({ default: m.Glossary })));
-const GameScreen = lazy(() => import('./screens/Games').then((m) => ({ default: m.GameScreen })));
-const GamesList = lazy(() => import('./screens/Games').then((m) => ({ default: m.GamesList })));
+const GamePlayer = lazy(() => import('./gamecenter/GamePlayer').then((m) => ({ default: m.GamePlayer })));
+const GameCenter = lazy(() => import('./gamecenter/GameCenter').then((m) => ({ default: m.GameCenter })));
 const DefendGames = lazy(() => import('./screens/Games').then((m) => ({ default: m.DefendGames })));
 const FunderChapter = lazy(() => import('./screens/LikeStory').then((m) => ({ default: m.FunderChapter })));
 const FunderMap = lazy(() => import('./screens/LikeStory').then((m) => ({ default: m.FunderMap })));
@@ -80,7 +80,7 @@ function screenFor(route: string[]): ReactNode {
     case 'p':
       return b ? <SharedPlay payload={b} /> : <Home />;
     case 'oyunlar':
-      return b === 'savun' ? <DefendGames /> : b ? <GameScreen key={b} id={b} /> : <GamesList />;
+      return b === 'savun' ? <DefendGames /> : b ? <GamePlayer key={b} id={b} /> : <GameCenter />;
     case 'like':
       return b ? <LikeChapter key={b} index={Number(b) - 1} /> : <LikeMap />;
     case 'funderstruck':

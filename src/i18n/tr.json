@@ -1065,7 +1065,11 @@
       }
     },
     "replay": "Yeniden oyna",
-    "flowBest": "Bu akışta en iyin: %{n}"
+    "flowBest": "Bu akışta en iyin: %{n}",
+    "now": "Şu an %{n}.",
+    "stars": "{n} yıldız",
+    "level": "Seviye: {level}.",
+    "levelUp": "Normal hızda ve ipucusuz oynarsan zor seviye sayılır."
   },
   "tour": {
     "title": "Pozisyonları tanıyalım",
@@ -2157,6 +2161,303 @@
       "off": "Hücumda yerleşim",
       "def": "Savunmada yerleşim",
       "karar": "Karar verme"
+    }
+  },
+  "gc": {
+    "title": "Oyun Salonu",
+    "lead": "Taktik, beceri, arcade, sokak ve iki kişilik oyunlar. Oyna, rekorunu kır, yeni oyunlar keşfet.",
+    "gamesCount": "oyun",
+    "xpShort": "oyun XP",
+    "achShort": "başarı",
+    "xpNote": "XP ve başarılar oyun içi geri bildirimdir; gerçek sportif yetenek ölçüsü değildir.",
+    "search": "Oyun ara",
+    "searchPh": "Oyun ara…",
+    "categories": "Kategoriler",
+    "recent": "Son oynananlar",
+    "suggest": "Sana öneriler",
+    "featured": "Öne çıkanlar",
+    "records": "Rekorlarım",
+    "allGames": "Bütün oyunlar",
+    "noFav": "Henüz favori oyunun yok: kartlardaki ☆ ile ekle.",
+    "noMatch": "Aramana uyan oyun yok.",
+    "new": "Yeni",
+    "bestShort": "Rekor {n}",
+    "playedShort": "{n} kez",
+    "fav": "Favorilere ekle",
+    "unfav": "Favorilerden çıkar",
+    "likeDesc": "Hikâye modu: bölüm bölüm şut maceraları.",
+    "funderDesc": "Uzay maçı hikâyesi: bölüm bölüm şutlar.",
+    "notFound": "Oyun bulunamadı.",
+    "back": "Oyun salonuna dön",
+    "how": "Nasıl oynanır?",
+    "space": "Boşluk",
+    "p2": "2. oyuncu",
+    "difficulty": "Zorluk",
+    "players": "Oyuncu",
+    "statsLine": "Rekorun {best} · {played} kez oynadın",
+    "loadError": "Oyun yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    "start": "Başla",
+    "loading": "Yükleniyor…",
+    "pause": "Duraklat",
+    "paused": "Duraklatıldı",
+    "resume": "Devam et",
+    "restart": "Yeniden başlat",
+    "quit": "Salona dön",
+    "score": "{n} puan",
+    "winner": "{n}. oyuncu kazandı!",
+    "won": "Kazandın!",
+    "lost": "Bu sefer olmadı, tekrar dene!",
+    "newRecord": "Yeni kişisel rekor!",
+    "xp": "+{n} oyun XP",
+    "again": "Tekrar oyna",
+    "cat": {
+      "all": "Tümü",
+      "fav": "Favoriler",
+      "taktik": "Taktik",
+      "beceri": "Beceri",
+      "arcade": "Arcade",
+      "sokak": "Sokak",
+      "ikiKisilik": "İki kişilik"
+    },
+    "diff": {
+      "1": "Kolay",
+      "2": "Orta",
+      "3": "Zor"
+    },
+    "playersN": {
+      "1": "1 kişi",
+      "2": "2 kişi"
+    },
+    "hud": {
+      "p1": "1. oyuncu",
+      "p2": "2. oyuncu",
+      "time": "Süre",
+      "score": "Puan",
+      "combo": "Kombo",
+      "us": "Biz",
+      "them": "Onlar",
+      "shot": "Hücum",
+      "you": "Sen",
+      "rival": "Rakip",
+      "boss": "Patron",
+      "mod": "Kural",
+      "balls": "Top",
+      "mult": "Çarpan",
+      "rally": "Ralli",
+      "round": "Tur",
+      "steals": "Top çalma",
+      "spot": "Nokta",
+      "wins": "Galibiyet",
+      "makes": "İsabet",
+      "streak": "Seri"
+    },
+    "action": {
+      "left": "sola",
+      "right": "sağa",
+      "up": "yukarı",
+      "down": "aşağı",
+      "shoot": "şut",
+      "a": "pas / çalım / top çal",
+      "b": "şut / blok",
+      "c": "turbo",
+      "s": "özel hareket",
+      "ok": "onayla",
+      "launch": "fırlat",
+      "smash": "smaç vuruşu",
+      "pass": "pas",
+      "drive": "sürüş",
+      "finish": "potaya bitir",
+      "m1": "2 numaraya pas",
+      "m2": "3 numaraya pas",
+      "m3": "4 numaraya pas",
+      "d1": "1 numaralı savunmacı",
+      "d2": "2 numaralı savunmacı",
+      "d3": "3 numaralı savunmacı",
+      "d4": "4 numaralı savunmacı",
+      "d5": "5 numaralı savunmacı",
+      "o1": "1 numara",
+      "o2": "2 numara",
+      "o3": "3 numara",
+      "o4": "4 numara",
+      "o5": "5 numara",
+      "go": "perdeyi kullan",
+      "roll": "perdeciye pas",
+      "pull": "orta mesafe şut",
+      "reject": "perdeyi reddet",
+      "stay": "kal",
+      "chance": "şans",
+      "focus": "odak / şut",
+      "box": "kutula",
+      "jump": "zıpla",
+      "p1": "zıpla + kol",
+      "p2": "zıpla + kol"
+    },
+    "stat": {
+      "p1": "1. oyuncu",
+      "p2": "2. oyuncu",
+      "makes": "İsabet",
+      "shots": "Atış",
+      "supers": "Süper şut",
+      "bestCombo": "En iyi kombo",
+      "points": "Sayı",
+      "against": "Yenen sayı",
+      "dunks": "Smaç",
+      "steals": "Top çalma",
+      "threes": "Uzak isabet",
+      "ankles": "Sendeletme",
+      "specials": "Özel hareket",
+      "bosses": "Yenilen patron",
+      "missions": "Görev",
+      "hoops": "Pota hedefi",
+      "multiplier": "Çarpan",
+      "bestRally": "En uzun ralli",
+      "smashes": "Smaç vuruşu",
+      "goodSpots": "Mükemmel yer",
+      "correct": "Doğru karar",
+      "rounds": "Tur",
+      "passes": "Pas",
+      "helps": "Doğru yardım",
+      "recovers": "Doğru dönüş",
+      "bestStreak": "En iyi seri",
+      "perfectTiming": "Kusursuz zamanlama",
+      "allowed": "Kaçan adam",
+      "lettersYou": "Senin harfin",
+      "lettersRival": "Rakibin harfi",
+      "spots": "Nokta",
+      "chances": "Şans atışı",
+      "wins": "Kazanılan",
+      "cases": "Senaryo",
+      "rebounds": "Ribaund",
+      "boxOutSeconds": "Kutulama (sn)",
+      "catches": "Yakalama",
+      "fakesIgnored": "Kanmadığın fint",
+      "errors": "Hata"
+    },
+    "ach": {
+      "gc-first": "İlk oyun",
+      "gc-ten": "10 oyun oynadın",
+      "gc-fifty": "50 oyun oynadın",
+      "gc-explorer": "Kaşif: 5 farklı oyun",
+      "gc-allcats": "Her kategoriden bir oyun",
+      "gc-record": "Kişisel rekor kırdın",
+      "gc-hard": "Zor seviyede güçlü oyun",
+      "jam-onfire": "Ateşlendin!",
+      "jam-dunk3": "Tek maçta 3 smaç",
+      "street-ankle": "Ayak bileği kıran",
+      "street-shutout": "Sıfıra 11",
+      "crazy-sweep": "5-0 çılgın galibiyet",
+      "retro-super": "Süper şut",
+      "retro-combo5": "5'li kombo",
+      "pinball-basket": "Langırtta pota",
+      "pong-rally": "12 vuruşluk ralli",
+      "boss-all": "Üç patronu yendin"
+    },
+    "games": {
+      "jam-arena": {
+        "title": "Jam Arena",
+        "desc": "Özgün 2'ye 2 arcade: turbo, smaç, ateşlenme!",
+        "how": "2 dakikalık maç. Yön tuşlarıyla koş, ⇄ ile takım arkadaşına pas ver ya da savunmada top çal, ● ile şut at veya blok için zıpla, ⚡ turbo. Turbo basılıyken potanın dibinde ● = SMAÇ. Üst üste 3 sayı atarsan ATEŞLENİRSİN: isabetin ve hızın artar. Top değişince önce üçlük çizgisinin dışına çık."
+      },
+      "street-battle": {
+        "title": "Street Battle",
+        "desc": "1'e 1 sokak basketbolu: çalım, sendelet, özel hareket.",
+        "how": "11'e kadar oynanır: içeriden 1, üçlükten 2 sayı; sayı atan topu tutar. ⇄ çalım: önündeki savunmacı yanlış tarafa giderse sendeler ve Sokak ölçerin dolar. Ölçer dolunca ★ ile özel hareket: rakip yere oturur. Zorluk rakibi seçer: Rüzgâr (hızlı), Duvar (blokçu), Kaplan (top hırsızı)."
+      },
+      "crazy-basket": {
+        "title": "Crazy Basketball",
+        "desc": "Tek tuşlu, fizik tabanlı komik basketbol. 2 kişi de olur.",
+        "how": "Herkesin tek tuşu var: bas → zıpla ve kolunu kaldır. Kolun yukarıdayken topa değersen topu tutarsın; kol tepeye gelince ya da tuşu bırakınca top fırlar. Bırakma anı atışı belirler. Her sayıdan sonra şaşırtıcı bir kural gelir (Ay çekimi, dev top, zıpzıp top, hızlı kollar). 5 sayı alan kazanır."
+      },
+      "retro-hoops": {
+        "title": "Retro Hoops",
+        "desc": "Neon retro şut salonu: güç ölçeri, süper şut, kombo.",
+        "how": "60 saniye. ◀ ▶ ile yürü, ⤴ ⤵ ile atış açısını ayarla, ● basılı tut (güç ölçeri gidip gelir) ve bırak. Temiz atış 3, normal 2 sayı; yan duvardan sekip giren SÜPER ŞUT +5. Üst üste isabet kombo çarpanını büyütür ve pota kaymaya başlar. 2 kişilik düelloda aynı potaya atılır."
+      },
+      "basket-pinball": {
+        "title": "Basket Pinball",
+        "desc": "Basketbol temalı langırt: paletler, tamponlar, pota hedefi.",
+        "how": "▼ basılı tut ve bırak: top fırlar. ◀ ▶ paletler (ya da ekranın sol/sağ yarısına dokun). Tamponlar puan verir; üstteki potadan aşağı geçen top büyük puan ve kombo kazandırır. B-A-S-K-E-T şeritlerinin hepsini yakınca çarpan artar. 3 top hakkın var."
+      },
+      "basket-pong": {
+        "title": "Basketball Pong",
+        "desc": "Hızlı refleks: savunmacını kaydır, topu potandan uzak tut.",
+        "how": "◀ ▶ ile savunmacını kaydır (ya da sürükle). Top arkandaki potaya geçerse rakip sayı alır. Topa vurduğun anda ● basarsan smaç vuruşu: daha hızlı ve sert açı. Raketin kenarına vurmak topu açıya yollar. 7 sayı alan kazanır."
+      },
+      "boss-battle": {
+        "title": "Boss Battle",
+        "desc": "Üç patron rakip, üç farklı görev.",
+        "how": "Art arda üç patrona karşı 1'e 1, 5 sayıya kadar. Her sayın patronun canını azaltır. Hırsız sürekli top çalmaya gelir (görev: en çok 2 top kaybı), Dev potayı korur (görev: dışarıdan 2 isabet), Gölge seni izler (görev: onu bir kez çalımla sendelet). Kontroller Street Battle ile aynı."
+      },
+      "bos-alan": {
+        "title": "Boş Alan Avcısı",
+        "desc": "Topsuz yerleşim: boşluğu bul, pas yolunu aç.",
+        "how": "Sarı halkalı oyuncu sensin. Süre bitmeden onu sürükleyip bırak (ya da yön tuşları ve ✔). Puan sahadan hesaplanır: arkadaşlarına en az 3,5 m uzak, toptan açık pas yolu, boyalı alanın dışı. “Sürüş geliyor” turlarında topçunun yolunu da açmalısın. Savunmacın seni takip eder."
+      },
+      "pas-sut-surus": {
+        "title": "Pas mı, Şut mu, Sürüş mü?",
+        "desc": "Hareketli savunmaya karşı doğru kararı ver.",
+        "how": "Top sende, savunmacılar hareket ediyor. ● Şut: en yakın savunmacı uzaksa ve menzildeysen. ⇧ Sürüş: potaya giden yolda savunmacı yoksa. ➶ Pas: boştaki arkadaşa (dokunarak seçebilirsin). Karar anındaki duruma göre puan alırsın; erken ve doğru karar bonus kazandırır."
+      },
+      "sayisal-ustunluk": {
+        "title": "Sayısal Üstünlük",
+        "desc": "2'ye 1 ve 3'e 2: savunmacıyı oku, doğru anda karar ver.",
+        "how": "Topçu sensin, potaya ilerliyorsun. Savunmacı bir anda karar verir (! işareti). Sana geldiyse koşucuna pas ver (arkadaşa dokun ya da ➶). Koşucuya gittiyse potaya bitir (potaya dokun ya da ●). Erken karar verirsen savunmacı seni okur."
+      },
+      "baskidan-kurtul": {
+        "title": "Baskıdan Kurtul",
+        "desc": "Baskı altında topu güvenle oyuna sok.",
+        "how": "Dip çizgiden topu oyuna sokuyorsun. Arkadaşların kat ediyor, savunmacılar pas yollarını kapatıyor. 5 saniye dolmadan pas yolu açık (yeşil çizgi) olan arkadaşına dokun. Kapalı yola pas = top kaybı. Kısa ve güvenli pas en iyisidir."
+      },
+      "takimini-kurtar": {
+        "title": "Takımını Kurtar",
+        "desc": "Yardım savunması ve dönüş: kim yardım eder, kim döner?",
+        "how": "Mavi takım sizsiniz. Bir hücumcu adamını geçip potaya sürüyor. 1) Yardıma doğru savunmacıyı seç (sürüşe en yakın yardım tarafı savunmacısı). 2) Top yardımcının bıraktığı oyuncuya gidince ona en yakın savunmacıyı döndür. Dokun ya da 1–5 tuşlarını kullan."
+      },
+      "seti-hatirla": {
+        "title": "Seti Hatırla",
+        "desc": "Hazır taktiği izle, hareketleri doğru sırayla kur.",
+        "how": "Uygulamadaki gerçek taktiklerden biri oynar; dikkatle izle (▶ ile geç). Sonra sıradaki hamleyi (pas, kat etme, sürüş, perde) yapan oyuncuya sırayla dokun. 3 hata yaparsan set biter. Kolay zorlukta hamlenin türü ipucu olarak yazar."
+      },
+      "perde-ustasi": {
+        "title": "Perde Ustası",
+        "desc": "Pick and roll: zamanlama ve savunmayı okuma.",
+        "how": "Perdeci yaklaşırken bekle. Perde yerleşip yeşil halka yanınca ● bas: erken çıkarsan perde hareketlidir, geç kalırsan savunmacı üstünden geçer. Sonra savunmayı oku: HEDGE → dönen perdeciye pas (➶), DROP → orta mesafe şut (◎), SWITCH → sürüş (⇧), taraf kapalıysa → perdeyi reddet (↺)."
+      },
+      "pas-arasi": {
+        "title": "Pas Arası",
+        "desc": "Pas niyetini oku, yola gir, ama adamını unutma.",
+        "how": "Kanattaki adamını savunuyorsun (sarı halka). Topçu pas vermeden önce hedefini belli eder (sarı ok). Pas yoluna girip topu keserek puan al; ama adamını bırakırsan ve pas ona giderse puan kaybedersin. Sürükle ya da yön tuşları. 45 saniye."
+      },
+      "horse": {
+        "title": "HORSE",
+        "desc": "Sırayla şut düellosu: H-O-R-S-E harfini ilk alan kaybeder.",
+        "how": "Lider sahaya dokunarak şut yerini seçer ve atar: ● ile ölçerin yeşil bölgesinde bırak. İsabet ederse rakip aynı yerden atmak zorunda; kaçırırsa bir harf alır. Lider kaçırırsa sıra geçer. Uzak nokta riskli ama rakibi zorlar. Bilgisayara karşı ya da 2 kişi."
+      },
+      "around-world": {
+        "title": "Around the World",
+        "desc": "7 noktayı sırayla dolaş; kaçırınca risk al ya da kal.",
+        "how": "Her noktada ● ile ölçeri yeşilde bırak; isabet seni sonraki noktaya taşır. Kaçırınca seç: ↻ Kal (aynı yerden tekrar) ya da 🎲 Şans (hemen ikinci atış: girerse ilerlersin, kaçarsa en başa dönersin). 75 saniyede bitirirsen kalan süre bonus."
+      },
+      "buzzer-beater": {
+        "title": "Buzzer Beater",
+        "desc": "Son saniyeler: yakala, karar ver, sirenden önce at.",
+        "how": "Her senaryoda kalan süre ve gereken sayı yazar. Pas gelince top tam elindeyken ● bas (erken ya da geç yakalamak süre kaybettirir). Sonra ▲ ile potaya sür ya da ● ile şut ölçerini başlat ve yeşilde bırak. Şut sirenden önce çıkmalı; üçlük gerekiyorsa çizginin dışında kal."
+      },
+      "serbest-atis": {
+        "title": "Serbest Atış Yarışması",
+        "desc": "Baskı altında rutin: nefes, odak, atış.",
+        "how": "Her atışta önce ● basılı tut ve titreyen odak çizgisini ortadaki sakin bölgede tut: sakin kaldıkça şut bölgesi genişler. Bırakınca şut ölçeri başlar; tekrar ● ile yeşilde durdur. 10 atış; son atışlarda baskı ve seyirci gürültüsü artar."
+      },
+      "ribaund-savasi": {
+        "title": "Ribaund Savaşı",
+        "desc": "Topun düşeceği yeri oku, kutula, zıpla.",
+        "how": "Şut çemberden seker. ◀ ▶ ile topun düşeceği yere git, rakip seni iterken ■ basılı tutarak onu kutula, top inerken ● ile zıpla ve yakala. Kolay zorlukta düşme noktası işaretlenir. İlk 10 ribaund ya da 75 saniye."
+      },
+      "refleks": {
+        "title": "Refleks Challenge",
+        "desc": "Gelen pasa tam zamanında tepki ver, fintlere kanma.",
+        "how": "Dört arkadaşından biri pas atacak: top havalanınca o yöne bas (yön tuşu ya da arkadaşa dokun). Bazıları pas finti yapar; kıpırdamazsan puan alırsın, tepki verirsen kaybedersin. Erken tepki de hata. 45 saniye; hızlı tepki ve seri puanı artırır."
+      }
     }
   }
 }

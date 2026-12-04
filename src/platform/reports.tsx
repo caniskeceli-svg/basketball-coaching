@@ -5,6 +5,7 @@ import { academyProgress, levelOf, parseQ, xpOf } from '../academy/progress';
 import { getLang, lt, t, tDyn } from '../i18n';
 import { findBuiltin } from '../plays';
 import { GAMES } from '../games/registry';
+import { findEntry } from '../gamecenter/catalog';
 import type { Overview, PlayerReport } from './api';
 import { duration, Empty, Metric, number, Panel, Request, ui, dateTime, useResource } from './ui';
 
@@ -12,7 +13,9 @@ const lessonName = (ref: string) => lt(findLesson(ref)?.title) || ref;
 const tacticName = (ref: string) => lt(findBuiltin(ref)?.title) || ref;
 const gameName = (ref: string) => {
   const game = GAMES.find(item => item.id === ref);
-  return game ? tDyn('games.' + game.key + '.title') : ref.replaceAll('-', ' ');
+  if (game) return tDyn('games.' + game.key + '.title');
+  // Game Center oyunları; oyun puanı sportif ölçüm değildir.
+  return findEntry(ref)?.kind === 'sdk' ? tDyn('gc.games.' + ref + '.title') : ref.replaceAll('-', ' ');
 };
 const answerName = (ref: string) => {
   const parsed = parseQ(ref);

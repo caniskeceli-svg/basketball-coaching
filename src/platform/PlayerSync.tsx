@@ -6,6 +6,8 @@ import { t, tDyn } from '../i18n';
 import { historySchema, platform, PortalError, type History } from './api';
 import { acknowledged, batchPayload, nextBatch, OUTBOX_EVENT, outboxSaveFailed, recordActiveSecond } from './outbox';
 import { managedPlayer, portalUrl } from './workspace';
+import { gameActivity } from '../gamecenter/activity';
+import { mergeServerGames } from '../gamecenter/progress';
 
 type Status = 'ok' | 'offline' | 'error' | 'access';
 const measuredRoutes = new Set(['ogren', 'iq', 'quiz', 'oyunlar', 'izle', 'mac', 'senaryo', 'pozisyonlar', 'ciz', 'sozluk']);
@@ -26,7 +28,9 @@ function useActiveSeconds(section: string | undefined) {
       const elapsed = now - previousTick;
       previousTick = now;
       const seconds = Math.floor(Date.now() / 1000);
-      if (!document.hidden && elapsed < 1600 && now - lastAction <= 60_000 && counted !== seconds) {
+      // Duraklatılmış oyun aktif süre sayılmaz; oynanan oyun etkileşim beklemeden sayılır.
+      const playing = gameActivity();
+      if (!document.hidden && elapsed < 1600 && playing !== 'paused' && (playing === 'running' || now - lastAction <= 60_000) && counted !== seconds) {
         counted = seconds;
         recordActiveSecond(seconds);
       }
@@ -56,7 +60,9 @@ function mergeHistory(history: History, id: string) {
       };
     }
     const answers = mergeAnswers(data.answers[id], history.answers as Parameters<typeof mergeAnswers>[1]);
-    return { ...data, progress: { ...data.progress, [id]: progress }, games: { ...data.games, [id]: temporaryGames }, answers: { ...data.answers, [id]: answers } };
+    // Game Center oyunları (sunucuda tekilleştirilmiş oturum sayısı ve rekor).
+    const withGames = mergeServerGames(progress, history.games, store.GAME_IDS);
+    return { ...data, progress: { ...data.progress, [id]: withGames }, games: { ...data.games, [id]: temporaryGames }, answers: { ...data.answers, [id]: answers } };
   });
 }
 
