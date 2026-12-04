@@ -1,5 +1,11 @@
 # Geliştirme Durumu
 
+## 2026-12-04 · Codex · Yayın beklemesi ve Game Center devri
+
+Faz 2C'nin yayını kullanıcının kararıyla beklemede. Canlı `main` ve Pages `4fda491`. Ürün adayı `4f315d8` için GitHub Actions başarılı. Fiziksel telefon provası yapılmadı. Geçici HTTPS bağlantısı kapatıldı. Önceki Pages arşivi doğrulandı. Canlı şema ön koşulları salt okunur incelendi. Yeni üretim yedeği, yalıtılmış geri yükleme provası ve iki Faz 2C migration'ı bekliyor. [Aday CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47338401188) · [Devir kaydı](HANDOVER.md)
+
+Game Center geliştirmesi `claude/faz-3-game-center` dalında Faz 2C kodu temel alınarak başlayabilir. Test ve geliştirme bulut ortamında sentetik verilerle yürütülür. Yayın adayı `codex/faz-2c-akademi` dalında tutulur. [Claude görev metni](HANDOVER.md#claude-code-için-faz-3-görev-metni)
+
 ## 2026-12-04 · Codex · Faz 2C yayın adayı
 
 `codex/faz-2c-akademi` dalında 537 ders, 110 taktik ve 74 oynanabilir senaryo doğrulandı. Maç Analiz Odası, Maça Hazırlan, Kişisel Antrenman, Seviye Önerisi ve sözlük mevcut ilerlemeyle çalışıyor. Yetkili antrenör akışı ve Platform raporları sentetik Supabase’de doğrulandı. Canlı sürüm `4fda491`. [Faz 2C teslimi](RELEASE_PHASE_2C.md)

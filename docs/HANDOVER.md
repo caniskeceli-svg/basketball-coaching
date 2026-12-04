@@ -1,5 +1,61 @@
 # Devir Kaydı
 
+## 4 Aralık 2026 · Codex · Faz 2C yayın beklemesi ve Faz 3 devri
+
+- **Yayın durumu** Kullanıcı fiziksel telefon denemesini erteledi ve Faz 2C canlı yayınını beklemeye aldı. Canlı `main` ve Pages `4fda491`. Üretimde şema, izin veya veri değişikliği yapılmadı. [Önceki Pages dağıtımı](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47321613645)
+- **Ürün adayı** `codex/faz-2c-akademi` üzerindeki `4f315d8492a376fe9c85d1f9c60b323139f39c4f`. 537 ders, 110 taktik, 74 oynanabilir senaryo. Ürün kodu devir belgesi güncellemesinden önceki adayla aynı. [Aday CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47338401188) · [Faz 2C raporu](RELEASE_PHASE_2C.md)
+- **Test kanıtı** Adayın 934 Vitest, 41 Playwright, 12 yalıtılmış aile ve 9 yalıtılmış Platform testi geçti. Beş tarayıcı koşulu karşı cihaz profilinde atlandı. Yerel PWA güncellemesi, çevrimdışı açılış ve geri dönüş geçti. Geçici HTTPS önizlemesinde mobil Chrome emülasyonu eski paketi açtı, güncellemeyi onaylayıp yenileme sonrası yeni pakete geçti ve sentetik ders kaydını korudu. Son ek HTTPS koşusu Maça Hazırlan test seçicisinde durdu. Maça Hazırlan ve Film Room için tam yerel Playwright kapsamı önceki aday koşusunda mevcut. **Faz 2C fiziksel telefon testi yapılmadı.** Geçici HTTPS bağlantısı kapatıldı.
+- **Yayın ön hazırlığı** Canlı PostgreSQL 17.12’de iki Akademi migration’ının kullandığı Platform yardımcıları ve migration’ların henüz uygulanmadığı salt okunur kontrolle doğrulandı. Önceki Pages arşivinin SHA-256 özeti ve varlık adları canlı paketle eşleşti. Kaynak ve dağıtım kaydı GitHub’da. Actions paketinin süresi dolarsa `4fda491` kaynak ve dağıtım ayarlarıyla geri dönüş paketini yeniden hazırla. Yeni üretim veri yedeği ve geri yükleme provası bekliyor.
+- **Yayın devamı** Kullanıcı yayını yeniden başlattığında önce güncel üretim yedeğini ayrı ortamda geri yükle. Fiziksel telefonda Pro/Elite, Maça Hazırlan, Film Room, yatay senaryo, çevrimdışı ders ve PWA güncellemesini yeni güvenli HTTPS provasında doğrula. Ardından yalnız `20261204000100_academy_review.sql` ve `20261204000200_academy_activity.sql` sırasıyla uygulanabilir. Arşivler, ilerleme, Auth, veli/okul/oyuncu/Admin kapsamları ve eşitleme doğrulandıktan sonra Faz 2C adayını `main` ile birleştir ve Pages’i doğrula. Geri dönüşte kullanıcı kayıtlarını ve inceleme geçmişini koru. Gerçek antrenör onayı henüz yok. [Yayın sırası ve geri dönüş](RELEASE_PHASE_2C.md#main-yayını-için)
+- **Claude dalı** `claude/faz-3-game-center`, Faz 2C kodu ve bu devirden başlar. Faz 2C canlıya çıkmadan Faz 3 geliştirmesi bu dalda yetkili. Bu dalı ana yayına dahil etme. Depodan ve Claude’un bulut ortamından devam et. [Game Center dalı](https://github.com/caniskeceli-svg/basketball-coaching/tree/claude/faz-3-game-center)
+
+## Claude Code için Faz 3 görev metni
+
+Basket Taktik’in oyun bölümünü Faz 3 Game Center’a dönüştür. Oyuncuların eğitim dışında da kendi istekleriyle açıp oynayacağı bir basketbol oyun salonu geliştir. GitHub deposu `caniskeceli-svg/basketball-coaching`, çalışma dalı `claude/faz-3-game-center`. Uzaktan bu dalı fetch et ve mevcut ucundan başla. Git kökünü, upstream’i ve çalışma ağacını doğrula. `PROJECT_RULES.md`, `CLAUDE.md`, `docs/HANDOVER.md`, `docs/DEVELOPMENT_STATUS.md`, `docs/BACKLOG.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/GAME_ENGINE_DESIGN.md` ve `docs/TEST_STRATEGY.md` ile başla. Kullanıcı değişikliklerini koru. Bilgisayarım kapalı olacak. Kaynak, devir ve test kurulumu için GitHub ile kendi bulut çalışma ortamını kullan.
+
+### Sürüm ve yetki
+
+- Faz 2C ürün adayı `4f315d8492a376fe9c85d1f9c60b323139f39c4f`, `codex/faz-2c-akademi` dalında. [Aday CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47338401188). Game Center dalı bu kodu ve güncel devir belgelerini içeriyor.
+- Bu tabanda **537 ders, 110 taktik animasyonu, 74 oynanabilir eğitim senaryosu**, Film Room, Maça Hazırlan, Kişisel Antrenman, Seviye Önerisi, iki dilli sözlük, sürüme bağlı antrenör incelemesi ve Platform ilerleme entegrasyonu var. Gerçek antrenör incelemesi bekliyor. Geçmiş kullanıcı kimliklerini, mevcut işlevleri ve ilerleme biçimini koru.
+- Faz 2C’de 934 Vitest, 41 Playwright, 12 izole aile ve 9 izole Platform testi geçti. Beş Playwright koşulu karşı cihaz profili nedeniyle atlandı. Yerel PWA geçişi, çevrimdışı açılış ve geri dönüş geçti. **Fiziksel telefon testi yapılmadı. Yayın beklemede.**
+- Canlı Pages ve `main` `4fda491` üzerinde. Bu devrin yetkisi Faz 3 geliştirme dalı, sentetik test, belge, commit ve push ile sınırlı. Faz 2C’yi yayımlama, `main`e merge veya push yapma, Pages dağıtımı başlatma, canlı Supabase’e bağlanma ya da değiştirme. Adaydaki iki Akademi migration’ını üretimde uygulama. Gerçek kayıt, gizli anahtar, yerel Windows dosyası ve önceki localhost veya geçici telefon bağlantısı kullanma. Ücretli hizmet için ayrı onay gerekir.
+
+### 3A · Oyun salonu ve ortak Game SDK
+
+Mevcut dokuz mini oyunu ve çalışan oyun/hikâye modlarını envanterleyip koru. Oyun kimlikleri, kişisel rekorlar, tarihçe ve ilerleme uyumlu kalmalı. Mevcut altyapıyı uygun yerlerde yeniden kullan. Ortak SDK benzersiz kimlik, başlatma, duraklatma, devam, yeniden başlatma, bitiş, skor, zorluk, XP, kişisel rekor, başarılar, istatistikler, aktif süre, beceri etiketleri, ses, klavye, dokunmatik kontrol, çevrimdışı çalışma ve mevcut ilerleme kaydını desteklesin. Oyunları açıldıklarında yükle. İleride koç görevleri, kariyer görevleri, oyuncu özellikleri, turnuvalar, kupalar, sahalar, özelleştirme ve başarılarla ilişkilendirilebilecek sözleşmeyi hazır tut.
+
+Oyun salonunda **Taktik, Beceri, Arcade, Sokak basketbolu ve İki kişilik** kategorileri olsun. Öne çıkanlar, favoriler, son oynananlar, rekorlar, arama, zorluk, kısa açıklama, **Nasıl oynanır?**, öneriler ve yeni oyunlar sağla. Kategoriler gerçek oyun özelliklerini yansıtsın. İlk eylem kısa ve anlaşılır olsun.
+
+### 3B · Arcade oyunları ve araştırma
+
+NBA Jam, NBA Street, Hoop Land, Basket Random, NBA 2K, Basketball Stars, Basketball Legends, Dunk Shot ve benzer başarılı oyunları araştır. Kontrol, oynanabilirlik, fizik, grafik, animasyon, özel hareket, mod, zorluk, turnuva ve yerel çok oyunculu akışlardan tasarım sonuçları çıkar. `CarlosSardo/hoops88` ve `lonski67/hoops` GitHub depolarında kod ve her varlığın lisansını ayrı doğrula. Uygun olanı kaynak ve atıfla kullan. Hakları belirsiz veya tescilli kodu, karakteri, görseli, sesi, markayı ve oyun seviyesini kullanmadan özgün tasarım üret. Lisansı belirsiz aday için özgün alternatifle ilerle.
+
+- **Jam Arena**. Hızlı 2v2 arcade maçları, abartılı smaçlar, kombo, özel hareket, akıcı animasyon, arcade skor ve ses. Uygun mevcut motor bileşenlerini kullan.
+- **Street Battle**. 1v1 sokak basketbolu, çalım, hareket kombinasyonları, özel hareket ve farklı rakip davranışları.
+- **Crazy Basketball**. Basit kontrollerle fizik tabanlı komik basketbol. Uygunsa aynı cihazda iki kişilik oyun.
+- **Retro Hoops**. HOOPS ’88 gibi adayları değerlendir. Uygun lisanslı entegrasyon veya özgün retro oyun.
+- **Basket Pinball**, **Basketball Pong** ve **Basketball Boss Battle**. Sırasıyla fizik, hedef ve kombo, hızlı refleks ve farklı rakip davranışlarına karşı görevler.
+
+İlk dört arcade oyunu tam oynanış döngüsü, tekrar oynama değeri ve görsel/ses geri bildirimiyle teslim et. Retro piksel, modern 2D, arcade, stilize karakter veya taktik saha görünümünü oyuna göre seç. Karakter, hareket, ses, başlangıç/bitiş ekranları, okunabilir kontroller, mobil yerleşim ve erişilebilirliği çalışan oyunda dene. Ücretli varlık ve altyapı kullanma.
+
+### 3C · Taktik ve beceri oyunları
+
+**Boş Alan Avcısı** topsuz yerleşim ve alan açmayı, **Pas mı, Şut mu, Sürüş mü?** hareketli savunmada karar vermeyi, **Sayısal Üstünlük** 2v1 ve 3v2 pas/şut zamanını, **Baskıdan Kurtul** baskı altında pas açısı ve top çıkarmayı öğretsin. **Takımını Kurtar** yardım ve geri dönüşü, **Seti Hatırla** hareket sırasını, **Perde Ustası** zamanlama ve alternatifleri, **Pas Arası** pas okuma ve yerleşimi işlesin. Mevcut **Sen Savun** oyununu geliştir.
+
+Mevcut şut, pas, slalom, top sürme ve smaç oyunlarını koru ve iyileştir. **HORSE, Around the World, Buzzer Beater, Serbest Atış Yarışması, Ribaund Savaşı ve Refleks Challenge** adaylarına ayrı kural, karar veya girdi döngüsü tasarla. Anlamlı ölçüde özgün ek oyunlarla en az **30 gerçekten oynanabilir oyun** hedefini tamamla. Renk, isim, mesafe, skor sınırı ve zorluk varyantları tek oyun sayılır. Ana simülatörü ve Akademi senaryolarını sayıya katma. Küçük egzersizleri tam saha maç olarak sunma.
+
+### 3D · Platform ve kabul
+
+Oyun sonuçları, aktif oyun süresi, XP, rekor ve gelişim mevcut oyuncu hesabı ve eşitleme kuyruğuna bağlansın. Çevrimdışı sonuçlar bağlantı geldiğinde eşitlensin. Tekrar gönderim, yeniden deneme ve çakışma çift XP veya çift kayıt üretmesin. Veli yalnız kendi çocuğunu, okul yöneticisi yetkili öğrencilerini, Platform Admin oyun bazında kullanım ve toplu istatistikleri görsün. Mevcut sunucu izinlerini, Auth’u ve veri saklama/geri yükleme davranışını koru. Aktif süre duraklatılan ve arka plandaki oyunu saymasın. Oyun puanını gerçek sportif yetenek ölçüsü olarak sunma. Ödül kutusu, kumar, reklam ve zorlayıcı ekran süresi mekanikleri ekleme.
+
+Her oyunda başlangıçtan gerçek bitişe kadar oynanışı, başlat/duraklat/devam/yeniden oyna akışını, skor ve sonuç kaydını test et. Masaüstü klavye ve uygun telefon dokunma kontrollerini, yatay/dikey düzeni, ses, performans, tembel yükleme, PWA güncelleme, çevrimdışı açılış ve eşitlemeyi dene. Akademi, maç simülatörü, 537/110/74 envanteri, mevcut oyunlar ve rekorlar için regresyon çalıştır. Gerçek izin kanıtını yalıtılmış sentetik Supabase’de al. Kullanılan ortam ve çalıştırılamayan kontrolleri açıkça yaz. Sırf sayfa açıldığı için oyunu tamamlanmış sayma. Yarım kalan oyunu sayıya katmadan gerekçesiyle raporla.
+
+### Teslim
+
+3A, 3B, 3C ve 3D’yi ayrı kullanıcı onayı beklemeden sırayla ilerlet. İlgili proje belgelerini ve lisans/atıf kaydını güncelle. **Tam oyun listesi, her oyunun mekaniği ve kontrolleri, hazır entegrasyonların lisansı, özgün geliştirmeler, oyun içi ekran görüntüleri, mümkünse kısa oynanış kayıtları, testler, performans, bilinen eksikler, güvenli mobil önizleme, GitHub commit’i ve o commit’in CI sonucu** ile Türkçe teslim et. Önizleme mümkünse kendi ortamından HTTPS ile ve sentetik verilerle çalışsın. Adayı feature dalına commit/push et ve tam commit’in Actions sonucunu doğrula. Faz 3 yayın değerlendirmesinde dur. Faz 4 tam saha/5v5 ve Faz 5 MyPlayer/MyCareer geliştirmesine başlama.
+
+Şimdi `claude/faz-3-game-center` üzerinden 3A ile başla.
+
 ## 4 Aralık 2026 · Codex · Faz 2C
 
 - **Aday** `codex/faz-2c-akademi`. Canlı taban `4fda491`, önceki Claude dalı `85e968c`. 537 ders, 110 özgün taktik ve mevcut maç motorunda 74 senaryo. Önceki ders kimlikleri ve ilerleme biçimi korunuyor.

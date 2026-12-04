@@ -35,13 +35,17 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [x] All-Star’ı 117 derse çıkar. İki ileri akademiye 105’er ders, 30 özgün taktik ve 22 oynanabilir senaryo ekle.
 - [x] Film Room, Maça Hazırlan, Kişisel Antrenman, Seviye Önerisi ve etkileşimli sözlüğü ortak ilerleme kaydıyla bağla.
 - [x] Ders sürümüne bağlı, yetkili antrenörce kullanılabilen inceleme akışını ve Platform raporlarına yeni çalışma sayılarını ekle.
+- [x] `4f315d8` adayını GitHub Actions ile doğrula. Önceki `4fda491` Pages paketinin arşiv özetini ve canlı varlıklarla eşleşmesini kontrol et. Faz 2C migration ön koşullarını canlı veritabanında salt okunur doğrula. [Devir kaydı](HANDOVER.md)
 - [ ] İlk antrenörün kimliğini üretimden önce doğrula ve öncelikli Pro/Elite derslerini bağımsız olarak incelet. Kural, senaryo ve gerçek saha aktarımı üzerine bulguları ders sürümüyle kaydet.
-- [ ] Faz 2C adayında fiziksel telefonda çevrimdışı yeni ders ve film, yatay senaryo ve mevcut PWA’dan güncelleme provası. [Yayın kontrolü](RELEASE_PHASE_2C.md)
+- [ ] Yayın yeniden başlatıldığında geçici, eşitlemesiz HTTPS provasında fiziksel telefon testini tamamla. Pro/Elite, Maça Hazırlan, Film Room, yatay senaryo, PWA güncellemesi ve çevrimdışı ders yenilemesini doğrula. Mobil Chrome emülasyonu ayrı kanıt. [Yayın kontrolü](RELEASE_PHASE_2C.md)
+- [ ] Güncel şifreli üretim yedeğini al ve yalıtılmış geri yükleme ile doğrula. Yayın kapıları tamamlandığında yalnız iki onaylı Akademi migration'ını sırayla uygula, arşiv ve ilerlemeyi koru, rol/eşitleme kontrolü yap ve Faz 2C adayını Pages'te doğrula. Yayın kullanıcı kararıyla beklemede. [Devir kaydı](HANDOVER.md)
 
 ## Faz 3 — Game Center
 
-- [ ] Game SDK ile başlat/duraklat/bitir, giriş, zorluk, skor, XP, başarı, kişisel rekor ve görev sözleşmesi.
-- [ ] Taktik, beceri ve arcade kategorilerinde 30 oyun. Mevcut oyunları geçir, hoops88 adayının lisans ve entegrasyon kapsamını doğrula, özgün oyunları dokunma ve klavye ile test et.
+- [ ] 3A · `claude/faz-3-game-center` dalında mevcut oyunları ve rekorları koruyarak ortak Game SDK ve yeni oyun salonunu hazırla.
+- [ ] 3B · Jam Arena, Street Battle, Crazy Basketball, Retro Hoops ve diğer arcade oyunlarını geliştir. Açık kaynak adaylarının kod ve varlık lisanslarını doğrula.
+- [ ] 3C · Taktik ve beceri oyunlarını geliştir, Sen Savun ve mevcut beceri oyunlarını iyileştir. Tekil oynanışla toplam en az 30 oyuna ulaş.
+- [ ] 3D · Yetkili Platform raporları, tekrar güvenli XP/eşitleme, PWA, mobil ve klavye kontrolleri, performans ve her oyun için başlangıçtan bitişe testleri tamamla. Tam adayın CI sonucunu ve bulut önizlemesini devir kaydına ekle. [Tam Faz 3 kapsamı](HANDOVER.md#claude-code-için-faz-3-görev-metni)
 
 ## Faz 4 — Maç motoru
 
