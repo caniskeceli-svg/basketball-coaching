@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { AppStateProvider } from './state/AppState';
 import './styles/app.css';
+import './styles/learning.css';
 import { initializeStore, upsertProfile, update, lastWriteSucceeded } from './state/store';
 import { managedPlayer } from './platform/workspace';
 

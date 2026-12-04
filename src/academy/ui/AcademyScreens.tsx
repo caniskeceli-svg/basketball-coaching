@@ -7,6 +7,9 @@ import { LESSONS, lessonsOfUnit, unitsOf } from '../index';
 import * as G from '../progress';
 import { CATEGORY_IDS, type AcademyId, type CategoryId, type LessonInfo } from '../types';
 import { SCENARIOS } from '../../match/scenario/scenarios';
+import { Icon } from '../../components/Icon';
+import { startingAcademy } from '../training';
+import { LearningLinks } from './LearningLinks';
 
 const SEARCH = LESSONS.map((lesson) => ({
   lesson,
@@ -56,7 +59,7 @@ export function AcademyHome() {
   const { p, answers, profile, } = useLearner();
   const { setProgressMax } = useAppState();
   const now = Date.now();
-  const next = G.nextInPath(p, 'rookie');
+  const next = G.nextInPath(p, startingAcademy(p));
   const due = G.reviewDue(p, answers, now);
   const mist = G.mistakes(answers);
   const recs = G.recommendations(p, answers);
@@ -64,18 +67,17 @@ export function AcademyHome() {
   const goal = G.dailyGoal(p);
   return (
     <div className="page academy-home">
-      <h1>{t('academy.title')}</h1>
-      <p className="lead">{t('academy.lead')}</p>
-      <LevelBar p={p} answers={answers} />
-      {next && (
-        <a className="card next-lesson-card" href={href('ogren', next.id)}>
-          <span className="step-num">{t('academy.nextUp')}</span>
-          <b>{lt(next.title)}</b>
-          <small>{lt(next.goal)}</small>
-        </a>
-      )}
-      <section className="card quests">
-        <h2>{t('academy.questsToday')}</h2>
+      <section className="academy-cover">
+        <h1>{t('academy.title')}</h1>
+        <p>{t('academy.lead')}</p>
+        {next && <a className="academy-continue" href={href('ogren', next.id)}>
+          <Icon name="play" size={22} /><span><small>{t('academy.nextUp')}</small><strong>{lt(next.title)}</strong></span>
+        </a>}
+      </section>
+      <LearningLinks />
+      <details className="card quests academy-quests">
+        <summary>{t('academy.questsToday')}</summary>
+        <LevelBar p={p} answers={answers} />
         <ul className="quest-list">
           {qs.filter((q) => !q.weekly).map((q) => <QuestRow key={q.id} q={q} />)}
         </ul>
@@ -91,7 +93,7 @@ export function AcademyHome() {
             ))}
           </div>
         </div>
-      </section>
+      </details>
       {(due.length > 0 || mist.length > 0 || recs.length > 0) && (
         <section className="card">
           <h2>{t('academy.forYou')}</h2>
@@ -159,7 +161,12 @@ function QuestRow({ q }: { q: G.Quest }) {
 
 /** #/ogren/a/<akademi>: ders haritası */
 export function AcademyMap({ id }: { id: string }) {
+  return <AcademyPath key={id} id={id} />;
+}
+
+function AcademyPath({ id }: { id: string }) {
   const { p } = useLearner();
+  const [unitSelection, setUnitSelection] = useState<string | null>();
   const a = findAcademy(id);
   if (!a) return <AcademyHome />;
   const units = unitsOf(a.id);
@@ -181,31 +188,32 @@ export function AcademyMap({ id }: { id: string }) {
             <span>{t('academy.pct', { n: pr.pct, done: pr.done, total: pr.total })}</span>
           </div>
           {pr.certificate && <Certificate academy={a.id} />}
-          {units.map((u, ui) => {
+          {units.map((u) => {
             const up = G.unitProgress(p, u.id);
             const list = lessonsOfUnit(u.id);
+            const opened = (unitSelection === undefined ? next?.unit ?? units[0]?.id : unitSelection) === u.id;
             return (
               <section key={u.id} className={`unit${up.complete ? ' complete' : ''}`}>
-                <header className="unit-head">
-                  <span className="unit-icon" aria-hidden="true">{u.icon}</span>
-                  <div>
-                    <small>{t('academy.unitN', { n: ui + 1 })} · {up.done}/{up.total}</small>
-                    <h2>{lt(u.title)}</h2>
-                    <p>{lt(u.question)}</p>
-                  </div>
-                  {up.complete && <span className="unit-badge" title={t('academy.unitDone')}>🏅</span>}
-                </header>
-                <ol className="path-nodes">
-                  {list.map((l, i) => {
+                <h2 className="unit-heading">
+                  <button type="button" className="unit-head" aria-expanded={opened} aria-controls={'unit-' + u.id}
+                    onClick={() => setUnitSelection(opened ? null : u.id)}>
+                    <span className="unit-icon" aria-hidden="true">{u.icon}</span>
+                    <span className="unit-copy"><strong>{lt(u.title)}</strong><small>{lt(u.question)}</small></span>
+                    <span className="unit-count">{up.done}/{up.total}</span>
+                    <Icon name="right" size={20} />
+                  </button>
+                </h2>
+                <ol className="path-nodes" id={'unit-' + u.id} hidden={!opened}>
+                  {list.map((l) => {
                     const done = G.isDone(p, l.id);
                     const isNext = next?.id === l.id;
                     const st = G.starsOf(p, l.id);
                     return (
-                      <li key={l.id} className={`node${done ? ' done' : ''}${isNext ? ' next' : ''}`} style={{ ['--off' as string]: `${[0, 1, 2, 1, 0, -1, -2, -1][i % 8]! * 11}%` }}>
+                      <li key={l.id} className={`node${done ? ' done' : ''}${isNext ? ' next' : ''}`}>
                         <a href={href('ogren', l.id)} aria-label={lt(l.title)}>
-                          <span className="node-ball">{done ? '✓' : l.order}</span>
-                          <span className="node-label">{lt(l.title)}{st ? <em>{'★'.repeat(st)}</em> : null}</span>
-                          {isNext && <span className="node-start">{t('games.start')}</span>}
+                          <span className="node-ball" aria-hidden="true"><Icon name={done ? 'check' : 'ball'} size={20} /></span>
+                          <span className="node-label">{lt(l.title)}{st ? <em aria-label={t('academy.starsAria', { n: st })}>{'★'.repeat(st)}</em> : null}</span>
+                          <Icon name={isNext ? 'play' : 'right'} size={19} />
                         </a>
                       </li>
                     );

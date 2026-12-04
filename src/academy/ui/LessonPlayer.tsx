@@ -28,15 +28,15 @@ function kindOf(b: Block, l: LessonInfo): 'off' | 'def' | 'karar' {
   return 'karar';
 }
 
-export function LessonScreen({ id, mode }: { id: string; mode?: 'review' }) {
+export function LessonScreen({ id, mode, onContinue }: { id: string; mode?: 'review'; onContinue?: () => void }) {
   const lesson = findLesson(id);
   if (!lesson) return <p className="page">{t('academy.notFound')}</p>;
-  return <LessonRun key={id + (mode ?? '')} lesson={lesson} />;
+  return <LessonRun key={id + (mode ?? '')} lesson={lesson} onContinue={onContinue} />;
 }
 
 type Result = { block: number; ok: boolean; q: string };
 
-function LessonRun({ lesson }: { lesson: LessonInfo }) {
+function LessonRun({ lesson, onContinue }: { lesson: LessonInfo; onContinue?: () => void }) {
   const { data, profile, recordAnswer, markLesson, setProgressMax } = useAppState();
   const progress = useMemo(() => (profile ? data.progress[profile.id] ?? {} : {}), [data, profile]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -85,9 +85,9 @@ function LessonRun({ lesson }: { lesson: LessonInfo }) {
   return (
     <div className="page page-player lesson-page">
       <div className="title-row">
-        <a className="icon-btn" href={href('ogren', 'a', lesson.academy)} aria-label={t('common.back')}>
+        {!onContinue && <a className="icon-btn" href={href('ogren', 'a', lesson.academy)} aria-label={t('common.back')}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-        </a>
+        </a>}
         <h1>{lt(lesson.title)}</h1>
         <button className={`icon-btn fav-btn${fav ? ' on' : ''}`} aria-pressed={fav} aria-label={fav ? t('academy.unfav') : t('academy.fav')} onClick={() => setProgressMax(favKey(lesson.id, !fav), Date.now())}>
           {fav ? '★' : '☆'}
@@ -136,8 +136,10 @@ function LessonRun({ lesson }: { lesson: LessonInfo }) {
             <p className="hint">{t('academy.reviewStatus.internal')}</p>
           </details>
           <div className="btn-row">
-            {after && <button className="btn btn-primary btn-big" onClick={() => go('ogren', after.id)}>{t('learn.nextLesson', { title: lt(after.title) })}</button>}
-            <a className="btn btn-big" href={href('ogren', 'a', lesson.academy)}>{t('academy.backToMap')}</a>
+            {onContinue ? <button className="btn btn-primary btn-big" onClick={onContinue}>{t('learn.continue')}</button> : <>
+              {after && <button className="btn btn-primary btn-big" onClick={() => go('ogren', after.id)}>{t('learn.nextLesson', { title: lt(after.title) })}</button>}
+              <a className="btn btn-big" href={href('ogren', 'a', lesson.academy)}>{t('academy.backToMap')}</a>
+            </>}
           </div>
         </div>
       )}

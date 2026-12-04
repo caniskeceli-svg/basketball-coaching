@@ -15,7 +15,7 @@ export type Action =
   | { do: 'drive'; who: OffenseId; to: Point }
   | { do: 'shoot'; who: OffenseId }
   | { do: 'help'; who: DefenseId; to: Point }
-  | { do: 'defend'; who: DefenseId; to: Point };
+  | { do: 'defend'; who: DefenseId; to: Point; against?: OffenseId };
 
 export type OutcomeKind =
   | 'completed' | 'intercepted' | 'spaced' | 'clogged' | 'laneOpen' | 'blocked' | 'openShot' | 'contested'
@@ -109,7 +109,7 @@ export function simulate(frame: SceneFrame, actions: Action[]): BranchResult {
       push(c < 1.3 ? 'contested' : 'openShot', [{ type: 'pass', from: a.who, to: { ...BASKET } }]);
     } else if (a.do === 'help' || a.do === 'defend') {
       players = { ...players, [a.who]: a.to };
-      const man = manOf(a.who);
+      const man = a.do === 'defend' && a.against ? a.against : manOf(a.who);
       const holder = typeof ball === 'string' && !isDef(ball) ? (ball as OffenseId) : null;
       if (a.do === 'help') {
         // Yardım gerçekten gerekli miydi? Top sürenin kendi savunmacısı onunla pota arasındaysa gerekmez.

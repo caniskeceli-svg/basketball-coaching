@@ -21,7 +21,7 @@ const usesScreen = (c: Cond): boolean => c.k === 'screenThen' || c.k === 'screen
 export function ScenarioRun({ sc, embedded, onAttempt, onDone }: {
   sc: MatchScenario; embedded?: boolean; onAttempt?: (result: NonNullable<ScenarioResult>, role: PlayerId, hint: boolean, retry: boolean) => void; onDone?: () => void;
 }) {
-  const { profile } = useAppState();
+  const { profile, setProgressMax } = useAppState();
   const homeColor = TEAM_COLORS[profile?.teamColor ?? 'red'].main;
   const [attempt, setAttempt] = useState(0);
   const roles = scenarioRoles(sc);
@@ -51,6 +51,7 @@ export function ScenarioRun({ sc, embedded, onAttempt, onDone }: {
     }
     if (r) {
       setResult(r);
+      if (r.kind !== 'fail') setProgressMax('ak:scenario:' + sc.id, Date.now());
       onAttempt?.(r, run.current.mem.user, hintUsed, attempt > 0);
     }
     setTick((n) => n + 1);
@@ -85,6 +86,7 @@ export function ScenarioRun({ sc, embedded, onAttempt, onDone }: {
     <div className={`scenario-run match control-${needsScreen ? 'advanced' : 'easy'}${embedded ? ' embedded' : ''}`}>
       <div className="match-hud">
         <span className="match-score home" style={{ background: homeColor }}>{lt(sc.title)}</span>
+        {sc.score && <span className="match-score">{s.score.home}–{s.score.away}</span>}
         <span className="match-clock">{left}<small>{t('academy.seconds')}</small></span>
       </div>
       <p className="match-status scenario-goal" aria-live="polite"><b>{t('academy.goal')}</b> {lt(sc.goal)}</p>

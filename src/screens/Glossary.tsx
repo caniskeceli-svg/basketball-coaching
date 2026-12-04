@@ -1,35 +1,38 @@
-import { useMemo, useState } from 'react';
-import tr from '../i18n/tr.json';
-import { getLang, tDyn, t } from '../i18n';
+import { useState } from 'react';
+import { DICTIONARY, findTerm } from '../academy/dictionary';
+import { TermDefinition } from '../academy/ui/DictionaryViews';
+import { getLang, lt, t } from '../i18n';
+import { href } from '../lib/router';
 
-const KEYS = Object.keys(tr.glossary.items);
-
-export function Glossary() {
+export function Glossary({ id }: { id?: string }) {
   const [q, setQ] = useState('');
-  const items = useMemo(
-    () =>
-      KEYS.map((k) => ({ k, term: tDyn(`glossary.items.${k}.term`), def: tDyn(`glossary.items.${k}.def`) })).sort((a, b) =>
-        a.term.localeCompare(b.term, getLang()),
-      ),
-    [],
-  );
-  const needle = q.trim().toLocaleLowerCase(getLang());
-  const shown = needle ? items.filter((i) => (i.term + ' ' + i.def).toLocaleLowerCase(getLang()).includes(needle)) : items;
+  const item = id ? findTerm(id) : undefined;
+  if (item) return <div className="page dictionary-page">
+    <a className="training-back" href={href('sozluk')}>{t('glossary.title')}</a>
+    <h1>{lt(item.name)}</h1>
+    <section className="card term-article"><TermDefinition item={item} /></section>
+  </div>;
+  const needle = q.trim();
+  const matches = (s: string) => s.toLocaleLowerCase('tr').includes(needle.toLocaleLowerCase('tr'))
+    || s.toLocaleLowerCase('en').includes(needle.toLocaleLowerCase('en'));
+  const shown = [...DICTIONARY]
+    .filter(({ name, definition, aliases }) => !needle || [name.tr, name.en, definition.tr, definition.en, ...(aliases ?? [])].some(matches))
+    .sort((a, b) => lt(a.name).localeCompare(lt(b.name), getLang()));
   return (
-    <div className="page">
+    <div className="page dictionary-page">
       <h1>{t('glossary.title')}</h1>
       <label className="field">
         <span className="sr-only">{t('glossary.search')}</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('glossary.searchPlaceholder')} />
       </label>
-      <dl className="glossary">
-        {shown.map((i) => (
-          <div key={i.k} className="gloss-item">
-            <dt>{i.term}</dt>
-            <dd>{i.def}</dd>
-          </div>
+      <div className="glossary">
+        {shown.map((term) => (
+          <article key={term.id} className="gloss-item">
+            <a href={href('sozluk', term.id)}><strong>{lt(term.name)}</strong></a>
+            <p>{lt(term.definition)}</p>
+          </article>
         ))}
-      </dl>
+      </div>
       {!shown.length && <p className="hint">{t('glossary.empty')}</p>}
     </div>
   );

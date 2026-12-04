@@ -37,6 +37,9 @@ const LessonList = lazy(() => import('./academy/ui/AcademyScreens').then((m) => 
 const MistakeReview = lazy(() => import('./academy/ui/QuestionSession').then((m) => ({ default: m.MistakeReview })));
 const LessonScreen = lazy(() => import('./academy/ui/LessonPlayer').then((m) => ({ default: m.LessonScreen })));
 const IQCenter = lazy(() => import('./academy/ui/IQCenter').then((m) => ({ default: m.IQCenter })));
+const TrainingScreen = lazy(() => import('./academy/ui/TrainingScreens').then((m) => ({ default: m.TrainingScreen })));
+const PlacementScreen = lazy(() => import('./academy/ui/TrainingScreens').then((m) => ({ default: m.PlacementScreen })));
+const FilmRoom = lazy(() => import('./academy/ui/FilmRoom').then((m) => ({ default: m.FilmRoom })));
 const ScenarioPage = lazy(() => import('./academy/ui/ScenarioPage').then((m) => ({ default: m.ScenarioPage })));
 const PositionsScreen = lazy(() => import('./screens/PositionsScreen').then((m) => ({ default: m.PositionsScreen })));
 const MyStar = lazy(() => import('./screens/MyStar').then((m) => ({ default: m.MyStar })));
@@ -59,6 +62,9 @@ function screenFor(route: string[]): ReactNode {
       if (b === 'liste') return <LessonList key={route.join('/')} filter={c ?? 'ara'} arg={route[3]} />;
       if (b === 'tekrar') return <MistakeReview />;
       if (b === 'senaryo') return <ScenarioPage key={c} id={c ?? ''} />;
+      if (b === 'maca-hazirlan' || b === 'plan') return <TrainingScreen key={b} match={b === 'maca-hazirlan'} />;
+      if (b === 'seviye') return <PlacementScreen />;
+      if (b === 'film') return <FilmRoom id={c} />;
       return <LessonScreen key={b} id={b} />;
     case 'iq':
       return <IQCenter key={b ?? ''} mode={b} />;
@@ -90,7 +96,7 @@ function screenFor(route: string[]): ReactNode {
     case 'mac':
       return <Match />;
     case 'sozluk':
-      return <Glossary />;
+      return <Glossary key={b} id={b} />;
     case 'ayarlar':
       return <Settings />;
     default:

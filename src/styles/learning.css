@@ -1,0 +1,127 @@
+.academy-home, .academy-map, .academy-feature-head, .training-page .page, .dictionary-page { max-width: 920px; }
+.academy-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #142940;
+  color: #f8fafc;
+  border-radius: 22px;
+  padding: clamp(18px, 5vw, 38px);
+  margin: 12px 0 18px;
+}
+.academy-cover::before, .academy-cover::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .43;
+  border: 1px solid #a0b4c8;
+}
+.academy-cover::before { width: 260px; height: 260px; border-radius: 50%; inset: -65px -110px auto auto; }
+.academy-cover::after { width: 250px; height: 125px; inset: -1px -125px auto auto; border-radius: 0 0 90px 90px; }
+.academy-cover h1 { font-size: clamp(1.9rem, 6vw, 3.1rem); line-height: 1.05; letter-spacing: -.025em; margin: 0; }
+.academy-cover p { color: #dde7f0; max-width: 44ch; margin: 12px 0 16px; }
+.academy-continue { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; padding: 11px 16px; color: #182538; background: #ffca91; border-radius: 12px; }
+.academy-continue span, .learning-link span, .unit-copy { display: grid; gap: 2px; min-width: 0; }
+.academy-continue small, .learning-link small, .unit-copy small { line-height: 1.3; }
+.academy-continue small { color: #523623; }
+.learning-links { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 16px; }
+.home-learning-links { grid-template-columns: 1fr; }
+.learning-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  color: #142940;
+  text-decoration: none;
+  border: 1px solid #c5d1dd;
+  border-inline-start: 4px solid var(--ac, #467088);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #f9fbfc;
+}
+.learning-link:hover { background: #eaf2f8; }
+.learning-link small { color: #485e73; }
+.learning-link-maca-hazirlan { --ac: #c44f1c; background: #fff2e6; }
+.learning-link-plan { --ac: #216f59; }
+.learning-link-film { --ac: #275d84; }
+.learning-link-seviye { --ac: #714d8d; }
+.academy-quests summary { font-weight: 800; cursor: pointer; }
+.academy-home .academy-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.academy-home .academy-card {
+  box-shadow: none;
+  border: 1px solid #c5d1dd;
+  border-block-start: 4px solid var(--ac);
+  border-radius: 12px;
+}
+.academy-home .academy-card b { color: #142940; }
+.academy-home .academy-card small { color: #344c64; }
+.academy-home .academy-pct { background: #e6edf3; }
+.academy-home .academy-pct i { opacity: .45; }
+.unit-heading { margin: 0; }
+.academy-map .unit { margin: 10px 0; }
+.academy-map .unit-head { width: 100%; text-align: left; cursor: pointer; border: 1px solid #c5d1dd; border-inline-start: 4px solid var(--ac); border-radius: 10px; background: #f9fbfc; color: #142940; }
+.academy-map .unit-head:hover { background: #ecf4fa; }
+.academy-map .unit-head[aria-expanded="true"] > svg { transform: rotate(90deg); }
+.unit-copy { flex: 1; }
+.unit-copy small { font-size: .84em; font-weight: 500; color: #344c64; }
+.unit-count { font-size: .82rem; white-space: nowrap; }
+.academy-map .path-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.academy-map .path-nodes[hidden] { display: none; }
+.academy-map .node { display: block; transform: none; }
+.academy-map .node a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; justify-items: initial; align-items: center; max-width: none; height: 100%; min-height: 54px; text-align: left; border-radius: 10px; padding: 8px; background: var(--surface); gap: 10px; border: 1px solid #d4dfe8; }
+.academy-map .node a:hover, .academy-map .node.next a { background: #edf4fb; border-color: #8aafc8; }
+.academy-map .node .node-ball { width: 32px; height: 32px; border-radius: 10px; background: #25455e; color: white; box-shadow: none; animation: none; outline: 0; }
+.academy-map .node.done .node-ball { background: #187052; }
+.academy-map .node-label { font-size: .9rem; line-height: 1.25; }
+.academy-map .node-label em { display: inline; margin-inline-start: 5px; color: #a15c0d; }
+.training-back { display: inline-flex; min-height: 36px; align-items: center; font-weight: 800; color: #2b546e; text-decoration-thickness: .08em; }
+.academy-feature-head h1, .film-run h1, .dictionary-page h1, .placement-page h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); color: #142940; }
+.academy-feature-head { padding-bottom: 8px; }
+.training-setup { display: grid; gap: 14px; }
+.training-setup fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.training-setup legend { font-weight: 800; margin-bottom: 8px; }
+.training-focus { display: flex; flex-wrap: wrap; gap: 7px; }
+.training-setup .seg button.selected, .training-focus .btn-primary { background: #174961; color: #fff; border-color: #174961; }
+.training-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.training-meter progress { flex: 1; min-width: 100px; height: 14px; accent-color: #246e58; }
+.training-tasks { padding-inline-start: 1.6rem; }
+.training-tasks li { padding: 4px; }
+.training-tasks li[aria-current] { background: #dceee9; border-radius: 6px; }
+.training-tasks b { display: inline-block; min-width: 7ch; margin-inline-end: 5px; }
+.training-page .training-task { padding-top: 0; }
+.training-finish li { margin-bottom: 5px; }
+.placement-topics { padding-inline-start: 1.2rem; }
+.film-room .film-level { max-width: 270px; }
+.film-clips, .term-links { list-style: none; padding: 0; display: grid; gap: 8px; }
+.film-clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.film-controls, .film-frames, .film-alternatives { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.film-controls { justify-content: space-between; }
+.film-analysis, .film-compare { margin-top: 12px; }
+.film-alternatives button { display: grid; justify-items: start; white-space: normal; text-align: start; }
+.film-alternatives small { font-weight: 500; }
+.film-frames button[aria-pressed="true"], .film-alternatives button[aria-pressed="true"] { border-color: #135777; background: #e7f5f9; }
+.film-zone { fill: #fce8c8; stroke: #612615; stroke-width: .08; }
+.film-zone-label { text-anchor: middle; font-size: .52px; font-weight: 900; fill: #3c1f13; }
+.learn-copy { font-size: 1.15rem; line-height: 1.55; margin: 1em 0; }
+.term-inline { cursor: pointer; display: inline; text-align: start; border: 0; padding: 0; background: none; color: #185c79; font-weight: 750; text-decoration: underline dotted; text-underline-offset: 3px; }
+.term-example { border-inline-start: 3px solid #c45d25; padding-inline-start: 10px; }
+.term-translation summary { cursor: pointer; color: #2b546e; font-weight: 800; }
+.dictionary-page .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dictionary-page .gloss-item p { margin: 6px 0 0; }
+.dictionary-page .gloss-item a, .term-links a { color: #19546f; }
+.learning-link:focus-visible, .academy-continue:focus-visible, .unit-head:focus-visible, .node a:focus-visible, .term-inline:focus-visible {
+  outline: 3px solid #31698e;
+  outline-offset: 3px;
+}
+@media (max-width: 590px) {
+  .learning-links, .academy-map .path-nodes, .film-clips, .dictionary-page .glossary { grid-template-columns: 1fr; }
+  .academy-home .academy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academy-home .academy-card { padding: 10px; }
+  .academy-home .academy-card b { font-size: 1.04rem; }
+  .academy-home .academy-card small { font-size: .82rem; }
+}
+@media (max-width: 350px) {
+  .academy-home .academy-cards { grid-template-columns: 1fr; }
+}

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Loading } from '../../components/Loading';
 import { getLang, lt, t } from '../../i18n';
 import type { Block, Tx } from '../types';
+import { TermText } from './DictionaryViews';
 
 const SceneCourt = lazy(() => import('./blocks').then((m) => ({ default: m.SceneCourt })));
 
@@ -27,7 +28,7 @@ export function LearnBlock({ b, onNext }: { b: Extract<Block, { t: 'learn' }>; o
   return (
     <div className="why-card learn-card">
       {b.scene && <Suspense fallback={<Loading />}><SceneCourt scene={b.scene} you={b.you} /></Suspense>}
-      <p>{lt(b.text)}</p>
+      <div className="learn-copy"><TermText value={lt(b.text)} /></div>
       <div className="btn-row">
         <Speak text={b.text} />
         <button className="btn btn-primary btn-big" onClick={onNext}>{t('learn.continue')}</button>

@@ -4,6 +4,7 @@ import { href } from '../lib/router';
 import { useAppState } from '../state/AppState';
 import { t, tDyn } from '../i18n';
 import { starById, teamById } from '../nba/data';
+import { LearningLinks } from '../academy/ui/LearningLinks';
 
 export function Home() {
   const { profile } = useAppState();
@@ -16,6 +17,7 @@ export function Home() {
       <p className="lead">
         {profile?.position ? t('home.yourPosition', { n: profile.position, pos: tDyn(`position.${profile.position}`) }) : t('home.rotatePosition')}
       </p>
+      <LearningLinks home />
       <div className="tiles">
         {[...NAV, ...EXTRA].map((n) => (
           <a key={n.route} className={`tile tile-${n.route}`} href={href(n.route)}>
