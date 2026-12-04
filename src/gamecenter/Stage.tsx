@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { sfx } from './sfx';
+import { tDyn } from '../i18n';
 import type { GameModule, GameOutcome, HudItem, Input } from './types';
 
 const STEP = 1 / 60;
@@ -102,6 +103,8 @@ export function Stage<S>({ module, state, paused, onEnd, onHud, onActive, ariaLa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
+  /** Bırakılmış işaretçide tarayıcı hata fırlatır; yakalama yalnızca bir kolaylıktır. */
+  const capture = (e: React.PointerEvent<Element>) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* işaretçi yok */ } };
   const toLogical = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * logic.width, y: ((e.clientY - r.top) / r.height) * logic.height };
@@ -115,18 +118,27 @@ export function Stage<S>({ module, state, paused, onEnd, onHud, onActive, ariaLa
 
   const p1 = buttons.filter((b) => (b.player ?? 1) === 1);
   const p2 = players === 2 ? buttons.filter((b) => b.player === 2) : [];
-  const pad = (list: typeof buttons, side: string) => list.length > 0 && (
-    <div className={`gc-pad gc-pad-${side}`}>
-      {list.map((b) => (
-        <button key={b.action} type="button" className="gc-btn" aria-label={b.label}
-          onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); press(b.action, true); }}
-          onPointerUp={() => press(b.action, false)} onPointerCancel={() => press(b.action, false)} onLostPointerCapture={() => press(b.action, false)}
-          onContextMenu={(e) => e.preventDefault()}>
-          {b.label}
-        </button>
-      ))}
-    </div>
+  const base = (action: string) => action.replace(/^p[12](?=.)/, '');
+  const DIRS = ['up', 'left', 'right', 'down'];
+  const btn = (b: (typeof buttons)[number]) => (
+    <button key={b.action} type="button" className={`gc-btn gc-btn-${base(b.action)}`} aria-label={tDyn(`gc.action.${base(b.action)}`)}
+      onPointerDown={(e) => { e.preventDefault(); capture(e); press(b.action, true); }}
+      onPointerUp={() => press(b.action, false)} onPointerCancel={() => press(b.action, false)} onLostPointerCapture={() => press(b.action, false)}
+      onContextMenu={(e) => e.preventDefault()}>
+      {b.label}
+    </button>
   );
+  const pad = (list: typeof buttons, side: string) => {
+    if (list.length === 0) return null;
+    const dirs = list.filter((b) => DIRS.includes(base(b.action)));
+    const acts = list.filter((b) => !DIRS.includes(base(b.action)));
+    return (
+      <div className={`gc-pad gc-pad-${side}`}>
+        {dirs.length > 0 && <div className={`gc-dpad${dirs.length <= 2 ? ' gc-dpad-row' : ''}`}>{dirs.map(btn)}</div>}
+        {acts.length > 0 && <div className="gc-actions">{acts.map(btn)}</div>}
+      </div>
+    );
+  };
 
   return (
     <div className="gc-stage">
@@ -142,7 +154,7 @@ export function Stage<S>({ module, state, paused, onEnd, onHud, onActive, ariaLa
           if (!module.pointer) return;
           e.preventDefault();
           sfx.unlock();
-          e.currentTarget.setPointerCapture(e.pointerId);
+          capture(e);
           pointer.current = { ...toLogical(e), down: true, tapped: false, released: false };
           tapped.current = true;
         }}

@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-04 — Game Center kayıtları ve lisans sınırı
+
+**Durum** Faz 3 dalında uygulandı, yayın bekliyor. [Faz 3 teslimi](RELEASE_PHASE_3.md)
+
+**Bağlam** Yeni oyunların rekor, oynama, süre, XP ve başarı kaydı gerekiyor. Sunucu aile şeması ve eski istemciler `games` alanında yalnız sabit 14 oyun kimliğini kabul ediyor. Yeni kimlik eklemek eski cihazların eşitlemesini ve canlı doğrulayıcıyı bozardı.
+
+**Karar** Yeni oyun kayıtları profilin `progress` haritasında `gc:` önekli sayısal anahtarlardadır: `gc:b:<oyun>` rekor, `gc:n:<oyun>:<cihaz>` oynama, `gc:t:<oyun>:<cihaz>` aktif saniye, `gc:w` galibiyet, `gc:x:<cihaz>` XP, `gc:l` son oynama, `gc:a:<başarı>` başarı zamanı, `gc:fav`/`gc:unfav` favori zamanı. Sayaçlar cihaz başınadır; toplam cihazların toplamıdır. Eski 9 oyun ayrıca kendi `games` kaydını yazar. Platform olayı oturum UUID'siyle `game` türünde gönderilir ve sunucu oyuncu + olay kimliğiyle tekilleştirir. lonski67/hoops'ta LICENSE dosyası ve varlık kaynağı olmadığı için kod ve varlık kullanılmaz; hoops88 MIT atfıyla uyarlanır.
+
+**Gerekçe** `progress` birleştirmesi anahtar bazında en büyük değeri alır; cihaz başı sayaçlar tekrar birleştirmede çift sayım üretmez ve migration gerekmez. Oturum kimliği hem sekme içi hem sunucuda tekilliği sağlar.
+
+**Yeniden değerlendirme** Sunucu şemasına oyun kaydı alanı eklenirse veya `progress` anahtar sayısı profil başına birkaç bini aşarsa ayrı şema ve taşıma tasarlanır.
+
 ## 2026-12-03 — Yönetici paneli ve oyuncu kaydı önceliği
 
 **Durum** Yönetici, okul, oyuncu ve veli akışları sentetik testte çalışıyor. [Doğrulama](DEVELOPMENT_STATUS.md)

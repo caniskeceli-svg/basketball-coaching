@@ -42,10 +42,13 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 
 ## Faz 3 — Game Center
 
-- [ ] 3A · `claude/faz-3-game-center` dalında mevcut oyunları ve rekorları koruyarak ortak Game SDK ve yeni oyun salonunu hazırla.
-- [ ] 3B · Jam Arena, Street Battle, Crazy Basketball, Retro Hoops ve diğer arcade oyunlarını geliştir. Açık kaynak adaylarının kod ve varlık lisanslarını doğrula.
-- [ ] 3C · Taktik ve beceri oyunlarını geliştir, Sen Savun ve mevcut beceri oyunlarını iyileştir. Tekil oynanışla toplam en az 30 oyuna ulaş.
-- [ ] 3D · Yetkili Platform raporları, tekrar güvenli XP/eşitleme, PWA, mobil ve klavye kontrolleri, performans ve her oyun için başlangıçtan bitişe testleri tamamla. Tam adayın CI sonucunu ve bulut önizlemesini devir kaydına ekle. [Tam Faz 3 kapsamı](HANDOVER.md#claude-code-için-faz-3-görev-metni)
+- [x] 3A · Ortak Game SDK ve Oyun Salonu; eski oyunlar, kimlikler ve rekorlar korundu. [Faz 3 teslimi](RELEASE_PHASE_3.md)
+- [x] 3B · Jam Arena, Street Battle, Crazy Basketball, Retro Hoops (hoops88 MIT), Basket Pinball, Basketball Pong, Boss Battle. lonski67/hoops kodu ve varlıkları kullanılmadı.
+- [x] 3C · 8 taktik ve 6 beceri oyunu; Sen Savun seviye, canlı oran ve XP ile iyileştirildi. Toplam 31 ayrı oyun.
+- [ ] 3C takip · Eski şut, pas, slalom, top sürme ve smaç oyunları salon kabuğuna (duraklatma, aktif süre, XP, olay) bağlandı; iç mekaniklerine zorluk seçimi ve yeni geri bildirim eklenmedi.
+- [x] 3D · Tekrar güvenli XP ve eşitleme, Platform kapsamı (sentetik native Supabase), klavye/dokunma, dikey/yatay, çevrimdışı açılış ve her yeni oyun için başlangıçtan bitişe bot testleri.
+- [ ] 3D takip · Fiziksel iOS/Android provası: dokunma tuşları, yatay düzen, ses, uzun oyun performansı. Oyun içi tuval metinlerinin İngilizcesi. PWA güncelleme bildiriminin yeni paketle provası.
+- [ ] Faz 3 yayın kararı: kullanıcı onayı, Faz 2C üretim yedeği ve migration'larıyla birlikte değerlendirilir.
 
 ## Faz 4 — Maç motoru
 

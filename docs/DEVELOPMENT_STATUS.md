@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-04 · Claude Code · Faz 3 Game Center
+
+`claude/faz-3-game-center` dalında Oyun Salonu, ortak Game SDK ve 21 yeni oyun hazır. Eski 9 mini oyun ve Sen Savun korunarak salona bağlandı; toplam 31 ayrı oyun. Sonuçlar `gc:` ilerleme anahtarları ve oturum kimlikli platform olaylarıyla tekrar güvenli kaydedilir. Vitest 994, Playwright 49 (5 atlandı), Platform sunucu 10, aile sunucu 11 (1 atlandı) test geçti. 537 ders, 110 taktik, 74 senaryo değişmedi. Canlı `main` ve Pages `4fda491`. Yayın kullanıcı kararını bekliyor. [Faz 3 teslimi](RELEASE_PHASE_3.md) · [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-04 · Codex · Yayın beklemesi ve Game Center devri
 
 Faz 2C'nin yayını kullanıcının kararıyla beklemede. Canlı `main` ve Pages `4fda491`. Ürün adayı `4f315d8` için GitHub Actions başarılı. Fiziksel telefon provası yapılmadı. Geçici HTTPS bağlantısı kapatıldı. Önceki Pages arşivi doğrulandı. Canlı şema ön koşulları salt okunur incelendi. Yeni üretim yedeği, yalıtılmış geri yükleme provası ve iki Faz 2C migration'ı bekliyor. [Aday CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47338401188) · [Devir kaydı](HANDOVER.md)

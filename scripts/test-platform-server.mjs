@@ -243,6 +243,30 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     assert.ok(refs.every(ref=>history.progress[ref]===at));
   });
 
+  await context.test('Game Center results are counted once and stay within player, school and parent scopes',async()=>{
+    const at=Date.now();
+    const session=id(), other=id();
+    const game=(eventId,ref,value)=>({id:eventId,kind:'game',ref,at,value});
+    const args={...target(school.playerB),p_events:[game(session,'jam-arena',42),game(other,'retro-hoops',61)],p_minutes:[]};
+    // Çevrimdışı kuyruk aynı oturumu tekrar ve eşzamanlı gönderebilir.
+    await Promise.all([rpc(school.clientB,'record',args),rpc(school.clientB,'record',args)]);
+    await rpc(school.clientB,'record',{...target(school.playerB),p_events:[game(session,'jam-arena',42)],p_minutes:[]});
+    const history=await rpc(school.clientB,'history',target(school.playerB));
+    assert.equal(history.games['jam-arena'].played,1);assert.equal(history.games['jam-arena'].best,42);
+    assert.equal(history.games['retro-hoops'].played,1);
+    const report=await rpc(parentB.client,'player_report',{p_player:school.playerB.player});
+    assert.equal(report.games.find(row=>row.ref==='jam-arena')?.played,1);
+    assert.equal((await rpc(schoolB.client,'player_report',{p_player:school.playerB.player})).games.find(row=>row.ref==='jam-arena')?.played,1);
+    await denies(schoolA.client,'player_report',{p_player:school.playerB.player});
+    await denies(parentA.client,'player_report',{p_player:school.playerB.player});
+    const popular=(await rpc(admin.client,'overview',{p_school:school.b})).popularGames;
+    assert.equal(popular.find(row=>row.ref==='jam-arena')?.count,1);
+    assert.ok(!(await rpc(schoolA.client,'overview',{p_school:school.a})).popularGames.some(row=>row.ref==='jam-arena'));
+    const invalid=await request(school.clientB,'record',{...args,p_events:[game(id(),'jam-arena',1_000_001)]});
+    assert.ok(invalid.error,'out-of-range game score must be rejected');
+    assert.equal((await rpc(school.clientB,'history',target(school.playerB))).games['jam-arena'].played,1);
+  });
+
   await context.test('production rollback closes public RPCs and keeps player progress', async () => {
     const args = { p_player: example.id };
     const original = await rpc(parentB.client, 'player_report', args);
@@ -345,7 +369,8 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await player.page.getByRole('button',{name:'Oyuncu uygulamasını aç',exact:true}).click();
   await player.page.waitForURL('**/?oyuncu=1#/');
   await expect(player.page.locator('.home h1')).toBeVisible();
-  await player.page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state==='activated');
+  // Eşzamanlı koşul: async bir koşul Promise döndürür ve hemen doğru sayılır; kurulum beklenmezdi.
+  await player.page.waitForFunction(() => navigator.serviceWorker.controller?.state==='activated',null,{timeout:30_000});
   const managed=new URL(player.page.url());
   managed.hash='#/ogren/r-mini-kurallar';
   await player.page.close();

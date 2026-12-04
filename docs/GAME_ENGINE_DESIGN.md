@@ -60,3 +60,7 @@ Kod: `src/match/engine/` (grafikten bağımsız, saf TypeScript, React yok). Ren
 - Replay: deterministik olduğu için girdi kaydı (`Input[]` + tohum) tekrar oynatmaya yeter.
 - Kural setleri: `MatchConfig`'e yaş kategorisi alanları (mini basketbol: 2,60 m pota vb.).
 - Koç senaryoları: başlangıç dizilişi ve hedef koşulu veren `Scenario` tipi.
+
+## Game Center oyunları (Faz 3)
+
+Maç motorundan ayrı, küçük oyunlar için `src/gamecenter/` Game SDK'sı kullanılır. Her oyun `GameLogic` uygular: `create(init)` tohumlu durum, `step(s, input, 1/60)` saf adım, `draw(ctx, s)` Canvas çizimi, `over(s)` sonuç, `cues(s)` ses ipuçları, `hud(s)` gösterge. `GameModule` dokunma/klavye düğmelerini ve testte oyunu sonuna kadar oynatan botu tanımlar. Kabuk görünmezken ve duraklatılmışken adım atmaz. Arcade oyunları `games/arena.ts` üst görünüm motorunu, taktik oyunları `games/tac.ts` saha kitini (adam adama yerleşim ve gerçek taktik kayıtları), beceri oyunları `games/shotkit.ts` ortak şut ölçerini paylaşır. [Faz 3 teslimi](RELEASE_PHASE_3.md)

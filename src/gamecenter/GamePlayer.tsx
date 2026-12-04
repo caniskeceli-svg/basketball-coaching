@@ -66,7 +66,9 @@ function Player({ entry }: { entry: CatalogEntry }) {
     const running = phase === 'play';
     setGameActivity(running ? (paused ? 'paused' : 'running') : 'none');
     setLoopsPaused(running && paused);
-    return () => { setGameActivity('none'); setLoopsPaused(false); };
+    // Dokunmatik cihazda oyun sırasında üst/alt menü gizlenir (maç ekranıyla aynı sınıf); çıkış duraklat menüsünde.
+    document.body.classList.toggle('in-match', running);
+    return () => { setGameActivity('none'); setLoopsPaused(false); document.body.classList.remove('in-match'); };
   }, [phase, paused]);
   useEffect(() => {
     if (phase !== 'play') return;

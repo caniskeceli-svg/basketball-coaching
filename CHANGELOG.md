@@ -4,6 +4,9 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış — Feature dalı
 
+- Oyunlar bölümü Oyun Salonu oldu: Taktik, Beceri, Arcade, Sokak ve İki kişilik kategorileri, arama, favoriler, son oynananlar, öneriler ve rekorlar. 21 yeni oyun eklendi; eski mini oyunlar ve rekorları korunuyor. Oyunlar duraklatılabilir, klavye ve dokunmayla oynanır, sonuçlar XP ve başarı olarak kaydedilir. [Faz 3](docs/RELEASE_PHASE_3.md)
+- Sen Savun seviye, canlı oran, yıldız ve oyun XP'si gösterir.
+
 - Platform yöneticisi münferit oyuncu ve basketbol okulu kaydı açabilir. Okul yöneticisi kendi öğrencilerinin kayıt davetlerini ve veli takip kodlarını yönetebilir.
 - Oyuncu e-posta kullanmadan davetle etkinleşebilir ve cihaz eşleştirmesiyle gelişimine devam eder. Veli paneli bağlı oyuncunun ders, quiz, oyun, maç, taktik ve aktif kullanım raporlarını gösterir.
 
