@@ -2,7 +2,7 @@
 
 ## 2026-12-05 · Claude Code · Yetenek Kartı
 
-`claude/yetenek-karti` dalında (Faz 3 üstünde) Yetenek Kartı hazır: veli kilitli değerlendirme, 20 beceri, tarihli geçmiş ve gelişim planı. Vitest 1002, Playwright 51 (5 atlandı) geçti. Sunucu şeması değişmedi. Yayın kullanıcı kararını bekliyor. [Devir kaydı](HANDOVER.md)
+`claude/yetenek-karti` dalında (Faz 3 üstünde) Yetenek Kartı hazır: veli kilitli değerlendirme, 20 beceri, tarihli geçmiş, gelişim planı ve animasyonlu antrenman (⚡ bonusu, haftalık hedef, rozetler). Vitest 1011, Playwright 53 (5 atlandı) geçti. Sunucu şeması değişmedi. Yayın kullanıcı kararını bekliyor. [Devir kaydı](HANDOVER.md)
 
 ## 2026-12-04 · Claude Code · Faz 3 Game Center
 

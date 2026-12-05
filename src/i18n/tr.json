@@ -2662,6 +2662,208 @@
         "drill1": "Haftalık çizelge: 3 gün 15 dakika ev çalışması, yaptığın günleri işaretle.",
         "drill2": "Hazırlık: antrenmandan önce suyunu, ayakkabını ve topunu kendin hazırla."
       }
+    },
+    "train": {
+      "title": "Antrenman",
+      "lead": "Animasyonu izle, sahada dene, tekrarlarını say. Her {n} çalışmada becerine ⚡+1 antrenman bonusu (en fazla +{max}).",
+      "start": "⚡ Antrenmana başla",
+      "week": "Bu hafta {n}/{max} çalışma",
+      "weekDone": "Haftalık hedef tamam! Harika gidiyorsun.",
+      "badges": "Rozetler: {n}/{max}",
+      "forYou": "Senin için",
+      "toward": "⚡ için {n}/{max} çalışma",
+      "maxed": "Bu beceride ⚡ dolu! Yeni değerlendirmede gerçek puanın güncellenir.",
+      "phases": "Çalışma adımları",
+      "phase": {
+        "watch": "İzle",
+        "do": "Sahada dene",
+        "done": "Ödül"
+      },
+      "toCourt": "Sahaya çık →",
+      "watchFirst": "Önce animasyonu bir kez sonuna kadar izle.",
+      "doLead": "Sahada {n} {unit} yap. Her {unit} bitince +1'e dokun.",
+      "count": "{n}/{max} {unit}",
+      "tap": "Bir {unit} daha",
+      "finish": "Bitirdim!",
+      "again": "Animasyonu tekrar izle",
+      "set": "set",
+      "rep": "tekrar",
+      "boltTitle": "{skill}: ⚡+1!",
+      "boltNote": "Antrenman bonusu kartında ayrı görünür. Veli ya da koç yeni değerlendirmede gerçek puanını verir.",
+      "doneTitle": "Çalışma tamam! 💪",
+      "capTitle": "Bugünlük bu beceri tamam!",
+      "left": "⚡ için {n} çalışma kaldı.",
+      "capNote": "Aynı beceride günde {n} çalışma sayılır. Yarın devam et ya da başka bir beceri seç.",
+      "newBadge": "Yeni rozet!",
+      "other": "Başka beceri çalış",
+      "toCard": "Karta dön",
+      "pause": "Duraklat",
+      "play": "Oynat",
+      "restart": "Baştan",
+      "slow": "Yavaş",
+      "bonusHint": "Antrenman: {c} çalışma, ⚡+{n}",
+      "cardBonus": "⚡ antrenman bonusu (gerçek puandan ayrı)"
+    },
+    "badge": {
+      "first": {
+        "name": "İlk adım",
+        "desc": "İlk çalışmanı tamamla."
+      },
+      "bolt": {
+        "name": "Şimşek",
+        "desc": "Bir becerinde ilk ⚡ bonusunu kazan."
+      },
+      "streak3": {
+        "name": "3 gün",
+        "desc": "Üç gün üst üste çalış."
+      },
+      "ten": {
+        "name": "10 çalışma",
+        "desc": "Toplam 10 çalışma tamamla."
+      },
+      "allGroups": {
+        "name": "Çok yönlü",
+        "desc": "Beş grubun her birinden en az bir çalışma yap."
+      },
+      "week": {
+        "name": "Haftanın yıldızı",
+        "desc": "Bir haftada 4 çalışma tamamla."
+      },
+      "twentyFive": {
+        "name": "25 çalışma",
+        "desc": "Toplam 25 çalışma tamamla."
+      }
+    },
+    "anim": {
+      "say": {
+        "next": "Sonraki!",
+        "left": "Sol ayak",
+        "right": "Sağ ayak",
+        "eyes": "Gözler kapalı",
+        "one": "1. pas",
+        "two": "2. pas"
+      },
+      "layup": {
+        "title": "Mikan çalışması",
+        "s0": "Potanın sağında başla, sağ elle panyaya bırak.",
+        "s1": "Top yere düşmeden yakala, öbür tarafa geç.",
+        "s2": "Sol elle panyaya bırak; ritmi bozma."
+      },
+      "midRange": {
+        "title": "Beş nokta",
+        "s0": "Boyalı alanın çevresine 5 koni koy.",
+        "s1": "Ayaklarını potaya çevir, dengeli at.",
+        "s2": "Arkadaşın topu verir; sonraki noktaya koş."
+      },
+      "longShot": {
+        "title": "Geri adım",
+        "s0": "Potaya yakın başla, aynı formla at.",
+        "s1": "2 isabet → bir adım geri.",
+        "s2": "Formun bozulursa bir adım öne dön."
+      },
+      "freeThrow": {
+        "title": "Serbest atış rutini",
+        "s0": "Çizgiye gel, derin nefes al.",
+        "s1": "Topu iki kez sektir.",
+        "s2": "Çemberin ön kenarına bak.",
+        "s3": "At ve elini havada tut."
+      },
+      "dribbleStrong": {
+        "title": "Başı yukarıda top sürme",
+        "s0": "Duvardaki sayıya bak, topa değil.",
+        "s1": "Yerinde güçlü elle sert sür.",
+        "s2": "Bakışını kaldırmadan ileri geri sür."
+      },
+      "dribbleWeak": {
+        "title": "Zayıf el yürüyüşü",
+        "s0": "Yürüyerek yalnız zayıf elle sür.",
+        "s1": "Rahatlayınca hızlan, geri dön.",
+        "s2": "Parmak uçlarıyla, top bel hizasında."
+      },
+      "passing": {
+        "title": "Duvar pası",
+        "s0": "Göğüs pası: iki elle it, başparmaklar aşağı.",
+        "s1": "Dönen topu iki elle yakala.",
+        "s2": "Sektirme pası: yolun üçte ikisinde yere değsin."
+      },
+      "onBallD": {
+        "title": "Savunma kayması",
+        "s0": "Savunma duruşu: dizler bükük, eller açık.",
+        "s1": "Yana kay, ayaklarını çaprazlama.",
+        "s2": "Koniye değ, yön değiştir."
+      },
+      "rebound": {
+        "title": "Panyaya at, yakala",
+        "s0": "Topu panyaya at.",
+        "s1": "Sıçra, en yüksek noktada iki elle yakala.",
+        "s2": "Topu çenene çek, dirseklerini aç."
+      },
+      "stealBlock": {
+        "title": "Pas yolu",
+        "s0": "Pası izle, gözün topta.",
+        "s1": "Pas yolunun bir adım gerisinde bekle.",
+        "s2": "Doğru anda öne çık, elini uzat, kes!"
+      },
+      "speed": {
+        "title": "10 metre çıkış",
+        "s0": "Hazır ol: öne eğil.",
+        "s1": "Son hızla 10 metre koş.",
+        "s2": "Yürüyerek dön, tam dinlen."
+      },
+      "agility": {
+        "title": "Koni slalomu",
+        "s0": "Koniler arasında zikzak koş.",
+        "s1": "Şimdi top sürerek; dış elle sür."
+      },
+      "endurance": {
+        "title": "Koş-yürü",
+        "s0": "1 dakika tempolu koş.",
+        "s1": "1 dakika yürü, nefesini düzenle.",
+        "s2": "5 kez tekrarla."
+      },
+      "jump": {
+        "title": "Yumuşak iniş",
+        "s0": "Dizleri bük, kolları geri al.",
+        "s1": "İki ayakla yukarı sıçra.",
+        "s2": "Dizleri bükerek sessiz in."
+      },
+      "balance": {
+        "title": "Tek ayak",
+        "s0": "Sol ayak üstünde 30 saniye dur.",
+        "s1": "Sağ ayak üstünde 30 saniye dur.",
+        "s2": "Zorlaştır: gözler kapalı dene."
+      },
+      "iq": {
+        "title": "Ver ve kes",
+        "s0": "Topu kanattaki arkadaşına ver.",
+        "s1": "Hemen potaya kes, savunmacının önünden geç.",
+        "s2": "Geri pası al, turnikeye git."
+      },
+      "focus": {
+        "title": "Sayı oyunu",
+        "s0": "Top sürerken koçun elindeki sayıya bak.",
+        "s1": "Gösterilen sayıyı yüksek sesle söyle.",
+        "s2": "Topu kaçırma; dikkatin dağılırsa baştan başla."
+      },
+      "teamwork": {
+        "title": "İki pas kuralı",
+        "s0": "Topu açık arkadaşına ver.",
+        "s1": "Top dolaşsın: ikinci pas.",
+        "s2": "En iyi pozisyondaki oyuncu atar."
+      },
+      "confidence": {
+        "title": "Sonraki şut",
+        "s0": "Şutunu kendinden emin at.",
+        "s1": "Kaçarsa 'Sonraki!' de, hemen savunmaya dön.",
+        "s2": "Sonraki şutu aynı formla at."
+      },
+      "discipline": {
+        "title": "Antrenman rutini",
+        "s0": "1. istasyon: ısın.",
+        "s1": "2. istasyon: top sür.",
+        "s2": "3. istasyon: şut.",
+        "s3": "Bitirdiğin günü çizelgede işaretle."
+      }
     }
   }
 }

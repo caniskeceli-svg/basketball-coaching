@@ -4,6 +4,8 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış — Feature dalı
 
+- Antrenman: her beceri için animasyonlu saha çalışması. Çocuk animasyonu izler, sahada tekrarlarını sayar; her 3 çalışmada becerisinin yanında ayrı ⚡+1 antrenman bonusu, kutlama animasyonu, haftalık hedef halkası ve rozetler kazanır. Gerçek puanı veli veya koç verir.
+
 - Yetenek Kartı: veli kilidiyle açılan değerlendirmede 5 grupta 20 beceri 1–99 arası, yaşa göre puanlanır. Kart genel puanı, grup puanlarını, önceki değerlendirmeye göre değişimi ve geçmişi gösterir. Seçilen ya da en düşük becerilerden saha çalışmaları, Oyun Salonu oyunları, akademi dersleri ve IQ Merkezi bağlantılarıyla gelişim planı çıkar.
 
 - Oyunlar bölümü Oyun Salonu oldu: Taktik, Beceri, Arcade, Sokak ve İki kişilik kategorileri, arama, favoriler, son oynananlar, öneriler ve rekorlar. 21 yeni oyun eklendi; eski mini oyunlar ve rekorları korunuyor. Oyunlar duraklatılabilir, klavye ve dokunmayla oynanır, sonuçlar XP ve başarı olarak kaydedilir. [Faz 3](docs/RELEASE_PHASE_3.md)

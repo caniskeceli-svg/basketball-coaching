@@ -4,10 +4,12 @@ import { useAppState } from '../state/AppState';
 import { getLang, t, tDyn } from '../i18n';
 import { entryTitle } from '../gamecenter/GameCenter';
 import { findEntry } from '../gamecenter/catalog';
+import { TrainingPanel } from './TrainingScreens';
 import {
   assessmentEntries, assessments, delta, deleteEntry, focusSkills, goalEntry, goals, groupOf, GROUP_IDS, groupScore, isGoal, LEVELS, levelOf,
   MAX_GOALS, MAX_RATING, MIN_RATING, overall, PIN_KEY, pinHash, PLAN, SKILL_GROUPS, type Assessment, type Rater, type SkillId,
 } from './model';
+import { sessions, training } from './model';
 
 const date = (ms: number) => new Date(ms).toLocaleDateString(getLang() === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const name = (id: SkillId) => tDyn(`skills.skill.${id}.name`);
@@ -25,8 +27,13 @@ function Delta({ n }: { n: number | null }) {
   return <em className={`sk-delta ${n > 0 ? 'up' : 'down'}`} title={t('skills.since')}>{n > 0 ? t('skills.up', { n }) : t('skills.down', { n })}</em>;
 }
 
-function Bar({ v }: { v: number }) {
-  return <span className="sk-bar" aria-hidden="true"><i className={`lv-${levelOf(v)}`} style={{ width: `${v}%` }} /></span>;
+function Bar({ v, bonus = 0 }: { v: number; bonus?: number }) {
+  return (
+    <span className="sk-bar" aria-hidden="true">
+      <i className={`lv-${levelOf(v)}`} style={{ width: `${v}%` }} />
+      {bonus > 0 && <i className="sk-bar-bonus" style={{ width: `${bonus}%` }} />}
+    </span>
+  );
 }
 
 /** Çocuğun ve velinin gördüğü kart: genel puan, grup puanları, değişim, odak beceriler ve plan. */
@@ -38,16 +45,21 @@ export function SkillCardScreen() {
   const focus = focusSkills(progress, last);
   const ovr = overall(last);
   const prevOvr = list.length > 1 ? overall(list[list.length - 2]) : null;
+  const done = useMemo(() => sessions(progress), [progress]);
+  const bonusOf = (id: SkillId) => training(progress, id, Date.now(), done).bonus;
 
   return (
     <div className="page sk-page">
       <div className="title-row"><BackLink to={href()} /><h1>{t('skills.title')}</h1></div>
       <p className="lead">{t('skills.lead')}</p>
       {!last ? (
-        <div className="card center">
-          <p>{t('skills.empty')}</p>
-          <a className="btn btn-primary btn-big" href={href('yetenek', 'degerlendir')}>{t('skills.rateFirst')}</a>
-        </div>
+        <>
+          <div className="card center">
+            <p>{t('skills.empty')}</p>
+            <a className="btn btn-primary btn-big" href={href('yetenek', 'degerlendir')}>{t('skills.rateFirst')}</a>
+          </div>
+          <TrainingPanel />
+        </>
       ) : (
         <>
           <section className="sk-card" aria-label={t('skills.title')}>
@@ -69,11 +81,12 @@ export function SkillCardScreen() {
                     {SKILL_GROUPS[g].map((id) => {
                       const v = last.values[id];
                       if (v === undefined) return null;
+                      const b = bonusOf(id);
                       return (
                         <li key={id} className={focus.includes(id) ? 'focus' : ''}>
                           <span className="sk-name">{name(id)}</span>
-                          <Bar v={v} />
-                          <b className="sk-val">{v}</b>
+                          <Bar v={v} bonus={b} />
+                          <b className="sk-val">{v}{b > 0 && <sup className="sk-bolt" title={t('skills.train.cardBonus')}>⚡+{b}</sup>}</b>
                           <Delta n={delta(list, id)} />
                         </li>
                       );
@@ -84,6 +97,7 @@ export function SkillCardScreen() {
             })}
           </section>
           <p className="hint">{t('skills.note')}</p>
+          <TrainingPanel />
 
           {focus.length > 0 && (
             <section className="sk-plan">
@@ -115,6 +129,7 @@ function PlanItem({ id, value }: { id: SkillId; value: number | undefined }) {
     <article className="card sk-plan-item">
       <h3>{name(id)} {value !== undefined && <span className="sk-val-small">{value} → {Math.min(MAX_RATING, value + 5)}</span>}</h3>
       {value !== undefined && <p className="hint">{t('skills.nextGoal', { n: Math.min(MAX_RATING, value + 5) })}</p>}
+      <a className="btn btn-primary sk-anim-link" href={href('yetenek', 'calis', id)}>▶ {tDyn(`skills.anim.${id}.title`)}</a>
       <h4>{t('skills.drills')}</h4>
       <ul className="sk-drills">
         <li>{tDyn(`skills.skill.${id}.drill1`)}</li>
@@ -207,6 +222,7 @@ function RateForm() {
   const [rater, setRater] = useState<Rater>(last?.rater ?? 1);
   const [error, setError] = useState('');
   const chosen = goals(progress);
+  const done = useMemo(() => sessions(progress), [progress]);
 
   const set = (id: SkillId, v: number | undefined) => setValues((cur) => {
     const next = { ...cur };
@@ -248,6 +264,10 @@ function RateForm() {
                   {v !== undefined ? <span className={`sk-level lv-${levelOf(v)}`}>{v} · {tDyn(`skills.level.${levelOf(v)}`)}</span> : <span className="hint">{t('skills.form.unset')}</span>}
                 </div>
                 <p className="hint">{tDyn(`skills.skill.${id}.hint`)}</p>
+                {(() => {
+                  const tr = training(progress, id, Date.now(), done);
+                  return tr.count > 0 ? <p className="sk-train-hint">{t('skills.train.bonusHint', { c: tr.count, n: tr.bonus })}</p> : null;
+                })()}
                 {v === undefined ? (
                   <button className="btn btn-small" onClick={() => set(id, 50)}>{t('skills.form.set')}</button>
                 ) : (

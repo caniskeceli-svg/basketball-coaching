@@ -45,6 +45,7 @@ const PositionsScreen = lazy(() => import('./screens/PositionsScreen').then((m) 
 const MyStar = lazy(() => import('./screens/MyStar').then((m) => ({ default: m.MyStar })));
 const SkillCardScreen = lazy(() => import('./skills/SkillScreens').then((m) => ({ default: m.SkillCardScreen })));
 const SkillRateScreen = lazy(() => import('./skills/SkillScreens').then((m) => ({ default: m.SkillRateScreen })));
+const SkillTrainScreen = lazy(() => import('./skills/TrainingScreens').then((m) => ({ default: m.SkillTrainScreen })));
 const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })));
 const Films = lazy(() => import('./screens/Films').then((m) => ({ default: m.Films })));
 const Match = lazy(() => import('./screens/Match').then((m) => ({ default: m.Match })));
@@ -94,7 +95,7 @@ function screenFor(route: string[]): ReactNode {
     case 'gelisim':
       return <Progress />;
     case 'yetenek':
-      return b === 'degerlendir' ? <SkillRateScreen /> : <SkillCardScreen />;
+      return b === 'degerlendir' ? <SkillRateScreen /> : b === 'calis' ? <SkillTrainScreen id={c} /> : <SkillCardScreen />;
     case 'filmler':
       return <Films />;
     case 'mac':

@@ -5,7 +5,8 @@
 - **Araç ve dal** Claude Code, bulut kapsayıcısı. `claude/yetenek-karti`, Faz 3 dalının üstünde, başlangıç `586e46d`. `main`, Pages ve canlı Supabase'e dokunulmadı. Gerçek kullanıcı verisi ve çocuğun gerçek adı kullanılmadı.
 - **Değişiklik** `#/yetenek` Yetenek Kartı ve veli PIN'li `#/yetenek/degerlendir`. 5 grupta 20 beceri, 1–99 yaşa göre puan, tarihli geçmiş, değişim, en fazla 3 odak hedefi, saha çalışmaları ve oyun/akademi/IQ/Kişisel Antrenman bağlantılı gelişim planı. Kayıtlar `progress` içinde `sk:` anahtarlarıyla; sunucu şeması değişmedi. Ana sayfaya kutu eklendi. [Karar](DECISIONS.md#2026-12-05--yetenek-kartı-kayıtları-ve-veli-kilidi)
 - **Test** Vitest 1002 (7 yeni model testi), Playwright 51 (5 atlandı; 2 yeni yetenek kartı testi), tsc, lint, build. Platform ve aile sunucu testleri bu değişiklikte yeniden çalıştırılmadı (sunucu kodu değişmedi). 360 px ekran görüntüleri incelendi.
-- **Sıradaki** Kullanıcı görünürlük tercihini (rakam + gelişim karışımı) ve beceri listesini doğrulamalı. Koç değerlendirmesi Platform'dan sunucu yetkisiyle; veli panelinde kart ve gelişim grafiği. Yayın Faz 3 kararıyla birlikte değerlendirilir.
+- **Antrenman (ek)** 20 becerinin özgün animasyonlu çalışması, izle → sahada say → ödül akışı, ⚡ bonusu (3 çalışma = +1, en fazla +3, gerçek puandan ayrı, yeni değerlendirmede sıfırlanır), günlük sınır 2, haftalık hedef 4, 7 rozet. Vitest 1011, Playwright 53 (5 atlandı) geçti. [Karar](DECISIONS.md#2026-12-05--animasyonlu-antrenman-ve--bonusu)
+- **Sıradaki** Animasyonların antrenör incelemesi ve çocukla deneme. Kullanıcı görünürlük tercihini (rakam + gelişim karışımı) ve beceri listesini doğrulamalı. Koç değerlendirmesi Platform'dan sunucu yetkisiyle; veli panelinde kart ve gelişim grafiği. Yayın Faz 3 kararıyla birlikte değerlendirilir.
 
 ## 4 Aralık 2026 · Claude Code · Faz 3 Game Center
 

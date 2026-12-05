@@ -53,6 +53,8 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 ## Yetenek Kartı
 
 - [x] Veli kilidiyle yerel değerlendirme, 20 beceri, tarihli geçmiş, odak hedefleri ve gelişim planı (`claude/yetenek-karti`). [Karar](DECISIONS.md#2026-12-05--yetenek-kartı-kayıtları-ve-veli-kilidi)
+- [x] Animasyonlu antrenman (20 beceri), ⚡ antrenman bonusu, haftalık hedef ve rozetler. [Karar](DECISIONS.md#2026-12-05--animasyonlu-antrenman-ve--bonusu)
+- [ ] Animasyonların gerçek antrenör incelemesi; çocukla kullanılabilirlik denemesi (tekrar sayıları, süre).
 - [ ] Koç değerlendirmesi Platform'dan: okul/koç yetkisiyle sunucuda yazma, koç notu, takım görünümü.
 - [ ] Veli panelinde yetenek kartı ve gelişim grafiği (Platform veli raporu).
 - [ ] Yaş grubuna göre puan rehberi ve gözlem ölçütleri; gerçek antrenör incelemesi.

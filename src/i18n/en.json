@@ -2662,6 +2662,208 @@
         "drill1": "Weekly chart: 3 days of 15-minute home practice, tick the days you did it.",
         "drill2": "Be ready: pack your water, shoes and ball yourself before practice."
       }
+    },
+    "train": {
+      "title": "Training",
+      "lead": "Watch the animation, try it on court, count your reps. Every {n} sessions earn a ⚡+1 training bonus (up to +{max}).",
+      "start": "⚡ Start training",
+      "week": "This week {n}/{max} sessions",
+      "weekDone": "Weekly goal done! Great work.",
+      "badges": "Badges: {n}/{max}",
+      "forYou": "For you",
+      "toward": "{n}/{max} sessions to ⚡",
+      "maxed": "⚡ is full for this skill! Your real rating updates at the next assessment.",
+      "phases": "Session steps",
+      "phase": {
+        "watch": "Watch",
+        "do": "Try on court",
+        "done": "Reward"
+      },
+      "toCourt": "Go to the court →",
+      "watchFirst": "Watch the animation to the end once first.",
+      "doLead": "Do {n} {unit} on court. Tap +1 after each {unit}.",
+      "count": "{n}/{max} {unit}",
+      "tap": "One more {unit}",
+      "finish": "Done!",
+      "again": "Watch the animation again",
+      "set": "set",
+      "rep": "rep",
+      "boltTitle": "{skill}: ⚡+1!",
+      "boltNote": "The training bonus shows separately on your card. A parent or coach gives your real rating at the next assessment.",
+      "doneTitle": "Session done! 💪",
+      "capTitle": "That's it for this skill today!",
+      "left": "{n} sessions left to ⚡.",
+      "capNote": "Up to {n} sessions per skill count each day. Come back tomorrow or pick another skill.",
+      "newBadge": "New badge!",
+      "other": "Train another skill",
+      "toCard": "Back to card",
+      "pause": "Pause",
+      "play": "Play",
+      "restart": "Restart",
+      "slow": "Slow",
+      "bonusHint": "Training: {c} sessions, ⚡+{n}",
+      "cardBonus": "⚡ training bonus (separate from the real rating)"
+    },
+    "badge": {
+      "first": {
+        "name": "First step",
+        "desc": "Finish your first session."
+      },
+      "bolt": {
+        "name": "Lightning",
+        "desc": "Earn your first ⚡ bonus in a skill."
+      },
+      "streak3": {
+        "name": "3 days",
+        "desc": "Train three days in a row."
+      },
+      "ten": {
+        "name": "10 sessions",
+        "desc": "Finish 10 sessions in total."
+      },
+      "allGroups": {
+        "name": "All-rounder",
+        "desc": "Do at least one session in each of the five groups."
+      },
+      "week": {
+        "name": "Star of the week",
+        "desc": "Finish 4 sessions in one week."
+      },
+      "twentyFive": {
+        "name": "25 sessions",
+        "desc": "Finish 25 sessions in total."
+      }
+    },
+    "anim": {
+      "say": {
+        "next": "Next!",
+        "left": "Left foot",
+        "right": "Right foot",
+        "eyes": "Eyes closed",
+        "one": "Pass 1",
+        "two": "Pass 2"
+      },
+      "layup": {
+        "title": "Mikan drill",
+        "s0": "Start on the right, lay it off the board with your right hand.",
+        "s1": "Catch it before it lands, step to the other side.",
+        "s2": "Lay it off the board with your left hand; keep the rhythm."
+      },
+      "midRange": {
+        "title": "Five spots",
+        "s0": "Place 5 cones around the paint.",
+        "s1": "Square your feet to the rim, shoot balanced.",
+        "s2": "Your partner passes; run to the next spot."
+      },
+      "longShot": {
+        "title": "Step back",
+        "s0": "Start close, use the same form.",
+        "s1": "2 makes → one step back.",
+        "s2": "If your form breaks, step forward again."
+      },
+      "freeThrow": {
+        "title": "Free throw routine",
+        "s0": "Get to the line, take a deep breath.",
+        "s1": "Bounce the ball twice.",
+        "s2": "Look at the front of the rim.",
+        "s3": "Shoot and hold your follow-through."
+      },
+      "dribbleStrong": {
+        "title": "Eyes-up dribbling",
+        "s0": "Look at the number on the wall, not the ball.",
+        "s1": "Dribble hard in place with your strong hand.",
+        "s2": "Move forward and back without looking down."
+      },
+      "dribbleWeak": {
+        "title": "Weak-hand walk",
+        "s0": "Walk and dribble with your weak hand only.",
+        "s1": "When it feels easy, speed up and come back.",
+        "s2": "Use your fingertips, ball at waist height."
+      },
+      "passing": {
+        "title": "Wall passes",
+        "s0": "Chest pass: push with both hands, thumbs down.",
+        "s1": "Catch the return with both hands.",
+        "s2": "Bounce pass: hit the floor two-thirds of the way."
+      },
+      "onBallD": {
+        "title": "Defensive slides",
+        "s0": "Defensive stance: knees bent, hands out.",
+        "s1": "Slide sideways, don't cross your feet.",
+        "s2": "Touch the cone, change direction."
+      },
+      "rebound": {
+        "title": "Toss and catch",
+        "s0": "Toss the ball off the backboard.",
+        "s1": "Jump and catch it with two hands at the top.",
+        "s2": "Pull it to your chin, elbows out."
+      },
+      "stealBlock": {
+        "title": "Passing lane",
+        "s0": "Watch the pass, eyes on the ball.",
+        "s1": "Wait one step behind the passing lane.",
+        "s2": "Jump in at the right moment, reach and steal!"
+      },
+      "speed": {
+        "title": "10-metre start",
+        "s0": "Get ready: lean forward.",
+        "s1": "Sprint 10 metres at full speed.",
+        "s2": "Walk back, rest fully."
+      },
+      "agility": {
+        "title": "Cone slalom",
+        "s0": "Zigzag between the cones.",
+        "s1": "Now dribbling; use the outside hand."
+      },
+      "endurance": {
+        "title": "Run-walk",
+        "s0": "Run at a steady pace for 1 minute.",
+        "s1": "Walk for 1 minute, catch your breath.",
+        "s2": "Repeat 5 times."
+      },
+      "jump": {
+        "title": "Soft landing",
+        "s0": "Bend your knees, swing your arms back.",
+        "s1": "Jump up off both feet.",
+        "s2": "Land quietly with bent knees."
+      },
+      "balance": {
+        "title": "One foot",
+        "s0": "Stand on your left foot for 30 seconds.",
+        "s1": "Stand on your right foot for 30 seconds.",
+        "s2": "Make it harder: eyes closed."
+      },
+      "iq": {
+        "title": "Give and go",
+        "s0": "Pass to your teammate on the wing.",
+        "s1": "Cut to the basket right away, in front of the defender.",
+        "s2": "Catch the return pass and finish the layup."
+      },
+      "focus": {
+        "title": "Number game",
+        "s0": "While dribbling, watch the number in the coach's hand.",
+        "s1": "Call out the number.",
+        "s2": "Don't lose the ball; if you lose focus, start again."
+      },
+      "teamwork": {
+        "title": "Two-pass rule",
+        "s0": "Pass to the open teammate.",
+        "s1": "Move the ball: second pass.",
+        "s2": "The player in the best spot shoots."
+      },
+      "confidence": {
+        "title": "Next shot",
+        "s0": "Shoot with confidence.",
+        "s1": "If you miss, say 'Next!' and sprint back on defense.",
+        "s2": "Take the next shot with the same form."
+      },
+      "discipline": {
+        "title": "Training routine",
+        "s0": "Station 1: warm up.",
+        "s1": "Station 2: dribble.",
+        "s2": "Station 3: shoot.",
+        "s3": "Mark the day on your chart."
+      }
     }
   }
 }

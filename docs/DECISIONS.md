@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-05 — Animasyonlu antrenman ve ⚡ bonusu
+
+**Durum** `claude/yetenek-karti` dalında uygulandı, yayın bekliyor.
+
+**Bağlam** Kullanıcı becerileri geliştiren video ve örnekler, belirli sayıda izlemeden sonra beceriye +1, animasyonlu ve çocukları motive eden bir akış istedi.
+
+**Karar** Videolar uygulamanın kendi saha animasyonlarıdır (20 beceri, `src/skills/drills.ts`); internet, telif ve dış öneri akışı yoktur. Bir çalışma: animasyonu bir kez sonuna kadar izle, sahada hedef tekrarı say, bitir. Kayıt `sk:s:<zaman>:<özellik>` = 1. Son değerlendirmeden sonraki her 3 çalışma ayrı bir ⚡+1 antrenman bonusu verir (beceri başına en fazla +3); gerçek puan değişmez, yeni değerlendirmeyle bonus sıfırlanır. Aynı beceride günde en fazla 2 çalışma sayılır. Haftalık hedef 4 çalışma; 7 rozet çalışmalardan hesaplanır ve kaybedilmez. Kullanıcı bu iki seçeneği (ayrı bonus, kendi animasyonlarımız) onayladı.
+
+**Gerekçe** Ödül gerçek çaba ve tekrar üzerine kurulur; kart veli/koç gözleminin doğruluğunu korur. Proje kuralları gereği rastgele ödül, kayıp korkusu yaratan seri cezası ve sınırsız tekrar ödülü yoktur. Hareket azaltma tercihi kutlama animasyonlarını kapatır.
+
+**Yeniden değerlendirme** Kullanım verisi ve veli geri bildirimiyle sayılar (3 çalışma, günlük 2, haftalık 4) ayarlanabilir. Gerçek videolar istenirse kaynak, lisans ve çocuğa uygunluk incelemesiyle ayrı karar gerekir.
+
 ## 2026-12-05 — Yetenek kartı kayıtları ve veli kilidi
 
 **Durum** `claude/yetenek-karti` dalında uygulandı, yayın bekliyor.

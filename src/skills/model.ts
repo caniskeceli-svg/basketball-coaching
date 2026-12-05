@@ -141,3 +141,91 @@ export async function pinHash(pin: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+/*
+ * Antrenman: çocuk bir becerinin animasyonlu çalışmasını izleyip sahada tekrarlarını tamamlayınca
+ * `sk:s:<zaman>:<özellik>` = 1 yazılır. Bu GERÇEK puanı değiştirmez; son değerlendirmeden sonraki
+ * çalışmalardan ayrı bir "antrenman bonusu" (⚡) hesaplanır ve yeni değerlendirmeyle sıfırlanır.
+ */
+export const SESSIONS_PER_BONUS = 3;
+export const MAX_BONUS = 3;
+/** Aynı beceride günde en fazla bu kadar çalışma sayılır (tekrar tekrar basmayı ödüllendirmez). */
+export const DAILY_CAP = 2;
+export const WEEKLY_GOAL = 4;
+
+export type Session = { at: number; id: SkillId };
+const SESSION = /^sk:s:(\d{10,14}):([A-Za-z]+)$/;
+export const sessionEntry = (id: SkillId, at: number): Progress => ({ [`sk:s:${at}:${id}`]: 1 });
+
+export const dayOf = (ms: number) => {
+  const d = new Date(ms);
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+};
+
+/** Sayılan çalışmalar (beceri başına günlük sınır uygulanmış), eskiden yeniye. */
+export function sessions(progress: Progress | undefined): Session[] {
+  const all: Session[] = [];
+  for (const [k, v] of Object.entries(progress ?? {})) {
+    const m = SESSION.exec(k);
+    if (m && isSkill(m[2]!) && v > 0) all.push({ at: Number(m[1]), id: m[2] as SkillId });
+  }
+  all.sort((a, b) => a.at - b.at);
+  const perDay = new Map<string, number>();
+  return all.filter((s) => {
+    const key = `${dayOf(s.at)}:${s.id}`;
+    const n = perDay.get(key) ?? 0;
+    perDay.set(key, n + 1);
+    return n < DAILY_CAP;
+  });
+}
+
+export type Training = { count: number; bonus: number; toward: number; maxed: boolean; today: number };
+/** Bir becerinin son değerlendirmeden sonraki çalışmaları ve antrenman bonusu. */
+export function training(progress: Progress | undefined, id: SkillId, now = Date.now(), list = sessions(progress)): Training {
+  const as = assessments(progress);
+  const since = as[as.length - 1]?.at ?? 0;
+  const mine = list.filter((s) => s.id === id && s.at > since);
+  const bonus = Math.min(MAX_BONUS, Math.floor(mine.length / SESSIONS_PER_BONUS));
+  const maxed = bonus >= MAX_BONUS;
+  return { count: mine.length, bonus, toward: maxed ? SESSIONS_PER_BONUS : mine.length % SESSIONS_PER_BONUS, maxed, today: mine.filter((s) => dayOf(s.at) === dayOf(now)).length };
+}
+
+/** Pazartesi başlayan bu haftadaki çalışma sayısı. */
+export function weekCount(list: Session[], now = Date.now()): number {
+  const d = new Date(now);
+  const start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
+  return list.filter((s) => s.at >= start && s.at <= now).length;
+}
+
+export const BADGES = [
+  { id: 'first', icon: '🏀' },
+  { id: 'bolt', icon: '⚡' },
+  { id: 'streak3', icon: '🔥' },
+  { id: 'ten', icon: '🎯' },
+  { id: 'allGroups', icon: '🌈' },
+  { id: 'week', icon: '🏆' },
+  { id: 'twentyFive', icon: '⭐' },
+] as const;
+export type BadgeId = (typeof BADGES)[number]['id'];
+
+/** Kazanılan rozetler (yalnız sayılan çalışmalardan hesaplanır; kaybedilmez). */
+export function badges(list: Session[]): Set<BadgeId> {
+  const out = new Set<BadgeId>();
+  if (list.length >= 1) out.add('first');
+  if (list.length >= 10) out.add('ten');
+  if (list.length >= 25) out.add('twentyFive');
+  const perSkill = new Map<SkillId, number>();
+  for (const s of list) perSkill.set(s.id, (perSkill.get(s.id) ?? 0) + 1);
+  if ([...perSkill.values()].some((n) => n >= SESSIONS_PER_BONUS)) out.add('bolt');
+  if (GROUP_IDS.every((g) => list.some((s) => groupOf(s.id) === g))) out.add('allGroups');
+  const days = [...new Set(list.map((s) => new Date(s.at).setHours(12, 0, 0, 0)))].sort((a, b) => a - b);
+  for (let i = 2; i < days.length; i++) if (Math.round((days[i]! - days[i - 2]!) / 86_400_000) === 2) out.add('streak3');
+  const weeks = new Map<number, number>();
+  for (const s of list) {
+    const d = new Date(s.at);
+    const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
+    weeks.set(monday, (weeks.get(monday) ?? 0) + 1);
+  }
+  if ([...weeks.values()].some((n) => n >= WEEKLY_GOAL)) out.add('week');
+  return out;
+}
