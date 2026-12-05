@@ -56,7 +56,7 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [x] Animasyonlu antrenman (20 beceri), ⚡ antrenman bonusu, haftalık hedef ve rozetler. [Karar](DECISIONS.md#2026-12-05--animasyonlu-antrenman-ve--bonusu)
 - [ ] Animasyonların gerçek antrenör incelemesi; çocukla kullanılabilirlik denemesi (tekrar sayıları, süre).
 - [x] Değerlendirme Platform'dan sunucu yetkisiyle: yönetici, okul personeli, münferit oyuncunun velisi; okul oyuncusunun velisi salt okunur; veli panelinde kart ve geçmiş. [Karar](DECISIONS.md#2026-12-05--yetenek-puanını-yetkili-hesaplar-verir)
-- [ ] Canlı veritabanına `20261205000100_skill_assessments.sql` (iki Faz 2C migration'ından sonra).
+- [x] Canlı veritabanına üç migration uygulandı ve doğrulandı (`876f79b`).
 - [ ] Koç notu, takım görünümü ve gelişim grafiği.
 - [ ] Yaş grubuna göre puan rehberi ve gözlem ölçütleri; gerçek antrenör incelemesi.
 - [ ] Görünürlük ayarı: çocuğa rakam yerine yalnız gelişim gösterme seçeneği.

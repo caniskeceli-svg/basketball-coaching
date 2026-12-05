@@ -2,7 +2,9 @@
 
 Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur. Yayın doğrulanınca tarih ve Git referansıyla yeni sürüm bölümüne alınır. Teknik oturum ve test kayıtları [geliştirme durumu](docs/DEVELOPMENT_STATUS.md) belgesindedir.
 
-## Yayımlanmamış
+## 5 Aralık 2026 — `876f79b` (canlı)
+
+Canlı veritabanına üç migration uygulandı (`20261204000100`, `20261204000200`, `20261205000100`); Platform Akademi etkinliği, uzman inceleme ve Yetenek Kartı panelleri çalışır.
 
 - Ana sayfaya "Maç Özetleri": NBA, EuroLeague ve Türkiye Sigorta Basketbol Süper Ligi özetlerini resmî sayfalarda yeni sekmede açar; izlerken taktik görevleri önerir.
 - Yetenek puanlarını artık çocuk değil, yetkili yetişkin girer: platform yöneticisi, oyuncunun basketbol okulu (yönetici, koç) ya da okula kayıtlı olmayan oyuncunun velisi. Puanlama Platform'daki oyuncu sayfasındaki "Yetenek Kartı" panelinden yapılır; okul oyuncusunun velisi kartı görüntüler ve takip eder. Çocuk kartını ve antrenmanını uygulamada görür; yeni puanlar cihaza kendiliğinden gelir.

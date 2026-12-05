@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-05 · Claude Code · Canlı `876f79b`
+
+Yetkili yetenek puanı ve Maç Özetleri canlıda; üç migration canlı veritabanında doğrulandı. [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-05 · Claude Code · Yetkili yetenek puanı
 
 `claude/yetenek-karti`: puan Platform'dan yönetici, okul ya da münferit oyuncunun velisi tarafından sunucu yetkisiyle girilir; okul oyuncusunun velisi görür. Davetler bağlantı olarak paylaşılır. Yeni migration canlıya uygulanmayı bekliyor. Vitest 1013, Playwright 53, platform sunucu testi 11/11. [Devir kaydı](HANDOVER.md)

@@ -1,5 +1,10 @@
 # Devir Kaydı
 
+## 5 Aralık 2026 · Claude Code · Canlı yayın `876f79b`
+
+- Kullanıcı üç migration'ı canlı Supabase projesine (`vvfqmkauoxwdutmzsujn`, panelde "caniskeceli-svg's Project") uyguladı; `basket-taktik-2b2-test` test projesidir. Dışarıdan doğrulama: beş yeni RPC oturumsuz çağrıda `42501` döndü (var ve kapalı). `main` `876f79b`'ye hızlı ileri sarıldı, Pages dağıtımı başarılı, canlı pakette `#/ozetler` var.
+- **Sıradaki** Ayaz kurulumu (münferit oyuncu, cihaz ve veli bağlantısı, ilk değerlendirme) ve fiziksel telefonda doğrulama.
+
 ## 5 Aralık 2026 · Claude Code · Yetenek puanı yetkili hesaplara taşındı
 
 - **Araç ve dal** Claude Code, bulut kapsayıcısı. `claude/yetenek-karti`, başlangıç `a450f98`. Canlı Supabase'e dokunulmadı (yetki yok). Sentetik veri.
