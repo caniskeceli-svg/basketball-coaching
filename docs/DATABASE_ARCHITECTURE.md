@@ -14,6 +14,20 @@ Dışarıya sadece `platform_*` RPC işlevleri açılır. Auth oturumu her çağ
 
 Başlangıç platform yöneticisi, doğrulanmış Auth hesabına veritabanı operatörünce atanır. Uygulama içinden yönetici rolü talep edilemez. İki yeni migration, mevcut aile şeması ve sınırlandırma yardımcılarını kullanır. [İzinler](SECURITY_AND_PRIVACY.md)
 
+## Yetenek Kartı değerlendirmeleri
+
+`20261205000100_skill_assessments.sql` yeni tablo eklemez. Değerlendirmeler `platform_private.events` içinde `progress` olayıdır (`sk:r:<zaman>` değerlendiren rolü, `sk:v:<zaman>:<beceri>` puan, `sk:x:<zaman>` silme izi, `sk:g/ug:<beceri>` odak hedefi).
+
+| İşlev | Görev |
+|---|---|
+| `platform_private.skill_rater(user, player)` | 3 platform yöneticisi, 2 oyuncunun etkin okulundaki personel (her rol), 1 okulsuz oyuncunun bağlı velisi, 0 yetkisiz. |
+| `platform_private.skill_guard` (tetikleyici) | Yetkili işlev dışında yazılan `sk:v/r/x/g/ug` olaylarını sessizce atlar; cihaz kuyruğu takılmaz. `sk:s` antrenman olayları geçer. |
+| `public.platform_skill_read(player)` | Bağlı cihaz, değerlendiren ya da raporu görebilen hesap için `{rater, progress}`. |
+| `public.platform_skill_save(player, values, goals)` | 1–99 tam sayı, bilinen beceri, en fazla 3 hedef; tekil zaman damgasıyla yeni değerlendirme. |
+| `public.platform_skill_delete(player, at)` | Değerlendirmeye silme izi yazar. |
+
+Uygulama sırası: `20261204000100_academy_review.sql`, `20261204000200_academy_activity.sql`, `20261205000100_skill_assessments.sql`. Geri dönüş: üç RPC'yi `revoke` etmek ve `platform_skill_guard` tetikleyicisini kaldırmak yeterlidir; olaylar kalır.
+
 ## Faz 2C ders incelemesi ve öğrenme olayları
 
 `platform_private.academy_reviewers` doğrulanmış yetişkin antrenörün yetkisini, `academy_review_events` ders kimliği, sürümü, karar, not, inceleme zamanı ve yetkili aktörü tutar. Platform Admin review talebi açabilir. Uzman kararı için özel listede etkin yetki gerekir. İşlem aynı ders üzerindeki güncel kayıtla karşılaştırılır, gecikmiş veya eşzamanlı eski karar reddedilir. Dışarıya yalnız belirli ders sürümünün onay biti döner.

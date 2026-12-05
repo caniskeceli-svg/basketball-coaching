@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { z } from 'zod';
-import { accessSchema, inviteSchema, issuedSchema, pageSchema, platform, PortalError, redeemedSchema, type InviteKind, type Issued, type PortalActor } from './api';
+import { accessSchema, clearLinkedInvite, inviteLink, inviteSchema, issuedSchema, linkedInvite, pageSchema, platform, PortalError, redeemedSchema, type InviteKind, type Issued, type PortalActor } from './api';
 import { dateTime, Empty, Feedback, Mark, Pager, Panel, Request, ui, useAction, useResource } from './ui';
 
 const labels: Record<InviteKind, string> = { player:'issuePlayer', parent:'issueParent', device:'issueDevice', school_admin:'issueSchool' };
@@ -23,9 +23,11 @@ export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: 
     {issued && <div className="bt-code" aria-label={ui('inviteCode')}>
       <output className="bt-secret">{issued.code}</output>
       <span>{ui('expiry',{time:dateTime(issued.expiresAt)})}</span>
+      <a className="bt-link" href={inviteLink(kind,issued.code)} data-invite-link>{inviteLink(kind,issued.code)}</a>
       <div className="bt-actions">
+        <button type="button" className="bt-button bt-primary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(inviteLink(kind,issued.code)),ui('linkCopied'))}>{ui('copyLink')}</button>
+        {typeof navigator.share==='function' && <button type="button" className="bt-button bt-secondary" onClick={()=>void navigator.share({text:ui('shareLinkMessage'),url:inviteLink(kind,issued.code)}).catch(()=>{})}>{ui('share')}</button>}
         <button type="button" className="bt-button bt-secondary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(issued.code),ui('copied'))}>{ui('copy')}</button>
-        {typeof navigator.share==='function' && <button type="button" className="bt-button bt-secondary" onClick={()=>void navigator.share({text:ui('shareMessage',{code:issued.code})}).catch(()=>{})}>{ui('share')}</button>}
         <button type="button" className="bt-button bt-quiet" onClick={()=>void action.run(async()=>{
           await platform('invite_cancel',z.boolean(),{p_invite:issued.id},actor); setIssued(undefined); onChange?.();
         },ui('inviteCancelled'))}>{ui('cancelInvite')}</button>
@@ -36,12 +38,12 @@ export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: 
 }
 
 export function AcceptAdultInvite({ kind, accepted }: { kind: 'parent' | 'school_admin'; accepted: () => void }) {
-  const [code,setCode] = useState('');
+  const [code,setCode] = useState(() => linkedInvite()?.code ?? '');
   const action = useAction();
   return <form className="bt-form bt-inline" onSubmit={event=>action.submit(event,async()=>{
     const result=await platform('invite_redeem',redeemedSchema,{p_code:code,p_kind:kind});
     if (result.state!=='accepted') throw new PortalError('unavailable');
-    setCode(''); accepted();
+    setCode(''); clearLinkedInvite(); accepted();
   })}>
     <label>{ui('inviteCode')}<input required value={code} maxLength={35} autoComplete="off" spellCheck={false} onChange={event=>setCode(event.target.value)} /></label>
     <button className="bt-button bt-primary" disabled={action.busy}>{ui('redeem')}</button>

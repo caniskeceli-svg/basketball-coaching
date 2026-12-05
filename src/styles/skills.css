@@ -129,3 +129,10 @@
   .sk-go, .sk-bar-bonus, .sk-tap, .sk-badges li.fresh, .sk-bolt-icon, .sk-bolt-big h2, .sk-bolt-new, .sk-reward-plain h2, .sk-reward-pips .sk-pips i, .dr-pulse { animation: none; }
   .sk-ring-fill { transition: none; }
 }
+
+/* Yönetim paneli: Yetenek Kartı */
+.bt-skills .bt-skill-form { margin-top: 14px; }
+.bt-skills .bt-skill-form > summary { display: inline-flex; list-style: none; cursor: pointer; }
+.bt-skills .bt-skill-form > summary::-webkit-details-marker { display: none; }
+.bt-skills .bt-skill-form[open] > summary { margin-bottom: 12px; }
+.bt-skills .sk-history { margin-top: 12px; }

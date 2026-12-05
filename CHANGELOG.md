@@ -2,6 +2,11 @@
 
 Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur. Yayın doğrulanınca tarih ve Git referansıyla yeni sürüm bölümüne alınır. Teknik oturum ve test kayıtları [geliştirme durumu](docs/DEVELOPMENT_STATUS.md) belgesindedir.
 
+## Yayımlanmamış
+
+- Yetenek puanlarını artık çocuk değil, yetkili yetişkin girer: platform yöneticisi, oyuncunun basketbol okulu (yönetici, koç) ya da okula kayıtlı olmayan oyuncunun velisi. Puanlama Platform'daki oyuncu sayfasındaki "Yetenek Kartı" panelinden yapılır; okul oyuncusunun velisi kartı görüntüler ve takip eder. Çocuk kartını ve antrenmanını uygulamada görür; yeni puanlar cihaza kendiliğinden gelir.
+- Davetler kodla birlikte paylaşılabilir bağlantı olarak verilir; bağlantıyı açan kişinin kodu hazır gelir.
+
 ## 5 Aralık 2026 — `b4abcc1` (canlı)
 
 Aşağıdaki değişiklikler canlıya çıktı. Platform'daki Akademi etkinliği ve uzman inceleme panelleri veritabanı güncellemesini bekliyor.

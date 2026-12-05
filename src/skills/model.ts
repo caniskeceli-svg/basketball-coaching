@@ -5,7 +5,9 @@
  * Kayıt profilin `progress` haritasında sayısal anahtarlardadır (eşitleme anahtar bazında büyük
  * değeri alır, sunucu şeması değişmez):
  *   sk:v:<zaman>:<özellik> = puan   (her kayıt yeni bir değerlendirme; düzeltme = yeni değerlendirme)
- *   sk:r:<zaman>           = değerlendiren (1 veli, 2 koç)
+ *   sk:r:<zaman>           = değerlendiren (1 veli, 2 okul/koç, 3 yönetici)
+ * Değerlendirme anahtarlarını yalnız Yönetim panelindeki yetkili hesaplar sunucuda yazar
+ * (`platform_skill_save`); oyuncu cihazı bunları geçmiş eşitlemesiyle alır.
  *   sk:x:<zaman>           = 1 → değerlendirme silindi
  *   sk:g:<özellik> / sk:ug:<özellik> = odak hedefi seçme / kaldırma zamanı (son işlem kazanır)
  */
@@ -26,7 +28,8 @@ export const groupOf = (id: SkillId): SkillGroup => GROUP_IDS.find((g) => (SKILL
 export const MIN_RATING = 1;
 export const MAX_RATING = 99;
 export const MAX_GOALS = 3;
-export type Rater = 1 | 2;
+/** Değerlendiren: 1 veli, 2 okul/koç, 3 platform yöneticisi (sunucu hesabından belirlenir). */
+export type Rater = 1 | 2 | 3;
 
 /** Puan aralıkları (yaşa göre okunur). */
 export const LEVELS = [
@@ -54,7 +57,8 @@ export function assessments(progress: Progress | undefined): Assessment[] {
     if (!m || !isSkill(m[2]!) || !Number.isFinite(v)) continue;
     const at = Number(m[1]);
     if ((progress?.[`sk:x:${at}`] ?? 0) > 0) continue;
-    const a = map.get(at) ?? { at, rater: (progress?.[`sk:r:${at}`] === 2 ? 2 : 1) as Rater, values: {} };
+    const r = progress?.[`sk:r:${at}`];
+    const a = map.get(at) ?? { at, rater: (r === 2 || r === 3 ? r : 1) as Rater, values: {} };
     a.values[m[2] as SkillId] = clampRating(v);
     map.set(at, a);
   }
@@ -133,14 +137,6 @@ export const PLAN: Record<SkillId, { games: string[]; category: string; iq?: boo
   confidence: { games: ['buzzer-beater'], category: 'mental' },
   discipline: { games: [], category: 'mental' },
 };
-
-/** Veli kilidi: cihazda tutulan PIN özeti. Gerçek güvenlik değil; çocuğun yanlışlıkla puan değiştirmesini önler. */
-export const PIN_KEY = 'basket-taktik.parent-pin';
-export async function pinHash(pin: string): Promise<string> {
-  const data = new TextEncoder().encode('basket-taktik:' + pin);
-  const buf = await crypto.subtle.digest('SHA-256', data);
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
 
 /*
  * Antrenman: çocuk bir becerinin animasyonlu çalışmasını izleyip sahada tekrarlarını tamamlayınca

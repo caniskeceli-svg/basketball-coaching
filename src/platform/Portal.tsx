@@ -1,6 +1,7 @@
+import { PlayerSkills } from './skills';
 import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { go, href } from '../lib/router';
-import { contextSchema, platform, portalAuth, portalConfigured, PortalError, redeemedSchema, reportSchema, type PortalContext } from './api';
+import { clearLinkedInvite, contextSchema, linkedInvite, platform, portalAuth, portalConfigured, PortalError, redeemedSchema, reportSchema, type PortalContext } from './api';
 import { AcceptAdultInvite, AccessList, InvitationList, InviteForm } from './invitations';
 import { OperatorPlayers, PortalOverview, SchoolDirectory } from './operator';
 import { ReportBody } from './reports';
@@ -82,8 +83,8 @@ function Exit({ player = false }: { player?: boolean }) {
 }
 
 function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: boolean }) {
-  const [kind,setKind]=useState<'player'|'device'>('player');
-  const [code,setCode]=useState('');
+  const [kind,setKind]=useState<'player'|'device'>(()=>linkedInvite()?.device ? 'device' : 'player');
+  const [code,setCode]=useState(()=>linkedInvite()?.code ?? '');
   const [name,setName]=useState('');
   const [label,setLabel]=useState('');
   const [needsName,setNeedsName]=useState(false);
@@ -95,7 +96,7 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
       const result=await platform('invite_redeem',redeemedSchema,{p_code:code,p_kind:kind,p_name:name,p_label:label},'player');
       if (result.state==='name') { setNeedsName(true); return; }
       if (result.state!=='accepted') throw new PortalError('unavailable');
-      setCode(''); refresh();
+      setCode(''); clearLinkedInvite(); refresh();
     })}>
       <label>{ui('kind')}<select value={kind} onChange={event=>{setKind(event.target.value==='device'?'device':'player');setNeedsName(false);}}>
         <option value="player">{ui('inviteKind.player')}</option><option value="device">{ui('inviteKind.device')}</option>
@@ -140,6 +141,7 @@ function ParentReport({ children, selected }: { children: PortalContext['childre
     <Header title={player.name} caption={ui('parentIntro')} action={children.length>1 ? <label className="bt-filter">{ui('parentPicker')}
       <select value={player.id} onChange={event=>go('platform','veli',event.target.value)}>{children.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
     </label>:null}/>
+    <PlayerSkills key={player.id} player={player.id} name={player.name}/>
     <Request resource={report}>{data=><ReportBody report={data}/>}</Request>
   </>;
 }

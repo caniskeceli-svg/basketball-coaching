@@ -2163,7 +2163,10 @@
       "off": "Offensive positioning",
       "def": "Defensive positioning",
       "karar": "Decision-making"
-    }
+    },
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied.",
+    "shareLinkMessage": "Basket Taktik invitation: open the link and sign in."
   },
   "gc": {
     "title": "Game Center",
@@ -2464,15 +2467,14 @@
   },
   "skills": {
     "title": "Skill Card",
-    "lead": "Skills observed on the court, for their age. A parent or coach gives the ratings; game scores never change this card.",
-    "empty": "No assessment yet. The card appears here after a parent or coach makes the first assessment.",
-    "rate": "Assess",
-    "rateFirst": "Make the first assessment",
+    "lead": "Skills observed on court, relative to your age. Ratings come from your school or family; game scores never change this card.",
+    "empty": "No assessment yet.",
     "overall": "Overall",
     "lastDate": "Last assessment: {date} · {rater}",
     "rater": {
       "1": "Parent",
-      "2": "Coach"
+      "2": "School / coach",
+      "3": "Administrator"
     },
     "since": "since the previous assessment",
     "up": "+{n}",
@@ -2507,26 +2509,9 @@
     },
     "levelsTitle": "Rating guide",
     "levelRange": "{min}–{max}",
-    "lock": {
-      "title": "Parent lock",
-      "createLead": "Set a 4-digit parent PIN so the child doesn't change the assessment by accident. The PIN is stored only on this device.",
-      "pin": "PIN",
-      "pinAgain": "Repeat PIN",
-      "create": "Save PIN",
-      "enterLead": "Enter the parent PIN to make an assessment.",
-      "open": "Open",
-      "wrong": "Wrong PIN.",
-      "mismatch": "The PINs don't match.",
-      "short": "The PIN must have 4 digits.",
-      "forgot": "I forgot the PIN",
-      "gate": "To reset, type the result of {a} × {b}",
-      "reset": "Reset PIN",
-      "gateWrong": "Wrong answer."
-    },
     "form": {
       "title": "Assessment",
       "lead": "For each skill, think about what you have seen in recent weeks. You can leave a skill empty if you are not sure.",
-      "who": "Assessed by",
       "skip": "Leave empty",
       "unset": "No rating",
       "set": "Rate",
@@ -2538,7 +2523,6 @@
       "deleteConfirm": "Delete this assessment? This cannot be undone.",
       "minus": "Decrease",
       "plus": "Increase",
-      "back": "Back to the card",
       "none": "Rate at least one skill."
     },
     "skill": {
@@ -2864,6 +2848,16 @@
         "s2": "Station 3: shoot.",
         "s3": "Mark the day on your chart."
       }
+    },
+    "whoRates": "Your school or family enters ratings from the management panel. Collect ⚡ by training!",
+    "portal": {
+      "title": "Skill Card",
+      "rate": "Rate skills",
+      "readOnly": "This player's school enters the ratings; you can view and follow them.",
+      "empty": "No assessment yet.",
+      "saved": "Assessment saved.",
+      "deleted": "Assessment deleted.",
+      "training": "Training: {n} sessions this week, {t} in total."
     }
   }
 }

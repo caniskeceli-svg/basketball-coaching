@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-05 · Claude Code · Yetkili yetenek puanı
+
+`claude/yetenek-karti`: puan Platform'dan yönetici, okul ya da münferit oyuncunun velisi tarafından sunucu yetkisiyle girilir; okul oyuncusunun velisi görür. Davetler bağlantı olarak paylaşılır. Yeni migration canlıya uygulanmayı bekliyor. Vitest 1013, Playwright 53, platform sunucu testi 11/11. [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-05 · Claude Code · Canlı yayın
 
 Kullanıcı isteğiyle `main` ve Pages `b4abcc1`: Faz 2C, Faz 3 Game Center, Yetenek Kartı ve animasyonlu antrenman canlıda. İki Faz 2C migration'ı canlı veritabanına uygulanmadı; Platform'daki Akademi etkinliği ve uzman inceleme panelleri o zamana kadar hata gösterir. [Devir kaydı](HANDOVER.md)

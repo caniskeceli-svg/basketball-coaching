@@ -2163,7 +2163,10 @@
       "off": "Hücumda yerleşim",
       "def": "Savunmada yerleşim",
       "karar": "Karar verme"
-    }
+    },
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı.",
+    "shareLinkMessage": "Basket Taktik daveti: bağlantıyı açıp giriş yap."
   },
   "gc": {
     "title": "Oyun Salonu",
@@ -2464,15 +2467,14 @@
   },
   "skills": {
     "title": "Yetenek Kartı",
-    "lead": "Sahada gözlenen becerilerin, yaşına göre. Puanları veli ya da koç verir; oyun skorları bu kartı değiştirmez.",
-    "empty": "Henüz değerlendirme yok. Veli ya da koç ilk değerlendirmeyi yapınca kart burada görünür.",
-    "rate": "Değerlendir",
-    "rateFirst": "İlk değerlendirmeyi yap",
+    "lead": "Sahada gözlenen becerilerin, yaşına göre. Puanları okul ya da aile verir; oyun skorları bu kartı değiştirmez.",
+    "empty": "Henüz değerlendirme yok.",
     "overall": "Genel",
     "lastDate": "Son değerlendirme: {date} · {rater}",
     "rater": {
       "1": "Veli",
-      "2": "Koç"
+      "2": "Okul / koç",
+      "3": "Yönetici"
     },
     "since": "önceki değerlendirmeye göre",
     "up": "+{n}",
@@ -2507,26 +2509,9 @@
     },
     "levelsTitle": "Puan rehberi",
     "levelRange": "{min}–{max}",
-    "lock": {
-      "title": "Veli kilidi",
-      "createLead": "Değerlendirme ekranını çocuk yanlışlıkla değiştirmesin diye 4 haneli bir veli PIN'i belirle. PIN yalnız bu cihazda saklanır.",
-      "pin": "PIN",
-      "pinAgain": "PIN tekrar",
-      "create": "PIN'i kaydet",
-      "enterLead": "Değerlendirme yapmak için veli PIN'ini gir.",
-      "open": "Aç",
-      "wrong": "PIN yanlış.",
-      "mismatch": "PIN'ler aynı değil.",
-      "short": "PIN 4 haneli olmalı.",
-      "forgot": "PIN'i unuttum",
-      "gate": "Sıfırlamak için şu işlemin sonucunu yaz: {a} × {b}",
-      "reset": "PIN'i sıfırla",
-      "gateWrong": "Sonuç yanlış."
-    },
     "form": {
       "title": "Değerlendirme",
       "lead": "Her beceri için son haftalarda gözlediğini düşün. Emin olmadığın beceriyi boş bırakabilirsin.",
-      "who": "Değerlendiren",
       "skip": "Boş bırak",
       "unset": "Puan yok",
       "set": "Puan ver",
@@ -2538,7 +2523,6 @@
       "deleteConfirm": "Bu değerlendirme silinsin mi? Geri alınamaz.",
       "minus": "Azalt",
       "plus": "Artır",
-      "back": "Karta dön",
       "none": "En az bir beceriye puan ver."
     },
     "skill": {
@@ -2864,6 +2848,16 @@
         "s2": "3. istasyon: şut.",
         "s3": "Bitirdiğin günü çizelgede işaretle."
       }
+    },
+    "whoRates": "Puanları okulun ya da ailen Yönetim panelinden girer. Sen antrenmanla ⚡ topla!",
+    "portal": {
+      "title": "Yetenek Kartı",
+      "rate": "Yetenekleri puanla",
+      "readOnly": "Bu oyuncunun puanlarını okulu girer; sen görüntüleyebilir ve takip edebilirsin.",
+      "empty": "Henüz değerlendirme yok.",
+      "saved": "Değerlendirme kaydedildi.",
+      "deleted": "Değerlendirme silindi.",
+      "training": "Antrenman: bu hafta {n} çalışma, toplam {t}."
     }
   }
 }

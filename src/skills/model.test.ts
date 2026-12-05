@@ -1,10 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyData, setProgressMax, type AppData } from '../state/store';
 import { mergeData } from '../sync/merge';
 import { findEntry } from '../gamecenter/catalog';
 import { CATEGORY_IDS } from '../academy/types';
 import {
-  assessmentEntries, assessments, delta, deleteEntry, focusSkills, goalEntry, goals, groupScore, levelOf, overall, PLAN, SKILL_IDS, pinHash,
+  assessmentEntries, assessments, delta, deleteEntry, focusSkills, goalEntry, goals, groupScore, levelOf, overall, PLAN, SKILL_IDS,
 } from './model';
 
 const PID = 'p1';
@@ -72,10 +74,14 @@ describe('Yetenek kartı modeli', () => {
     }
   });
 
-  it('PIN özeti sabit ve PIN’in kendisini içermez', async () => {
-    const h = await pinHash('4826');
-    expect(h).toMatch(/^[0-9a-f]{64}$/);
-    expect(h).toBe(await pinHash('4826'));
-    expect(h).not.toBe(await pinHash('4827'));
+  it('sunucudaki beceri listesi uygulamayla aynı', () => {
+    const sql = readFileSync(join(__dirname, '../../supabase/migrations/20261205000100_skill_assessments.sql'), 'utf8');
+    const list = /select array\[([^\]]+)\]/.exec(sql)![1]!.match(/'([A-Za-z]+)'/g)!.map((x) => x.slice(1, -1));
+    expect(list).toEqual(SKILL_IDS);
+  });
+
+  it('değerlendiren rolü 1 veli, 2 okul, 3 yönetici', () => {
+    expect(assessments({ ...assessmentEntries({ layup: 50 }, 3, T1) })[0]!.rater).toBe(3);
+    expect(assessments({ 'sk:r:1760000000000': 9, 'sk:v:1760000000000:layup': 40 })[0]!.rater).toBe(1);
   });
 });

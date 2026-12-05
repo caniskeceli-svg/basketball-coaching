@@ -131,3 +131,32 @@ export type PlayerReport = z.infer<typeof reportSchema>;
 export type InviteKind = z.infer<typeof inviteKindSchema>;
 export type Issued = z.infer<typeof issuedSchema>;
 export type History = z.infer<typeof historySchema>;
+
+export const skillReadSchema = z.object({ rater: z.number().int().min(0).max(3), progress: z.record(z.string(), count) });
+export const skillSavedSchema = z.object({ at: count, rater: z.number().int().min(1).max(3) });
+export type SkillRead = z.infer<typeof skillReadSchema>;
+
+const inviteMode: Record<InviteKind, string> = { parent: 'veli', school_admin: 'okul', player: 'oyuncu', device: 'oyuncu' };
+/** Davet kodunu taşıyan, doğru giriş ekranını açan bağlantı. */
+export function inviteLink(kind: InviteKind, code: string) {
+  const url = new URL(location.href);
+  url.search = '';
+  url.searchParams.set('davet', code);
+  if (kind === 'device') url.searchParams.set('tur', 'cihaz');
+  url.hash = '#/platform/' + inviteMode[kind];
+  return url.href;
+}
+/** Bağlantıyla gelen davet kodu (yalnız okunur; kod kullanıldıktan sonra adresten silinir). */
+export function linkedInvite(): { code: string; device: boolean } | null {
+  if (typeof location === 'undefined') return null;
+  const params = new URLSearchParams(location.search);
+  const code = params.get('davet');
+  return code && code.length <= 35 ? { code, device: params.get('tur') === 'cihaz' } : null;
+}
+export function clearLinkedInvite() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has('davet')) return;
+  url.searchParams.delete('davet');
+  url.searchParams.delete('tur');
+  history.replaceState(null, '', url.href);
+}

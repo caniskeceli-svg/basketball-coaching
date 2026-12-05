@@ -1,3 +1,4 @@
+import { PlayerSkills } from './skills';
 import { useState } from 'react';
 import { z } from 'zod';
 import { go, href } from '../lib/router';
@@ -116,6 +117,7 @@ export function ManagedPlayer({ id, base, admin }: { id: string; base: string[];
         <Panel title={ui('parent')}><InviteForm kind="parent" player={p.id} onChange={changed}/></Panel>
       </div>}
       {admin && <PlayerSettings key={p.id+':'+p.school+':'+p.status+':'+p.name} player={p} changed={changed}/>}
+      <PlayerSkills player={p.id} name={p.name}/>
       <ReportBody report={report}/>
       <AccessList player={p.id} showDevices={admin} revision={revision}/>
       <InvitationList player={p.id} revision={revision}/>

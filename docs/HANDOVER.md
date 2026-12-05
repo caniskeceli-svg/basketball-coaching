@@ -1,5 +1,13 @@
 # Devir Kaydı
 
+## 5 Aralık 2026 · Claude Code · Yetenek puanı yetkili hesaplara taşındı
+
+- **Araç ve dal** Claude Code, bulut kapsayıcısı. `claude/yetenek-karti`, başlangıç `a450f98`. Canlı Supabase'e dokunulmadı (yetki yok). Sentetik veri.
+- **Değişiklik** Uygulama içi PIN'li değerlendirme kaldırıldı; çocuk kartı ve antrenmanı görür. Platform oyuncu sayfasına (yönetici, okul, veli) "Yetenek Kartı" paneli: kart, geçmiş, yetkiliyse "Yetenekleri puanla" formu. Yetki: yönetici, oyuncunun okulu (her personel rolü), okulsuz oyuncunun velisi; okul oyuncusunun velisi salt okunur. Yeni migration `20261205000100_skill_assessments.sql`. Davetler paylaşılabilir bağlantı olarak da verilir; bağlantı kodu hazır doldurur. Cihaz geçmişi dakikada bir ve öne gelince yenilenir. [Karar](DECISIONS.md#2026-12-05--yetenek-puanını-yetkili-hesaplar-verir) · [Şema](DATABASE_ARCHITECTURE.md#yetenek-kartı-değerlendirmeleri)
+- **Test** tsc, ESLint, Vitest 1013, Playwright 53 (5 atlandı), build; yerel native Supabase ile platform sunucu testi 11/11 (yeni yetki alt testi ve tarayıcı akışı: yönetici puanlar → cihaz görür → münferit veli puanlar → okul puanlar; davet bağlantıları).
+- **Canlı için gerekli** Yedek alındıktan sonra sırayla `20261204000100_academy_review.sql`, `20261204000200_academy_activity.sql`, `20261205000100_skill_assessments.sql`. Migration olmadan Platform'daki Yetenek Kartı paneli hata gösterir ve puan girilemez.
+- **Sıradaki** Kullanıcıyla Ayaz kurulumu: yönetici panelinde münferit oyuncu, cihaz bağlantısı, veli bağlantısı, ilk değerlendirme. Fiziksel telefonda doğrulama.
+
 ## 5 Aralık 2026 · Claude Code · Canlı yayın (kullanıcı isteğiyle)
 
 - **Yayın** Kullanıcı "her şeyi main'e push edelim" dedi. `claude/yetenek-karti` (`b4abcc1`; Faz 2C + Faz 3 + Yetenek Kartı ve antrenman) `main`'e hızlı ileri sarmayla gönderildi. [Pages dağıtımı](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47524695438) başarılı; canlı paket yeni ekranları içeriyor. Önceki canlı sürüm `4fda491`; geri dönüş `deploy.yml` geri dönüş paketiyle ya da `main`'i `4fda491` içeriğine döndüren commit'le yapılır.

@@ -44,6 +44,8 @@ function useActiveSeconds(section: string | undefined) {
   }, [section]);
 }
 
+const HISTORY_REFRESH_MS = 60_000;
+
 function mergeHistory(history: History, id: string) {
   store.update(data => {
     const progress = { ...data.progress[id] };
@@ -73,7 +75,7 @@ export function PlayerSync({ section }: { section: string | undefined }) {
     const binding = managedPlayer;
     if (!binding) return;
     let pending = false;
-    let initial = true;
+    let fetched = 0;
     let disposed = false;
     let scheduled = 0;
     const controller = new AbortController();
@@ -92,10 +94,11 @@ export function PlayerSync({ section }: { section: string | undefined }) {
           await acknowledged(entries);
           changed ||= entries.some(entry => 'event' in entry);
         }
-        if ((initial || changed) && !disposed) {
+        // Yetkili hesapların sunucuda yazdığı kayıtlar (ör. Yetenek Kartı) için ara sıra yeniden okunur.
+        if ((changed || Date.now() - fetched > HISTORY_REFRESH_MS) && !disposed) {
           const history = await platform('history', historySchema, target, 'player', controller.signal);
           if (!disposed) mergeHistory(history, binding.id);
-          initial = false;
+          fetched = Date.now();
         }
         if (!disposed) setStatus('ok');
       } catch (error) {
@@ -108,6 +111,8 @@ export function PlayerSync({ section }: { section: string | undefined }) {
       if (!scheduled) scheduled = window.setTimeout(() => { scheduled = 0; void run(); }, 1500);
     };
     const offline = () => setStatus('offline');
+    const visible = () => { if (document.visibilityState === 'visible') trigger(); };
+    document.addEventListener('visibilitychange', visible);
     window.addEventListener(OUTBOX_EVENT, trigger);
     window.addEventListener('online', trigger);
     window.addEventListener('offline', offline);
@@ -122,6 +127,7 @@ export function PlayerSync({ section }: { section: string | undefined }) {
       window.removeEventListener(OUTBOX_EVENT, trigger);
       window.removeEventListener('online', trigger);
       window.removeEventListener('offline', offline);
+      document.removeEventListener('visibilitychange', visible);
     };
   }, []);
   if (status === 'ok') return null;

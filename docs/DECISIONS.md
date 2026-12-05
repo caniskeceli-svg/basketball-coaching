@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-05 — Yetenek puanını yetkili hesaplar verir
+
+**Durum** `claude/yetenek-karti` dalında uygulandı; canlıda `20261205000100_skill_assessments.sql` migration'ını bekliyor. [Veli kilidi kararının](#2026-12-05--yetenek-kartı-kayıtları-ve-veli-kilidi) yazma kısmının yerine geçer.
+
+**Bağlam** Kullanıcı puanların çocuğun kendi profilinden değil aile ya da basketbol okulu tarafından girilmesini istedi. İki senaryo: münferit oyuncu (yönetici oluşturur, aileye bağlantı gönderir) ve okul oyuncusu (okul oluşturur, aileye bağlantı gönderir; aile yalnız görür). Kullanıcı "Veli + okul koçu + admin" seçeneğini onayladı.
+
+**Karar** Uygulamadaki PIN'li değerlendirme ekranı kaldırıldı. Puan yalnız Platform'daki oyuncu sayfasından, sunucu yetkisiyle yazılır: platform yöneticisi (`sk:r` = 3), oyuncunun etkin okulundaki okul personeli — okul yöneticisi, koç, yardımcı koç (2) — ve okula kayıtlı olmayan oyuncunun bağlı velisi (1). Okul oyuncusunun velisi kartı ve geçmişi salt okunur görür. Çocuk cihazı puan yazamaz: `platform_skill_guard` tetikleyicisi cihazdan gelen `sk:v/r/x/g/ug` olaylarını hata vermeden atlar; antrenman kayıtları (`sk:s`) geçer. Kayıtlar mevcut olay akışında aynı `sk:` anahtarlarıyla tutulur; cihaz bunları `platform_history` ile alır, kart kodu değişmez. Cihaz geçmişi açılışta, gönderimden sonra, dakikada bir ve uygulama öne geldiğinde yeniden okur. Davetler kod yanında tek dokunuşla açılan bağlantı (`?davet=…#/platform/veli|okul|oyuncu`) olarak paylaşılır.
+
+**Gerekçe** Yetki sunucuda denetlenir; istemcideki PIN çocuğa karşı gerçek koruma değildi. Ek tablo yerine olay akışı kullanmak mevcut eşitleme, yedek ve rapor yollarını korur. Önceden cihazda verilen puanlar silinmez, kartta görünmeye devam eder.
+
+**Yeniden değerlendirme** Okulda birden çok koç aynı oyuncuyu puanlıyorsa koç adı/notu ve onay akışı eklenebilir. Münferit oyuncunun velisinin puan vermesi istenmezse `skill_rater` içindeki 1 numaralı dal kapatılır.
+
 ## 2026-12-05 — Animasyonlu antrenman ve ⚡ bonusu
 
 **Durum** `claude/yetenek-karti` dalında uygulandı, yayın bekliyor.
@@ -16,7 +28,7 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 ## 2026-12-05 — Yetenek kartı kayıtları ve veli kilidi
 
-**Durum** `claude/yetenek-karti` dalında uygulandı, yayın bekliyor.
+**Durum** Kayıt biçimi geçerli. Uygulama içi PIN'li yazma [yetkili hesap kararıyla](#2026-12-05--yetenek-puanını-yetkili-hesaplar-verir) kaldırıldı.
 
 **Bağlam** Kullanıcı çocuğun becerilerinin puanlanmasını (ör. top sürme 55, şut 70), fiziksel ve zihinsel özellikleri de kapsayan bir beceri seti ve bundan çıkan gelişim planı istiyor. Şimdilik puanı veli verecek; ileride koçlar verecek.
 

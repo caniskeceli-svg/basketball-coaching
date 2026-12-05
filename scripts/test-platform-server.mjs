@@ -42,7 +42,7 @@ const target = (binding) => ({ p_player:binding.player, p_device:binding.device 
 
 async function applyMigrations(sql) {
   for (const file of ['20261203000200_platform_accounts.sql','20261203000300_platform_progress.sql',
-    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql']) {
+    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql','20261205000100_skill_assessments.sql']) {
     await sql.unsafe(await readFile(new URL('supabase/migrations/'+file,root),'utf8')).simple();
   }
 }
@@ -267,6 +267,65 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     assert.equal((await rpc(school.clientB,'history',target(school.playerB))).games['jam-arena'].played,1);
   });
 
+  await context.test('skill assessments: individual parent, school staff and admin rate; devices and outsiders cannot',async()=>{
+    const skills=(result)=>Object.entries(result.progress).filter(([ref])=>ref.startsWith('sk:v:'));
+    const solo={id:await rpc(admin.client,'player_create',{p_name:'Yetenek '+nonce})};
+    solo.client=await child(config);
+    solo.binding=await redeem(solo.client,await issue(admin.client,'player',{p_player:solo.id}),'player');
+    const family=await adult(config,'skill-parent');
+    assert.equal((await redeem(family.client,await issue(admin.client,'parent',{p_player:solo.id,p_email:family.address}),'parent')).state,'accepted');
+    // Münferit oyuncu: bağlı veli puanlar, başka veli ve cihaz puanlayamaz.
+    const saved=await rpc(family.client,'skill_save',{p_player:solo.id,p_values:{layup:55,passing:70},p_goals:['passing']});
+    assert.equal(saved.rater,1);
+    await denies(parentB.client,'skill_save',{p_player:solo.id,p_values:{layup:99}});
+    await denies(parentB.client,'skill_read',{p_player:solo.id});
+    await denies(solo.client,'skill_save',{p_player:solo.id,p_values:{layup:99}});
+    for (const bad of [{layup:120},{bilinmeyen:50},{layup:5.5},{}]) {
+      const result=await request(family.client,'skill_save',{p_player:solo.id,p_values:bad});
+      assert.ok(result.error,'invalid skill values must be rejected '+JSON.stringify(bad));
+    }
+    const tooMany=await request(family.client,'skill_save',{p_player:solo.id,p_values:{layup:50},p_goals:['layup','passing','iq','jump']});
+    assert.ok(tooMany.error,'more than three goals must be rejected');
+    // Cihaz değerlendirme anahtarı yazamaz; antrenman kaydı (sk:s) geçer.
+    const forged={id:id(),kind:'progress',ref:'sk:v:'+(saved.at+5)+':layup',at:Date.now(),value:99};
+    const training={id:id(),kind:'progress',ref:'sk:s:'+Date.now()+':layup',at:Date.now(),value:1};
+    assert.equal(await rpc(solo.client,'record',{...target(solo.binding),p_events:[forged,training],p_minutes:[]}),true);
+    const mine=await rpc(solo.client,'skill_read',{p_player:solo.id});
+    assert.equal(mine.rater,0);
+    assert.deepEqual(skills(mine).map(([ref,value])=>[ref.split(':')[3],value]).sort(),[['layup',55],['passing',70]]);
+    assert.equal(mine.progress[training.ref],1);
+    assert.equal(mine.progress['sk:r:'+saved.at],1);
+    assert.equal(mine.progress['sk:g:passing'],saved.at);
+    const history=await rpc(solo.client,'history',target(solo.binding));
+    assert.equal(history.progress['sk:v:'+saved.at+':layup'],55);
+    assert.equal(history.progress[forged.ref],undefined);
+    // Yönetici puanlar; yeni hedef listesi eski hedefi kaldırır; silme izi yazılır.
+    const byAdmin=await rpc(admin.client,'skill_save',{p_player:solo.id,p_values:{layup:60},p_goals:['iq']});
+    assert.equal(byAdmin.rater,3);
+    assert.ok(byAdmin.at>saved.at);
+    const after=await rpc(family.client,'skill_read',{p_player:solo.id});
+    assert.equal(after.rater,1);
+    assert.ok(after.progress['sk:ug:passing']>=byAdmin.at);
+    assert.equal(after.progress['sk:g:iq'],byAdmin.at);
+    assert.equal(await rpc(family.client,'skill_delete',{p_player:solo.id,p_at:byAdmin.at}),true);
+    assert.equal((await rpc(admin.client,'skill_read',{p_player:solo.id})).progress['sk:x:'+byAdmin.at],1);
+    await denies(parentB.client,'skill_delete',{p_player:solo.id,p_at:saved.at});
+
+    // Okul oyuncusu: okul yöneticisi ve koç puanlar; veli yalnız görür; diğer okul göremez.
+    const player=school.playerB.player;
+    assert.equal((await rpc(schoolB.client,'skill_save',{p_player:player,p_values:{freeThrow:48}})).rater,2);
+    const coach=await adult(config,'coach');
+    await sql.unsafe('insert into platform_private.staff(school_id,user_id,role) values($1,$2,\'coach\')',[school.b,coach.user]);
+    assert.equal((await rpc(coach.client,'skill_save',{p_player:player,p_values:{freeThrow:50}})).rater,2);
+    await denies(parentB.client,'skill_save',{p_player:player,p_values:{freeThrow:99}});
+    const seen=await rpc(parentB.client,'skill_read',{p_player:player});
+    assert.equal(seen.rater,0);
+    assert.deepEqual(skills(seen).map(([,value])=>value).sort(),[48,50]);
+    await denies(schoolA.client,'skill_save',{p_player:player,p_values:{freeThrow:10}});
+    await denies(schoolA.client,'skill_read',{p_player:player});
+    await denies(coach.client,'skill_save',{p_player:solo.id,p_values:{layup:10}});
+  });
+
   await context.test('production rollback closes public RPCs and keeps player progress', async () => {
     const args = { p_player: example.id };
     const original = await rpc(parentB.client, 'player_report', args);
@@ -357,14 +416,19 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await expect(admin.page.locator('.bt-secret')).toHaveCount(2);
   const parentCode=await admin.page.locator('.bt-secret').last().innerText();
   assert.ok(playerCode && parentCode && playerCode!==parentCode);
+  const links=await admin.page.locator('[data-invite-link]').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+  assert.equal(links.length,2,JSON.stringify([links,playerCode,parentCode]));
+  assert.ok(links[0].includes('davet='+playerCode) && links[0].endsWith('#/platform/oyuncu'));
+  assert.ok(links[1].includes('davet='+parentCode) && links[1].endsWith('#/platform/veli'));
   await login(parent.page,'veli',email('browser-parent'));
   await parent.page.getByLabel('Davet kodu').fill(parentCode);
   await parent.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
   await expect(parent.page.getByRole('heading',{name:playerName,exact:true})).toBeVisible();
 
   const player=await createPage({width:393,height:852});
-  await player.page.goto(base+'#/platform/oyuncu');
-  await player.page.getByLabel('Davet kodu').fill(playerCode);
+  // Paylaşılan bağlantı kodu hazır doldurur.
+  await player.page.goto(links[0]);
+  await expect(player.page.getByLabel('Davet kodu')).toHaveValue(playerCode);
   await player.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
   await player.page.getByRole('button',{name:'Oyuncu uygulamasını aç',exact:true}).click();
   await player.page.waitForURL('**/?oyuncu=1#/');
@@ -429,6 +493,37 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await parent.page.reload();
   await expect(parent.page.locator('.bt-metric').filter({hasText:'Tamamlanan film analizi'}).locator('strong')).toHaveText('1');
 
+  // Yetenek Kartı: yönetici puanlar, cihaz görür, münferit oyuncunun velisi de puanlayabilir.
+  const rateSkills=async (page,values)=>{
+    const panel=page.locator('[data-player-skills]');
+    const form=panel.locator('details.bt-skill-form');
+    if (!(await form.evaluate(e=>e.open))) await panel.locator('details.bt-skill-form > summary').click();
+    for (const [skill,value] of Object.entries(values)) {
+      const row=panel.locator(`.sk-field[data-skill="${skill}"]`);
+      if (await row.getByRole('button',{name:'Puan ver'}).count()) await row.getByRole('button',{name:'Puan ver'}).click();
+      await row.getByRole('slider').fill(String(value));
+    }
+    await panel.getByRole('button',{name:'Değerlendirmeyi kaydet',exact:true}).click();
+    await expect(panel.getByText('Değerlendirme kaydedildi.')).toBeVisible();
+  };
+  await admin.page.reload();
+  await expect(admin.page.locator('[data-player-skills]').getByText('Henüz değerlendirme yok.')).toBeVisible();
+  await rateSkills(admin.page,{layup:70,freeThrow:40});
+  await expect(admin.page.locator('[data-player-skills] .sk-group li',{hasText:'Turnike'}).locator('.sk-val')).toHaveText('70');
+  await screenshot(admin.page,'04-admin-skills.png');
+  const skillUrl=new URL(managed); skillUrl.hash='#/yetenek';
+  await player.page.goto(skillUrl.href);
+  await player.page.reload();
+  await expect(player.page.locator('.sk-group li',{hasText:'Turnike'}).locator('.sk-val')).toHaveText('70',{timeout:20_000});
+  await expect(player.page.getByText(/Son değerlendirme.*Yönetici/)).toBeVisible();
+  await parent.page.reload();
+  await expect(parent.page.locator('[data-player-skills] .sk-group li',{hasText:'Turnike'}).locator('.sk-val')).toHaveText('70');
+  await parent.page.waitForTimeout(5);
+  await rateSkills(parent.page,{freeThrow:46});
+  await expect(parent.page.locator('[data-player-skills] .sk-history li')).toHaveCount(2);
+  assert.ok(await parent.page.evaluate(()=>document.documentElement.scrollWidth<=document.defaultView.innerWidth+1));
+  await screenshot(parent.page,'05-parent-skills.png');
+
   await admin.page.getByRole('link',{name:'Basketbol okulları',exact:true}).click();
   await admin.page.getByRole('link',{name:'Basketbol okulu oluştur',exact:true}).click();
   const schoolName='Tarayıcı Okulu '+nonce;
@@ -455,6 +550,9 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await expect(school.page.getByRole('link',{name:schoolPlayerName,exact:true})).toBeVisible();
   await expect(school.page.getByRole('link',{name:playerName,exact:true})).toHaveCount(0);
   await screenshot(school.page,'02-school.png');
+  await school.page.getByRole('link',{name:schoolPlayerName,exact:true}).click();
+  await rateSkills(school.page,{passing:55});
+  await expect(school.page.locator('[data-player-skills]').getByText(/Son değerlendirme.*Okul \/ koç/)).toBeVisible();
 
   await admin.page.goto(base+'#/platform/admin/inceleme/pro-cember-14');
   await admin.page.getByLabel('İnceleme notu').fill('Sentetik antrenör inceleme isteği');
