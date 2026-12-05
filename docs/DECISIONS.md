@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-05 — Maç özetleri resmî sayfalara bağlantıdır
+
+**Durum** `claude/yetenek-karti` dalında uygulandı.
+
+**Bağlam** Kullanıcı NBA, EuroLeague ve Türkiye liginin son haftalardaki maç özetlerine ana menüden ulaşılmasını istedi.
+
+**Karar** `#/ozetler` ekranı üç resmî kaynağı yeni sekmede açar: NBA YouTube kanalı, EuroLeague resmî video sayfası, Süper Lig için yayın hakkı sahibi beIN SPORTS'un video sayfası. Video gömülmez, indirilmez, kopyalanmaz; uygulama takip kodu eklemez. Ekran aileye haber verme notu ve izlerken uygulanacak taktik görevleri içerir.
+
+**Gerekçe** Maç görüntüleri yayın haklarına tabidir; bağlantı vermek lisans gerektirmez ve içerik her zaman günceldir. Gömme ve otomatik liste, üçüncü taraf çerez/izleme ve API anahtarı gerektirir. YouTube 13 yaş altı için aile denetimi önerir; not bu yüzden vardır.
+
+**Yeniden değerlendirme** Maç maç güncel liste istenirse resmî API ya da yayıncı anlaşması, gizlilik ve maliyet değerlendirmesiyle ayrı karar gerekir. Kaynak adresleri değişirse `src/highlights/sources.ts` güncellenir.
+
 ## 2026-12-05 — Yetenek puanını yetkili hesaplar verir
 
 **Durum** `claude/yetenek-karti` dalında uygulandı; canlıda `20261205000100_skill_assessments.sql` migration'ını bekliyor. [Veli kilidi kararının](#2026-12-05--yetenek-kartı-kayıtları-ve-veli-kilidi) yazma kısmının yerine geçer.

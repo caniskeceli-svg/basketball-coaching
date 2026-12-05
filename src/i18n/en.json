@@ -107,7 +107,8 @@
     "films": "Films",
     "match": "Match",
     "iq": "Basketball IQ",
-    "skills": "Skill Card"
+    "skills": "Skill Card",
+    "highlights": "Highlights"
   },
   "home": {
     "hello": "Hello!",
@@ -128,7 +129,8 @@
       "filmler": "The 50 best basketball films and their trailers.",
       "mac": "Play a 2-on-2 match with your own player (prototype).",
       "iq": "Daily question, pass or shoot, who to guard?",
-      "yetenek": "Your shooting, ball, defense, physical and mental ratings and your development plan."
+      "yetenek": "Your shooting, ball, defense, physical and mental ratings and your development plan.",
+      "ozetler": "NBA, EuroLeague and Turkish league highlights"
     },
     "rotatePosition": "In every play you try a different position: point guard today, center tomorrow!"
   },
@@ -2858,6 +2860,30 @@
       "saved": "Assessment saved.",
       "deleted": "Assessment deleted.",
       "training": "Training: {n} sessions this week, {t} in total."
+    }
+  },
+  "highlights": {
+    "title": "Highlights",
+    "lead": "Watch recent games on official pages. Spot what you learned in the app in real games.",
+    "parent": "These links open the league or broadcaster site in a new tab. Tell your family before watching.",
+    "open": "Open highlights",
+    "nba": {
+      "name": "NBA",
+      "desc": "Game highlights and top plays on the official NBA channel."
+    },
+    "euroleague": {
+      "name": "EuroLeague",
+      "desc": "Europe's top league: round-by-round highlights and top 10 plays."
+    },
+    "bsl": {
+      "name": "Turkish Basketball Super League",
+      "desc": "Super League highlights from rights holder beIN SPORTS."
+    },
+    "tipsTitle": "Try while watching",
+    "tip": {
+      "0": "Find a screen: who set it, and who got the ball?",
+      "1": "Follow one defender: ball side or help side?",
+      "2": "On a fast break, count the lanes: did players fill all three?"
     }
   }
 }

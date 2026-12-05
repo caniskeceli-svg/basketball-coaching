@@ -4,6 +4,7 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Ana sayfaya "Maç Özetleri": NBA, EuroLeague ve Türkiye Sigorta Basketbol Süper Ligi özetlerini resmî sayfalarda yeni sekmede açar; izlerken taktik görevleri önerir.
 - Yetenek puanlarını artık çocuk değil, yetkili yetişkin girer: platform yöneticisi, oyuncunun basketbol okulu (yönetici, koç) ya da okula kayıtlı olmayan oyuncunun velisi. Puanlama Platform'daki oyuncu sayfasındaki "Yetenek Kartı" panelinden yapılır; okul oyuncusunun velisi kartı görüntüler ve takip eder. Çocuk kartını ve antrenmanını uygulamada görür; yeni puanlar cihaza kendiliğinden gelir.
 - Davetler kodla birlikte paylaşılabilir bağlantı olarak verilir; bağlantıyı açan kişinin kodu hazır gelir.
 

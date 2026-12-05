@@ -829,3 +829,16 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .lab-step { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .lab-step select { min-height: 44px; }
 .lab .court-wrap { max-width: min(100%, 440px); margin: 0 auto; }
+
+/* Maç özetleri */
+.hl-note { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 10px 12px; font-size: .95rem; }
+.hl-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 12px; }
+.hl-card { margin: 0; display: flex; flex-direction: column; gap: 8px; border-top-width: 6px; }
+.hl-card h2 { margin: 0; font-size: 1.15rem; }
+.hl-card p { margin: 0; flex: 1; }
+.hl-card .btn { align-self: flex-start; text-decoration: none; }
+.hl-host { color: var(--muted); overflow-wrap: anywhere; }
+.hl-nba { border-top-color: #1d428a; }
+.hl-euroleague { border-top-color: #f47b20; }
+.hl-bsl { border-top-color: #c8102e; }
+.hl-tips ul { margin: 6px 0 0; padding-left: 20px; }

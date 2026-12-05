@@ -107,7 +107,8 @@
     "films": "Filmler",
     "match": "Maç",
     "iq": "Basketbol IQ",
-    "skills": "Yetenek Kartı"
+    "skills": "Yetenek Kartı",
+    "highlights": "Maç Özetleri"
   },
   "home": {
     "hello": "Merhaba!",
@@ -128,7 +129,8 @@
       "filmler": "En iyi 50 basketbol filmi ve fragmanları.",
       "mac": "Kendi oyuncunla 2’ye 2 maç oyna (prototip).",
       "iq": "Günün sorusu, pas mı şut mu, kimi savunmalıyım?",
-      "yetenek": "Şut, top, savunma, fiziksel ve zihinsel puanların; gelişim planın."
+      "yetenek": "Şut, top, savunma, fiziksel ve zihinsel puanların; gelişim planın.",
+      "ozetler": "NBA, EuroLeague ve Süper Lig maç özetleri"
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -2858,6 +2860,30 @@
       "saved": "Değerlendirme kaydedildi.",
       "deleted": "Değerlendirme silindi.",
       "training": "Antrenman: bu hafta {n} çalışma, toplam {t}."
+    }
+  },
+  "highlights": {
+    "title": "Maç Özetleri",
+    "lead": "Son haftaların maçlarını resmî sayfalardan izle. Uygulamada öğrendiklerini gerçek maçlarda bul.",
+    "parent": "Bu bağlantılar ligin ya da yayıncının sitesini yeni sekmede açar. İzlemeden önce ailene haber ver.",
+    "open": "Özetleri aç",
+    "nba": {
+      "name": "NBA",
+      "desc": "NBA'in resmî kanalında maç özetleri ve en iyi hareketler."
+    },
+    "euroleague": {
+      "name": "EuroLeague",
+      "desc": "Avrupa'nın en üst ligi: tur tur maç özetleri ve en iyi 10 hareket."
+    },
+    "bsl": {
+      "name": "Türkiye Sigorta Basketbol Süper Ligi",
+      "desc": "Süper Lig maç özetleri, yayın hakkı sahibi beIN SPORTS'ta."
+    },
+    "tipsTitle": "İzlerken dene",
+    "tip": {
+      "0": "Bir hücumda perdeyi bul: kim perde koydu, top kime geçti?",
+      "1": "Bir savunma oyuncusunu izle: top tarafında mı, yardım tarafında mı?",
+      "2": "Hızlı hücumda koridorları say: oyuncular üç koridora yayıldı mı?"
     }
   }
 }

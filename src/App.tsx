@@ -18,6 +18,7 @@ const TacticsLab = lazy(() => import('./screens/TacticsLab').then((m) => ({ defa
 const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })));
 const WatchList = lazy(() => import('./screens/WatchList').then((m) => ({ default: m.WatchList })));
 const WatchPlay = lazy(() => import('./screens/WatchPlay').then((m) => ({ default: m.WatchPlay })));
+const Highlights = lazy(() => import('./screens/Highlights').then((m) => ({ default: m.Highlights })));
 const Settings = lazy(() => import('./screens/Settings').then((m) => ({ default: m.Settings })));
 const Scenario = lazy(() => import('./screens/Scenario').then((m) => ({ default: m.Scenario })));
 const Quiz = lazy(() => import('./screens/Quiz').then((m) => ({ default: m.Quiz })));
@@ -95,6 +96,8 @@ function screenFor(route: string[]): ReactNode {
       return <Progress />;
     case 'yetenek':
       return b === 'calis' ? <SkillTrainScreen id={c} /> : <SkillCardScreen />;
+    case 'ozetler':
+      return <Highlights />;
     case 'filmler':
       return <Films />;
     case 'mac':
