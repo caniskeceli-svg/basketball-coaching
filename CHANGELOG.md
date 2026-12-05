@@ -2,7 +2,9 @@
 
 Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur. Yayın doğrulanınca tarih ve Git referansıyla yeni sürüm bölümüne alınır. Teknik oturum ve test kayıtları [geliştirme durumu](docs/DEVELOPMENT_STATUS.md) belgesindedir.
 
-## Yayımlanmamış — Feature dalı
+## 5 Aralık 2026 — `b4abcc1` (canlı)
+
+Aşağıdaki değişiklikler canlıya çıktı. Platform'daki Akademi etkinliği ve uzman inceleme panelleri veritabanı güncellemesini bekliyor.
 
 - Antrenman: her beceri için animasyonlu saha çalışması. Çocuk animasyonu izler, sahada tekrarlarını sayar; her 3 çalışmada becerisinin yanında ayrı ⚡+1 antrenman bonusu, kutlama animasyonu, haftalık hedef halkası ve rozetler kazanır. Gerçek puanı veli veya koç verir.
 

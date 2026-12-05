@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-05 · Claude Code · Canlı yayın
+
+Kullanıcı isteğiyle `main` ve Pages `b4abcc1`: Faz 2C, Faz 3 Game Center, Yetenek Kartı ve animasyonlu antrenman canlıda. İki Faz 2C migration'ı canlı veritabanına uygulanmadı; Platform'daki Akademi etkinliği ve uzman inceleme panelleri o zamana kadar hata gösterir. [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-05 · Claude Code · Yetenek Kartı
 
 `claude/yetenek-karti` dalında (Faz 3 üstünde) Yetenek Kartı hazır: veli kilitli değerlendirme, 20 beceri, tarihli geçmiş, gelişim planı ve animasyonlu antrenman (⚡ bonusu, haftalık hedef, rozetler). Vitest 1011, Playwright 53 (5 atlandı) geçti. Sunucu şeması değişmedi. Yayın kullanıcı kararını bekliyor. [Devir kaydı](HANDOVER.md)

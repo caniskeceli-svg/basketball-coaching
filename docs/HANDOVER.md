@@ -1,5 +1,11 @@
 # Devir Kaydı
 
+## 5 Aralık 2026 · Claude Code · Canlı yayın (kullanıcı isteğiyle)
+
+- **Yayın** Kullanıcı "her şeyi main'e push edelim" dedi. `claude/yetenek-karti` (`b4abcc1`; Faz 2C + Faz 3 + Yetenek Kartı ve antrenman) `main`'e hızlı ileri sarmayla gönderildi. [Pages dağıtımı](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47524695438) başarılı; canlı paket yeni ekranları içeriyor. Önceki canlı sürüm `4fda491`; geri dönüş `deploy.yml` geri dönüş paketiyle ya da `main`'i `4fda491` içeriğine döndüren commit'le yapılır.
+- **Atlanan ön koşullar** Faz 2C yayın planındaki güncel üretim yedeği, fiziksel telefon provası ve iki migration (`20261204000100_academy_review.sql`, `20261204000200_academy_activity.sql`) bu yayından önce yapılmadı; Claude'un canlı Supabase yetkisi yok. Etki: Platform raporlarındaki "Akademi etkinliği" paneli ve uzman inceleme paneli hata mesajı gösterir, ders onay etiketi "iç inceleme" kalır. Çocuk uygulaması, eşitleme ve mevcut raporlar etkilenmez (yeni sunucu çağrısı yok).
+- **Sıradaki** Yetkili kişi canlı veritabanı yedeğini alıp iki migration'ı sırayla uygulamalı ve Platform rapor/inceleme panellerini doğrulamalı. Fiziksel telefonda Oyun Salonu, Yetenek Kartı ve antrenman denenmeli.
+
 ## 5 Aralık 2026 · Claude Code · Yetenek Kartı
 
 - **Araç ve dal** Claude Code, bulut kapsayıcısı. `claude/yetenek-karti`, Faz 3 dalının üstünde, başlangıç `586e46d`. `main`, Pages ve canlı Supabase'e dokunulmadı. Gerçek kullanıcı verisi ve çocuğun gerçek adı kullanılmadı.
