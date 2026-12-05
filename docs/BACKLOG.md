@@ -50,6 +50,14 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 - [ ] 3D takip · Fiziksel iOS/Android provası: dokunma tuşları, yatay düzen, ses, uzun oyun performansı. Oyun içi tuval metinlerinin İngilizcesi. PWA güncelleme bildiriminin yeni paketle provası.
 - [ ] Faz 3 yayın kararı: kullanıcı onayı, Faz 2C üretim yedeği ve migration'larıyla birlikte değerlendirilir.
 
+## Yetenek Kartı
+
+- [x] Veli kilidiyle yerel değerlendirme, 20 beceri, tarihli geçmiş, odak hedefleri ve gelişim planı (`claude/yetenek-karti`). [Karar](DECISIONS.md#2026-12-05--yetenek-kartı-kayıtları-ve-veli-kilidi)
+- [ ] Koç değerlendirmesi Platform'dan: okul/koç yetkisiyle sunucuda yazma, koç notu, takım görünümü.
+- [ ] Veli panelinde yetenek kartı ve gelişim grafiği (Platform veli raporu).
+- [ ] Yaş grubuna göre puan rehberi ve gözlem ölçütleri; gerçek antrenör incelemesi.
+- [ ] Görünürlük ayarı: çocuğa rakam yerine yalnız gelişim gösterme seçeneği.
+
 ## Faz 4 — Maç motoru
 
 - [ ] 4'e 4 ve 5'e 5. 4-out 1-in, 5-out ve motion setlerine dayanan senaryolar.

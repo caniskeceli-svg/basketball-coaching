@@ -106,7 +106,8 @@
     "home": "Home",
     "films": "Films",
     "match": "Match",
-    "iq": "Basketball IQ"
+    "iq": "Basketball IQ",
+    "skills": "Skill Card"
   },
   "home": {
     "hello": "Hello!",
@@ -126,7 +127,8 @@
       "gelisim": "Answer stats and weekly progress.",
       "filmler": "The 50 best basketball films and their trailers.",
       "mac": "Play a 2-on-2 match with your own player (prototype).",
-      "iq": "Daily question, pass or shoot, who to guard?"
+      "iq": "Daily question, pass or shoot, who to guard?",
+      "yetenek": "Your shooting, ball, defense, physical and mental ratings and your development plan."
     },
     "rotatePosition": "In every play you try a different position: point guard today, center tomorrow!"
   },
@@ -2457,6 +2459,208 @@
         "title": "Reflex Challenge",
         "desc": "React to the real pass in time; don't fall for fakes.",
         "how": "One of your four teammates is about to pass: when the ball flies, press that direction (arrow key or tap the teammate). Some of them pump-fake; stay still and you score, react and you lose points. Reacting too early is also a mistake. 45 seconds; quick reactions and streaks score more."
+      }
+    }
+  },
+  "skills": {
+    "title": "Skill Card",
+    "lead": "Skills observed on the court, for their age. A parent or coach gives the ratings; game scores never change this card.",
+    "empty": "No assessment yet. The card appears here after a parent or coach makes the first assessment.",
+    "rate": "Assess",
+    "rateFirst": "Make the first assessment",
+    "overall": "Overall",
+    "lastDate": "Last assessment: {date} · {rater}",
+    "rater": {
+      "1": "Parent",
+      "2": "Coach"
+    },
+    "since": "since the previous assessment",
+    "up": "+{n}",
+    "down": "{n}",
+    "focusTitle": "Skills you are working on",
+    "focusAuto": "No goals chosen, so the lowest-rated skills are shown.",
+    "planTitle": "Development plan",
+    "planLead": "3 days a week, 15 minutes on the court. On each practice day, do one drill for each skill below.",
+    "drills": "On the court",
+    "inApp": "In the app",
+    "academyLink": "Academy lessons",
+    "iqLink": "IQ Center",
+    "trainingLink": "Personal Training",
+    "nextGoal": "Target for the next assessment: {n}",
+    "history": "History",
+    "historyItem": "{date} · {rater} · overall {n}",
+    "noGames": "There is no in-app game for this skill; the court drills are enough.",
+    "note": "Ratings run from 1 to 99 and are relative to the child's age; they are not a comparison with pros or other children.",
+    "group": {
+      "shooting": "Shooting",
+      "ball": "Ball skills",
+      "defense": "Defense",
+      "physical": "Physical",
+      "mental": "Mental"
+    },
+    "level": {
+      "start": "Just starting",
+      "growing": "Developing",
+      "good": "Good for their age",
+      "strong": "Strong",
+      "elite": "Well above their age"
+    },
+    "levelsTitle": "Rating guide",
+    "levelRange": "{min}–{max}",
+    "lock": {
+      "title": "Parent lock",
+      "createLead": "Set a 4-digit parent PIN so the child doesn't change the assessment by accident. The PIN is stored only on this device.",
+      "pin": "PIN",
+      "pinAgain": "Repeat PIN",
+      "create": "Save PIN",
+      "enterLead": "Enter the parent PIN to make an assessment.",
+      "open": "Open",
+      "wrong": "Wrong PIN.",
+      "mismatch": "The PINs don't match.",
+      "short": "The PIN must have 4 digits.",
+      "forgot": "I forgot the PIN",
+      "gate": "To reset, type the result of {a} × {b}",
+      "reset": "Reset PIN",
+      "gateWrong": "Wrong answer."
+    },
+    "form": {
+      "title": "Assessment",
+      "lead": "For each skill, think about what you have seen in recent weeks. You can leave a skill empty if you are not sure.",
+      "who": "Assessed by",
+      "skip": "Leave empty",
+      "unset": "No rating",
+      "set": "Rate",
+      "save": "Save assessment",
+      "saved": "Assessment saved.",
+      "goals": "Focus skills (up to 3)",
+      "goalsLead": "The skills you choose lead the development plan.",
+      "delete": "Delete this assessment",
+      "deleteConfirm": "Delete this assessment? This cannot be undone.",
+      "minus": "Decrease",
+      "plus": "Increase",
+      "back": "Back to the card",
+      "none": "Rate at least one skill."
+    },
+    "skill": {
+      "layup": {
+        "name": "Layups and close shots",
+        "hint": "Can they finish a layup from both sides with the right steps? Do they use the backboard up close?",
+        "drill1": "Mikan drill: 20 non-stop close shots off the backboard, alternating sides.",
+        "drill2": "Right and left layups: 10 each side, first walking, then running."
+      },
+      "midRange": {
+        "name": "Mid-range shot",
+        "hint": "Can they shoot from free-throw distance with balance and the same form?",
+        "drill1": "Five spots: 5 shots from each of 5 spots around the paint; count the makes.",
+        "drill2": "Catch and shoot: catch a pass from a partner or the wall, set your feet and shoot, 20 reps."
+      },
+      "longShot": {
+        "name": "Long-range shot",
+        "hint": "Can they shoot from long range for their age without breaking form? (Judge on their hoop and ball size.)",
+        "drill1": "Step back: start close; after 2 makes take one step back; stop when your form breaks.",
+        "drill2": "Corner and top: 10 shots each from the corner and the top; note the percentage."
+      },
+      "freeThrow": {
+        "name": "Free throws",
+        "hint": "Do they use the same routine every time? How many makes out of ten?",
+        "drill1": "Routine: breathe, two dribbles, eyes on the target, shoot. Keep the routine for all 10 shots.",
+        "drill2": "Pressure game: don't finish practice until you make 2 in a row."
+      },
+      "dribbleStrong": {
+        "name": "Dribbling (strong hand)",
+        "hint": "Can they dribble with their strong hand, head up, at slow and fast speeds?",
+        "drill1": "Head up: dribble for 30 seconds while reading a number on the wall, 3 sets.",
+        "drill2": "Change speed: 5 steps slow, 5 fast, 4 lengths of the court."
+      },
+      "dribbleWeak": {
+        "name": "Dribbling (weak hand)",
+        "hint": "Can they move forward with the weak hand without losing the ball?",
+        "drill1": "Weak hand only: 3 minutes a day dribbling only with the weak hand, start walking.",
+        "drill2": "Crossover: strong to weak hand in front, 20 reps."
+      },
+      "passing": {
+        "name": "Passing",
+        "hint": "Can they make chest and bounce passes to the right target at the right time?",
+        "drill1": "Wall passes: 30 chest and 30 bounce passes at a target mark on the wall.",
+        "drill2": "Pass and cut: pass to a partner, then cut into open space right away, 10 reps."
+      },
+      "onBallD": {
+        "name": "On-ball defense",
+        "hint": "Can they stay in a stance and slide to stay between their player and the rim?",
+        "drill1": "Slides: in a stance, slide between lines for 20 seconds, 4 sets; don't cross your feet.",
+        "drill2": "Mirror game: stay in front of a partner moving side to side, 30 seconds."
+      },
+      "rebound": {
+        "name": "Rebounding",
+        "hint": "When a shot goes up, do they box out first, then go to the ball? Do they secure it with two hands?",
+        "drill1": "Toss and catch: throw the ball off the backboard and catch it at its highest point with two hands, 15 reps.",
+        "drill2": "Box out: keep a partner behind you with your hips for 3 seconds, then go get the ball."
+      },
+      "stealBlock": {
+        "name": "Steals and blocks",
+        "hint": "Can they jump passing lanes and contest shots on time without fouling?",
+        "drill1": "Passing lane: try to tip passes between two partners with your hand out, 2 minutes.",
+        "drill2": "Hand up: close out on a shooter with a straight hand up and no contact, 10 reps."
+      },
+      "speed": {
+        "name": "Speed",
+        "hint": "Can they sprint the court with and without the ball? Is their first step quick?",
+        "drill1": "Short sprints: 10-metre fast starts, 6 reps, full rest between them.",
+        "drill2": "Speed dribble: dribble the length of the court fast and finish a layup, 4 reps."
+      },
+      "agility": {
+        "name": "Agility and coordination",
+        "hint": "Do they stay balanced when changing direction? Is hand-foot coordination good?",
+        "drill1": "Cone slalom: zigzag through 5 cones, then repeat while dribbling.",
+        "drill2": "Jump rope or ladder: 2 minutes of different footwork patterns."
+      },
+      "endurance": {
+        "name": "Endurance",
+        "hint": "Can they keep their energy until the end of practice?",
+        "drill1": "Fun intervals: 1 minute steady run, 1 minute walk, 5 times.",
+        "drill2": "2–3 days a week, at least 30 minutes of active outdoor play (bike, rope, ball)."
+      },
+      "jump": {
+        "name": "Jumping",
+        "hint": "Do they jump off one and two feet with balance and land softly?",
+        "drill1": "Soft landings: 10 two-foot jumps, land quietly with bent knees.",
+        "drill2": "One foot: 8 hops on each foot, keep your balance."
+      },
+      "balance": {
+        "name": "Balance",
+        "hint": "Can they stay balanced through contact and changes of direction?",
+        "drill1": "One-leg stand: 30 seconds on each leg, then try with eyes closed.",
+        "drill2": "Stance passes: stay in a defensive stance and make 20 passes with a partner."
+      },
+      "iq": {
+        "name": "Basketball IQ",
+        "hint": "Do they see open space and choose the right pass and decision? Do they know the rules?",
+        "drill1": "Watch a game: watch 5 minutes and explain where the off-ball players go.",
+        "drill2": "Question game: every time practice stops, answer 'who is open now?'"
+      },
+      "focus": {
+        "name": "Focus",
+        "hint": "Do they listen to the coach and keep attention until the task is done?",
+        "drill1": "One task: start each practice with one goal (e.g. 'left-hand layups') and talk about it after.",
+        "drill2": "Counted reps: 10 free throws in silence, with your routine."
+      },
+      "teamwork": {
+        "name": "Teamwork",
+        "hint": "Do they pass, encourage teammates and talk on the court?",
+        "drill1": "Pass rule: at least 2 passes before a shot in games.",
+        "drill2": "Talk game: call 'ball', 'help' and similar out loud on defense."
+      },
+      "confidence": {
+        "name": "Confidence",
+        "hint": "Do they keep going after a mistake and want the ball?",
+        "drill1": "After a mistake: say 'next' after a miss and get back on defense right away.",
+        "drill2": "Small wins: after every practice, name one thing you did well."
+      },
+      "discipline": {
+        "name": "Practice habits",
+        "hint": "Do they attend regularly, do home work and follow team rules?",
+        "drill1": "Weekly chart: 3 days of 15-minute home practice, tick the days you did it.",
+        "drill2": "Be ready: pack your water, shoes and ball yourself before practice."
       }
     }
   }

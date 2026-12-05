@@ -6,6 +6,7 @@ import { AppStateProvider } from './state/AppState';
 import './styles/app.css';
 import './styles/learning.css';
 import './styles/gamecenter.css';
+import './styles/skills.css';
 import { initializeStore, upsertProfile, update, lastWriteSucceeded } from './state/store';
 import { managedPlayer } from './platform/workspace';
 

@@ -106,7 +106,8 @@
     "home": "Ana sayfa",
     "films": "Filmler",
     "match": "Maç",
-    "iq": "Basketbol IQ"
+    "iq": "Basketbol IQ",
+    "skills": "Yetenek Kartı"
   },
   "home": {
     "hello": "Merhaba!",
@@ -126,7 +127,8 @@
       "gelisim": "Cevap istatistikleri ve haftalık gelişim.",
       "filmler": "En iyi 50 basketbol filmi ve fragmanları.",
       "mac": "Kendi oyuncunla 2’ye 2 maç oyna (prototip).",
-      "iq": "Günün sorusu, pas mı şut mu, kimi savunmalıyım?"
+      "iq": "Günün sorusu, pas mı şut mu, kimi savunmalıyım?",
+      "yetenek": "Şut, top, savunma, fiziksel ve zihinsel puanların; gelişim planın."
     },
     "rotatePosition": "Her oyunda başka bir pozisyonu deniyorsun: bugün oyun kurucu, yarın pivot!"
   },
@@ -2457,6 +2459,208 @@
         "title": "Refleks Challenge",
         "desc": "Gelen pasa tam zamanında tepki ver, fintlere kanma.",
         "how": "Dört arkadaşından biri pas atacak: top havalanınca o yöne bas (yön tuşu ya da arkadaşa dokun). Bazıları pas finti yapar; kıpırdamazsan puan alırsın, tepki verirsen kaybedersin. Erken tepki de hata. 45 saniye; hızlı tepki ve seri puanı artırır."
+      }
+    }
+  },
+  "skills": {
+    "title": "Yetenek Kartı",
+    "lead": "Sahada gözlenen becerilerin, yaşına göre. Puanları veli ya da koç verir; oyun skorları bu kartı değiştirmez.",
+    "empty": "Henüz değerlendirme yok. Veli ya da koç ilk değerlendirmeyi yapınca kart burada görünür.",
+    "rate": "Değerlendir",
+    "rateFirst": "İlk değerlendirmeyi yap",
+    "overall": "Genel",
+    "lastDate": "Son değerlendirme: {date} · {rater}",
+    "rater": {
+      "1": "Veli",
+      "2": "Koç"
+    },
+    "since": "önceki değerlendirmeye göre",
+    "up": "+{n}",
+    "down": "{n}",
+    "focusTitle": "Şu an çalıştığın beceriler",
+    "focusAuto": "Hedef seçilmediği için en düşük puanlı beceriler gösteriliyor.",
+    "planTitle": "Gelişim planı",
+    "planLead": "Haftada 3 gün, 15 dakikalık saha çalışması. Her çalışma gününde aşağıdaki beceriler için birer çalışma yap.",
+    "drills": "Sahada",
+    "inApp": "Uygulamada",
+    "academyLink": "Akademi dersleri",
+    "iqLink": "IQ Merkezi",
+    "trainingLink": "Kişisel Antrenman",
+    "nextGoal": "Bir sonraki değerlendirme hedefi: {n}",
+    "history": "Geçmiş",
+    "historyItem": "{date} · {rater} · genel {n}",
+    "noGames": "Bu beceri için uygulamada oyun yok; saha çalışmaları yeterli.",
+    "note": "Puanlar 1–99 arası ve çocuğun yaşına göredir; profesyonel oyuncularla ya da başka çocuklarla karşılaştırma değildir.",
+    "group": {
+      "shooting": "Şut",
+      "ball": "Top",
+      "defense": "Savunma",
+      "physical": "Fiziksel",
+      "mental": "Zihinsel"
+    },
+    "level": {
+      "start": "Yeni başlıyor",
+      "growing": "Gelişiyor",
+      "good": "Yaşına göre iyi",
+      "strong": "Güçlü",
+      "elite": "Yaşının çok üstünde"
+    },
+    "levelsTitle": "Puan rehberi",
+    "levelRange": "{min}–{max}",
+    "lock": {
+      "title": "Veli kilidi",
+      "createLead": "Değerlendirme ekranını çocuk yanlışlıkla değiştirmesin diye 4 haneli bir veli PIN'i belirle. PIN yalnız bu cihazda saklanır.",
+      "pin": "PIN",
+      "pinAgain": "PIN tekrar",
+      "create": "PIN'i kaydet",
+      "enterLead": "Değerlendirme yapmak için veli PIN'ini gir.",
+      "open": "Aç",
+      "wrong": "PIN yanlış.",
+      "mismatch": "PIN'ler aynı değil.",
+      "short": "PIN 4 haneli olmalı.",
+      "forgot": "PIN'i unuttum",
+      "gate": "Sıfırlamak için şu işlemin sonucunu yaz: {a} × {b}",
+      "reset": "PIN'i sıfırla",
+      "gateWrong": "Sonuç yanlış."
+    },
+    "form": {
+      "title": "Değerlendirme",
+      "lead": "Her beceri için son haftalarda gözlediğini düşün. Emin olmadığın beceriyi boş bırakabilirsin.",
+      "who": "Değerlendiren",
+      "skip": "Boş bırak",
+      "unset": "Puan yok",
+      "set": "Puan ver",
+      "save": "Değerlendirmeyi kaydet",
+      "saved": "Değerlendirme kaydedildi.",
+      "goals": "Odak beceriler (en fazla 3)",
+      "goalsLead": "Seçtiğin beceriler gelişim planında öne çıkar.",
+      "delete": "Bu değerlendirmeyi sil",
+      "deleteConfirm": "Bu değerlendirme silinsin mi? Geri alınamaz.",
+      "minus": "Azalt",
+      "plus": "Artır",
+      "back": "Karta dön",
+      "none": "En az bir beceriye puan ver."
+    },
+    "skill": {
+      "layup": {
+        "name": "Turnike ve yakın şut",
+        "hint": "Sağdan ve soldan doğru adımla turnike bitirebiliyor mu? Potanın yakınında panyayı kullanıyor mu?",
+        "drill1": "Mikan çalışması: potanın iki yanından durmadan 20 yakın şut, panyaya.",
+        "drill2": "Sağ ve sol turnike: her taraftan 10 tekrar, önce yürüyerek sonra koşarak."
+      },
+      "midRange": {
+        "name": "Orta mesafe şut",
+        "hint": "Serbest atış çizgisi mesafesinden dengeli ve aynı formla atabiliyor mu?",
+        "drill1": "Beş nokta: boyalı alanın çevresindeki 5 noktadan 5'er şut, isabetleri say.",
+        "drill2": "Yakala ve at: arkadaşından ya da duvardan gelen pası yakalayıp ayaklarını hazırlayarak at, 20 tekrar."
+      },
+      "longShot": {
+        "name": "Uzak şut",
+        "hint": "Kendi yaşına göre uzak mesafeden formunu bozmadan atabiliyor mu? (Çocuk potası ve top boyutuna göre.)",
+        "drill1": "Geri adım: potaya yakın başla, 2 isabette bir adım geri git; formun bozulunca dur.",
+        "drill2": "Köşe ve tepe: köşeden ve tepeden 10'ar şut; isabet oranını not et."
+      },
+      "freeThrow": {
+        "name": "Serbest atış",
+        "hint": "Her atışta aynı rutini yapıyor mu? On atışta kaç isabet?",
+        "drill1": "Rutin: nefes al, iki top sektir, hedefe bak, at. 10 atışta rutini hiç bozma.",
+        "drill2": "Baskı oyunu: üst üste 2 isabet olmadan antrenmanı bitirme."
+      },
+      "dribbleStrong": {
+        "name": "Top sürme (güçlü el)",
+        "hint": "Güçlü eliyle başını kaldırarak, hızlı ve yavaş top sürebiliyor mu?",
+        "drill1": "Başı yukarıda: duvardaki bir sayıya bakarak 30 saniye top sür, 3 set.",
+        "drill2": "Hız değiştir: 5 adım yavaş, 5 adım hızlı, saha boyu 4 gidiş-dönüş."
+      },
+      "dribbleWeak": {
+        "name": "Top sürme (zayıf el)",
+        "hint": "Zayıf eliyle topu kaybetmeden ilerleyebiliyor mu?",
+        "drill1": "Sadece zayıf el: günde 3 dakika yalnız zayıf elle top sür, yürüyerek başla.",
+        "drill2": "Değişim: güçlü elden zayıf ele önden geçiş, 20 tekrar."
+      },
+      "passing": {
+        "name": "Pas",
+        "hint": "Göğüs ve sektirme pasını doğru hedefe, doğru zamanda verebiliyor mu?",
+        "drill1": "Duvar pası: duvara 30 göğüs, 30 sektirme pası; hedef işaretine at.",
+        "drill2": "Pas ve kat et: arkadaşınla pas ver, hemen boş alana koş, 10 tekrar."
+      },
+      "onBallD": {
+        "name": "Adam savunması",
+        "hint": "Savunma duruşunda kalıp adamıyla pota arasında kayarak savunabiliyor mu?",
+        "drill1": "Kayma: savunma duruşunda çizgiler arasında 20 saniye kay, 4 set; ayakları çaprazlama.",
+        "drill2": "Ayna oyunu: arkadaşın sağa sola hareket ederken onun önünde kal, 30 saniye."
+      },
+      "rebound": {
+        "name": "Ribaund",
+        "hint": "Şut atılınca önce adamını kapatıp sonra topa gidiyor mu? Topu iki elle sıkı tutuyor mu?",
+        "drill1": "Panyaya at ve yakala: topu panyaya at, en yüksek noktada iki elle yakala, 15 tekrar.",
+        "drill2": "Kutula: arkadaşını kalçanla 3 saniye geride tut, sonra topa git."
+      },
+      "stealBlock": {
+        "name": "Top çalma ve blok",
+        "hint": "Faul yapmadan pas yolunu kesebiliyor, şutu zamanında bozabiliyor mu?",
+        "drill1": "Pas yolu: iki arkadaş pas verirken aradaki pası elini uzatarak kesmeye çalış, 2 dakika.",
+        "drill2": "Elini kaldır: şut atan arkadaşına faul yapmadan elini dik kaldırarak yaklaş, 10 tekrar."
+      },
+      "speed": {
+        "name": "Hız",
+        "hint": "Saha boyu topla ve topsuz hızlı koşabiliyor mu? Çıkışı çabuk mu?",
+        "drill1": "Kısa koşu: 10 metre hızlı çıkış, 6 tekrar, aralarda tam dinlen.",
+        "drill2": "Topla koşu: saha boyu hızlı top sürerek turnike, 4 tekrar."
+      },
+      "agility": {
+        "name": "Çeviklik ve koordinasyon",
+        "hint": "Yön değiştirirken dengesini koruyor, el-ayak uyumu iyi mi?",
+        "drill1": "Koni slalomu: 5 koni arasında zikzak koş, sonra top sürerek tekrarla.",
+        "drill2": "İp atlama ya da merdiven: 2 dakika farklı ayak düzenleri."
+      },
+      "endurance": {
+        "name": "Dayanıklılık",
+        "hint": "Antrenman sonuna kadar enerjisini koruyabiliyor mu?",
+        "drill1": "Oyunlu koşu: 1 dakika tempolu koşu, 1 dakika yürüyüş, 5 tekrar.",
+        "drill2": "Haftada 2–3 gün en az 30 dakika açık havada aktif oyun (bisiklet, ip, top)."
+      },
+      "jump": {
+        "name": "Sıçrama",
+        "hint": "İki ayakla ve tek ayakla dengeli sıçrayıp yumuşak iniyor mu?",
+        "drill1": "Yumuşak iniş: 10 iki ayaklı sıçrama, dizleri bükerek sessiz in.",
+        "drill2": "Tek ayak: sağ ve sol ayakla 8'er sekme, dengeyi koru."
+      },
+      "balance": {
+        "name": "Denge",
+        "hint": "Temas ve yön değişiminde düşmeden dengede kalabiliyor mu?",
+        "drill1": "Tek ayak duruşu: her ayakla 30 saniye dur, sonra gözler kapalı dene.",
+        "drill2": "Duruşta pas: savunma duruşunda kalıp arkadaşınla 20 pas."
+      },
+      "iq": {
+        "name": "Oyun zekâsı",
+        "hint": "Boş alanı görüyor, doğru pası ve kararı seçiyor mu? Kuralları biliyor mu?",
+        "drill1": "Maç izle: bir maçtan 5 dakika izle, topsuz oyuncuların nereye gittiğini anlat.",
+        "drill2": "Soru oyunu: antrenmanda her durduğunda 'şimdi boş kim?' sorusuna cevap ver."
+      },
+      "focus": {
+        "name": "Odak",
+        "hint": "Antrenörü dinliyor, görevi bitene kadar dikkatini koruyor mu?",
+        "drill1": "Tek görev: her antrenmana bir hedefle gir (ör. 'sol elle turnike') ve sonunda anlat.",
+        "drill2": "Sayılı tekrar: 10 serbest atışı konuşmadan, rutinle at."
+      },
+      "teamwork": {
+        "name": "Takım oyunu",
+        "hint": "Pas veriyor, arkadaşlarını cesaretlendiriyor, sesli iletişim kuruyor mu?",
+        "drill1": "Pas kuralı: oyun içinde şuttan önce en az 2 pas.",
+        "drill2": "Sesli oyun: savunmada 'top bende', 'yardım' gibi çağrıları yüksek sesle yap."
+      },
+      "confidence": {
+        "name": "Özgüven",
+        "hint": "Hatadan sonra devam edebiliyor, top istemekten çekinmiyor mu?",
+        "drill1": "Hata sonrası: kaçan şuttan sonra 'sonraki' de ve hemen savunmaya dön.",
+        "drill2": "Küçük başarılar: her antrenmandan sonra iyi yaptığın bir şeyi söyle."
+      },
+      "discipline": {
+        "name": "Antrenman disiplini",
+        "hint": "Antrenmana düzenli geliyor, ev çalışmalarını yapıyor, kurallara uyuyor mu?",
+        "drill1": "Haftalık çizelge: 3 gün 15 dakika ev çalışması, yaptığın günleri işaretle.",
+        "drill2": "Hazırlık: antrenmandan önce suyunu, ayakkabını ve topunu kendin hazırla."
       }
     }
   }

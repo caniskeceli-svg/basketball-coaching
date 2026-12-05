@@ -43,6 +43,8 @@ const FilmRoom = lazy(() => import('./academy/ui/FilmRoom').then((m) => ({ defau
 const ScenarioPage = lazy(() => import('./academy/ui/ScenarioPage').then((m) => ({ default: m.ScenarioPage })));
 const PositionsScreen = lazy(() => import('./screens/PositionsScreen').then((m) => ({ default: m.PositionsScreen })));
 const MyStar = lazy(() => import('./screens/MyStar').then((m) => ({ default: m.MyStar })));
+const SkillCardScreen = lazy(() => import('./skills/SkillScreens').then((m) => ({ default: m.SkillCardScreen })));
+const SkillRateScreen = lazy(() => import('./skills/SkillScreens').then((m) => ({ default: m.SkillRateScreen })));
 const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })));
 const Films = lazy(() => import('./screens/Films').then((m) => ({ default: m.Films })));
 const Match = lazy(() => import('./screens/Match').then((m) => ({ default: m.Match })));
@@ -91,6 +93,8 @@ function screenFor(route: string[]): ReactNode {
       return <MyStar />;
     case 'gelisim':
       return <Progress />;
+    case 'yetenek':
+      return b === 'degerlendir' ? <SkillRateScreen /> : <SkillCardScreen />;
     case 'filmler':
       return <Films />;
     case 'mac':

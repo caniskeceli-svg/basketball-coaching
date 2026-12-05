@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-05 · Claude Code · Yetenek Kartı
+
+`claude/yetenek-karti` dalında (Faz 3 üstünde) Yetenek Kartı hazır: veli kilitli değerlendirme, 20 beceri, tarihli geçmiş ve gelişim planı. Vitest 1002, Playwright 51 (5 atlandı) geçti. Sunucu şeması değişmedi. Yayın kullanıcı kararını bekliyor. [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-04 · Claude Code · Faz 3 Game Center
 
 `claude/faz-3-game-center` dalında Oyun Salonu, ortak Game SDK ve 21 yeni oyun hazır. Eski 9 mini oyun ve Sen Savun korunarak salona bağlandı; toplam 31 ayrı oyun. Sonuçlar `gc:` ilerleme anahtarları ve oturum kimlikli platform olaylarıyla tekrar güvenli kaydedilir. Vitest 994, Playwright 49 (5 atlandı), Platform sunucu 10, aile sunucu 11 (1 atlandı) test geçti. 537 ders, 110 taktik, 74 senaryo değişmedi. Canlı `main` ve Pages `4fda491`. Kod adayı `1f06bc5` için [CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47351759400) başarılı. Yayın kullanıcı kararını bekliyor. [Faz 3 teslimi](RELEASE_PHASE_3.md) · [Devir kaydı](HANDOVER.md)

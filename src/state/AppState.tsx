@@ -37,6 +37,8 @@ type Ctx = {
   markLesson: (lessonId: string) => void;
   /** İlerleme haritasına yazar (büyük değer kalır): akademi yıldızı, favori, son açılış… */
   setProgressMax: (key: string, value: number) => void;
+  /** Birden çok ilerleme anahtarını tek yazımda kaydeder (büyük değer kalır). */
+  setProgressMany: (entries: Record<string, number>) => void;
   recordFlowBest: (flowId: string, pct: number) => void;
   /** Bir cevabı etkin profile kaydeder (istatistik). */
   recordAnswer: (a: Omit<Answer, 'i' | 't'>) => void;
@@ -127,6 +129,11 @@ export function AppStateProvider({ children, initial }: { children: ReactNode; i
         const at = Date.now();
         const next = mutate(d => d.activeId ? store.markLesson(d, d.activeId, lessonId, at) : d);
         track(next, { kind: 'lesson_done', ref: lessonId, at });
+      },
+      setProgressMany: (entries) => {
+        const next = mutate((d) => (d.activeId ? Object.entries(entries).reduce((acc, [k, v]) => store.setProgressMax(acc, d.activeId!, k, v), d) : d));
+        const at = Date.now();
+        for (const [k, v] of Object.entries(entries)) track(next, { kind: 'progress', ref: k, value: Math.round(v), at });
       },
       setProgressMax: (key, value) => {
         const next = mutate(d => d.activeId ? store.setProgressMax(d, d.activeId, key, value) : d);

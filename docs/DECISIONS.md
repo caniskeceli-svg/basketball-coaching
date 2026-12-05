@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-05 — Yetenek kartı kayıtları ve veli kilidi
+
+**Durum** `claude/yetenek-karti` dalında uygulandı, yayın bekliyor.
+
+**Bağlam** Kullanıcı çocuğun becerilerinin puanlanmasını (ör. top sürme 55, şut 70), fiziksel ve zihinsel özellikleri de kapsayan bir beceri seti ve bundan çıkan gelişim planı istiyor. Şimdilik puanı veli verecek; ileride koçlar verecek.
+
+**Karar** 5 grupta 20 özellik (şut, top, savunma, fiziksel, zihinsel), 1–99 ölçek ve çocuğun yaşına göre okuma. Puanlar profilin `progress` haritasında: `sk:v:<zaman>:<özellik>` puan, `sk:r:<zaman>` değerlendiren (1 veli, 2 koç), `sk:x:<zaman>` silme izi, `sk:g:` / `sk:ug:<özellik>` odak hedefi seçme/kaldırma zamanı. Her kayıt yeni bir tarihli değerlendirmedir; düzeltme de yeni değerlendirmedir. Oyun skorları puanları değiştirmez. Değerlendirme ekranı cihazda SHA-256 özeti tutulan 4 haneli veli PIN'i arkasındadır; unutulursa çarpma sorusuyla sıfırlanır. Çocuk kartı rakamlarla görür; vurgu gelişim (önceki değerlendirmeye göre değişim) ve odak becerilerdir, başka çocuklarla karşılaştırma ve sıralama yoktur.
+
+**Gerekçe** `progress` birleştirmesi anahtar bazında en büyük değeri aldığı için tarihli anahtarlar iki cihazda kayıpsız birleşir ve sunucu şeması ya da migration gerekmez. Platform `progress` olayları da aynı anahtarlarla gider; yeni cihazda geri yüklenir. PIN gerçek güvenlik değildir; çocuğun yanlışlıkla puan değiştirmesini önler.
+
+**Yeniden değerlendirme** Koç girişi Platform'a eklendiğinde değerlendirme sunucuda koç/okul yetkisiyle yazılmalı ve veli kilidi sunucu yetkisine dönüşmelidir. Görünürlük (rakam mı, yalnız gelişim mi) kullanıcı geri bildirimiyle değiştirilebilir.
+
 ## 2026-12-04 — Game Center kayıtları ve lisans sınırı
 
 **Durum** Faz 3 dalında uygulandı, yayın bekliyor. [Faz 3 teslimi](RELEASE_PHASE_3.md)
