@@ -30,7 +30,12 @@ const applyUpdate = registerSW({
     showNotice('update');
   },
   onRegisteredSW(_url, registration) {
-    if (registration) window.setInterval(() => void registration.update().catch(() => {}), 15 * 60 * 1000);
+    if (!registration) return;
+    const check = () => void registration.update().catch(() => {});
+    window.setInterval(check, 15 * 60 * 1000);
+    // iOS ana ekran uygulaması arka plandan dönünce yeniden yüklenmez ve zamanlayıcılar durur:
+    // öne gelince yeni sürümü hemen denetle.
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
   },
 });
 
