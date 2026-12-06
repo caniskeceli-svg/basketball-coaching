@@ -13,8 +13,9 @@
  */
 
 export const SKILL_GROUPS = {
-  shooting: ['layup', 'midRange', 'longShot', 'freeThrow'],
-  ball: ['dribbleStrong', 'dribbleWeak', 'passing'],
+  // `layup` eski birleşik "Turnike ve yakın şut" kimliğidir; kayıtlar korunsun diye "Sağ turnike" olarak sürer.
+  shooting: ['layup', 'layupLeft', 'closeShot', 'midRange', 'longShot', 'freeThrow'],
+  ball: ['dribbleStrong', 'dribbleWeak', 'drive', 'passing'],
   defense: ['onBallD', 'rebound', 'stealBlock'],
   physical: ['speed', 'agility', 'endurance', 'jump', 'balance'],
   mental: ['iq', 'focus', 'teamwork', 'confidence', 'discipline'],
@@ -117,11 +118,14 @@ export function focusSkills(p: Progress | undefined, last: Assessment | undefine
 /** Gelişim planı bağlantıları: uygulamadaki oyunlar ve akademi kategorisi. Saha çalışmaları i18n'de. */
 export const PLAN: Record<SkillId, { games: string[]; category: string; iq?: boolean }> = {
   layup: { games: ['sut-ustasi', 'smac'], category: 'skills' },
+  layupLeft: { games: ['sut-ustasi', 'smac'], category: 'skills' },
+  closeShot: { games: ['sut-ustasi', 'horse'], category: 'skills' },
   midRange: { games: ['horse', 'around-world'], category: 'skills' },
   longShot: { games: ['ucluk-yarismasi', 'sut-merdiveni', 'retro-hoops'], category: 'skills' },
   freeThrow: { games: ['serbest-atis'], category: 'skills' },
   dribbleStrong: { games: ['top-surme', 'slalom', 'street-battle'], category: 'skills' },
   dribbleWeak: { games: ['top-surme', 'slalom'], category: 'skills' },
+  drive: { games: ['street-battle', 'top-surme'], category: 'skills' },
   passing: { games: ['pas-yolu', 'pas-sut-surus', 'baskidan-kurtul'], category: 'passing' },
   onBallD: { games: ['canli-savun', 'pas-arasi'], category: 'defense' },
   rebound: { games: ['ribaund-savasi'], category: 'defense' },

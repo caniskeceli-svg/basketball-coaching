@@ -24,7 +24,7 @@ test('yetenek kartı: puanlar yetkili hesaptan gelir, çocuk yalnız görür', a
     localStorage.setItem(key, JSON.stringify(data));
   });
   await page.reload();
-  await expect(page.locator('.sk-group li', { hasText: 'Turnike' }).locator('.sk-val')).toHaveText('73');
+  await expect(page.locator('.sk-group li', { hasText: 'Sağ turnike' }).locator('.sk-val')).toHaveText('73');
   await expect(page.locator('.sk-group li', { hasText: 'Serbest atış' }).locator('.sk-delta')).toHaveText('+7');
   await expect(page.locator('.sk-history li')).toHaveCount(2);
   await expect(page.locator('.sk-history')).toContainText('Yönetici');

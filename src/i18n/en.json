@@ -2535,10 +2535,10 @@
     },
     "skill": {
       "layup": {
-        "name": "Layups and close shots",
-        "hint": "Can they finish a layup from both sides with the right steps? Do they use the backboard up close?",
-        "drill1": "Mikan drill: 20 non-stop close shots off the backboard, alternating sides.",
-        "drill2": "Right and left layups: 10 each side, first walking, then running."
+        "name": "Right-hand layup",
+        "hint": "From the right, right-left steps, jump off the left foot and lay it off the glass with the right hand?",
+        "drill1": "Walking right-hand layups: right-left-jump, 10 reps; then with one dribble.",
+        "drill2": "Running right-hand layups from the wing: 10 reps, aim for the top corner of the square."
       },
       "midRange": {
         "name": "Mid-range shot",
@@ -2653,6 +2653,24 @@
         "hint": "Do they attend regularly, do home work and follow team rules?",
         "drill1": "Weekly chart: 3 days of 15-minute home practice, tick the days you did it.",
         "drill2": "Be ready: pack your water, shoes and ball yourself before practice."
+      },
+      "layupLeft": {
+        "name": "Left-hand layup",
+        "hint": "From the left, left-right steps, jump off the right foot and finish with the left hand?",
+        "drill1": "Walking left-hand layups: left-right-jump, 10 reps; release with the left hand.",
+        "drill2": "Running left-hand layups dribbling with the left hand from the left wing: 10 reps."
+      },
+      "closeShot": {
+        "name": "Close shot",
+        "hint": "Near the rim, can they score from both sides using the glass?",
+        "drill1": "Mikan drill: 20 non-stop close shots off the glass from both sides of the rim.",
+        "drill2": "Pivot and short shot: 10 reps from each side."
+      },
+      "drive": {
+        "name": "Beating a defender",
+        "hint": "Can they get past a defender with the first step and drive to the rim while protecting the ball?",
+        "drill1": "Cone (or chair) defender: from triple threat, first step past it, layup in two dribbles. 8 from each side.",
+        "drill2": "Change-of-hand drive: approach the cone, crossover, go past on the other side and finish. 10 reps."
       }
     },
     "train": {
@@ -2736,10 +2754,10 @@
         "two": "Pass 2"
       },
       "layup": {
-        "title": "Mikan drill",
-        "s0": "Start on the right, lay it off the board with your right hand.",
-        "s1": "Catch it before it lands, step to the other side.",
-        "s2": "Lay it off the board with your left hand; keep the rhythm."
+        "title": "Right-side layup",
+        "s0": "Dribble to the rim from the right wing with your right hand.",
+        "s1": "Gather: right step, left step.",
+        "s2": "Jump off your left foot, lay it off the glass with your right hand."
       },
       "midRange": {
         "title": "Five spots",
@@ -2855,6 +2873,24 @@
         "s1": "Station 2: dribble.",
         "s2": "Station 3: shoot.",
         "s3": "Mark the day on your chart."
+      },
+      "closeShot": {
+        "title": "Mikan drill",
+        "s0": "Start on the right, lay it off the board with your right hand.",
+        "s1": "Catch it before it lands, step to the other side.",
+        "s2": "Lay it off the board with your left hand; keep the rhythm."
+      },
+      "layupLeft": {
+        "title": "Left-side layup",
+        "s0": "Dribble to the rim from the left wing with your left hand.",
+        "s1": "Gather: left step, right step.",
+        "s2": "Jump off your right foot, lay it off the glass with your left hand."
+      },
+      "drive": {
+        "title": "Beat the defender",
+        "s0": "Triple threat in front of the defender: knees bent, ball protected.",
+        "s1": "First step past the defender, dribble with the far hand.",
+        "s2": "Get your shoulder in front, drive to the rim and finish with a layup."
       }
     },
     "whoRates": "Your school or family enters ratings from the management panel. Collect ⚡ by training!",

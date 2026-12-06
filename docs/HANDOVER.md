@@ -1,5 +1,11 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Yeni beceriler
+
+- **Değişiklik** 23 beceri: `layupLeft`, `closeShot`, `drive` eklendi, `layup` = Sağ turnike. Yeni animasyonlar (`layupFrames`, `drive`). Migration `20261206000100_skill_list_v2.sql` sunucu listesini günceller. [Karar](DECISIONS.md#2026-12-06--turnike-sağsol-yakın-şut-ve-adam-geçme)
+- **Test** Vitest 1016, Playwright 52 + 1 takılan quiz erişilebilirlik testi (tek başına ve değişiklik öncesi 3 tekrarda geçti; ilgisiz), native Supabase platform testi 11/11 (yeni becerilerle kayıt).
+- **Yayın sırası** Önce canlı veritabanında migration, sonra `main`. Ters sırada yeni beceriye puan kaydı sunucuda reddedilir.
+
 ## 6 Aralık 2026 · Claude Code · Yerel profil aktarımı
 
 - **Değişiklik** Oyuncu portalında "Bu cihazdaki ilerleme" paneli ve açılışta tek seferlik aktarım (`src/platform/importLocal.ts`, `main.tsx`, `outbox.recordPlatformEvents`). [Karar](DECISIONS.md#2026-12-06--yerel-profilin-platform-oyuncusuna-aktarımı)

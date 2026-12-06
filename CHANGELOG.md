@@ -4,6 +4,7 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Yetenek Kartında sağ turnike, sol turnike ve yakın şut ayrı beceriler oldu; adam geçme eklendi. Üçü için yeni animasyonlu antrenman var. Eski turnike puanları "Sağ turnike" olarak görünür.
 - Cihaz Platform oyuncusuna bağlanırken o cihazda daha önce kullanılan profilin dersleri, quiz cevapları, oyun rekorları ve antrenmanları oyuncuya aktarılabilir. Yerel profil silinmez; yetenek puanları aktarılmaz.
 
 ## 5 Aralık 2026 — `876f79b` (canlı)

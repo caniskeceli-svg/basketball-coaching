@@ -78,9 +78,30 @@ function midRangeFrames(): Frame[] {
 const ZIG: Vec[] = [[5, 12], [9.5, 10], [5, 8], [9.5, 6], [5, 4]];
 const zigPath = (side: number): Vec[] => ZIG.map(([x, y], i) => [x + (i % 2 === 0 ? 0.8 : -0.8) * side, y] as Vec);
 
+/** Kanattan sektirerek turnike; side 1 sağdan (sağ el), -1 soldan (sol el). */
+function layupFrames(side: 1 | -1): Frame[] {
+  const x = (v: number) => +(7.5 + (v - 7.5) * side).toFixed(2);
+  const P = (a: number, b: number): Vec => [x(a), b];
+  return seq(
+    { at: { p: P(11.6, 6.8), a: P(9.9, 1.1) }, ball: 'p', step: 0, dribble: true },
+    [1.2, { at: { p: P(9.7, 3.9) }, step: 1 }],
+    [0.35, { at: { p: P(9.0, 3.0) } }],
+    [0.35, { at: { p: P(8.5, 2.4) }, jump: 'p', arc: 0.9 }],
+    [0.45, { ball: 'board', fx: 'hit', step: 2 }],
+    [0.25, { ball: 'rim', fx: 'swish' }],
+    [0.35, { ball: UNDER }],
+    [0.45, { ball: 'a', fx: 'catch' }],
+    [1.0, { at: { p: P(11.6, 6.8) } }],
+    [0.5, { ball: 'p', fx: 'catch' }],
+    [0.5, {}],
+  );
+}
+
 export const DRILLS: Record<SkillId, DrillAnim> = {
-  layup: {
-    id: 'layup', actors: ['p'], steps: 3, reps: 20, unit: 'rep',
+  layup: { id: 'layup', actors: ['p', 'a'], steps: 3, reps: 10, unit: 'rep', frames: layupFrames(1) },
+  layupLeft: { id: 'layupLeft', actors: ['p', 'a'], steps: 3, reps: 10, unit: 'rep', hand: 'L', frames: layupFrames(-1) },
+  closeShot: {
+    id: 'closeShot', actors: ['p'], steps: 3, reps: 20, unit: 'rep',
     frames: seq(
       { at: { p: [8.9, 2.7] }, ball: 'p', step: 0 },
       [0.5, { arc: 1.2 }],
@@ -146,6 +167,22 @@ export const DRILLS: Record<SkillId, DrillAnim> = {
       [1.8, { dribble: true }],
       [0.4, { fx: 'check' }],
       [0.6, {}],
+    ),
+  },
+  drive: {
+    id: 'drive', actors: ['p', 'd'], steps: 3, reps: 10, unit: 'rep',
+    frames: seq(
+      { at: { p: [9.8, 7.2], d: [9.3, 5.9] }, ball: 'p', step: 0 },
+      [0.9, { step: 1, dribble: true }],
+      [0.6, { at: { p: [10.9, 5.6], d: [9.7, 5.6] }, dribble: true }],
+      [0.6, { at: { p: [9.6, 3.6], d: [10.0, 4.9] }, step: 2 }],
+      [0.35, { at: { p: [8.6, 2.5] }, jump: 'p', arc: 0.9 }],
+      [0.45, { ball: 'board', fx: 'hit' }],
+      [0.25, { ball: 'rim', fx: 'swish' }],
+      [0.4, { ball: UNDER }],
+      [0.5, { ball: 'p', at: { p: [8.4, 3.3] }, fx: 'catch', dribble: true }],
+      [1.1, { at: { p: [9.8, 7.2], d: [9.3, 5.9] } }],
+      [0.5, {}],
     ),
   },
   passing: {

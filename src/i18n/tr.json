@@ -2535,10 +2535,10 @@
     },
     "skill": {
       "layup": {
-        "name": "Turnike ve yakın şut",
-        "hint": "Sağdan ve soldan doğru adımla turnike bitirebiliyor mu? Potanın yakınında panyayı kullanıyor mu?",
-        "drill1": "Mikan çalışması: potanın iki yanından durmadan 20 yakın şut, panyaya.",
-        "drill2": "Sağ ve sol turnike: her taraftan 10 tekrar, önce yürüyerek sonra koşarak."
+        "name": "Sağ turnike",
+        "hint": "Sağdan sağ-sol adımla, sol ayaktan sıçrayıp sağ elle panyaya bırakabiliyor mu?",
+        "drill1": "Yürüyerek sağ turnike: sağ-sol-zıpla, 10 tekrar; sonra tek sektirmeyle.",
+        "drill2": "Kanattan koşarak sağ turnike: 10 tekrar, panyadaki karenin üst köşesini hedefle."
       },
       "midRange": {
         "name": "Orta mesafe şut",
@@ -2653,6 +2653,24 @@
         "hint": "Antrenmana düzenli geliyor, ev çalışmalarını yapıyor, kurallara uyuyor mu?",
         "drill1": "Haftalık çizelge: 3 gün 15 dakika ev çalışması, yaptığın günleri işaretle.",
         "drill2": "Hazırlık: antrenmandan önce suyunu, ayakkabını ve topunu kendin hazırla."
+      },
+      "layupLeft": {
+        "name": "Sol turnike",
+        "hint": "Soldan sol-sağ adımla, sağ ayaktan sıçrayıp sol elle bitirebiliyor mu?",
+        "drill1": "Yürüyerek sol turnike: sol-sağ-zıpla, 10 tekrar; topu sol elle bırak.",
+        "drill2": "Sol kanattan sol elle sektirerek koşarak turnike: 10 tekrar."
+      },
+      "closeShot": {
+        "name": "Yakın şut",
+        "hint": "Potanın dibinde, iki taraftan da panyayı kullanarak yakın şutu sokabiliyor mu?",
+        "drill1": "Mikan çalışması: potanın iki yanından durmadan 20 yakın şut, panyaya.",
+        "drill2": "Pivot dönüşü ve kısa şut: her taraftan 10 tekrar."
+      },
+      "drive": {
+        "name": "Adam geçme",
+        "hint": "Savunmacının yanından ilk adımla geçip topu korurken potaya gidebiliyor mu?",
+        "drill1": "Koni (ya da sandalye) savunmacı: üçlü tehditten ilk adımla yanından geç, iki sektirmede turnike. Her taraftan 8.",
+        "drill2": "Değiştirerek geçiş: koniye gel, önden el değiştir, öbür taraftan geç ve bitir. 10 tekrar."
       }
     },
     "train": {
@@ -2736,10 +2754,10 @@
         "two": "2. pas"
       },
       "layup": {
-        "title": "Mikan çalışması",
-        "s0": "Potanın sağında başla, sağ elle panyaya bırak.",
-        "s1": "Top yere düşmeden yakala, öbür tarafa geç.",
-        "s2": "Sol elle panyaya bırak; ritmi bozma."
+        "title": "Sağdan turnike",
+        "s0": "Sağ kanattan sağ elle sektirerek potaya git.",
+        "s1": "Topu topla: sağ adım, sol adım.",
+        "s2": "Sol ayaktan sıçra, sağ elle panyaya bırak."
       },
       "midRange": {
         "title": "Beş nokta",
@@ -2855,6 +2873,24 @@
         "s1": "2. istasyon: top sür.",
         "s2": "3. istasyon: şut.",
         "s3": "Bitirdiğin günü çizelgede işaretle."
+      },
+      "closeShot": {
+        "title": "Mikan çalışması",
+        "s0": "Potanın sağında başla, sağ elle panyaya bırak.",
+        "s1": "Top yere düşmeden yakala, öbür tarafa geç.",
+        "s2": "Sol elle panyaya bırak; ritmi bozma."
+      },
+      "layupLeft": {
+        "title": "Soldan turnike",
+        "s0": "Sol kanattan sol elle sektirerek potaya git.",
+        "s1": "Topu topla: sol adım, sağ adım.",
+        "s2": "Sağ ayaktan sıçra, sol elle panyaya bırak."
+      },
+      "drive": {
+        "title": "Savunmacıyı geç",
+        "s0": "Savunmacının önünde üçlü tehdit: dizler bükük, top korunuyor.",
+        "s1": "İlk adımı savunmacının yanından at, topu uzak elle sür.",
+        "s2": "Omzunu onun önüne geçir, potaya git ve turnikeyle bitir."
       }
     },
     "whoRates": "Puanları okulun ya da ailen Yönetim panelinden girer. Sen antrenmanla ⚡ topla!",

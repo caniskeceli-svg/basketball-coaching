@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-06 — Turnike sağ/sol, yakın şut ve adam geçme
+
+**Durum** Uygulandı; canlıda `20261206000100_skill_list_v2.sql` migration'ını bekliyor.
+
+**Bağlam** Kullanıcı yetenek kartında sağ turnike, sol turnike ve yakın şutun ayrı ayrı, adam geçmenin de ayrı bir beceri olmasını istedi.
+
+**Karar** Beceri sayısı 20'den 23'e çıktı. Şut grubu: Sağ turnike (`layup`), Sol turnike (`layupLeft`), Yakın şut (`closeShot`), Orta mesafe, Uzak şut, Serbest atış. Top grubu: güçlü el, zayıf el, Adam geçme (`drive`), Pas. `layup` kimliği korunur; eski birleşik "Turnike ve yakın şut" puanları "Sağ turnike" olarak okunur. Eski Mikan animasyonu Yakın şuta geçti; sağ/sol turnike ve adam geçme için yeni animasyonlar yazıldı. Sunucu listesi yeni migration'la güncellenir.
+
+**Gerekçe** Kimliği değiştirmek kayıtlı puanları ve antrenman geçmişini koparırdı. Sağ el turnike çocuklarda en yaygın taraftır; eski puanın en yakın karşılığıdır.
+
+**Yeniden değerlendirme** Eski birleşik puanların ayrı gösterilmesi istenirse geçmişte "eski ölçüm" etiketi eklenebilir.
+
 ## 2026-12-06 — Yerel profilin Platform oyuncusuna aktarımı
 
 **Durum** Uygulandı.

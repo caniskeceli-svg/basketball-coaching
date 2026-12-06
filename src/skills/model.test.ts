@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyData, setProgressMax, type AppData } from '../state/store';
@@ -75,7 +75,9 @@ describe('Yetenek kartı modeli', () => {
   });
 
   it('sunucudaki beceri listesi uygulamayla aynı', () => {
-    const sql = readFileSync(join(__dirname, '../../supabase/migrations/20261205000100_skill_assessments.sql'), 'utf8');
+    const dir = join(__dirname, '../../supabase/migrations');
+    const file = readdirSync(dir).sort().filter((f) => readFileSync(join(dir, f), 'utf8').includes('platform_private.skill_ids()\nreturns')).at(-1)!;
+    const sql = readFileSync(join(dir, file), 'utf8');
     const list = /select array\[([^\]]+)\]/.exec(sql)![1]!.match(/'([A-Za-z]+)'/g)!.map((x) => x.slice(1, -1));
     expect(list).toEqual(SKILL_IDS);
   });

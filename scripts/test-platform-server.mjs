@@ -42,7 +42,7 @@ const target = (binding) => ({ p_player:binding.player, p_device:binding.device 
 
 async function applyMigrations(sql) {
   for (const file of ['20261203000200_platform_accounts.sql','20261203000300_platform_progress.sql',
-    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql','20261205000100_skill_assessments.sql']) {
+    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql','20261205000100_skill_assessments.sql','20261206000100_skill_list_v2.sql']) {
     await sql.unsafe(await readFile(new URL('supabase/migrations/'+file,root),'utf8')).simple();
   }
 }
@@ -529,16 +529,16 @@ test('Browser administration, player activation and parent progress', {timeout:1
   };
   await admin.page.reload();
   await expect(admin.page.locator('[data-player-skills]').getByText('Henüz değerlendirme yok.')).toBeVisible();
-  await rateSkills(admin.page,{layup:70,freeThrow:40});
-  await expect(admin.page.locator('[data-player-skills] .sk-group li',{hasText:'Turnike'}).locator('.sk-val')).toHaveText('70');
+  await rateSkills(admin.page,{layup:70,layupLeft:45,drive:52,freeThrow:40});
+  await expect(admin.page.locator('[data-player-skills] .sk-group li',{hasText:'Sağ turnike'}).locator('.sk-val')).toHaveText('70');
   await screenshot(admin.page,'04-admin-skills.png');
   const skillUrl=new URL(managed); skillUrl.hash='#/yetenek';
   await player.page.goto(skillUrl.href);
   await player.page.reload();
-  await expect(player.page.locator('.sk-group li',{hasText:'Turnike'}).locator('.sk-val')).toHaveText('70',{timeout:20_000});
+  await expect(player.page.locator('.sk-group li',{hasText:'Sağ turnike'}).locator('.sk-val')).toHaveText('70',{timeout:20_000});
   await expect(player.page.getByText(/Son değerlendirme.*Yönetici/)).toBeVisible();
   await parent.page.reload();
-  await expect(parent.page.locator('[data-player-skills] .sk-group li',{hasText:'Turnike'}).locator('.sk-val')).toHaveText('70');
+  await expect(parent.page.locator('[data-player-skills] .sk-group li',{hasText:'Sağ turnike'}).locator('.sk-val')).toHaveText('70');
   await parent.page.waitForTimeout(5);
   await rateSkills(parent.page,{freeThrow:46});
   await expect(parent.page.locator('[data-player-skills] .sk-history li')).toHaveCount(2);
