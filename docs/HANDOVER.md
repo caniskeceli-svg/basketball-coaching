@@ -1,5 +1,11 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code → Codex devri · Kullanım analitiği
+
+- PWA: uygulama öne gelince (`visibilitychange`) yeni sürüm denetlenir; iOS ana ekran uygulamasında eski sürümde kalma sorunu için (`72506ba`). main'e alındı.
+- Sıradaki görev Codex'te: `codex/kullanim-analitigi` dalında veli onaylı, varsayılanı kapalı kullanım analitiği; aydınlatma metni taslağı (#/gizlilik, sürümlü); "kullanım verilerini sil" düğmesi; anonim toplu sayaç; yönetici paneli; 180 gün saklama. Ayrıntılı görev ve kabul ölçütleri kullanıcıya verilen Codex promptundadır.
+- KVKK açık soruları (avukatla doğrulanacak): canlı Supabase ap-northeast-1'de olduğu için yurt dışı aktarımda standart sözleşme ve Kurul bildirimi; VERBİS yükümlülüğü; okullarla veri işleme sözleşmesi. Aydınlatma metni avukat onayına kadar taslaktır.
+
 ## 6 Aralık 2026 · Claude Code · Dinamik maç özetleri
 
 - `supabase/functions/highlights/` (Deno): `feed.ts` saf RSS çözücü ve seçici, `index.ts` 30 dk önbellekli herkese açık GET uç noktası. `src/highlights/api.ts` Zod şeması, yerel önbellek, `youtube-nocookie` gömme adresi. `src/screens/Highlights.tsx` lig sekmeleri, kart listesi, dokununca oynatıcı, hata/yapılandırma yoksa resmî bağlantı.
