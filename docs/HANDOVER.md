@@ -1,5 +1,10 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Maça Hazırlan seviye düzeltmesi
+
+- Hata: `startingAcademy` seviye testi yoksa en son *açılan* dersin akademisini alıyordu; Elite dersine bir kez bakan profil Maça Hazırlan'da Elite soruları (ör. "dunker konumunu sürüşten uzağa taşı") alıyordu. IQ sorusu da planda anlatılmayan, bitirilmemiş derslerden seçilebiliyordu.
+- Düzeltme (`src/academy/training.ts`): seviye = seviye testi → son *bitirilen* ders → yaş → Rookie. IQ sorusu bitirilen derslerden, yoksa plandaki derslerden. `training.test.ts`'e iki regresyon testi (eski kodda kırmızı). vitest 1020/1020, akademi e2e 24/24.
+
 ## 6 Aralık 2026 · Claude Code → Codex devri · Kullanım analitiği
 
 - PWA: uygulama öne gelince (`visibilitychange`) yeni sürüm denetlenir; iOS ana ekran uygulamasında eski sürümde kalma sorunu için (`72506ba`). main'e alındı.

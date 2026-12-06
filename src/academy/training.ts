@@ -45,8 +45,11 @@ const rank = (academy?: AcademyId) => (academy ? ACADEMY_IDS.indexOf(academy) : 
 
 export function startingAcademy(progress: ProgressMap, age?: number): AcademyId {
   const placed = [...ACADEMY_IDS].sort((a, b) => (progress[placementKey(b)] ?? 0) - (progress[placementKey(a)] ?? 0))[0]!;
+  // Yalnız açılıp bitirilmeyen ders seviyeyi taşımaz: merakla Elite dersine bakan çocuk
+  // Maça Hazırlan'da Elite soruları almasın. Seviye = seviye testi, yoksa son bitirilen ders.
   return progress[placementKey(placed)] ? placed
-    : recentLessons(progress, 1)[0]?.academy ?? (age ? age < 9 ? 'rookie' : age < 11 ? 'rising' : age < 13 ? 'allstar' : age < 16 ? 'pro' : 'elite' : 'rookie');
+    : recentLessons(progress, 200).find((l) => isDone(progress, l.id))?.academy
+      ?? (age ? age < 9 ? 'rookie' : age < 11 ? 'rising' : age < 13 ? 'allstar' : age < 16 ? 'pro' : 'elite' : 'rookie');
 }
 
 const hasTag = (lesson: LessonInfo, tags: SkillTag[]) => tags.some((tag) => lesson.tags.includes(tag));
@@ -127,12 +130,14 @@ export function trainingPlan({ progress, answers, academy, minutes, goal, topic,
     const b = lesson?.blocks[m.block];
     return lesson && b && rank(lesson.academy) <= rank(academy) && b.t !== 'watch' ? { lesson: m.lesson, block: m.block, b } : undefined;
   }).find((q) => q !== undefined) : undefined;
-  const pool = matching.filter((l) => l.id !== first.id && l.id !== second.id).map(questionAt).filter((q): q is QItem => !!q);
-  const q = reviewQ ?? pool[0] ?? questionAt(second)!;
+  // Soru yalnız çocuğun bitirdiği derslerden ya da bu planda az önce anlatılan dersten gelir;
+  // hiç öğretilmemiş konudan soru sorulmaz.
+  const pool = matching.filter((l) => l.id !== first.id && l.id !== second.id && isDone(progress, l.id)).map(questionAt).filter((q): q is QItem => !!q);
+  const q = reviewQ ?? pool[0] ?? questionAt(first) ?? questionAt(second)!;
   const steps: TrainingStep[] = [
     { kind: 'lesson', id: first.id }, { kind: 'play', id: play }, { kind: 'iq', item: q }, { kind: 'scenario', id: game },
   ];
-  if (minutes >= 10) steps.push({ kind: 'lesson', id: second.id }, { kind: 'iq', item: pool.find((item) => item.lesson !== q.lesson) ?? questionAt(first)! });
+  if (minutes >= 10) steps.push({ kind: 'lesson', id: second.id }, { kind: 'iq', item: pool.find((item) => item.lesson !== q.lesson) ?? questionAt(second) ?? questionAt(first)! });
   if (minutes === 15) {
     const extra = drills.find((id) => id !== game) ?? SCENARIOS.find((sc) => sc.id !== game && sc.academy === academy)?.id;
     const otherPlay = second.plays?.find((id) => id !== play) ?? FOCUS[ordered.find((item) => item !== focus)!].play;

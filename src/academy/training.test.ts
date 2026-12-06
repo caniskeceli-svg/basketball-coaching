@@ -6,7 +6,7 @@ import type { Answer } from '../stats/answers';
 import { simulate } from './branch';
 import { DICTIONARY, termsIn } from './dictionary';
 import { FILM_CLIPS, loadFilm } from './film';
-import { findLesson } from './index';
+import { findLesson, LESSONS } from './index';
 import { sceneFrame } from './scene';
 import { DURATIONS, GOALS, PLACEMENT_ITEMS, PLACEMENT_TOPICS, TOPICS, placementKey, placementResult, startingAcademy, trainingPlan } from './training';
 import { ACADEMY_IDS } from './types';
@@ -41,7 +41,21 @@ describe('kişisel çalışma planı', () => {
     expect(placementResult(PLACEMENT_ITEMS.map((item) => !item.advanced)).academy).toBe('allstar');
     expect(placementResult(Array(12).fill(true))).toMatchObject({ academy: 'elite', topics: [] });
     expect(startingAcademy({ [placementKey('rising')]: 10, [placementKey('pro')]: 11 })).toBe('pro');
-    expect(startingAcademy({ ['ak:seen:elite-efg-iki-atili']: 20 })).toBe('elite');
+    expect(startingAcademy({ ['ak:seen:elite-efg-iki-atili']: 20, ['elite-efg-iki-atili']: 1 })).toBe('elite');
+    // Yalnız açılan (bitirilmeyen) üst seviye dersi seviyeyi yükseltmez.
+    const rookie = LESSONS.find((l) => l.academy === 'rookie')!;
+    expect(startingAcademy({ ['ak:seen:elite-efg-iki-atili']: 30, ['ak:seen:' + rookie.id]: 20, [rookie.id]: 1 })).toBe('rookie');
+    expect(startingAcademy({ ['ak:seen:elite-efg-iki-atili']: 30 })).toBe('rookie');
+  });
+
+  it('Maça Hazırlan sorusu bitirilen ya da planda anlatılan dersten gelir', () => {
+    const seen = { ['ak:seen:elite-efg-iki-atili']: 30 };
+    for (const minutes of [5, 10, 15] as const) {
+      const plan = trainingPlan({ progress: seen, answers: [], academy: startingAcademy(seen), minutes, goal: 'match', topic: 'offball', now: 1e12 });
+      const taught = new Set(plan.steps.flatMap((s) => s.kind === 'lesson' ? [s.id] : []));
+      for (const s of plan.steps) if (s.kind === 'iq') expect(taught.has(s.item.lesson)).toBe(true);
+      expect(plan.steps.every((s) => s.kind !== 'lesson' || LESSONS.find((l) => l.id === s.id)!.academy === 'rookie')).toBe(true);
+    }
   });
 });
 
