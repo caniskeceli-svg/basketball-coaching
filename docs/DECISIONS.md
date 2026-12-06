@@ -26,9 +26,21 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 **Yeniden değerlendirme** Aktarım sonrası yerel profilin gizlenmesi ya da başka cihazdan aktarım istenirse ayrı karar gerekir.
 
+## 2026-12-06 — Maç özetleri otomatik liste ve dokununca gömülü oynatıcı
+
+**Durum** `claude/yetenek-karti` dalında uygulandı; `highlights` Edge Function canlıya kullanıcı onayıyla kurulur.
+
+**Bağlam** Kullanıcı özet sayfasının dinamik olmasını, üstte lig seçilince o ligin son maç özetlerinin sayfada oynamasını istedi. Bu, 2026-12-05 kararının "yeniden değerlendirme" koşuludur.
+
+**Karar** Supabase Edge Function `highlights`, resmî YouTube kanallarının herkese açık RSS akışlarını (NBA, EuroLeague, beIN SPORTS Türkiye + Süper Lig oynatma listesi) okur, başlığa göre özet videolarını süzer (shorts hariç, en fazla 28 gün, lig başına 12) ve 30 dakika bellekte tutar. Anahtar, veritabanı ve kişisel veri yoktur; `verify_jwt` kapalıdır. İstemci listeyi yerel olarak saklar, 30 dakikadan eskiyse ve sayfa yeniden göründüğünde yeniler. Kapak görseli `i.ytimg.com`'dan gelir; oynatıcı yalnız çocuk dokununca `youtube-nocookie.com` gizlilik kipinde yüklenir. Supabase adresi olmayan derlemede ve hata durumunda önceki resmî bağlantılar kalır.
+
+**Gerekçe** Video kopyalanmaz ya da barındırılmaz; hak sahibinin kendi oynatıcısı kullanılır. RSS API anahtarı ve maliyet gerektirmez. Dokununca yükleme, izin verilmeden üçüncü taraf oynatıcı çerezini engeller. Kapak görseli YouTube'a IP adresi gösterir; bu, aile notunda belirtilen gömülü izleme kapsamındadır.
+
+**Yeniden değerlendirme** Kanal ya da oynatma listesi değişir veya başlık süzgeci yanlış video seçerse `supabase/functions/highlights/feed.ts` güncellenir. Okul hesapları için gömme kapatılmak istenirse ayar eklenir.
+
 ## 2026-12-05 — Maç özetleri resmî sayfalara bağlantıdır
 
-**Durum** `claude/yetenek-karti` dalında uygulandı.
+**Durum** 2026-12-06 kararıyla genişletildi; bağlantılar yedek olarak kalır.
 
 **Bağlam** Kullanıcı NBA, EuroLeague ve Türkiye liginin son haftalardaki maç özetlerine ana menüden ulaşılmasını istedi.
 

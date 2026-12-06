@@ -832,13 +832,22 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 
 /* Maç özetleri */
 .hl-note { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 10px 12px; font-size: .95rem; }
-.hl-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 12px; }
-.hl-card { margin: 0; display: flex; flex-direction: column; gap: 8px; border-top-width: 6px; }
-.hl-card h2 { margin: 0; font-size: 1.15rem; }
-.hl-card p { margin: 0; flex: 1; }
-.hl-card .btn { align-self: flex-start; text-decoration: none; }
-.hl-host { color: var(--muted); overflow-wrap: anywhere; }
-.hl-nba { border-top-color: #1d428a; }
-.hl-euroleague { border-top-color: #f47b20; }
-.hl-bsl { border-top-color: #c8102e; }
+.hl-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0; }
+.hl-tab { border: 2px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 10px 8px; font-weight: 800; font-size: 1rem; cursor: pointer; border-bottom-width: 4px; }
+.hl-tab.on { color: #fff; }
+.hl-tab.hl-nba.on { background: #1d428a; border-color: #1d428a; }
+.hl-tab.hl-euroleague.on { background: #e8650f; border-color: #e8650f; }
+.hl-tab.hl-bsl.on { background: #c8102e; border-color: #c8102e; }
+.hl-status { color: var(--muted); font-size: .9rem; margin: 4px 0 10px; min-height: 1.2em; }
+.hl-videos { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.hl-video { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.hl-thumb, .hl-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; background: #0f172a; cursor: pointer; }
+.hl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hl-playicon { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; display: grid; place-items: center; font-size: 1.4rem; padding-left: 4px; }
+.hl-thumb:hover .hl-playicon, .hl-thumb:focus-visible .hl-playicon { background: var(--primary); }
+.hl-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hl-meta { padding: 10px 12px 12px; display: grid; gap: 4px; }
+.hl-meta strong { font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; }
+.hl-meta small { color: var(--muted); }
+.hl-panel > .btn { margin-top: 10px; text-decoration: none; display: inline-flex; gap: 6px; }
 .hl-tips ul { margin: 6px 0 0; padding-left: 20px; }

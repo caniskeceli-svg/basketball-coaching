@@ -4,6 +4,7 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Maç Özetleri sayfası canlandı: üstten NBA, EuroLeague ya da Süper Lig seçilir; o ligin son maç özetleri resmî kanallardan kendiliğinden gelir ve videoya dokununca sayfada oynar (YouTube gizlilik kipi). Liste yarım saatte bir yenilenir.
 - Yetenek Kartında sağ turnike, sol turnike ve yakın şut ayrı beceriler oldu; adam geçme eklendi. Üçü için yeni animasyonlu antrenman var. Eski turnike puanları "Sağ turnike" olarak görünür.
 - Cihaz Platform oyuncusuna bağlanırken o cihazda daha önce kullanılan profilin dersleri, quiz cevapları, oyun rekorları ve antrenmanları oyuncuya aktarılabilir. Yerel profil silinmez; yetenek puanları aktarılmaz.
 

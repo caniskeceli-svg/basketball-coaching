@@ -1,5 +1,11 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Dinamik maç özetleri
+
+- `supabase/functions/highlights/` (Deno): `feed.ts` saf RSS çözücü ve seçici, `index.ts` 30 dk önbellekli herkese açık GET uç noktası. `src/highlights/api.ts` Zod şeması, yerel önbellek, `youtube-nocookie` gömme adresi. `src/screens/Highlights.tsx` lig sekmeleri, kart listesi, dokununca oynatıcı, hata/yapılandırma yoksa resmî bağlantı.
+- Testler: `src/highlights/feed.test.ts` (çözücü, süzgeç, şema); `e2e/smoke.spec.ts` sahte uç noktayla sekme ve iframe. CI Supabase adresi olmadan derlediği için gömülü yol yerelde `VITE_SUPABASE_URL=https://ornek.supabase.co` ile derlenip doğrulandı. Canlı akış denemesi: NBA 6, EuroLeague 11, Süper Lig 4 video.
+- Kabul ölçütü: Edge Function canlı projeye `verify_jwt: false` ile kurulunca `https://vvfqmkauoxwdutmzsujn.supabase.co/functions/v1/highlights` üç ligi döndürmeli; canlı sitede sekmeler video göstermeli.
+
 ## 6 Aralık 2026 · Claude Code · Supabase connector ve güvenlik
 
 - Kullanıcı Supabase connector'ını bağladı; Claude canlı projeye (`vvfqmkauoxwdutmzsujn`) okuma ve onaylı değişiklik yapabilir. Doğrulama: 23 beceri, 5 yeni RPC, `platform_skill_guard` var; 1 admin, 1 oyuncu, 0 cihaz, 0 puan.

@@ -14,3 +14,26 @@ test('mevcut ekranlar açılıyor, hata ve yatay taşma yok', async ({ page }) =
   }
   expect(errs).toEqual([]);
 });
+
+test('maç özetleri: lig sekmeleri ve dokununca gömülü oynatıcı', async ({ page }) => {
+  const iso = new Date().toISOString();
+  const v = (id: string, title: string) => ({ id, title, published: iso });
+  await page.route('**/functions/v1/highlights', (r) => r.fulfill({ json: { updatedAt: iso, leagues: { nba: [v('aaaaaaaaaaa', 'NBA Game Highlights')], euroleague: [v('bbbbbbbbbbb', 'EuroLeague Round Highlights')], bsl: [] } } }));
+  await page.route('https://i.ytimg.com/**', (r) => r.fulfill({ status: 204 }));
+  await page.route('https://www.youtube-nocookie.com/**', (r) => r.fulfill({ body: '<html></html>', contentType: 'text/html' }));
+  await onboard(page);
+  await page.goto('./#/ozetler');
+  const tabs = page.getByRole('tab');
+  await expect(tabs).toHaveCount(3);
+  // Supabase adresi olmadan derlenen pakette yalnız resmî bağlantı görünür.
+  if (await page.locator('.hl-status').count() === 0) {
+    await expect(page.locator('.hl-panel a.btn')).toBeVisible();
+    return;
+  }
+  await expect(page.locator('[data-video="aaaaaaaaaaa"]')).toBeVisible();
+  await tabs.nth(1).click();
+  await expect(page.locator('[data-league="euroleague"] [data-video="bbbbbbbbbbb"]')).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.locator('.hl-thumb').first().click();
+  await expect(page.locator('iframe[src*="youtube-nocookie.com/embed/bbbbbbbbbbb"]')).toBeVisible();
+});

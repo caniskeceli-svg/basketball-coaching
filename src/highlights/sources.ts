@@ -1,8 +1,8 @@
 import type { TKey } from '../i18n';
 
 /**
- * Maç özetleri için resmî kaynaklar. Uygulama video barındırmaz ve gömmez;
- * yalnız lig ya da yayın hakkı sahibinin sayfasını yeni sekmede açar.
+ * Maç özetleri için resmî kaynaklar: lig ya da yayın hakkı sahibinin sayfası yeni sekmede açılır.
+ * Otomatik liste `highlights` Edge Function'dan gelir; yoksa yalnız bu bağlantılar görünür.
  */
 export type HighlightSource = { id: 'nba' | 'euroleague' | 'bsl'; url: string; host: string; name: TKey; desc: TKey };
 

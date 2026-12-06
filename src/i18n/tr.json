@@ -2906,9 +2906,8 @@
   },
   "highlights": {
     "title": "Maç Özetleri",
-    "lead": "Son haftaların maçlarını resmî sayfalardan izle. Uygulamada öğrendiklerini gerçek maçlarda bul.",
+    "lead": "Son maçların özetleri resmî kanallardan, kendiliğinden yenilenir. Uygulamada öğrendiklerini gerçek maçlarda bul.",
     "parent": "Bu bağlantılar ligin ya da yayıncının sitesini yeni sekmede açar. İzlemeden önce ailene haber ver.",
-    "open": "Özetleri aç",
     "nba": {
       "name": "NBA",
       "desc": "NBA'in resmî kanalında maç özetleri ve en iyi hareketler."
@@ -2926,6 +2925,18 @@
       "0": "Bir hücumda perdeyi bul: kim perde koydu, top kime geçti?",
       "1": "Bir savunma oyuncusunu izle: top tarafında mı, yardım tarafında mı?",
       "2": "Hızlı hücumda koridorları say: oyuncular üç koridora yayıldı mı?"
-    }
+    },
+    "tab": {
+      "nba": "NBA",
+      "euroleague": "EuroLeague",
+      "bsl": "Süper Lig"
+    },
+    "loading": "Son özetler yükleniyor…",
+    "error": "Özetler şu an alınamadı. Aşağıdaki bağlantıdan resmî sayfayı açabilirsin.",
+    "updated": "Son güncelleme {when}",
+    "empty": "Bu ligde son günlerde özet bulunamadı.",
+    "play": "{title} videosunu oynat",
+    "parentEmbed": "Videolar YouTube'un gizlilik kipinde, ancak dokununca açılır. İzlemeden önce ailene haber ver.",
+    "more": "Tüm videolar: {source}"
   }
 }

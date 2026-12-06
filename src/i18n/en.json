@@ -2906,9 +2906,8 @@
   },
   "highlights": {
     "title": "Highlights",
-    "lead": "Watch recent games on official pages. Spot what you learned in the app in real games.",
+    "lead": "Recent game highlights from official channels, refreshed automatically. Spot what you learned in the app in real games.",
     "parent": "These links open the league or broadcaster site in a new tab. Tell your family before watching.",
-    "open": "Open highlights",
     "nba": {
       "name": "NBA",
       "desc": "Game highlights and top plays on the official NBA channel."
@@ -2926,6 +2925,18 @@
       "0": "Find a screen: who set it, and who got the ball?",
       "1": "Follow one defender: ball side or help side?",
       "2": "On a fast break, count the lanes: did players fill all three?"
-    }
+    },
+    "tab": {
+      "nba": "NBA",
+      "euroleague": "EuroLeague",
+      "bsl": "Super League"
+    },
+    "loading": "Loading the latest highlights…",
+    "error": "Highlights are unavailable right now. You can open the official page below.",
+    "updated": "Updated {when}",
+    "empty": "No recent highlights for this league.",
+    "play": "Play {title}",
+    "parentEmbed": "Videos play in YouTube privacy mode and only load when tapped. Tell your family before watching.",
+    "more": "All videos: {source}"
   }
 }
