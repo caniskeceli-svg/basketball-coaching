@@ -544,29 +544,35 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .funder-card { background: linear-gradient(135deg, #0b1026, #3b1d6e 60%, #7c3aed); box-shadow: 0 4px 14px rgba(59, 29, 110, 0.4); }
 .story-funder .like-hero { background: linear-gradient(160deg, #0b1026, #3b1d6e); color: #fff; border-radius: var(--radius); padding: 14px; }
 .live-flow-best { font-style: normal; align-self: flex-start; margin-top: 4px; }
-/* Basketbol filmleri */
-.film-filter { margin: 8px 0 12px; }
-.film-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.film-card { display: flex; gap: 12px; padding: 12px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); }
-.film-rank { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-.film-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
-.film-main > b { font-size: 1.05rem; }
-.film-meta { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 0.85rem; flex-wrap: wrap; }
-.film-rating { font-style: normal; font-weight: 800; font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; }
+/* Basketbol filmleri: sıkı tek satırlık kartlar */
+.film-filter { margin: 8px 0 10px; flex-wrap: wrap; }
+.films .film-lead { font-size: .95rem; margin-bottom: 6px; }
+.films .film-filter button { flex: none; padding: 6px 14px; min-height: 40px; font-size: .9rem; white-space: nowrap; }
+.film-trailer { padding: 6px 8px; }
+.film-progress { display: grid; gap: 6px; margin: 4px 0 8px; }
+.film-bar { display: block; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.film-bar > span { display: block; height: 100%; background: #16a34a; transition: width .3s; }
+.film-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.film-card { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); }
+.film-rank { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 900; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+.film-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.film-head { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.film-head > b { font-size: .98rem; }
+.film-meta { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; color: var(--muted); font-size: .78rem; }
+.film-rating { font-style: normal; font-weight: 800; font-size: .68rem; padding: 0 6px; border-radius: 999px; }
 .film-rating.family { background: #bbf7d0; color: #14532d; }
 .film-rating.teen { background: #fde68a; color: #78350f; }
 .film-rating.adult { background: #fecaca; color: #7f1d1d; }
 .film-rating.doc { background: #bfdbfe; color: #1e3a8a; }
-.film-desc { font-size: 0.92rem; }
-.film-trailer { margin: 6px 0 0; min-height: 48px; }
-.film-filter { flex-wrap: wrap; }
-.film-progress { display: grid; gap: 6px; margin: 4px 0 10px; }
-.film-bar { display: block; height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
-.film-bar > span { display: block; height: 100%; background: #16a34a; transition: width .3s; }
-.film-watch { align-self: flex-start; margin-top: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-weight: 800; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.film-desc { font-size: .82rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.film-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.film-trailer, .film-watch { min-height: 40px; min-width: 44px; padding: 6px 10px; border-radius: 999px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-weight: 800; font-size: .82rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; justify-content: center; text-decoration: none; }
+.film-trailer .video-play { width: 26px; height: 18px; border-radius: 5px; }
+.film-trailer .video-play::after { left: 10px; top: 5px; border-left-width: 8px; border-top-width: 4px; border-bottom-width: 4px; }
 .film-watch.on { background: #16a34a; border-color: #16a34a; color: #fff; }
 .film-card.watched { border-color: #16a34a; }
 .film-card.watched .film-rank { background: #16a34a; }
+@media (max-width: 520px) { .film-btn-text { display: none; } .film-trailer, .film-watch { padding: 6px; } }
 
 /* Maç simülatörü */
 .match-card { background: linear-gradient(135deg, #7c2d12, #ea580c 70%, #facc15); }

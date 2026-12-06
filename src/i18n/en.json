@@ -1456,7 +1456,9 @@
     "watched": "Watched",
     "markWatched": "Mark as watched",
     "noneSeen": "No films marked as watched yet.",
-    "allSeen": "You have watched them all, well done!"
+    "allSeen": "You have watched them all, well done!",
+    "trailerOf": "{title} trailer",
+    "seenShort": "Watched"
   },
   "match": {
     "title": "Match Simulator",
@@ -2173,15 +2175,16 @@
       "def": "Defensive positioning",
       "karar": "Decision-making"
     },
-    "copyLink": "Copy link",
-    "linkCopied": "Link copied.",
-    "shareLinkMessage": "Basket Taktik invitation: open the link and sign in.",
+    "copyLink": "Copy link and code",
+    "linkCopied": "Link and code copied.",
+    "shareLinkMessage": "Basket Taktik invitation. Invite code: {code}\nIf you use the home-screen app: Settings → Player account → paste the code → Use code.\nIn a browser, tap the link below.",
     "importTitle": "Progress on this device",
     "importHelp": "If a profile was used on this device before, you can move its progress (lessons, quiz answers, game records, training) to this player. The local profile is not deleted. Skill ratings are not moved.",
     "importNone": "Do not move, start fresh",
     "importSummary": "{lessons} lessons · {games} games · {answers} answers",
     "importDone": "Progress from \"{name}\" was moved to this player.",
-    "unnamed": "Unnamed profile"
+    "unnamed": "Unnamed profile",
+    "shareLinkMessageAdult": "Basket Taktik invitation. Invite code: {code}\nIf you use the home-screen app: Settings → Administration and accounts → sign in with your email → paste the code.\nIn a browser, tap the link below."
   },
   "gc": {
     "title": "Game Center",

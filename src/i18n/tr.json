@@ -1456,7 +1456,9 @@
     "watched": "İzledim",
     "markWatched": "İzledim olarak işaretle",
     "noneSeen": "Henüz izlediğin film işaretlenmedi.",
-    "allSeen": "Hepsini izlemişsin, tebrikler!"
+    "allSeen": "Hepsini izlemişsin, tebrikler!",
+    "trailerOf": "{title} fragmanı",
+    "seenShort": "İzledim"
   },
   "match": {
     "title": "Maç Simülatörü",
@@ -2173,15 +2175,16 @@
       "def": "Savunmada yerleşim",
       "karar": "Karar verme"
     },
-    "copyLink": "Bağlantıyı kopyala",
-    "linkCopied": "Bağlantı kopyalandı.",
-    "shareLinkMessage": "Basket Taktik daveti: bağlantıyı açıp giriş yap.",
+    "copyLink": "Bağlantıyı ve kodu kopyala",
+    "linkCopied": "Bağlantı ve kod kopyalandı.",
+    "shareLinkMessage": "Basket Taktik daveti. Davet kodu: {code}\nUygulamayı ana ekrandan açıyorsan: Ayarlar → Oyuncu hesabı → kodu yapıştır → Kodu kullan.\nTarayıcıda açıyorsan aşağıdaki bağlantıya dokun.",
     "importTitle": "Bu cihazdaki ilerleme",
     "importHelp": "Bu cihazda daha önce oynanan bir profil varsa ilerlemesini (dersler, quiz cevapları, oyun rekorları, antrenmanlar) bu oyuncuya aktarabilirsin. Yerel profil silinmez. Yetenek puanları aktarılmaz.",
     "importNone": "Aktarma, yeni başla",
     "importSummary": "{lessons} ders · {games} oyun · {answers} cevap",
     "importDone": "\"{name}\" profilinin ilerlemesi bu oyuncuya aktarıldı.",
-    "unnamed": "Adsız profil"
+    "unnamed": "Adsız profil",
+    "shareLinkMessageAdult": "Basket Taktik daveti. Davet kodu: {code}\nUygulamayı ana ekrandan açıyorsan: Ayarlar → Yönetim ve hesaplar → e-postanla giriş yap → kodu yapıştır.\nTarayıcıda açıyorsan aşağıdaki bağlantıya dokun."
   },
   "gc": {
     "title": "Oyun Salonu",

@@ -4,6 +4,8 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Film listesi sıkılaştı: her film tek satırlık kart, fragman ve "İzledim" düğmeleri sağda; ekranda aynı anda daha çok film görünür.
+- Davet paylaşımında ve "Bağlantıyı ve kodu kopyala"da davet kodu da metne yazılır; ana ekran uygulamasında kodun nereye yapıştırılacağı anlatılır.
 - Basketbol filmlerinde izlenen filmler işaretlenebilir; her profil kendi listesini tutar (ilerleme çubuğu, "İzlenecek" ve "İzlediklerim" süzgeçleri). İşaretler cihazlar arası eşitlemeye ve Platform oyuncusuna gider.
 - Oyuncu hesabına girişte "Tür" yanlış seçilse de davet kodu çalışır; uygulama kodun türünü kendisi dener.
 - Maça Hazırlan ve Kişisel Çalışma artık yalnız açılıp bakılan üst seviye derse göre zorlaşmaz: seviye, seviye testine ya da son bitirilen derse göre seçilir. Sorular yalnız bitirilen derslerden ya da o planda az önce anlatılan dersten gelir.

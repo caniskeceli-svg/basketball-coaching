@@ -19,7 +19,7 @@ export function Films() {
   return (
     <div className="page films">
       <h1>{t('films.title')}</h1>
-      <p className="lead">{t('films.lead')}</p>
+      <p className="lead film-lead">{t('films.lead')}</p>
       {profile && (
         <div className="film-progress" role="status">
           <b>{t('films.watchedCount', { n: count, total: FILMS.length })}</b>
@@ -39,21 +39,25 @@ export function Films() {
           <li key={f.title} className={'film-card' + (seen(f) ? ' watched' : '')}>
             <span className="film-rank">{rank}</span>
             <div className="film-main">
-              <b>{f.title}</b>
-              <span className="film-meta">
-                {f.year}
-                <em className={`film-rating ${ratingClass(f)}`}>{tDyn(`films.rating.${ratingClass(f)}`)}</em>
-                {f.doc && <em className="film-rating doc">{t('films.doc')}</em>}
-              </span>
+              <div className="film-head">
+                <b>{f.title}</b>
+                <span className="film-meta">
+                  {f.year}
+                  <em className={`film-rating ${ratingClass(f)}`}>{tDyn(`films.rating.${ratingClass(f)}`)}</em>
+                  {f.doc && <em className="film-rating doc">{t('films.doc')}</em>}
+                </span>
+              </div>
               <span className="film-desc">{f.desc}</span>
-              <a className="video-card film-trailer" href={trailerUrl(f)} target="_blank" rel="noopener noreferrer">
+            </div>
+            <div className="film-actions">
+              <a className="film-trailer" href={trailerUrl(f)} target="_blank" rel="noopener noreferrer" aria-label={t('films.trailerOf', { title: f.title })}>
                 <span className="video-play" aria-hidden="true" />
-                <span className="video-main"><b>{t('films.trailer')}</b></span>
               </a>
               {profile && (
                 <button type="button" className={'film-watch' + (seen(f) ? ' on' : '')} aria-pressed={seen(f)}
+                  aria-label={t(seen(f) ? 'films.watched' : 'films.markWatched') + ': ' + f.title}
                   onClick={() => setProgressMany(watchEntry(progress, f, !seen(f), Date.now()))}>
-                  <span aria-hidden="true">{seen(f) ? '✓' : '○'}</span> {t(seen(f) ? 'films.watched' : 'films.markWatched')}
+                  <span aria-hidden="true">{seen(f) ? '✓' : '○'}</span><span className="film-btn-text">{t(seen(f) ? 'films.watched' : 'films.seenShort')}</span>
                 </button>
               )}
             </div>

@@ -6,6 +6,9 @@ import { dateTime, Empty, Feedback, Mark, Pager, Panel, Request, ui, useAction, 
 const labels: Record<InviteKind, string> = { player:'issuePlayer', parent:'issueParent', device:'issueDevice', school_admin:'issueSchool' };
 const invitePage = pageSchema(inviteSchema);
 const statuses = ['all','pending','used','expired','revoked'];
+/** Paylaşılan davet metni: bağlantı tarayıcı için, kod ana ekran (PWA) uygulaması için. */
+const inviteMessage = (kind: InviteKind, code: string) =>
+  ui(kind==='player'||kind==='device' ? 'shareLinkMessage' : 'shareLinkMessageAdult', { code });
 
 export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: { kind: InviteKind; player?: string; school?: string; onChange?: () => void; actor?: PortalActor }) {
   const [email,setEmail] = useState('');
@@ -25,8 +28,8 @@ export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: 
       <span>{ui('expiry',{time:dateTime(issued.expiresAt)})}</span>
       <a className="bt-link" href={inviteLink(kind,issued.code)} data-invite-link>{inviteLink(kind,issued.code)}</a>
       <div className="bt-actions">
-        <button type="button" className="bt-button bt-primary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(inviteLink(kind,issued.code)),ui('linkCopied'))}>{ui('copyLink')}</button>
-        {typeof navigator.share==='function' && <button type="button" className="bt-button bt-secondary" onClick={()=>void navigator.share({text:ui('shareLinkMessage'),url:inviteLink(kind,issued.code)}).catch(()=>{})}>{ui('share')}</button>}
+        <button type="button" className="bt-button bt-primary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(inviteMessage(kind,issued.code)+'\n'+inviteLink(kind,issued.code)),ui('linkCopied'))}>{ui('copyLink')}</button>
+        {typeof navigator.share==='function' && <button type="button" className="bt-button bt-secondary" onClick={()=>void navigator.share({text:inviteMessage(kind,issued.code),url:inviteLink(kind,issued.code)}).catch(()=>{})}>{ui('share')}</button>}
         <button type="button" className="bt-button bt-secondary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(issued.code),ui('copied'))}>{ui('copy')}</button>
         <button type="button" className="bt-button bt-quiet" onClick={()=>void action.run(async()=>{
           await platform('invite_cancel',z.boolean(),{p_invite:issued.id},actor); setIssued(undefined); onChange?.();
