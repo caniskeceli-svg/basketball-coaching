@@ -1,5 +1,10 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Supabase connector ve güvenlik
+
+- Kullanıcı Supabase connector'ını bağladı; Claude canlı projeye (`vvfqmkauoxwdutmzsujn`) okuma ve onaylı değişiklik yapabilir. Doğrulama: 23 beceri, 5 yeni RPC, `platform_skill_guard` var; 1 admin, 1 oyuncu, 0 cihaz, 0 puan.
+- Kullanıcı onayıyla canlıda `revoke execute on function public.rls_auto_enable() from public, anon, authenticated;` çalıştırıldı (Supabase'in kendi olay tetikleyicisi yardımcısı; tetikleyici etkin kalır, yalnız REST'ten çağrı kapandı). Güvenlik danışmanının kalan uyarıları tasarım gereği: RLS açık/kuralsız özel tablolar, yetkiyi içeride denetleyen `security definer` RPC'ler, herkese açık ders onay etiketi.
+
 ## 6 Aralık 2026 · Claude Code · Yeni beceriler
 
 - **Değişiklik** 23 beceri: `layupLeft`, `closeShot`, `drive` eklendi, `layup` = Sağ turnike. Yeni animasyonlar (`layupFrames`, `drive`). Migration `20261206000100_skill_list_v2.sql` sunucu listesini günceller. [Karar](DECISIONS.md#2026-12-06--turnike-sağsol-yakın-şut-ve-adam-geçme)
