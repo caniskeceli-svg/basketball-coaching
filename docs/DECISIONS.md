@@ -28,7 +28,7 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 ## 2026-12-06 — Maç özetleri otomatik liste ve dokununca gömülü oynatıcı
 
-**Durum** `claude/yetenek-karti` dalında uygulandı; `highlights` Edge Function canlıya kullanıcı onayıyla kurulur.
+**Durum** Canlıda: `highlights` Edge Function 2026-12-06'da kullanıcı onayıyla kuruldu, istemci main ile yayınlandı.
 
 **Bağlam** Kullanıcı özet sayfasının dinamik olmasını, üstte lig seçilince o ligin son maç özetlerinin sayfada oynamasını istedi. Bu, 2026-12-05 kararının "yeniden değerlendirme" koşuludur.
 
