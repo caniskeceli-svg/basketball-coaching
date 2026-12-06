@@ -95,7 +95,14 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
     <h2>{ui('playerAccess')}</h2>
     <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
       await portalAuth.anonymous();
-      const result=await platform('invite_redeem',redeemedSchema,{p_code:code,p_kind:kind,p_name:name,p_label:label},'player');
+      const redeem=(k:'player'|'device')=>platform('invite_redeem',redeemedSchema,{p_code:code,p_kind:k,p_name:name,p_label:label},'player');
+      let result=await redeem(kind);
+      // Tür yanlış seçildiyse kodu diğer türle bir kez dene: kod tek başına türünü belirler.
+      if (result.state==='unavailable') {
+        const other=kind==='player'?'device':'player';
+        const retry=await redeem(other);
+        if (retry.state!=='unavailable') { setKind(other); result=retry; }
+      }
       if (result.state==='name') { setNeedsName(true); return; }
       if (result.state!=='accepted') throw new PortalError('unavailable');
       setCode(''); clearLinkedInvite(); refresh();

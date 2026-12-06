@@ -439,6 +439,8 @@ test('Browser administration, player activation and parent progress', {timeout:1
   // Paylaşılan bağlantı kodu hazır doldurur.
   await player.page.goto(links[0]);
   await expect(player.page.getByLabel('Davet kodu')).toHaveValue(playerCode);
+  // Tür yanlış seçilse de oyuncu kaydı kodu kabul edilir.
+  await player.page.getByLabel('Tür').selectOption('device');
   await player.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
   const importPanel=player.page.locator('[data-import]');
   await expect(importPanel.getByRole('radio',{name:/Yerel Profil/})).toBeChecked();

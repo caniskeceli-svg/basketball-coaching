@@ -1,5 +1,10 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Can oyuncusu bağlandı, davet türü
+
+- Canlı doğrulama (connector, salt okuma): "Can_23" oyuncusu 14:25 UTC'de "Can iphone" cihazıyla etkinleşti; aktarılan 46 olay (2 ders bitirme, 2 açılış, 13 cevap, 11 oyun, 18 ilerleme). "Ayaz R9" hâlâ etkin değil (0 cihaz, davet 8 Aralık'a kadar geçerli).
+- `PlayerConnect`: kod seçilen türle `unavailable` dönerse diğer türle (oyuncu ↔ cihaz) bir kez yeniden denenir. Platform sunucu testi bu durumu kapsar: yerel native Supabase'de `test-platform-server.mjs` 11/11 geçti.
+
 ## 6 Aralık 2026 · Claude Code · Maça Hazırlan seviye düzeltmesi
 
 - Kullanıcı yetkisi (6 Aralık 2026): Claude Code, testleri geçen değişiklikleri ayrıca onay beklemeden main'e fast-forward gönderip yayınlayabilir. Canlı veritabanı değişikliği, ücretli hizmet ve veri silme bu genel yetkinin dışında, ayrı onay gerektirir.
