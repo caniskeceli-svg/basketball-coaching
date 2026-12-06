@@ -2937,6 +2937,7 @@
     "empty": "Bu ligde son günlerde özet bulunamadı.",
     "play": "{title} videosunu oynat",
     "parentEmbed": "Videolar YouTube'un gizlilik kipinde, ancak dokununca açılır. İzlemeden önce ailene haber ver.",
-    "more": "Tüm videolar: {source}"
+    "more": "Tüm videolar: {source}",
+    "openYoutube": "YouTube'da aç"
   }
 }

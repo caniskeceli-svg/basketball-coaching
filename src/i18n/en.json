@@ -2937,6 +2937,7 @@
     "empty": "No recent highlights for this league.",
     "play": "Play {title}",
     "parentEmbed": "Videos play in YouTube privacy mode and only load when tapped. Tell your family before watching.",
-    "more": "All videos: {source}"
+    "more": "All videos: {source}",
+    "openYoutube": "Open on YouTube"
   }
 }

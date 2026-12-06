@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getLang, t, type TKey } from '../i18n';
 import { HIGHLIGHT_SOURCES } from '../highlights/sources';
-import { cachedHighlights, embedUrl, fetchHighlights, highlightsAvailable, REFRESH_MS, thumbUrl, type Highlights as Data, type LeagueId, type Video } from '../highlights/api';
+import { cachedHighlights, embedUrl, fetchHighlights, watchUrl, highlightsAvailable, REFRESH_MS, thumbUrl, type Highlights as Data, type LeagueId, type Video } from '../highlights/api';
 
 const TIPS = ['highlights.tip.0', 'highlights.tip.1', 'highlights.tip.2'] as const;
 const TAB_KEY = 'basket-taktik.highlights.tab';
@@ -91,7 +91,10 @@ export function Highlights() {
                     <span className="hl-playicon" aria-hidden="true">▶</span>
                   </button>
                 )}
-                <div className="hl-meta"><strong>{v.title}</strong><small>{ago(v.published, now)}</small></div>
+                <div className="hl-meta">
+                  <strong>{v.title}</strong>
+                  <small>{ago(v.published, now)} · <a href={watchUrl(v.id)} target="_blank" rel="noopener noreferrer">{t('highlights.openYoutube')} <span aria-hidden="true">↗</span></a></small>
+                </div>
               </li>
             ))}
           </ul>

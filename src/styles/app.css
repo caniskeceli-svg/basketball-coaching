@@ -849,5 +849,6 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .hl-meta { padding: 10px 12px 12px; display: grid; gap: 4px; }
 .hl-meta strong { font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; }
 .hl-meta small { color: var(--muted); }
+.hl-meta a { color: var(--primary); font-weight: 700; }
 .hl-panel > .btn { margin-top: 10px; text-decoration: none; display: inline-flex; gap: 6px; }
 .hl-tips ul { margin: 6px 0 0; padding-left: 20px; }

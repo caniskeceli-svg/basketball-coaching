@@ -42,3 +42,5 @@ export async function fetchHighlights(signal?: AbortSignal): Promise<Highlights>
 export const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 /** Gizlilik kipli YouTube oynatıcısı; yalnız çocuk dokununca yüklenir. */
 export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+/** Gömme kapalı ya da bölgede kısıtlı videolar için YouTube'da açma bağlantısı. */
+export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
