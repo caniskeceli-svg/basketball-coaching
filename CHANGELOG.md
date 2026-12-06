@@ -2,6 +2,10 @@
 
 Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur. Yayın doğrulanınca tarih ve Git referansıyla yeni sürüm bölümüne alınır. Teknik oturum ve test kayıtları [geliştirme durumu](docs/DEVELOPMENT_STATUS.md) belgesindedir.
 
+## Yayımlanmamış
+
+- Cihaz Platform oyuncusuna bağlanırken o cihazda daha önce kullanılan profilin dersleri, quiz cevapları, oyun rekorları ve antrenmanları oyuncuya aktarılabilir. Yerel profil silinmez; yetenek puanları aktarılmaz.
+
 ## 5 Aralık 2026 — `876f79b` (canlı)
 
 Canlı veritabanına üç migration uygulandı (`20261204000100`, `20261204000200`, `20261205000100`); Platform Akademi etkinliği, uzman inceleme ve Yetenek Kartı panelleri çalışır.

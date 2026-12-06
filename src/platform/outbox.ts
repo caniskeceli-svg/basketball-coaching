@@ -52,6 +52,17 @@ export function recordPlatformEvent(profileId: string | null, event: Omit<Activi
   enqueue({ key: managedPlayer.id + ':e:' + value.id, player: managedPlayer.id, event: value });
 }
 
+/** Toplu olay kaydı (ör. yerel profil aktarımı); tek işlemde sıraya girer. */
+export async function recordPlatformEvents(player: string, events: ActivityEvent[]) {
+  if (!managedPlayer || managedPlayer.id !== player || !events.length) return;
+  const tx = (await open()).transaction('outbox', 'readwrite');
+  const done = complete(tx);
+  const store = tx.objectStore('outbox');
+  for (const event of events) if (refPattern.test(event.ref)) store.put({ key: player + ':e:' + event.id, player, event });
+  await done;
+  window.dispatchEvent(new Event(OUTBOX_EVENT));
+}
+
 export function recordActiveSecond(second: number) {
   if (!managedPlayer) return;
   enqueue({ key: managedPlayer.id + ':t:' + second, player: managedPlayer.id, second });

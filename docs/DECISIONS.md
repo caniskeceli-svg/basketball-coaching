@@ -2,6 +2,18 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-06 — Yerel profilin Platform oyuncusuna aktarımı
+
+**Durum** Uygulandı.
+
+**Bağlam** Çocuk uygulamayı Platform'a bağlanmadan aynı cihazda yerel profille kullanmıştı. Yönetilen oyuncu ayrı yerel alan kullandığı için eşleştirmede ilerleme sıfırdan başlıyordu. Kullanıcı ilerlemenin aktarılmasını seçti.
+
+**Karar** Cihaz eşleştikten sonra oyuncu ekranında "Bu cihazdaki ilerleme" paneli yerel profilleri listeler (tek profil varsa seçili gelir, "Aktarma, yeni başla" da seçilebilir). "Oyuncu uygulamasını aç" seçilen profili `basket-taktik-platform.import.<oyuncu>` altında saklar; oyuncu uygulaması açılışta yerel kayda en büyük değer kuralıyla ekler, ardından olayları tek işlemde gönderim kuyruğuna koyar. Aktarılır: ilerleme anahtarları (dersler `lesson_done`, açılışlar `lesson_open`, diğerleri `progress`), oyun rekorları (oyun başına en fazla 30 kayıt; ilki rekor), quiz/ders cevapları, forma, pozisyon, renk ve favori tercihleri. Aktarılmaz: yetenek puanları (`sk:v/r/x/g/ug`), aktif süre ve özel taktikler. Olay kimlikleri anahtardan türetilir (`imp-…`), tekrar aktarım sunucuda çift kayıt üretmez. Yerel profil silinmez. Sunucu değişikliği yoktur.
+
+**Gerekçe** Mevcut `platform_record` doğrulaması ve olay akışı yeterli; raporlar aktarılan dersleri ve oyunları normal kayıt gibi gösterir.
+
+**Yeniden değerlendirme** Aktarım sonrası yerel profilin gizlenmesi ya da başka cihazdan aktarım istenirse ayrı karar gerekir.
+
 ## 2026-12-05 — Maç özetleri resmî sayfalara bağlantıdır
 
 **Durum** `claude/yetenek-karti` dalında uygulandı.

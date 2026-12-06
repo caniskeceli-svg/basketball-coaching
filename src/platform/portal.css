@@ -182,3 +182,12 @@
 .bt-review-history li { padding: 12px 0; border-top: 1px solid #d4dfe8; overflow-wrap: anywhere; }
 .bt-review-history li > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .bt-review-history p { margin: 5px 0; white-space: pre-wrap; }
+
+.bt-import { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bt-import legend { margin-bottom: 8px; }
+.bt-choice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--bt-line); border-radius: 10px; cursor: pointer; }
+.bt-choice:has(input:checked) { border-color: var(--bt-orange); background: var(--bt-peach); }
+.bt-choice input { margin: 3px 0 0; width: 20px; height: 20px; min-height: 0; flex: none; padding: 0; accent-color: var(--bt-orange); }
+.bt-choice span { flex: 1; text-align: left; }
+.bt-choice span { display: grid; gap: 2px; }
+.bt-choice small { color: var(--bt-dim); }

@@ -2168,7 +2168,13 @@
     },
     "copyLink": "Bağlantıyı kopyala",
     "linkCopied": "Bağlantı kopyalandı.",
-    "shareLinkMessage": "Basket Taktik daveti: bağlantıyı açıp giriş yap."
+    "shareLinkMessage": "Basket Taktik daveti: bağlantıyı açıp giriş yap.",
+    "importTitle": "Bu cihazdaki ilerleme",
+    "importHelp": "Bu cihazda daha önce oynanan bir profil varsa ilerlemesini (dersler, quiz cevapları, oyun rekorları, antrenmanlar) bu oyuncuya aktarabilirsin. Yerel profil silinmez. Yetenek puanları aktarılmaz.",
+    "importNone": "Aktarma, yeni başla",
+    "importSummary": "{lessons} ders · {games} oyun · {answers} cevap",
+    "importDone": "\"{name}\" profilinin ilerlemesi bu oyuncuya aktarıldı.",
+    "unnamed": "Adsız profil"
   },
   "gc": {
     "title": "Oyun Salonu",

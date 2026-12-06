@@ -8,6 +8,8 @@ import { ReportBody } from './reports';
 import { Brand, Feedback, Header, Panel, Request, type SideLink, ui, useAction, useResource, useSession, Workspace } from './ui';
 import { playerAppUrl, savePlayerBinding, type PlayerBinding } from './workspace';
 import { t } from '../i18n';
+import { useAppState } from '../state/AppState';
+import { buildImport, importedFrom, importSummary, stageImport } from './importLocal';
 import './portal.css';
 
 const AcademyReview = lazy(() => import('./academyReview').then((m) => ({ default: m.AcademyReview })));
@@ -113,12 +115,30 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
 
 function PlayerHome({ player }: { player: PlayerBinding }) {
   const action=useAction();
+  const {data}=useAppState();
+  const done=importedFrom(player.id);
+  const local=done ? [] : data.profiles;
+  const [choice,setChoice]=useState(()=>local.length===1 ? local[0]!.id : '');
   return <Workspace role={ui('player')} links={[]} footer={<Exit player/>}>
     <Header title={player.name} caption={ui('linkedName')} action={<button className="bt-button bt-primary" onClick={()=>void action.run(async()=>{
+      const staged=choice ? buildImport(data,choice) : null;
+      if (staged && !stageImport(player.id,staged)) throw new PortalError('unavailable');
       savePlayerBinding(player);
       location.assign(playerAppUrl());
     })}>{ui('openPlayer')}</button>}/>
     <Feedback notice={action.notice}/>
+    {done ? <Panel title={ui('importTitle')}><p className="bt-caption" data-import-done>{ui('importDone',{name:done})}</p></Panel>
+      : local.length>0 && <Panel title={ui('importTitle')}>
+        <fieldset className="bt-import" data-import>
+          <legend className="bt-caption">{ui('importHelp')}</legend>
+          {local.map(profile=>{
+            const sum=importSummary(buildImport(data,profile.id)!);
+            return <label key={profile.id} className="bt-choice"><input type="radio" name="import" value={profile.id} checked={choice===profile.id} onChange={()=>setChoice(profile.id)}/>
+              <span><strong>{profile.name || ui('unnamed')}</strong><small>{ui('importSummary',{lessons:sum.lessons,games:sum.games,answers:sum.answers})}</small></span></label>;
+          })}
+          <label className="bt-choice"><input type="radio" name="import" value="" checked={choice===''} onChange={()=>setChoice('')}/><span><strong>{ui('importNone')}</strong></span></label>
+        </fieldset>
+      </Panel>}
     <Panel title={ui('issueDevice')}><p className="bt-caption">{ui('deviceHelp')}</p><InviteForm kind="device" player={player.id} actor="player"/></Panel>
     <AccessList player={player.id} actor="player" showDevices hideDevice={player.device}/>
   </Workspace>;

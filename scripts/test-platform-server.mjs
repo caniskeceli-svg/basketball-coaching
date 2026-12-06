@@ -426,13 +426,34 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await expect(parent.page.getByRole('heading',{name:playerName,exact:true})).toBeVisible();
 
   const player=await createPage({width:393,height:852});
+  // Cihazda daha önce kullanılan yerel profil (sentetik): aktarım seçeneği çıkar.
+  await player.page.goto(base);
+  await player.page.evaluate(()=>{
+    const at=1762000000000;
+    localStorage.setItem('basket-taktik.data.v2',JSON.stringify({version:2,activeId:'p-yerel',myPlays:[],stamps:{},deleted:{},updatedAt:at,
+      profiles:[{id:'p-yerel',name:'Yerel Profil',jersey:'9',position:2,teamColor:'blue',theme:'kid',quizScope:'mine',favStar:null,favTeam:null,createdAt:at}],
+      progress:{'p-yerel':{'r-yerel-ders':at,'ak:stars:r-yerel-ders':3,'sk:v:1762000000000:layup':80,'sk:r:1762000000000':1}},
+      games:{'p-yerel':{smac:{best:42,played:2,last:at+5000}}},
+      answers:{'p-yerel':[{i:'a-yerel-1',t:at+1000,s:'quiz',k:'off',p:2,q:'sit:yerel',ok:1}]}}));
+  });
   // Paylaşılan bağlantı kodu hazır doldurur.
   await player.page.goto(links[0]);
   await expect(player.page.getByLabel('Davet kodu')).toHaveValue(playerCode);
   await player.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
+  const importPanel=player.page.locator('[data-import]');
+  await expect(importPanel.getByRole('radio',{name:/Yerel Profil/})).toBeChecked();
+  await expect(importPanel).toContainText('1 ders · 2 oyun · 1 cevap');
+  await screenshot(player.page,'06-import.png');
   await player.page.getByRole('button',{name:'Oyuncu uygulamasını aç',exact:true}).click();
   await player.page.waitForURL('**/?oyuncu=1#/');
   await expect(player.page.locator('.home h1')).toBeVisible();
+  await until(async()=>{
+    const rows=await sql`select kind,ref,value from platform_private.events where player_id=${playerId} and (id like 'imp-%' or id='a-yerel-1')`;
+    return rows.some(r=>r.kind==='lesson_done'&&r.ref==='r-yerel-ders') && rows.filter(r=>r.kind==='game').length===2
+      && rows.some(r=>r.kind==='answer') && !rows.some(r=>r.ref.startsWith('sk:v:'));
+  },'Local profile progress must reach the platform player once');
+  assert.equal((await sql`select count(*)::int as n from platform_private.events where player_id=${playerId} and ref like 'sk:v:%'`)[0].n,0);
+  assert.equal(await player.page.evaluate(()=>JSON.parse(localStorage.getItem('basket-taktik.data.v2')).profiles[0].name),'Yerel Profil');
   // Eşzamanlı koşul: async bir koşul Promise döndürür ve hemen doğru sayılır; kurulum beklenmezdi.
   await player.page.waitForFunction(() => navigator.serviceWorker.controller?.state==='activated',null,{timeout:30_000});
   const managed=new URL(player.page.url());
@@ -458,13 +479,13 @@ test('Browser administration, player activation and parent progress', {timeout:1
   }
   await expect(player.page.locator('.lesson-review')).toBeVisible();
   await until(async()=>{
-    const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done'",[playerId]);
+    const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done' and ref='r-mini-kurallar'",[playerId]);
     return rows[0]?.n===0;
   },'Offline completion must not already be on the server');
   await expect(player.page.getByText('Çevrimdışı çalışıyorsun.',{exact:false})).toBeVisible();
   await player.device.setOffline(false);
   await until(async()=>{
-    const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done'",[playerId]);
+    const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done' and ref='r-mini-kurallar'",[playerId]);
     return rows[0]?.n===1;
   },'Offline completion must be uploaded to the persistent player');
   await parent.page.reload();

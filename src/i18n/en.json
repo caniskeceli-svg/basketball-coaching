@@ -2168,7 +2168,13 @@
     },
     "copyLink": "Copy link",
     "linkCopied": "Link copied.",
-    "shareLinkMessage": "Basket Taktik invitation: open the link and sign in."
+    "shareLinkMessage": "Basket Taktik invitation: open the link and sign in.",
+    "importTitle": "Progress on this device",
+    "importHelp": "If a profile was used on this device before, you can move its progress (lessons, quiz answers, game records, training) to this player. The local profile is not deleted. Skill ratings are not moved.",
+    "importNone": "Do not move, start fresh",
+    "importSummary": "{lessons} lessons · {games} games · {answers} answers",
+    "importDone": "Progress from \"{name}\" was moved to this player.",
+    "unnamed": "Unnamed profile"
   },
   "gc": {
     "title": "Game Center",

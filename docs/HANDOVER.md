@@ -1,5 +1,11 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Yerel profil aktarımı
+
+- **Değişiklik** Oyuncu portalında "Bu cihazdaki ilerleme" paneli ve açılışta tek seferlik aktarım (`src/platform/importLocal.ts`, `main.tsx`, `outbox.recordPlatformEvents`). [Karar](DECISIONS.md#2026-12-06--yerel-profilin-platform-oyuncusuna-aktarımı)
+- **Test** Vitest 1016 (2 yeni), Playwright 53 (5 atlandı), lint, tsc, build; native Supabase platform testi 11/11 (tarayıcı akışında sentetik yerel profil aktarıldı, sunucuda ders/oyun/cevap olayları var, yetenek puanı yok, yerel profil duruyor).
+- **Sıradaki** Ayaz'ın iPad'inde: admin panelinde oyuncu oluştur, davet bağlantısını iPad'de aç, yerel profili seç, aç; admin raporunda derslerin göründüğünü doğrula.
+
 ## 5 Aralık 2026 · Claude Code · Canlı yayın `876f79b`
 
 - Kullanıcı üç migration'ı canlı Supabase projesine (`vvfqmkauoxwdutmzsujn`, panelde "caniskeceli-svg's Project") uyguladı; `basket-taktik-2b2-test` test projesidir. Dışarıdan doğrulama: beş yeni RPC oturumsuz çağrıda `42501` döndü (var ve kapalı). `main` `876f79b`'ye hızlı ileri sarıldı, Pages dağıtımı başarılı, canlı pakette `#/ozetler` var.

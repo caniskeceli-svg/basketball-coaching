@@ -9,6 +9,8 @@ import './styles/gamecenter.css';
 import './styles/skills.css';
 import { initializeStore, upsertProfile, update, lastWriteSucceeded } from './state/store';
 import { managedPlayer } from './platform/workspace';
+import { applyImport, clearStagedImport, importEvents, stagedImport } from './platform/importLocal';
+import { recordPlatformEvents } from './platform/outbox';
 
 const initial = initializeStore();
 if (managedPlayer && initial.writable && initial.data.activeId !== managedPlayer.id) {
@@ -18,6 +20,17 @@ if (managedPlayer && initial.writable && initial.data.activeId !== managedPlayer
     createdAt: Date.now(), favStar: null, favTeam: null,
   }));
   initial.writable = lastWriteSucceeded();
+}
+
+if (managedPlayer && initial.writable) {
+  const player = managedPlayer.id;
+  const staged = stagedImport(player);
+  if (staged) {
+    initial.data = update(data => applyImport(data, player, staged));
+    if (lastWriteSucceeded()) {
+      void recordPlatformEvents(player, importEvents(staged)).then(() => clearStagedImport(player)).catch(() => undefined);
+    }
+  }
 }
 
 setLang(loadLang());
