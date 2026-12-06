@@ -26,6 +26,14 @@ Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlen
 
 **Yeniden değerlendirme** Aktarım sonrası yerel profilin gizlenmesi ya da başka cihazdan aktarım istenirse ayrı karar gerekir.
 
+## 2026-12-06 — Film izleme işareti profil ilerlemesinde
+
+**Durum** Canlıda.
+
+**Karar** Yeni depolama alanı açılmadı. İşaret profilin `progress` haritasında `fw:<film>` (izledim) ve `fu:<film>` (kaldırdım) zaman damgasıyla tutulur; büyük olan kazanır (`sk:g`/`sk:ug` ile aynı desen). Film kimliği başlık + yıldan türetilir (`filmId`); değiştirilirse eski işaretler kaybolur.
+
+**Gerekçe** `progress` eşitlemesi en büyük değeri korur; tek anahtarla işaret kaldırma eşitlemede geri gelirdi. Mevcut eşitleme, yedek ve Platform olay akışı ek iş olmadan çalışır.
+
 ## 2026-12-06 — Maç özetleri otomatik liste ve dokununca gömülü oynatıcı
 
 **Durum** Canlıda: `highlights` Edge Function 2026-12-06'da kullanıcı onayıyla kuruldu, istemci main ile yayınlandı.

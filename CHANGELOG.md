@@ -4,6 +4,7 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Basketbol filmlerinde izlenen filmler işaretlenebilir; her profil kendi listesini tutar (ilerleme çubuğu, "İzlenecek" ve "İzlediklerim" süzgeçleri). İşaretler cihazlar arası eşitlemeye ve Platform oyuncusuna gider.
 - Oyuncu hesabına girişte "Tür" yanlış seçilse de davet kodu çalışır; uygulama kodun türünü kendisi dener.
 - Maça Hazırlan ve Kişisel Çalışma artık yalnız açılıp bakılan üst seviye derse göre zorlaşmaz: seviye, seviye testine ya da son bitirilen derse göre seçilir. Sorular yalnız bitirilen derslerden ya da o planda az önce anlatılan dersten gelir.
 - Maç Özetleri sayfası canlandı: üstten NBA, EuroLeague ya da Süper Lig seçilir; o ligin son maç özetleri resmî kanallardan kendiliğinden gelir ve videoya dokununca sayfada oynar (YouTube gizlilik kipi). Liste yarım saatte bir yenilenir.

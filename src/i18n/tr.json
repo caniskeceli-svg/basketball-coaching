@@ -1440,7 +1440,9 @@
     "filter": {
       "all": "Hepsi",
       "family": "Aile için",
-      "doc": "Belgeseller"
+      "doc": "Belgeseller",
+      "todo": "İzlenecek",
+      "seen": "İzlediklerim"
     },
     "rating": {
       "family": "Aile",
@@ -1449,7 +1451,12 @@
     },
     "doc": "Belgesel",
     "trailer": "Fragmanı izle",
-    "note": "Sıralama eleştirmen ve izleyici beğenisine göre derlendi, resmî bir liste değil. Yaş etiketleri ABD film derecelendirmesine göre: Aile (G/PG), 13+ (PG-13), 18+ (R). Fragman linki YouTube aramasını açar; bir büyüğünle birlikte izle."
+    "note": "Sıralama eleştirmen ve izleyici beğenisine göre derlendi, resmî bir liste değil. Yaş etiketleri ABD film derecelendirmesine göre: Aile (G/PG), 13+ (PG-13), 18+ (R). Fragman linki YouTube aramasını açar; bir büyüğünle birlikte izle.",
+    "watchedCount": "{n} / {total} film izlendi",
+    "watched": "İzledim",
+    "markWatched": "İzledim olarak işaretle",
+    "noneSeen": "Henüz izlediğin film işaretlenmedi.",
+    "allSeen": "Hepsini izlemişsin, tebrikler!"
   },
   "match": {
     "title": "Maç Simülatörü",

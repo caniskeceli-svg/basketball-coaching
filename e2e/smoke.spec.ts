@@ -37,3 +37,20 @@ test('maç özetleri: lig sekmeleri ve dokununca gömülü oynatıcı', async ({
   await page.locator('.hl-thumb').first().click();
   await expect(page.locator('iframe[src*="youtube-nocookie.com/embed/bbbbbbbbbbb"]')).toBeVisible();
 });
+
+test('filmler: izlediklerimi işaretle, yenileyince kalsın', async ({ page }) => {
+  await onboard(page);
+  await page.goto('./#/filmler');
+  await expect(page.locator('.film-progress')).toContainText('0 / 50');
+  const first = page.locator('.film-card').first();
+  await first.getByRole('button', { name: /İzledim olarak işaretle/ }).click();
+  await expect(first.getByRole('button', { name: /İzledim/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.film-progress')).toContainText('1 / 50');
+  await page.reload();
+  await expect(page.locator('.film-progress')).toContainText('1 / 50');
+  await page.getByRole('button', { name: 'İzlediklerim' }).click();
+  await expect(page.locator('.film-card')).toHaveCount(1);
+  await page.locator('.film-card').first().getByRole('button', { name: /İzledim/ }).click();
+  await expect(page.locator('.film-card')).toHaveCount(0);
+  await expect(page.locator('.film-progress')).toContainText('0 / 50');
+});

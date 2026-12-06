@@ -1,5 +1,9 @@
 # Devir Kaydı
 
+## 6 Aralık 2026 · Claude Code · Film izleme işareti
+
+- `src/films/data.ts` `filmId`, `isWatched`, `watchEntry`; `src/screens/Films.tsx` profil başına "İzledim" düğmesi, sayaç, "İzlenecek/İzlediklerim" süzgeci. Testler: `films/data.test.ts`, `e2e/smoke.spec.ts` (işaretle, yenile, kaldır). vitest 1021/1021.
+
 ## 6 Aralık 2026 · Claude Code · Can oyuncusu bağlandı, davet türü
 
 - Canlı doğrulama (connector, salt okuma): "Can_23" oyuncusu 14:25 UTC'de "Can iphone" cihazıyla etkinleşti; aktarılan 46 olay (2 ders bitirme, 2 açılış, 13 cevap, 11 oyun, 18 ilerleme). "Ayaz R9" hâlâ etkin değil (0 cihaz, davet 8 Aralık'a kadar geçerli).

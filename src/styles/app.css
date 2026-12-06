@@ -559,6 +559,14 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .film-rating.doc { background: #bfdbfe; color: #1e3a8a; }
 .film-desc { font-size: 0.92rem; }
 .film-trailer { margin: 6px 0 0; min-height: 48px; }
+.film-filter { flex-wrap: wrap; }
+.film-progress { display: grid; gap: 6px; margin: 4px 0 10px; }
+.film-bar { display: block; height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.film-bar > span { display: block; height: 100%; background: #16a34a; transition: width .3s; }
+.film-watch { align-self: flex-start; margin-top: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-weight: 800; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.film-watch.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+.film-card.watched { border-color: #16a34a; }
+.film-card.watched .film-rank { background: #16a34a; }
 
 /* Maç simülatörü */
 .match-card { background: linear-gradient(135deg, #7c2d12, #ea580c 70%, #facc15); }

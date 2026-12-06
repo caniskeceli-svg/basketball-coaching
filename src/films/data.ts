@@ -62,3 +62,14 @@ export const FILMS: Film[] = [
 
 export const trailerUrl = (f: Film) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${f.title} ${f.year} trailer`)}`;
 export const familyFriendly = (f: Film) => f.rating === 'G' || f.rating === 'PG';
+
+/** Profil ilerleme anahtarı için kalıcı kimlik (başlık + yıl). Değiştirme: izleme kayıtları buna bağlı. */
+export const filmId = (f: Film) => (f.title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '-' + f.year);
+type Progress = Record<string, number> | undefined;
+/** İzleme işareti: fw = izledim, fu = işareti kaldırdım (zaman damgası; son işlem kazanır, eşitlemede güvenli). */
+export const isWatched = (p: Progress, f: Film) => (p?.['fw:' + filmId(f)] ?? 0) > (p?.['fu:' + filmId(f)] ?? 0);
+export function watchEntry(p: Progress, f: Film, on: boolean, now: number): Record<string, number> {
+  const id = filmId(f);
+  const last = Math.max(p?.['fw:' + id] ?? 0, p?.['fu:' + id] ?? 0);
+  return { [(on ? 'fw:' : 'fu:') + id]: Math.max(now, last + 1) };
+}

@@ -1440,7 +1440,9 @@
     "filter": {
       "all": "All",
       "family": "For families",
-      "doc": "Documentaries"
+      "doc": "Documentaries",
+      "todo": "To watch",
+      "seen": "Watched"
     },
     "rating": {
       "family": "Family",
@@ -1449,7 +1451,12 @@
     },
     "doc": "Documentary",
     "trailer": "Watch the trailer",
-    "note": "The ranking is based on critic and audience ratings, not an official list. Age labels follow US film ratings: Family (G/PG), 13+ (PG-13), 18+ (R). The trailer link opens a YouTube search; watch with an adult."
+    "note": "The ranking is based on critic and audience ratings, not an official list. Age labels follow US film ratings: Family (G/PG), 13+ (PG-13), 18+ (R). The trailer link opens a YouTube search; watch with an adult.",
+    "watchedCount": "{n} / {total} films watched",
+    "watched": "Watched",
+    "markWatched": "Mark as watched",
+    "noneSeen": "No films marked as watched yet.",
+    "allSeen": "You have watched them all, well done!"
   },
   "match": {
     "title": "Match Simulator",

@@ -1,19 +1,31 @@
 import { useState } from 'react';
-import { FILMS, familyFriendly, trailerUrl, type Film } from '../films/data';
+import { FILMS, familyFriendly, isWatched, trailerUrl, watchEntry, type Film } from '../films/data';
+import { useAppState } from '../state/AppState';
 import { t, tDyn } from '../i18n';
 
-type Filter = 'all' | 'family' | 'doc';
-const FILTERS: Filter[] = ['all', 'family', 'doc'];
+type Filter = 'all' | 'family' | 'doc' | 'todo' | 'seen';
+const FILTERS: Filter[] = ['all', 'family', 'doc', 'todo', 'seen'];
 const ratingClass = (f: Film) => (familyFriendly(f) ? 'family' : f.rating === 'PG-13' ? 'teen' : 'adult');
 
 /** Basketbol filmleri: en iyiden en kötüye, fragman linkleriyle. */
 export function Films() {
+  const { data, profile, setProgressMany } = useAppState();
   const [filter, setFilter] = useState<Filter>('all');
-  const list = FILMS.map((f, i) => ({ f, rank: i + 1 })).filter(({ f }) => (filter === 'family' ? familyFriendly(f) : filter === 'doc' ? f.doc : true));
+  const progress = profile ? data.progress[profile.id] : undefined;
+  const seen = (f: Film) => isWatched(progress, f);
+  const count = FILMS.filter(seen).length;
+  const list = FILMS.map((f, i) => ({ f, rank: i + 1 })).filter(({ f }) => (filter === 'family' ? familyFriendly(f) : filter === 'doc' ? f.doc
+    : filter === 'todo' ? !seen(f) : filter === 'seen' ? seen(f) : true));
   return (
     <div className="page films">
       <h1>{t('films.title')}</h1>
       <p className="lead">{t('films.lead')}</p>
+      {profile && (
+        <div className="film-progress" role="status">
+          <b>{t('films.watchedCount', { n: count, total: FILMS.length })}</b>
+          <span className="film-bar" aria-hidden="true"><span style={{ width: `${(100 * count) / FILMS.length}%` }} /></span>
+        </div>
+      )}
       <div className="seg film-filter">
         {FILTERS.map((k) => (
           <button key={k} className={filter === k ? 'selected' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>
@@ -21,9 +33,10 @@ export function Films() {
           </button>
         ))}
       </div>
+      {list.length === 0 && <p className="hint">{t(filter === 'seen' ? 'films.noneSeen' : 'films.allSeen')}</p>}
       <ol className="film-list">
         {list.map(({ f, rank }) => (
-          <li key={f.title} className="film-card">
+          <li key={f.title} className={'film-card' + (seen(f) ? ' watched' : '')}>
             <span className="film-rank">{rank}</span>
             <div className="film-main">
               <b>{f.title}</b>
@@ -37,6 +50,12 @@ export function Films() {
                 <span className="video-play" aria-hidden="true" />
                 <span className="video-main"><b>{t('films.trailer')}</b></span>
               </a>
+              {profile && (
+                <button type="button" className={'film-watch' + (seen(f) ? ' on' : '')} aria-pressed={seen(f)}
+                  onClick={() => setProgressMany(watchEntry(progress, f, !seen(f), Date.now()))}>
+                  <span aria-hidden="true">{seen(f) ? '✓' : '○'}</span> {t(seen(f) ? 'films.watched' : 'films.markWatched')}
+                </button>
+              )}
             </div>
           </li>
         ))}
