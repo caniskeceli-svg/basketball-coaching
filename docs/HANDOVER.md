@@ -2,6 +2,7 @@
 
 ## 6 Aralık 2026 · Claude Code · Maça Hazırlan seviye düzeltmesi
 
+- Kullanıcı yetkisi (6 Aralık 2026): Claude Code, testleri geçen değişiklikleri ayrıca onay beklemeden main'e fast-forward gönderip yayınlayabilir. Canlı veritabanı değişikliği, ücretli hizmet ve veri silme bu genel yetkinin dışında, ayrı onay gerektirir.
 - Hata: `startingAcademy` seviye testi yoksa en son *açılan* dersin akademisini alıyordu; Elite dersine bir kez bakan profil Maça Hazırlan'da Elite soruları (ör. "dunker konumunu sürüşten uzağa taşı") alıyordu. IQ sorusu da planda anlatılmayan, bitirilmemiş derslerden seçilebiliyordu.
 - Düzeltme (`src/academy/training.ts`): seviye = seviye testi → son *bitirilen* ders → yaş → Rookie. IQ sorusu bitirilen derslerden, yoksa plandaki derslerden. `training.test.ts`'e iki regresyon testi (eski kodda kırmızı). vitest 1020/1020, akademi e2e 24/24.
 
