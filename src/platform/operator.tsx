@@ -6,6 +6,8 @@ import { overviewSchema, pageSchema, platform, playerSchema, reportSchema, schoo
 import { AccessList, InvitationList, InviteForm } from './invitations';
 import { OverviewPanel, ReportBody } from './reports';
 import { Empty, Feedback, Header, Mark, number, Pager, Panel, Request, ui, useAction, useResource } from './ui';
+import { ErasureQueue, PlayerPrivacy } from './PrivacyPanels';
+import { UsageReport } from './UsageReport';
 
 const playerPage=pageSchema(playerSchema);
 const schoolPage=pageSchema(schoolSchema);
@@ -19,6 +21,7 @@ export function PortalOverview({ base, school, detailed=false }: { base: string[
     <Header title={ui(detailed?'analytics':'overview')} caption={ui(detailed?'usageHelp':school?'schoolHelp':'dashboardHelp')}
       action={!school && !detailed ? <a className="bt-button bt-primary" href={href(...base,'oyuncular','yeni')}>{ui('createPlayer')}</a>:null}/>
     <Request resource={resource}>{data=><OverviewPanel data={data} detailed={detailed}/>}</Request>
+    {detailed && <><UsageReport school={school}/>{!school && <ErasureQueue/>}</>}
     {!detailed && <Roster base={base} school={school} compact/>}
   </>;
 }
@@ -111,13 +114,15 @@ export function ManagedPlayer({ id, base, admin }: { id: string; base: string[];
       </div>}/>
       {p.status!=='disabled' && <div className="bt-split bt-even">
         <Panel title={ui('playerAccess')}>
-          {p.status==='pending' ? <InviteForm key={p.id} kind="player" player={p.id} onChange={changed}/>
+          {p.status==='pending' ? <InviteForm key={p.id} kind="player" player={p.id} school={p.school??undefined} onChange={changed}/>
             : admin ? <InviteForm key={p.id} kind="device" player={p.id} onChange={changed}/> : <p className="bt-caption">{ui('playerStatus.active')}</p>}
         </Panel>
         <Panel title={ui('parent')}><InviteForm kind="parent" player={p.id} onChange={changed}/></Panel>
       </div>}
       {admin && <PlayerSettings key={p.id+':'+p.school+':'+p.status+':'+p.name} player={p} changed={changed}/>}
+      <PlayerPrivacy player={p.id} mode={admin?'admin':'school'}/>
       <PlayerSkills player={p.id} name={p.name}/>
+      <UsageReport player={p.id}/>
       <ReportBody report={report}/>
       <AccessList player={p.id} showDevices={admin} revision={revision}/>
       <InvitationList player={p.id} revision={revision}/>

@@ -1,11 +1,13 @@
 import { managedPlayer } from './workspace';
 
-export type EventKind = 'lesson_open' | 'lesson_done' | 'progress' | 'answer' | 'game' | 'match' | 'tactic';
-export type ActivityEvent = { id: string; kind: EventKind; ref: string; at: number; value?: number; details?: object };
+export type EventKind = 'lesson_open' | 'lesson_done' | 'progress' | 'answer' | 'game' | 'match' | 'tactic' | 'screen' | 'feature';
+export type ActivityEvent = { id: string; kind: EventKind; ref: string; at: number; value?: number; details?: object; consent?: number };
 type EventEntry = { key: string; player: string; event: ActivityEvent };
 type TimeEntry = { key: string; player: string; second: number };
 export type Entry = EventEntry | TimeEntry;
 export const OUTBOX_EVENT = 'basket-taktik:platform-outbox';
+export const isUsage = (entry: Entry): entry is EventEntry =>
+  'event' in entry && (entry.event.kind === 'screen' || entry.event.kind === 'feature');
 
 let db: Promise<IDBDatabase> | undefined;
 let saveFailed = false;
@@ -48,6 +50,7 @@ function enqueue(entry: Entry) {
 const refPattern = /^[A-Za-z0-9][A-Za-z0-9:_.+-]{0,119}$/;
 export function recordPlatformEvent(profileId: string | null, event: Omit<ActivityEvent, 'id' | 'at'> & Partial<Pick<ActivityEvent, 'id' | 'at'>>) {
   if (!managedPlayer || managedPlayer.id !== profileId || !refPattern.test(event.ref)) return;
+  if ((event.kind === 'screen' || event.kind === 'feature') && !Number.isSafeInteger(event.consent)) return;
   const value = { ...event, id: event.id ?? crypto.randomUUID(), at: event.at ?? Date.now() };
   enqueue({ key: managedPlayer.id + ':e:' + value.id, player: managedPlayer.id, event: value });
 }
@@ -58,7 +61,10 @@ export async function recordPlatformEvents(player: string, events: ActivityEvent
   const tx = (await open()).transaction('outbox', 'readwrite');
   const done = complete(tx);
   const store = tx.objectStore('outbox');
-  for (const event of events) if (refPattern.test(event.ref)) store.put({ key: player + ':e:' + event.id, player, event });
+  for (const event of events) {
+    if (event.kind !== 'screen' && event.kind !== 'feature' && refPattern.test(event.ref))
+      store.put({ key: player + ':e:' + event.id, player, event });
+  }
   await done;
   window.dispatchEvent(new Event(OUTBOX_EVENT));
 }
@@ -91,7 +97,7 @@ export function batchPayload(entries: Entry[]) {
   for (const entry of entries) {
     if ('event' in entry) {
       events.push(entry.event);
-    } else {
+    } else if (Number.isSafeInteger(entry.second) && entry.second >= 0) {
       const minute = Math.floor(entry.second / 60) * 60000;
       const mask = minutes.get(minute) ?? Array<string>(60).fill('0');
       mask[entry.second % 60] = '1';

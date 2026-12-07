@@ -8,6 +8,11 @@ import { ReportBody } from './reports';
 import { Brand, Feedback, Header, Panel, Request, type SideLink, ui, useAction, useResource, useSession, Workspace } from './ui';
 import { playerAppUrl, savePlayerBinding, type PlayerBinding } from './workspace';
 import { t } from '../i18n';
+import { z } from 'zod';
+import { NOTICE_VERSION } from '../legal/privacy';
+import { PrivacyLink, PrivacyPage } from '../legal/PrivacyNotice';
+import { NoticeDisclosure, NoticeReceipt, PlayerPrivacy } from './PrivacyPanels';
+import { UsageReport } from './UsageReport';
 import { useAppState } from '../state/AppState';
 import { buildImport, importedFrom, importSummary, stageImport } from './importLocal';
 import './portal.css';
@@ -39,6 +44,7 @@ function LoginFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
       <div className="bt-entry-content">
         <RoleLinks mode={mode}/>
         {children}
+        <p className="bt-caption"><PrivacyLink platform/></p>
       </div>
     </div>
   </main>;
@@ -54,6 +60,7 @@ function AdultLogin({ mode }: { mode: Exclude<Mode,'oyuncu'> }) {
   return <LoginFrame mode={mode}>
     <h2>{ui('login')}</h2>
     <p className="bt-caption">{ui('loginText')}</p>
+    <NoticeDisclosure/>
     <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
       if (testLogin) await portalAuth.testPassword(email,password);
       else if (verify) await portalAuth.verify(email,otp);
@@ -90,12 +97,16 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
   const [name,setName]=useState('');
   const [label,setLabel]=useState('');
   const [needsName,setNeedsName]=useState(false);
+  const [declared,setDeclared]=useState(false);
   const action=useAction();
   return <LoginFrame mode="oyuncu">
     <h2>{ui('playerAccess')}</h2>
     <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
+      if (!declared) return;
       await portalAuth.anonymous();
-      const redeem=(k:'player'|'device')=>platform('invite_redeem',redeemedSchema,{p_code:code,p_kind:k,p_name:name,p_label:label},'player');
+      const redeem=(k:'player'|'device')=>platform('invite_redeem',redeemedSchema,{
+        p_code:code,p_kind:k,p_name:name,p_label:label,p_notice:NOTICE_VERSION,p_guardian:declared,
+      },'player');
       let result=await redeem(kind);
       // Tür yanlış seçildiyse kodu diğer türle bir kez dene: kod tek başına türünü belirler.
       if (result.state==='unavailable') {
@@ -104,6 +115,8 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
         if (retry.state!=='unavailable') { setKind(other); result=retry; }
       }
       if (result.state==='name') { setNeedsName(true); return; }
+      if (result.state==='notice') throw new PortalError('notice');
+      if (result.state==='school_notice') throw new PortalError('school_notice');
       if (result.state!=='accepted') throw new PortalError('unavailable');
       setCode(''); clearLinkedInvite(); refresh();
     })}>
@@ -113,7 +126,9 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
       <label>{ui('inviteCode')}<input required autoComplete="off" spellCheck={false} maxLength={35} value={code} onChange={event=>setCode(event.target.value)}/></label>
       {kind==='player' && <label>{ui('playerName')}<input required={needsName} value={name} maxLength={24} onChange={event=>setName(event.target.value)}/></label>}
       <label>{ui('deviceName')}<input value={label} maxLength={40} onChange={event=>setLabel(event.target.value)}/></label>
-      <button className="bt-button bt-primary" disabled={action.busy}>{ui('redeem')}</button>
+      <NoticeDisclosure expanded/>
+      <label className="bt-check"><input required type="checkbox" checked={declared} onChange={event=>setDeclared(event.target.checked)}/>{t('privacy.guardianDeclaration')}</label>
+      <button className="bt-button bt-primary" disabled={!declared||action.busy}>{ui('redeem')}</button>
       <Feedback notice={action.notice}/>
     </form>
     {signedIn && <Exit player/>}
@@ -168,7 +183,10 @@ function ParentReport({ children, selected }: { children: PortalContext['childre
     <Header title={player.name} caption={ui('parentIntro')} action={children.length>1 ? <label className="bt-filter">{ui('parentPicker')}
       <select value={player.id} onChange={event=>go('platform','veli',event.target.value)}>{children.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
     </label>:null}/>
+    <div className="privacy-players">{children.map(child=><PlayerPrivacy key={child.id} player={child.id}
+      name={children.length>1?child.name:undefined} mode="parent"/>)}</div>
     <PlayerSkills key={player.id} player={player.id} name={player.name}/>
+    <UsageReport key={player.id+'-usage'} player={player.id}/>
     <Request resource={report}>{data=><ReportBody report={data}/>}</Request>
   </>;
 }
@@ -230,11 +248,19 @@ function AdultPortal({ mode, parts }: { mode: Exclude<Mode,'oyuncu'>; parts: str
   if (error) return <LoginFrame mode={mode}><Feedback error={error}/></LoginFrame>;
   if (session===undefined) return <p className="bt-empty" role="status">{ui('loading')}</p>;
   if (session===null) return <AdultLogin key={mode} mode={mode}/>;
-  return <AdultContext key={session.user.id} mode={mode} parts={parts}/>;
+  return <AdultReceiptGate key={session.user.id} mode={mode} parts={parts} user={session.user.id}/>;
+}
+
+function AdultReceiptGate({ mode, parts, user }: { mode: Exclude<Mode,'oyuncu'>; parts: string[]; user: string }) {
+  const [read, setRead] = useState(false);
+  const receipt = useResource('privacy_account',z.boolean(),{},0,'adult',!read,user);
+  if (read || receipt.data === true) return <AdultContext mode={mode} parts={parts}/>;
+  return <LoginFrame mode={mode}><Request resource={receipt}>{()=><NoticeReceipt done={()=>setRead(true)}/>}</Request><Exit/></LoginFrame>;
 }
 
 export function PlatformPortal({ route }: { route: string[] }) {
   const mode=modes.find(item=>item===route[0])??'admin';
+  if (route[0]==='gizlilik') return <PrivacyPage platform/>;
   return <div className="bt-portal">
     {!portalConfigured() ? <LoginFrame mode={mode}><Feedback error={ui('noPlatform')}/></LoginFrame>
       : mode==='oyuncu' ? <PlayerPortal/> : <AdultPortal mode={mode} parts={route.slice(1)}/>}

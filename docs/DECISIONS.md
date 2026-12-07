@@ -2,6 +2,20 @@
 
 Her yeni karar için tarih, durum, bağlam, karar, gerekçe ve yeniden değerlendirme koşulu yaz. Bir kararın yerine yenisi geçerse iki kayda da ilgili bağlantıyı ekle. Güncel davranış için kaynak kodu ve ilgili mimari belgeyi kullan.
 
+## 2026-12-07 — Aydınlatma, kullanım rızası ve veri hakları
+
+**Durum** KVKK altyapısı geliştirme dalında. Metinler avukat onayı olmadan kesin metin sayılmaz.
+
+**Bağlam** Oyuncular çocuk olabilir. Hesap güvenliği, bağlı ilerleme ve etkin dakika hizmet ölçümü için sözleşmenin ifası dayanağı hukuk incelemesinde teyit edilecek. Aydınlatma ve isteğe bağlı kullanım istatistiğine verilen açık rıza ayrıdır. [Aydınlatma yükümlülüğü](https://www.kvkk.gov.tr/Icerik/6765/AYDINLATMA-YUKUMLULUGUNUN-YERINE-GETIRILMESI-HAKKINDA-KAMUOYU-DUYURUSU) · [Açık rıza ilkeleri](https://www.kvkk.gov.tr/Icerik/2037/Acik-Riza-Alirken-Dikkat-Edilecek-Hususlar)
+
+**Karar** Aydınlatma okuma kaydı ve rıza ayrı sürümlenir. Var olan cihaz yerel olarak çalışır ve yeni ilerlemeyi aydınlatma okunduğunda gönderir. Yeni davette sunucu veli/yasal temsilci beyanını ve gerekiyorsa okul beyanını denetler. Cihazdaki beyan, beyan sahibinin bağımsız kimlik doğrulaması yerine geçmez. İsteğe bağlı kullanım rızası yalnız doğrulanmış bağlı veli veya yetkili okul yöneticisinden alınır. Varsayılan kapalıdır. Hizmeti kullanmak için rıza şartı yoktur.
+
+**Gerekçe** İsteğe bağlı olaylar ayrı tablodadır. Rıza geri alınırsa yazma sunucuda hemen kapanır. Cihaz izin durumunu öne gelince ve çevrimiçiyken yaklaşık 10 saniyede bir yeniden okur. Geçerli kaydı olmadan isteğe bağlı olay üretmez. Eski rıza numarasıyla gelen olaylar reddedilir. Kullanım silme işlemi yalnız kullanım olaylarını siler, rızayı kapatır ve aktör, zaman, silinen satır sayısı tutar.
+
+**Saklama** 180 günü aşan ham kullanım olayları rapor ve dışa aktarma okunurken temizlenir. Kimliksiz günlük toplamlar süresizdir. Bağlı olmayan cihazda gönüllü toplam anahtarı sürümlüdür ve varsayılan kapalıdır. Toplam kayıtlarında hesap, cihaz, IP, kullanıcı ajanı, çerez veya parmak izi yoktur. Barındırma sağlayıcılarının bağlantı günlükleri ayrı değerlendirilir.
+
+**Yeniden değerlendirme** Veri sorumlusu, başvuru adresi, hesap ve yedek saklama süreleri, çocuk/veli ilişkisinin kanıt seviyesi, okulun ve platformun rolleri, okul veri işleme sözleşmeleri ve VERBİS yükümlülüğü hukuk incelemesinde netleşir. Mevcut Supabase bölgesi Tokyo. Yurt dışı aktarım dayanağı ve alıcılar avukatla doğrulanır. Standart sözleşme kullanılırsa imza tamamlandıktan sonra beş iş günü içinde Kuruma bildirim yükümlülüğü ayrıca takip edilir. [Bölge listesi](https://supabase.com/docs/guides/platform/regions) · [Madde 9 açıklaması](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/062384e3-d18c-4c38-b108-3a7a2a28e849.pdf#page=40) · [Standart sözleşme belgeleri](https://www.kvkk.gov.tr/Icerik/7938/Standart-Sozlesmeler-ve-Baglayici-Sirket-Kurallarina-Iliskin-Dokumanlar-Hakkinda-Kamuoyu-Duyurusu) · [VERBİS bilgilendirmesi](https://www.kvkk.gov.tr/Icerik/4117/Veri-Sorumlulari-Sicili-Hakkinda-Bilgilendirme)
+
 ## 2026-12-06 — Turnike sağ/sol, yakın şut ve adam geçme
 
 **Durum** Uygulandı; canlıda `20261206000100_skill_list_v2.sql` migration'ını bekliyor.

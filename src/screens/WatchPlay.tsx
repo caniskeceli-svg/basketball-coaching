@@ -12,6 +12,7 @@ import { lt, t } from '../i18n';
 import { useRef } from 'react';
 import { useAppState } from '../state/AppState';
 import { recordPlatformEvent } from '../platform/outbox';
+import { collectFeature } from '../platform/usage';
 
 export function WatchPlay({ id }: { id: string }) {
   const [mine] = useMyPlays();
@@ -40,6 +41,7 @@ export function WatchPlay({ id }: { id: string }) {
         if (builtin && watched.current !== id) {
           watched.current = id;
           recordPlatformEvent(profile?.id ?? null, { kind: 'tactic', ref: id });
+          collectFeature('tactic:'+id+':watch');
         }
       }} />
       <a className="btn btn-lab" href={href('izle', 'lab', play.id)}>🧪 {t('lab.open')}</a>

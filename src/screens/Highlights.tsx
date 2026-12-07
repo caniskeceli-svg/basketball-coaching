@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getLang, t, type TKey } from '../i18n';
 import { HIGHLIGHT_SOURCES } from '../highlights/sources';
+import { collectFeature } from '../platform/usage';
 import { cachedHighlights, embedUrl, fetchHighlights, watchUrl, highlightsAvailable, REFRESH_MS, thumbUrl, type Highlights as Data, type LeagueId, type Video } from '../highlights/api';
 
 const TIPS = ['highlights.tip.0', 'highlights.tip.1', 'highlights.tip.2'] as const;
@@ -86,7 +87,9 @@ export function Highlights() {
                     <iframe src={embedUrl(v.id)} title={v.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
                   </div>
                 ) : (
-                  <button type="button" className="hl-thumb" onClick={() => setPlaying(v.id)} aria-label={t('highlights.play', { title: v.title })}>
+                  <button type="button" className="hl-thumb" onClick={() => {
+                    setPlaying(v.id); collectFeature('highlight:play:'+tab);
+                  }} aria-label={t('highlights.play', { title: v.title })}>
                     <img src={thumbUrl(v.id)} alt="" loading="lazy" width={320} height={180} />
                     <span className="hl-playicon" aria-hidden="true">▶</span>
                   </button>

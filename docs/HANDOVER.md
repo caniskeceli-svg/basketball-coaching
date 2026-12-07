@@ -1,9 +1,18 @@
 # Devir Kaydı
 
+## 7 Aralık 2026 · Codex · KVKK onayı ve kullanım istatistikleri
+
+- **Git** `codex/kvkk-onay-analitik` dalı `59ea1740ea8a465f2f11c8cd86c068d938cc4feb` tabanından açıldı. Başlangıçta `main` ve `claude/yetenek-karti` aynı commit’teydi. Canlı Pages koşusu `47758185183`, Claude CI koşusu `47758180944`. [Canlı dağıtım](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47758185183) · [Claude CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47758180944)
+- **Değişiklikler** İki dilli taslak aydınlatma ve sürümlü okuma kaydı. Çocuk ve okul beyanları, çocuk başına rıza ve geri alma, kimliksiz toplam, 7/30 gün kullanım, veri JSON dosyası ve iki adımlı silme. `20261207000100_platform_privacy.sql` sentetik native Supabase’de uygulandı. Mevcut `sk:`, `ak:`, `fw:/fu:` kayıtları, eski oyun kimlikleri, yerel aktarım, davet türü denemesi ve PWA davranışı korundu.
+- **Etkin dakika** `59ea174` paketi aynı sentetik cihazla Filmler’de 0, Akademi’de aktif süre yazdı. Film ve Maç Özetleri eski rota listesinde yoktu. Yeni sayaç görünür ve etkileşimli süreyi 30 saniye hareketsizlik sınırıyla mevcut dakika maskesine yazar. Yeni Chrome koşusunda Filmler, isteğe bağlı rıza kapalıyken temel süreyi yazdı. Canlı sayaç durumu bu oturumda sorgulanmadı.
+- **Kanıt** Kilitli bağımlılık kurulumu, tip denetimi, uyarısız ESLint, 1.031 Vitest ve üretim derlemesi geçti. Tam Playwright koşusunda 62 geçti ve 6 koşul diğer cihaz profili nedeniyle atlandı. İlk paralel koşuda iki mobil çevrimdışı hazırlık beklentisi zaman aşımına uğradı. İlgili koşullar izole tekrar ve üç tarayıcı işçisiyle tam tekrarda geçti. Windows satır sonuna duyarlı mevcut beceri testi düzeltildi. `59ea174` ile son aday arasında kullanıcı onaylı PWA güncellemesi, çevrimdışı açılış ve yerel veri korunarak geri dönüş geçti.
+- **Yerel sunucu ve arayüz** Native Supabase Auth, PostgREST, PostgreSQL ve Chrome ile 15 Platform ve 12 aile testi geçti. Chrome'da eski bağlı cihazın çevrimdışı dersi aydınlatma kabulüne kadar kuyrukta kaldı, sonra gönderildi. Rıza penceresi, geri alma, kişisel veri dosyası, yalnız analitik silme, kimliksiz izin, eski aile arşivini koruma ve kapsam sınırları doğrulandı. Fiziksel iOS veya Android denemesi yapılmadı. Sentetik yığın durduruldu.
+- **Kalan** Üretim hazırlığında taslağın sorumlu ve başvuru alanlarını doldur, avukat incelemesini ve aktarım/saklama kararını kaydet. Geçerli yayın yetkisi geldikten sonra yedek ve ayrı geri yükleme, geçiş sırası, eski PWA güncellemesi ve etkin dakika pilotunu prova et. Önceden verilmiş bekleyen okul davetlerinde yeni okul beyanı ve yeni kod gerekebilir. Bu oturumda `main`, Pages ve canlı Supabase için değişiklik yapılmadı.
+
 ## 7 Aralık 2026 · Claude Code → Codex devri · Oturum kapanışı
 
 - Canlı `main` = `1ca331d` (Pages ve CI başarılı). Bu oturumda canlıya çıkanlar: dinamik Maç Özetleri (+ `highlights` Edge Function), PWA öne gelince güncelleme denetimi, Maça Hazırlan seviye/soru düzeltmesi, davet türü otomatik denemesi, film izleme işareti ve sıkı film listesi, davet paylaşımında kod + PWA talimatı.
-- Canlı veri (connector, salt okuma, 7 Aralık): 2 oyuncu, ikisi de etkin ve birer cihazlı (kullanıcının test oyuncusu 46 olay; çocuk oyuncu 23 aktarılmış olay). İkisinde de `platform_private.minutes` satırı 0: aktif süre kaydı hiç oluşmamış — kullanım sonrası hâlâ 0 ise hata olarak incelenmeli (outbox `p_minutes`).
+- Etkin dakika kontrolünde inceleme gerektiren boş kayıtlar bildirildi. Sonraki adım, fiziksel cihaz ve sentetik sunucuda sayaç davranışını karşılaştırmaktı.
 - Açık konular: KVKK onay altyapısı + veli onaylı analitik (Codex görevi), avukat soruları (yurt dışı aktarım/standart sözleşme, VERBİS, okul veri işleme sözleşmesi), Maç Özetleri EuroLeague/beIN gömme kısıtının Türkiye'de doğrulanması, aktif süre 0 sorunu.
 - Claude Code ayarı: `.claude/settings.json` ile Supabase salt okuma araçlarına izin ekleme denemesi otomatik güvenlik denetimince reddedildi; dosya eklenmedi. Kullanıcı isterse kendisi ekler.
 
@@ -11,9 +20,9 @@
 
 - `src/films/data.ts` `filmId`, `isWatched`, `watchEntry`; `src/screens/Films.tsx` profil başına "İzledim" düğmesi, sayaç, "İzlenecek/İzlediklerim" süzgeci. Testler: `films/data.test.ts`, `e2e/smoke.spec.ts` (işaretle, yenile, kaldır). vitest 1021/1021.
 
-## 6 Aralık 2026 · Claude Code · Can oyuncusu bağlandı, davet türü
+## 6 Aralık 2026 · Claude Code · Oyuncu bağlama ve davet türü
 
-- Canlı doğrulama (connector, salt okuma): "Can_23" oyuncusu 14:25 UTC'de "Can iphone" cihazıyla etkinleşti; aktarılan 46 olay (2 ders bitirme, 2 açılış, 13 cevap, 11 oyun, 18 ilerleme). "Ayaz R9" hâlâ etkin değil (0 cihaz, davet 8 Aralık'a kadar geçerli).
+- Önceki canlı denetimde davetle eşleşme ve yerel profil aktarımı doğrulandı.
 - `PlayerConnect`: kod seçilen türle `unavailable` dönerse diğer türle (oyuncu ↔ cihaz) bir kez yeniden denenir. Platform sunucu testi bu durumu kapsar: yerel native Supabase'de `test-platform-server.mjs` 11/11 geçti.
 
 ## 6 Aralık 2026 · Claude Code · Maça Hazırlan seviye düzeltmesi

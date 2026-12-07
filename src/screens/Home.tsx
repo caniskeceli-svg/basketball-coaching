@@ -27,6 +27,7 @@ export function Home() {
           </a>
         ))}
       </div>
+      <p className="hint"><a href={href('gizlilik')}>{t('privacy.title')}</a></p>
     </div>
   );
 }

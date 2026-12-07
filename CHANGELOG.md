@@ -4,6 +4,11 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Ayarlar ve Platform'da iki dilli kişisel veri aydınlatma taslağı. Kayıt sırasında sürümlü okuma ve veli/okul beyanı.
+- Veli ve okul oyuncu sayfasında çocuk başına isteğe bağlı kullanım izni, geri alma ve kullanım verisini silme. Yöneticiye kapsamlı kullanım tablosu ve silme talepleri.
+- Bağlı veli ve Platform Admin için kişisel veri JSON dosyası. Veli talepli, yönetici onaylı tam silme.
+- Ana sayfa, film ve maç özetleri dahil etkin süre kaydı. İsteğe bağlı kullanım istatistiği ve kimliksiz toplam anahtarı başlangıçta kapalı.
+
 - Film listesi sıkılaştı: her film tek satırlık kart, fragman ve "İzledim" düğmeleri sağda; ekranda aynı anda daha çok film görünür.
 - Davet paylaşımında ve "Bağlantıyı ve kodu kopyala"da davet kodu da metne yazılır; ana ekran uygulamasında kodun nereye yapıştırılacağı anlatılır.
 - Basketbol filmlerinde izlenen filmler işaretlenebilir; her profil kendi listesini tutar (ilerleme çubuğu, "İzlenecek" ve "İzlediklerim" süzgeçleri). İşaretler cihazlar arası eşitlemeye ve Platform oyuncusuna gider.

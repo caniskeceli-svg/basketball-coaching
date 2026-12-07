@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { collectFeature } from '../platform/usage';
 import { CourtView } from '../court/CourtView';
 import { PositionSwitcher } from '../components/PositionSwitcher';
 import { placeManToMan } from '../engine/manToMan';
@@ -112,6 +113,7 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
         const pct = acc.current.counted > 0 ? Math.round((acc.current.good / acc.current.counted) * 100) : 0;
         setResult(pct);
         const lv = defendLevel(acc.current.hint, acc.current.slow);
+        collectFeature('game:canli-savun:finish');
         setLevel(lv);
         setApplied(recordGameSession('canli-savun', {
           id: newSession(),
@@ -127,6 +129,7 @@ export function LiveRun({ flowId, mode }: { flowId: string; mode: LiveMode }) {
   });
 
   const restart = () => {
+    if (mode === 'savun') collectFeature('game:canli-savun:start');
     setTime(0);
     setResult(null);
     // "Sen savun"da savunmacın sadece sen sürüklersen hareket eder: başlangıç yerinde durur.

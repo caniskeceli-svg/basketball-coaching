@@ -10,6 +10,9 @@ const root = new URL('../', import.meta.url);
 const nonce = randomUUID().slice(0, 6);
 const email = (type) => 'platform-'+nonce+'-'+type+'@example.test';
 const id = () => randomUUID();
+const noticeVersion = '2026-12-07.1';
+const consentVersion = '2026-12-07.1';
+const declaration = {p_notice:noticeVersion,p_guardian:true};
 
 function okay(result, label) {
   assert.ok(!result.error, label + ' ' + (result.error?.code ?? '') + ' ' + (result.error?.message ?? ''));
@@ -36,13 +39,18 @@ async function child(config) {
   assert.equal(data.user.is_anonymous,true);
   return client;
 }
-const redeem = (client, invite, kind, extra={}) => rpc(client,'invite_redeem',{p_code:invite.code,p_kind:kind,...extra});
-const issue = (client, kind, flags={}) => rpc(client,'invite_issue',{p_kind:kind,...flags});
+const redeem = (client, invite, kind, extra={}) => rpc(client,'invite_redeem',{p_code:invite.code,p_kind:kind,...declaration,...extra});
+const issue = (client, kind, flags={}) => rpc(client,'invite_issue',{
+  p_kind:kind,p_notice:noticeVersion,p_school_declared:kind==='player',...flags,
+});
 const target = (binding) => ({ p_player:binding.player, p_device:binding.device });
 
 async function applyMigrations(sql) {
+  const [schema] = await sql`select to_regprocedure('public.platform_privacy_account()') is not null as applied`;
+  if (schema.applied) return;
   for (const file of ['20261203000200_platform_accounts.sql','20261203000300_platform_progress.sql',
-    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql','20261205000100_skill_assessments.sql','20261206000100_skill_list_v2.sql']) {
+    '20261204000100_academy_review.sql','20261204000200_academy_activity.sql','20261205000100_skill_assessments.sql',
+    '20261206000100_skill_list_v2.sql','20261207000100_platform_privacy.sql']) {
     await sql.unsafe(await readFile(new URL('supabase/migrations/'+file,root),'utf8')).simple();
   }
 }
@@ -61,6 +69,19 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
   await sql.unsafe('insert into platform_private.admins(user_id) values($1)',[admin.user]);
   const school={};
   const example={};
+
+  await context.test('verified adult notice stores the exact version; acknowledgement grants no analytics rights',async()=>{
+    for(const account of [admin,schoolA,schoolB,parentA,parentB]) {
+      assert.equal(await rpc(account.client,'privacy_account'),false);
+      assert.ok((await request(account.client,'privacy_ack',{p_version:'unknown'})).error);
+      assert.equal(await rpc(account.client,'privacy_ack',{p_version:noticeVersion}),true);
+      assert.equal(await rpc(account.client,'privacy_account'),true);
+      const [read]=await sql`select version,read_at from platform_private.account_notices where user_id=${account.user}`;
+      assert.equal(read.version,noticeVersion);
+      assert.ok(read.read_at);
+    }
+    await denies(noSession,'privacy_account');
+  });
 
   await context.test('verified platform administrator; no self-promotion or raw table access',async()=>{
     assert.equal((await rpc(admin.client,'context')).admin,true);
@@ -123,12 +144,16 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     example.id=await rpc(admin.client,'player_create',{p_name:'Bağımsız '+nonce});
     const invite=await issue(admin.client,'player',{p_player:example.id});
     const a=await child(config), b=await child(config);
+    assert.equal((await redeem(a,invite,'player',{p_guardian:false})).state,'notice');
+    assert.equal((await rpc(a,'context')).player,null);
     const accepted=await Promise.all([redeem(a,invite,'player'),redeem(b,invite,'player')]);
     assert.equal(accepted.filter(item=>item.state==='accepted').length,1);
     assert.equal(accepted.filter(item=>item.state==='unavailable').length,1);
     const index=accepted.findIndex(item=>item.state==='accepted');
     example.client=[a,b][index];example.binding=accepted[index];
     assert.equal(example.binding.player,example.id);
+    const [receipt]=await sql`select version,declaration from platform_private.device_notices where device_id=${example.binding.device}`;
+    assert.deepEqual({...receipt},{version:noticeVersion,declaration:'guardian'});
     const guardian=await issue(admin.client,'parent',{p_player:example.id,p_email:parentA.address});
     assert.equal((await redeem(parentB.client,guardian,'parent')).state,'unavailable');
     assert.equal((await redeem(parentA.client,guardian,'player')).state,'unavailable');
@@ -152,6 +177,7 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     await denies(schoolA.client,'overview',{p_school:school.b});
     await denies(schoolA.client,'invite_issue',{p_kind:'player',p_school:school.b});
     await denies(schoolA.client,'invite_issue',{p_kind:'parent',p_player:example.id,p_email:parentB.address});
+    assert.ok((await request(schoolA.client,'invite_issue',{p_kind:'player',p_school:school.a,p_school_declared:false})).error);
     const cancelled=await issue(schoolA.client,'player',{p_school:school.a});
     assert.equal(await rpc(schoolA.client,'invite_cancel',{p_invite:cancelled.id}),true);
     const expired=await issue(schoolA.client,'player',{p_school:school.a});
@@ -165,6 +191,8 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     school.playerB=await redeem(b,entryB,'player',{p_name:'B Oyuncu '+nonce});
     assert.equal(school.playerA.state,'accepted');assert.equal(school.playerB.state,'accepted');
     school.clientA=a;school.clientB=b;
+    const [schoolRead]=await sql`select declaration,declared_by from platform_private.device_notices where device_id=${school.playerA.device}`;
+    assert.deepEqual({...schoolRead},{declaration:'school',declared_by:schoolA.user});
     const invite=await issue(schoolB.client,'parent',{p_player:school.playerB.player,p_email:parentB.address});
     assert.equal((await redeem(parentB.client,invite,'parent')).state,'accepted');
     await denies(parentA.client,'player_report',{p_player:school.playerB.player});
@@ -176,6 +204,134 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     assert.equal(list.rows.find(row=>row.id===entryA.id)?.player,'A Oyuncu '+nonce);
     assert.deepEqual((await rpc(schoolA.client,'roster',{p_school:school.a})).rows.map(row=>row.id),[school.playerA.player]);
     assert.equal((await rpc(admin.client,'overview',{p_school:school.a})).registered,1);
+  });
+
+  await context.test('legacy player notice blocks only new uploads and essential minutes write without analytics consent',async()=>{
+    const device=await child(config);
+    const user=okay(await device.auth.getUser(),'legacy fixture user').user.id;
+    const [player]=await sql`insert into platform_private.players(name,activated_at) values('Synthetic pre-notice',now()) returning id`;
+    const [binding]=await sql`insert into platform_private.devices(player_id,user_id,label) values(${player.id},${user},'Synthetic pre-notice device') returning id`;
+    const args={p_player:player.id,p_device:binding.id};
+    const progress={id:id(),kind:'progress',ref:'fw:hoop-dreams-1994',at:Date.now(),value:Date.now()};
+    const minute={at:Math.floor(Date.now()/60000)*60000,mask:'0100'+'0'.repeat(56)};
+    const batch={...args,p_events:[progress],p_minutes:[minute]};
+    assert.equal((await rpc(device,'context')).player.id,player.id);
+    assert.equal((await rpc(device,'privacy_device',args)).acknowledged,false);
+    const blocked=await request(device,'record',batch);
+    assert.equal(blocked.error?.message,'platform_notice');
+    assert.equal((await sql`select count(*)::int as n from platform_private.events where player_id=${player.id}`)[0].n,0);
+    assert.equal(await rpc(device,'privacy_ack',{...args,p_version:noticeVersion}),true);
+    assert.equal((await rpc(device,'privacy_device',args)).consent,null);
+    assert.equal(await rpc(device,'record',batch),true);
+    assert.equal((await sql`select count(*)::int as n from platform_private.minutes where player_id=${player.id}`)[0].n,1);
+    assert.equal((await rpc(device,'history',args)).progress[progress.ref],progress.value);
+  });
+
+  await context.test('player analytics are opt-in, versioned, scoped and separately erasable',async()=>{
+    const solo={p_player:example.id};
+    const enrolled={p_player:school.playerB.player};
+    const set=(client,player,allow,version=consentVersion)=>request(client,'privacy_consent',{
+      ...player,p_allow:allow,p_version:version,p_confirm:true,
+    });
+    const write=(consent,events)=>request(example.client,'record',{
+      ...target(example.binding),p_events:events.map(event=>({...event,consent})),p_minutes:[],
+    });
+    const feature=()=>({id:id(),kind:'feature',ref:'game:jam-arena:start',at:Date.now(),value:1});
+    const current=()=>rpc(example.client,'privacy_device',target(example.binding));
+    assert.equal((await rpc(parentA.client,'privacy_state',solo)).status,'closed');
+    assert.equal((await write(null,[feature()])).error?.message,'platform_usage_consent');
+    await denies(parentB.client,'privacy_state',solo);
+    await denies(parentB.client,'privacy_export',solo);
+    await denies(noSession,'privacy_state',solo);
+    await denies(noSession,'usage_report');
+    await denies(schoolA.client,'usage_report',{p_school:school.b});
+    await denies(schoolA.client,'usage_report',enrolled);
+    assert.ok((await set(parentB.client,solo,true)).error);
+    assert.ok((await set(example.client,solo,true)).error);
+    assert.ok((await set(admin.client,solo,true)).error);
+    assert.ok((await set(parentB.client,enrolled,true)).error);
+    assert.equal(okay(await set(schoolB.client,enrolled,true),'school consent'),true);
+    assert.equal((await rpc(parentB.client,'privacy_state',enrolled)).status,'open');
+    assert.equal((await rpc(parentB.client,'privacy_state',enrolled)).canChange,false);
+    assert.equal(okay(await set(parentA.client,solo,true),'parent consent'),true);
+    const {consent}=await current();
+    assert.ok(consent>0);
+    const recorded=feature();
+    const screen={id:id(),kind:'screen',ref:'filmler',value:9,at:Date.now()};
+    assert.equal(okay(await write(consent,[recorded,screen]),'usage'),true);
+    assert.equal(okay(await write(consent,[recorded,screen]),'usage retry'),true);
+    assert.ok((await write(consent,[{...feature(),ref:'game:synthetic-free-text:start'}])).error);
+    assert.ok((await write(consent,[{...screen,id:id(),value:61}])).error);
+    const rows=await rpc(parentA.client,'usage_report',{...solo,p_days:30});
+    assert.deepEqual(rows.features,[{ref:recorded.ref,opens:1,seconds:0}]);
+    assert.deepEqual(rows.screens,[{ref:'filmler',opens:0,seconds:9}]);
+    assert.equal(rows.anonymous,null);
+    assert.equal(rows.devices,1);
+    assert.equal(okay(await set(parentA.client,solo,false),'withdraw'),true);
+    assert.equal((await current()).consent,null);
+    assert.equal((await write(consent,[feature()])).error?.message,'platform_usage_consent');
+    assert.equal((await rpc(parentA.client,'usage_report',solo)).features[0].opens,1);
+    assert.equal(okay(await set(parentA.client,solo,true),'fresh grant'),true);
+    assert.notEqual((await current()).consent,consent);
+    assert.equal((await write(consent,[feature()])).error?.message,'platform_usage_consent');
+    await sql.unsafe("create or replace function platform_private.privacy_consent_version() returns text language sql immutable set search_path='' as $$ select 'synthetic-change'::text $$").simple();
+    try {
+      assert.equal((await rpc(parentA.client,'privacy_state',solo)).status,'renew');
+      assert.equal((await current()).consent,null);
+      assert.equal((await write(consent,[feature()])).error?.message,'platform_usage_consent');
+    } finally {
+      await sql.unsafe("create or replace function platform_private.privacy_consent_version() returns text language sql immutable set search_path='' as $$ select '2026-12-07.1'::text $$").simple();
+    }
+    const [old]=await sql`insert into platform_private.usage_events(player_id,device_id,id,kind,ref,at_ms,value) values(${example.id},${example.binding.device},${id()},'screen','home',${Date.now()-181*86400000},1) returning id`;
+    await rpc(parentA.client,'usage_report',solo);
+    assert.equal((await sql`select 1 from platform_private.usage_events where id=${old.id}`).length,0);
+    const history=await rpc(example.client,'history',target(example.binding));
+    const exported=await rpc(parentA.client,'privacy_export',solo);
+    assert.equal(exported.player.id,example.id);
+    assert.equal(exported.usage.length,2);
+    assert.equal(exported.accounts[0].email,parentA.address);
+    assert.ok(exported.notice.some(row=>row.version===noticeVersion));
+    assert.equal(await rpc(parentA.client,'privacy_purge_usage',{...solo,p_confirm:true}),2);
+    assert.equal((await current()).consent,null);
+    assert.deepEqual(await rpc(example.client,'history',target(example.binding)),history);
+    const [audit]=await sql`select actor,removed from platform_private.usage_erasures where player_id=${example.id}`;
+    assert.deepEqual({...audit},{actor:parentA.user,removed:2});
+    await denies(parentB.client,'privacy_purge_usage',{...solo,p_confirm:true});
+    const contribution={kind:'screen',ref:'ozetler',opens:2,seconds:13};
+    assert.equal(await rpc(noSession,'usage_anonymous',{p_rows:[contribution]}),true);
+    assert.ok((await request(noSession,'usage_anonymous',{p_rows:[{...contribution,kind:'feature',ref:'film:arbitrary-text:trailer'}]})).error);
+    assert.ok((await rpc(admin.client,'usage_report')).anonymous.some(row=>row.ref==='ozetler'&&row.seconds>=13));
+    assert.equal((await rpc(schoolA.client,'usage_report',{p_school:school.a})).anonymous,null);
+  });
+
+  await context.test('only a verified parent can request erasure and only Platform Admin can complete it',async()=>{
+    const deletionName='Silme provası '+nonce;
+    const testPlayer=await rpc(admin.client,'player_create',{p_name:deletionName});
+    const args={p_player:testPlayer};
+    const device=await child(config);
+    const binding=await redeem(device,await issue(admin.client,'player',args),'player');
+    const parent=await issue(admin.client,'parent',{...args,p_email:parentA.address});
+    assert.equal((await redeem(parentA.client,parent,'parent')).state,'accepted');
+    assert.equal(await rpc(device,'record',{...target(binding),p_events:[{id:id(),kind:'lesson_done',ref:'r-mini-kurallar',at:Date.now()}],
+      p_minutes:[{at:Math.floor(Date.now()/60000)*60000,mask:'1'+'0'.repeat(59)}]}),true);
+    assert.equal((await rpc(parentA.client,'skill_save',{...args,p_values:{layup:31}})).rater,1);
+    await denies(device,'privacy_request_erasure',{...args,p_confirm:true});
+    await denies(parentB.client,'privacy_request_erasure',{...args,p_confirm:true});
+    assert.equal(await rpc(parentA.client,'privacy_request_erasure',{...args,p_confirm:true}),true);
+    assert.equal(await rpc(parentA.client,'privacy_request_erasure',{...args,p_confirm:true}),true);
+    const queue=await rpc(admin.client,'privacy_erasure_list');
+    const wanted=queue.filter(row=>row.name===deletionName);
+    assert.equal(wanted.length,1);
+    await denies(parentA.client,'privacy_erase',{p_request:wanted[0].id,p_confirm:true});
+    await denies(schoolA.client,'privacy_erase',{p_request:wanted[0].id,p_confirm:true});
+    assert.ok((await request(admin.client,'privacy_erase',{p_request:wanted[0].id,p_confirm:false})).error);
+    assert.equal(await rpc(admin.client,'privacy_erase',{p_request:wanted[0].id,p_confirm:true}),true);
+    assert.equal(await rpc(admin.client,'privacy_erase',{p_request:wanted[0].id,p_confirm:true}),false);
+    await denies(device,'history',target(binding));
+    const [remaining]=await sql`select (select count(*)::int from platform_private.players where id=${testPlayer}) as player, (select count(*)::int from platform_private.events where player_id=${testPlayer}) as events, (select count(*)::int from platform_private.minutes where player_id=${testPlayer}) as minutes, (select count(*)::int from platform_private.invites where player_id=${testPlayer}) as invites`;
+    assert.deepEqual({...remaining},{player:0,events:0,minutes:0,invites:0});
+    const [audit]=await sql`select status,player_id,requested_at from platform_private.erasure_requests where id=${wanted[0].id}`;
+    assert.equal(audit.status,'completed');assert.equal(audit.player_id,null);assert.ok(audit.requested_at);
   });
 
   await context.test('retries, concurrent active seconds, school transfer and device recovery preserve progress',async()=>{
@@ -273,6 +429,7 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     solo.client=await child(config);
     solo.binding=await redeem(solo.client,await issue(admin.client,'player',{p_player:solo.id}),'player');
     const family=await adult(config,'skill-parent');
+    await rpc(family.client,'privacy_ack',{p_version:noticeVersion});
     assert.equal((await redeem(family.client,await issue(admin.client,'parent',{p_player:solo.id,p_email:family.address}),'parent')).state,'accepted');
     // Münferit oyuncu: bağlı veli puanlar, başka veli ve cihaz puanlayamaz.
     const saved=await rpc(family.client,'skill_save',{p_player:solo.id,p_values:{layup:55,passing:70},p_goals:['passing']});
@@ -330,6 +487,7 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     const args = { p_player: example.id };
     const original = await rpc(parentB.client, 'player_report', args);
     const disable = await readFile(new URL('supabase/operations/disable_platform_api.sql', root), 'utf8');
+    const grants = await sql`select format('grant execute on function %s to %I;',p.oid::regprocedure,r.rolname) as ddl from pg_proc p join pg_namespace n on n.oid=p.pronamespace cross join pg_roles r where n.nspname='public' and starts_with(p.proname,'platform_') and r.rolname in ('anon','authenticated','service_role') and has_function_privilege(r.rolname,p.oid,'execute')`;
     await sql.unsafe(disable).simple();
     await sql.unsafe(disable).simple();
 
@@ -344,7 +502,7 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
           or has_function_privilege('service_role', p.oid, 'execute'))`;
     assert.equal(permissions.callable, 0);
 
-    await applyMigrations(sql);
+    await sql.unsafe(grants.map(row=>row.ddl).join('\n')+"\nnotify pgrst, 'reload schema';").simple();
     assert.deepEqual(await rpc(parentB.client, 'player_report', args), original);
     await denies(parentA.client, 'player_report', args);
   });
@@ -394,10 +552,12 @@ test('Browser administration, player activation and parent progress', {timeout:1
     }
     await page.getByLabel('E-postadaki doğrulama kodu').fill(code);
     await page.getByRole('button',{name:'Kodu doğrula',exact:true}).click();
+    await page.getByRole('checkbox',{name:'Aydınlatma metnini okudum',exact:true}).check();
+    await page.getByRole('button',{name:'Okuma kaydını kaydet',exact:true}).click();
   };
-  const screenshot=async (page,file)=>{
+  const screenshot=async (page,file,fullPage=true)=>{
     if (process.env.PLATFORM_SCREENSHOT_DIR) {
-      await page.screenshot({path:[process.env.PLATFORM_SCREENSHOT_DIR,file].join('/'),fullPage:true});
+      await page.screenshot({path:[process.env.PLATFORM_SCREENSHOT_DIR,file].join('/'),fullPage});
     }
   };
   await login(admin.page,'admin',email('browser-admin'),true);
@@ -423,7 +583,7 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await login(parent.page,'veli',email('browser-parent'));
   await parent.page.getByLabel('Davet kodu').fill(parentCode);
   await parent.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
-  await expect(parent.page.getByRole('heading',{name:playerName,exact:true})).toBeVisible();
+  await expect(parent.page.getByRole('heading',{name:playerName,exact:true,level:1})).toBeVisible();
 
   const player=await createPage({width:393,height:852});
   // Cihazda daha önce kullanılan yerel profil (sentetik): aktarım seçeneği çıkar.
@@ -441,6 +601,8 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await expect(player.page.getByLabel('Davet kodu')).toHaveValue(playerCode);
   // Tür yanlış seçilse de oyuncu kaydı kodu kabul edilir.
   await player.page.getByLabel('Tür').selectOption('device');
+  await expect(player.page.getByRole('button',{name:'Kodu kullan',exact:true})).toBeDisabled();
+  await player.page.getByRole('checkbox',{name:/Bu çocuğun velisiyim/}).check();
   await player.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
   const importPanel=player.page.locator('[data-import]');
   await expect(importPanel.getByRole('radio',{name:/Yerel Profil/})).toBeChecked();
@@ -466,6 +628,8 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await player.page.goto(managed.href);
   const lessonTitle=await player.page.locator('main h1').innerText();
   await player.page.locator('.learn-card .btn-primary').first().waitFor();
+  // Bildirimi yayından önce görmemiş, bağlı bir cihazın sonraki açılışı.
+  await sql`delete from platform_private.device_notices where device_id in (select id from platform_private.devices where player_id=${playerId})`;
   await player.device.setOffline(true);
   const offlinePage=await player.page.reload({waitUntil:'domcontentloaded'});
   assert.ok(offlinePage?.ok() && offlinePage.fromServiceWorker());
@@ -486,6 +650,11 @@ test('Browser administration, player activation and parent progress', {timeout:1
   },'Offline completion must not already be on the server');
   await expect(player.page.getByText('Çevrimdışı çalışıyorsun.',{exact:false})).toBeVisible();
   await player.device.setOffline(false);
+  await expect(player.page.getByRole('button',{name:'Aydınlatmayı oku',exact:true})).toBeVisible();
+  assert.equal((await sql`select count(*)::int as n from platform_private.events where player_id=${playerId} and kind='lesson_done' and ref='r-mini-kurallar'`)[0].n,0);
+  await player.page.getByRole('button',{name:'Aydınlatmayı oku',exact:true}).click();
+  await player.page.getByRole('checkbox',{name:'Aydınlatma metnini okudum',exact:true}).check();
+  await player.page.getByRole('button',{name:'Okuma kaydını kaydet',exact:true}).click();
   await until(async()=>{
     const rows=await sql.unsafe("select count(*)::int as n from platform_private.events where player_id=$1 and kind='lesson_done' and ref='r-mini-kurallar'",[playerId]);
     return rows[0]?.n===1;
@@ -515,6 +684,59 @@ test('Browser administration, player activation and parent progress', {timeout:1
   },'Offline film completion must reach the existing player event stream');
   await parent.page.reload();
   await expect(parent.page.locator('.bt-metric').filter({hasText:'Tamamlanan film analizi'}).locator('strong')).toHaveText('1');
+
+  // Film listesi eski aktif zaman izin listesine dahil değildi.
+  const movies=new URL(managed); movies.hash='#/filmler';
+  await player.page.goto(movies.href);
+  const afterNavigation=Math.floor(Date.now()/1000)+1;
+  await player.page.locator('.film-filter button').nth(1).click();
+  await until(async()=>{
+    const [row]=await sql`select count(*)::int as n from platform_private.minutes m cross join generate_series(0,59) s(i) where player_id=${playerId} and m.minute_ms/1000+s.i>=${afterNavigation} and get_bit(m.active_seconds,s.i)=1`;
+    return row.n>0;
+  },'A trusted interaction in the film list must write active minutes');
+  assert.equal((await sql`select count(*)::int as n from platform_private.usage_events where player_id=${playerId}`)[0].n,0);
+
+  const allow=parent.page.getByRole('button',{name:'İzin ver',exact:true});
+  const consentDialog=parent.page.getByRole('dialog',{name:'Kullanım istatistiği için açık rıza'});
+  await expect(parent.page.locator('.privacy-status')).toContainText('Kapalı');
+  await allow.click();
+  await expect(consentDialog).toBeVisible();
+  await parent.page.keyboard.press('Tab');
+  assert.equal(await consentDialog.evaluate(node=>node.contains(document.activeElement)),true);
+  await parent.page.keyboard.press('Escape');
+  await expect(consentDialog).toBeHidden();
+  await expect(allow).toBeFocused();
+  await allow.click();
+  await consentDialog.getByRole('button',{name:'Vazgeç',exact:true}).click();
+  await expect(parent.page.locator('.privacy-status')).toContainText('Kapalı');
+  await allow.click();
+  const consentConfirm=consentDialog.getByRole('button',{name:'Onayla',exact:true});
+  await expect(consentConfirm).toBeDisabled();
+  await consentDialog.getByRole('checkbox',{name:'Okudum, onaylıyorum',exact:true}).check();
+  await expect(consentConfirm).toBeDisabled();
+  await consentDialog.locator('[data-consent-text]').evaluate(node=>{node.scrollTop=node.scrollHeight;});
+  await expect(consentConfirm).toBeEnabled();
+  await screenshot(parent.page,'07-consent-phone.png',false);
+  await consentConfirm.click();
+  await expect(parent.page.locator('.privacy-status')).toContainText('Açık');
+  await screenshot(parent.page,'08-consent-open.png',false);
+  await player.page.reload();
+  await until(async()=>{
+    const [row]=await sql`select count(*)::int as n from platform_private.usage_events where player_id=${playerId} and kind='screen' and ref='filmler'`;
+    return row.n>0;
+  },'Consented film screen must appear in the usage stream');
+  const exportReady=parent.page.waitForEvent('download');
+  await parent.page.getByRole('button',{name:'Kişisel veriyi JSON indir',exact:true}).click();
+  const exported=JSON.parse(await readFile(await (await exportReady).path(),'utf8'));
+  assert.equal(exported.player.id,playerId);
+  assert.ok(exported.usage.some(row=>row.ref==='filmler'));
+  parent.page.once('dialog',popup=>popup.accept());
+  await parent.page.getByRole('button',{name:'İzni kaldır',exact:true}).click();
+  await expect(parent.page.locator('.privacy-status')).toContainText('Kapalı');
+  parent.page.once('dialog',popup=>popup.accept());
+  await parent.page.getByRole('button',{name:'Kullanım verilerini sil',exact:true}).click();
+  await until(async()=>!(await sql`select 1 from platform_private.usage_events where player_id=${playerId}`).length,'Usage data must be removed');
+  await expect(parent.page.getByText(lessonTitle,{exact:true}).first()).toBeVisible();
 
   // Yetenek Kartı: yönetici puanlar, cihaz görür, münferit oyuncunun velisi de puanlayabilir.
   const rateSkills=async (page,values)=>{
@@ -560,6 +782,7 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await school.page.getByLabel('Davet kodu').fill(schoolCode);
   await school.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
   await school.page.getByRole('link',{name:'Oyuncular',exact:true}).click();
+  await school.page.getByRole('checkbox',{name:/Okul adına, velilere aydınlatma/}).check();
   await school.page.getByRole('button',{name:'Oyuncu kayıt daveti oluştur',exact:true}).click();
   const schoolPlayerCode=await school.page.locator('.bt-secret').innerText();
   const schoolChild=await createPage({width:393,height:852});
@@ -567,6 +790,7 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await schoolChild.page.getByLabel('Davet kodu').fill(schoolPlayerCode);
   const schoolPlayerName='Öğrenci '+nonce;
   await schoolChild.page.getByLabel('Oyuncunun adı').fill(schoolPlayerName);
+  await schoolChild.page.getByRole('checkbox',{name:/Bu çocuğun velisiyim/}).check();
   await schoolChild.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();
   await expect(schoolChild.page.getByRole('heading',{name:schoolPlayerName,exact:true})).toBeVisible();
   await school.page.reload();
@@ -594,5 +818,39 @@ test('Browser administration, player activation and parent progress', {timeout:1
   await coach.page.getByRole('button',{name:'Bu sürümü onayla',exact:true}).click();
   await expect(coach.page.getByRole('heading',{name:'Uzman onaylı',exact:true})).toBeVisible();
   await expect(coach.page.locator('.bt-review-history > li').first().getByText(coachName,{exact:true})).toBeVisible();
+
+  const unlinked=await createPage({width:390,height:844});
+  const anonymousRequests=[];
+  const anonymousEndpoint='/rest/v1/rpc/platform_usage_anonymous';
+  unlinked.page.on('request',item=>{if (item.url().endsWith(anonymousEndpoint)) anonymousRequests.push(item);});
+  await unlinked.page.goto(base);
+  await unlinked.page.getByRole('textbox').first().fill('Sentetik Adsız');
+  await unlinked.page.getByRole('button',{name:'Devam',exact:true}).click();
+  await unlinked.page.getByRole('button',{name:'Atla',exact:true}).click();
+  await unlinked.page.locator('.onboarding-actions .btn-primary').click();
+  await unlinked.page.getByRole('button',{name:'Sonra seçerim',exact:true}).click();
+  await unlinked.page.goto(base+'#/filmler');
+  await unlinked.page.locator('.film-filter button').first().click();
+  await unlinked.page.goto(base+'#/ayarlar');
+  const toggle=unlinked.page.getByRole('switch',{name:'Anonim kullanım istatistiği'});
+  await expect(toggle).not.toBeChecked();
+  assert.equal(anonymousRequests.length,0);
+  await toggle.click();
+  const anonymousDialog=unlinked.page.getByRole('dialog',{name:'Kullanım istatistiği için açık rıza'});
+  await anonymousDialog.locator('[data-consent-text]').evaluate(node=>{node.scrollTop=node.scrollHeight;});
+  await anonymousDialog.getByRole('checkbox',{name:/Veli veya yasal temsilci olarak okudum/}).check();
+  await anonymousDialog.getByRole('button',{name:'Onayla',exact:true}).click();
+  await expect(toggle).toBeChecked();
+  const contribution=unlinked.page.waitForResponse(item=>item.url().endsWith(anonymousEndpoint)&&item.ok());
+  await unlinked.page.goto(base+'#/filmler');
+  await unlinked.page.locator('.film-filter button').first().click();
+  assert.equal(await (await contribution).json(),true);
+  const sent=anonymousRequests[0];
+  assert.ok(sent);
+  assert.equal((await sent.allHeaders()).cookie,undefined);
+  for(const item of sent.postDataJSON().p_rows) assert.deepEqual(Object.keys(item).sort(),['kind','opens','ref','seconds']);
+  await unlinked.page.goto(base+'#/ayarlar');
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
   assert.deepEqual(errors,[]);
 });

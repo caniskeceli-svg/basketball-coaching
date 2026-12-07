@@ -16,6 +16,18 @@ export function supabaseConfigured(): boolean {
 
 export const syncConfigured = () => !managedWorkspace && supabaseConfigured();
 
+export async function sendAnonymousUsage(rows: readonly object[]) {
+  if (!supabaseConfigured()) return false;
+  const publicKey = key();
+  const headers: Record<string,string> = { 'Content-Type':'application/json', apikey:publicKey };
+  if (publicKey.startsWith('eyJ')) headers.Authorization = 'Bearer ' + publicKey;
+  const response = await fetch(url() + '/rest/v1/rpc/platform_usage_anonymous', {
+    method:'POST', headers, body:JSON.stringify({p_rows:rows}), credentials:'omit',
+    cache:'no-store', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000),
+  });
+  return response.ok && await response.json() === true;
+}
+
 export type FamilyFailure = 'access' | 'unavailable' | 'limited' | 'missing' | 'linked' | 'storage' | 'invalid' | 'network' | 'conflict';
 export class FamilyError extends Error {
   constructor(readonly kind: FamilyFailure) { super(kind); }

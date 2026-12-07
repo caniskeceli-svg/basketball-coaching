@@ -14,6 +14,22 @@ Dışarıya sadece `platform_*` RPC işlevleri açılır. Auth oturumu her çağ
 
 Başlangıç platform yöneticisi, doğrulanmış Auth hesabına veritabanı operatörünce atanır. Uygulama içinden yönetici rolü talep edilemez. İki yeni migration, mevcut aile şeması ve sınırlandırma yardımcılarını kullanır. [İzinler](SECURITY_AND_PRIVACY.md)
 
+## Aydınlatma, rıza ve kullanım istatistikleri
+
+`20261207000100_platform_privacy.sql` Platform tablolarına eklenir. Özel tablolar RLS ile kapalıdır. Dış erişim yalnız yetki denetimli `platform_*` işlevlerindendir.
+
+| Veri | İşlev |
+|---|---|
+| `account_notices`, `device_notices`, `school_declarations` | Okuma/deklarasyon sürümü, aktör ve zaman. Cihaz beyanı davet tüketimiyle aynı işlemde kaydolur. Aktif eski cihazın aydınlatması sonra alınabilir. Okul beyanı olmayan eski bekleyen okul oyuncusu daveti yeni kodla değiştirilir. |
+| `usage_consents` | Oyuncu başına veren/geri alan doğrulanmış hesap, rol, okul, sürüm, tarih ve karar. Son geçerli kayıt kullanımın rıza numarasıdır. Yetkisi kaybolan aktörün izin kaydı yazımı açmaz. |
+| `usage_events`, `usage_erasures` | `screen` ve `feature` ayrı tabloda. Girdi yalnız kayıtlı rota ve katalog kimliklerinden oluşur. Kimlikler oyuncu kapsamında tekildir. Silme, kullanım rızasını kapatır ve sayımı denetim kaydına yazar. |
+| `anonymous_usage` | İstanbul gününe göre rota/özellik, açılış sayısı, aktif saniye. Kimliksiz yazım tek genel kota ve istek/boyut sınırı kullanır. Okuma yalnız Platform Admin. |
+| `erasure_requests` | Doğrulanmış bağlı veli talebi, Platform Admin onayı. Silmeden sonra kişi bağlantısı kopar, tarih ve sonuç kalır. |
+
+Davet ve kayıt işlevleri mevcut yetki, kota ve birleştirme mantığını özel şemadan çağırır. `platform_record`, bağlı cihaz ve sürümlü aydınlatmayı denetledikten sonra temel olay ile dakika maskesini önceki işleyiciye aktarır. İsteğe bağlı olaylar için oyuncu başına güncel rıza numarasını ve olay sınırlarını denetler. Rıza değişikliği, kullanım silme ve yeni kayıt oyuncu başına aynı işlem kilidini kullanır. Ham kullanım satırları 180 günü geçtiğinde rapor veya dışa aktarma okunurken temizlenir. Temel `events` ve `minutes` bu temizlikten etkilenmez.
+
+Yönetici bütün oyuncuların durumuna erişebilir. Okul raporu geçerli üyeliği ve kayıt başlangıcını, veli kendi bağlı oyuncusunu kullanır. Tam JSON dışa aktarma bağlı veli ve Platform Admin ile sınırlıdır. Davet özeti ve kimlik doğrulama sırları dışa aktarılmaz. Tam silme onayı oyuncu, davet, okul ve veli bağları, cihazlar, olaylar, dakika, yetenek ve rıza geçmişini kaldırır. Başka rollerle kullanılan yetişkin Auth hesabı, yerel cihaz kopyaları ve sağlayıcı yedekleri ayrı yaşam döngüsündedir. [Veri ve aktarım kararları](DECISIONS.md#2026-12-07--aydınlatma-kullanım-rızası-ve-veri-hakları)
+
 ## Yetenek Kartı değerlendirmeleri
 
 `20261205000100_skill_assessments.sql` yeni tablo eklemez. Değerlendirmeler `platform_private.events` içinde `progress` olayıdır (`sk:r:<zaman>` değerlendiren rolü, `sk:v:<zaman>:<beceri>` puan, `sk:x:<zaman>` silme izi, `sk:g/ug:<beceri>` odak hedefi).

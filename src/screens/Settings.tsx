@@ -10,6 +10,9 @@ import { exportBackup, exportPublicPlays, MAX_BACKUP_BYTES, mergeBackupFile, par
 import { LANGS, getLang, saveLang, t } from '../i18n';
 import { familyConnection } from '../sync/client';
 import { managedWorkspace, portalUrl } from '../platform/workspace';
+import { ConsentDialog } from '../platform/PrivacyPanels';
+import { PrivacyLink } from '../legal/PrivacyNotice';
+import { anonymousUsageAvailable, anonymousUsageEnabled, setAnonymousUsage } from '../platform/usage';
 
 function downloadText(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -29,6 +32,8 @@ export function Settings() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [backups, setBackups] = useState(() => store.listBackups());
   const [backupDialog, setBackupDialog] = useState<'private' | 'public' | BackupFile | null>(null);
+  const [anonymousUsage, setAnonymous] = useState(anonymousUsageEnabled);
+  const [usageDialog, setUsageDialog] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -71,6 +76,18 @@ export function Settings() {
         <a className="btn" href={portalUrl('oyuncu')}>{t('platform.playerAccess')}</a>
         {!managedWorkspace && <a className="btn" href={portalUrl('admin')}>{t('platform.portal')}</a>}
       </div>
+      <section className="card">
+        <h2>{t('privacy.settings')}</h2>
+        <PrivacyLink/>
+        {!managedWorkspace && <p><label className="bt-check">
+          <input type="checkbox" role="switch" checked={anonymousUsage} disabled={!anonymousUsageAvailable()}
+            onChange={event=>event.target.checked?setUsageDialog(true):setAnonymous(setAnonymousUsage(false))}/>
+          {t('privacy.anonymousSetting')}
+        </label></p>}
+        {usageDialog && <ConsentDialog anonymous cancel={()=>setUsageDialog(false)} accept={()=>{
+          setAnonymous(setAnonymousUsage(true)); setUsageDialog(false);
+        }}/>}
+      </section>
 
       {profile && (
         <section className="card">

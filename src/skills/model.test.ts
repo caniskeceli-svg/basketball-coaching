@@ -76,7 +76,7 @@ describe('Yetenek kartı modeli', () => {
 
   it('sunucudaki beceri listesi uygulamayla aynı', () => {
     const dir = join(__dirname, '../../supabase/migrations');
-    const file = readdirSync(dir).sort().filter((f) => readFileSync(join(dir, f), 'utf8').includes('platform_private.skill_ids()\nreturns')).at(-1)!;
+    const file = readdirSync(dir).sort().filter((f) => /platform_private\.skill_ids\(\)\r?\nreturns/.test(readFileSync(join(dir, f), 'utf8'))).at(-1)!;
     const sql = readFileSync(join(dir, file), 'utf8');
     const list = /select array\[([^\]]+)\]/.exec(sql)![1]!.match(/'([A-Za-z]+)'/g)!.map((x) => x.slice(1, -1));
     expect(list).toEqual(SKILL_IDS);

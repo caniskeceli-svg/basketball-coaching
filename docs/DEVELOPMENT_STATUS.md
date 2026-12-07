@@ -1,5 +1,11 @@
 # Geliştirme Durumu
 
+## 2026-12-07 · Codex · KVKK ve kullanım istatistikleri
+
+Çalışma dalı `codex/kvkk-onay-analitik`. Canlı taban `59ea174`. Aydınlatma, çocuk başına isteğe bağlı rıza, kapsamlı kullanım raporları, kişisel veri dışa aktarma ve yönetici onaylı silme ayrı sentetik ortamda geliştirildi. Bağlı cihazların yerel ilerlemesi ve mevcut eşitleme kuyruğu korunur. Film ve maç özeti rotalarında etkin dakika sayımı eklendi. Hukuki metin ve üretim geçişi ayrı değerlendirme bekler. [Devir kaydı](HANDOVER.md) · [Canlı Pages](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47758185183)
+
+1.031 Vitest, 62 Playwright ve izole native Supabase’de 15 Platform ile 12 aile testi geçti. Karşı cihaz profiline ait 6 Playwright koşulu atlandı. PWA güncellemesi ve geri dönüş sentetik v1/v2 verisini korudu. [Testler ve kapsam](HANDOVER.md)
+
 ## 2026-12-07 · Claude Code · Canlı `1ca331d`, Codex'e devir
 
 Canlıda: dinamik Maç Özetleri (Edge Function `highlights`), film izleme işareti ve sıkı liste, Maça Hazırlan seviye düzeltmesi, davet türü otomatik denemesi, davet paylaşımında kod, PWA güncelleme denetimi. Vitest 1021/1021; Playwright tam koşu 55 geçti/5 atlandı (`c4dbc59`), sonraki değişikliklerde ilgili e2e'ler geçti; platform sunucu testi 11/11 (`ea65668` öncesi değişiklikle). Sıradaki iş Codex'te: KVKK onay altyapısı ve veli onaylı kullanım analitiği. [Devir kaydı](HANDOVER.md)

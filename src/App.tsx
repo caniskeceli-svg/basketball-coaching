@@ -13,6 +13,7 @@ import { t } from './i18n';
 import { Loading } from './components/Loading';
 import { PwaUpdateNotice } from './components/PwaUpdateNotice';
 import { managedPlayer, managedWorkspace, portalUrl } from './platform/workspace';
+import { ActivityMeter } from './platform/ActivityMeter';
 
 const TacticsLab = lazy(() => import('./screens/TacticsLab').then((m) => ({ default: m.TacticsLab })));
 const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })));
@@ -53,6 +54,7 @@ const WhoIsPlaying = lazy(() => import('./screens/WhoIsPlaying').then((m) => ({ 
 const FamilyJoin = lazy(() => import('./screens/FamilyJoin').then((m) => ({ default: m.FamilyJoin })));
 const PlatformPortal = lazy(() => import('./platform/Portal').then(m => ({ default: m.PlatformPortal })));
 const PlayerSync = lazy(() => import('./platform/PlayerSync').then(m => ({ default: m.PlayerSync })));
+const PrivacyPage = lazy(() => import('./legal/PrivacyNotice').then(m => ({ default: m.PrivacyPage })));
 
 function screenFor(route: string[]): ReactNode {
   const [a, b, c] = route;
@@ -147,6 +149,7 @@ function AppRoutes() {
     document.title = t('app.name');
   }, [settings.theme]);
   useSyncEngine(route[0] !== 'platform');
+  if (route[0] === 'gizlilik') return <PrivacyPage/>;
   if (route[0] === 'platform') return <PlatformPortal route={route.slice(1)} />;
   if (managedWorkspace && (!managedPlayer || !profile)) {
     return <div className="page center"><a className="btn btn-big" href={portalUrl('oyuncu')}>{t('platform.playerAccess')}</a></div>;
@@ -192,7 +195,8 @@ function AppRoutes() {
         </div>
       )}
       {writeFailed && <div className="banner banner-warn" role="alert">{t('data.writeFailed')}</div>}
-      {managedWorkspace && <Suspense fallback={null}><PlayerSync section={route[0]}/></Suspense>}
+      <ActivityMeter section={route[0]}/>
+      {managedWorkspace && <Suspense fallback={null}><PlayerSync/></Suspense>}
       <main><Suspense fallback={<Loading />}>{screenFor(route)}</Suspense></main>
       <nav className="bottomnav">
         <a href={href()} className={route.length === 0 ? 'active' : ''} aria-current={route.length === 0 ? 'page' : undefined}>

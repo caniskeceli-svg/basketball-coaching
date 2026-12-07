@@ -5,6 +5,7 @@ import { Icon, type IconName } from '../components/Icon';
 import { getLang, t, type TKey } from '../i18n';
 import { href } from '../lib/router';
 import { platform, portalAuth, PortalError, type PortalActor } from './api';
+import { PrivacyLink } from '../legal/PrivacyNotice';
 
 export const ui = (key: string, params?: Record<string,string | number>) => t(('platform.' + key) as TKey, params);
 export const number = (n: number) => new Intl.NumberFormat(getLang()).format(n);
@@ -119,6 +120,7 @@ export function Workspace({ role, links, children, footer, menu }: { role: strin
           <Icon name={link.icon} size={18} />{link.label}
         </a>)}
       </nav>
+      <p className="bt-side-footer"><PrivacyLink platform/></p>
       {footer && <div className="bt-side-footer">{footer}</div>}
     </aside>
     <main className="bt-content">{children}</main>

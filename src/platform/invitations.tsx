@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { z } from 'zod';
 import { accessSchema, clearLinkedInvite, inviteLink, inviteSchema, issuedSchema, linkedInvite, pageSchema, platform, PortalError, redeemedSchema, type InviteKind, type Issued, type PortalActor } from './api';
 import { dateTime, Empty, Feedback, Mark, Pager, Panel, Request, ui, useAction, useResource } from './ui';
+import { NOTICE_VERSION } from '../legal/privacy';
+import { t } from '../i18n';
 
 const labels: Record<InviteKind, string> = { player:'issuePlayer', parent:'issueParent', device:'issueDevice', school_admin:'issueSchool' };
 const invitePage = pageSchema(inviteSchema);
@@ -12,16 +14,24 @@ const inviteMessage = (kind: InviteKind, code: string) =>
 
 export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: { kind: InviteKind; player?: string; school?: string; onChange?: () => void; actor?: PortalActor }) {
   const [email,setEmail] = useState('');
+  const [declared,setDeclared] = useState(false);
   const [issued,setIssued] = useState<Issued>();
   const action = useAction();
   const addressRequired = kind==='parent' || kind==='school_admin';
+  const schoolPlayer = kind==='player' && !!school;
   return <div className="bt-invitation">
     <form className="bt-form bt-inline" onSubmit={event => action.submit(event,async () => {
-      const result=await platform('invite_issue',issuedSchema,{p_kind:kind,p_player:player,p_school:school,p_email:addressRequired?email:undefined},actor);
-      setIssued(result); setEmail(''); onChange?.();
+      if (schoolPlayer && !declared) return;
+      const result=await platform('invite_issue',issuedSchema,{
+        p_kind:kind,p_player:player,p_school:school,p_email:addressRequired?email:undefined,
+        p_notice:schoolPlayer?NOTICE_VERSION:undefined,p_school_declared:schoolPlayer?declared:undefined,
+      },actor);
+      setIssued(result); setEmail(''); setDeclared(false); onChange?.();
     })}>
       {addressRequired && <label>{ui('recipient')}<input type="email" required maxLength={254} value={email} onChange={event=>setEmail(event.target.value)} /></label>}
-      <button className="bt-button bt-primary" disabled={action.busy}>{ui(labels[kind])}</button>
+      {schoolPlayer && <label className="bt-check"><input type="checkbox" checked={declared} required
+        onChange={event=>setDeclared(event.target.checked)}/>{t('privacy.schoolDeclaration')}</label>}
+      <button className="bt-button bt-primary" disabled={action.busy||(schoolPlayer&&!declared)}>{ui(labels[kind])}</button>
     </form>
     {issued && <div className="bt-code" aria-label={ui('inviteCode')}>
       <output className="bt-secret">{issued.code}</output>

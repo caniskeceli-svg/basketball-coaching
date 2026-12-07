@@ -82,7 +82,8 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 
 ## Gizlilik ve analitik (6 Aralık 2026)
 
-- [ ] KVKK onay altyapısı (kayıtta aydınlatma, veli onayı, veli panelinde çocuk başına İzin ver/İzni kaldır), veli onaylı kullanım analitiği, veri dışa aktarma/silme (Codex, `codex/kvkk-onay-analitik`).
-- [ ] Aktif süre (`platform_private.minutes`) canlıda iki etkin oyuncuda 0; kullanım sonrası doğrula, gerekirse düzelt.
-- [ ] KVKK: yurt dışı aktarım standart sözleşmesi ve Kurul bildirimi (Supabase Tokyo), VERBİS, okul veri işleme sözleşmesi — avukat incelemesi.
+- [x] Kayıtta sürümlü aydınlatma, veli/okul beyanı, çocuk başına ayrı rıza ve geri alma, kapsamlı kullanım raporu, veri dışa aktarma ve silme akışları geliştirme dalında. [Karar](DECISIONS.md#2026-12-07--aydınlatma-kullanım-rızası-ve-veri-hakları)
+- [x] Film ve Maç Özetleri gibi eski sayaç listesinde dışarıda kalan rotalarda etkin dakika üretimini düzelt. Sentetik tarayıcıda gerçek ölçümle denetle.
+- [ ] Üretim onayı sonrası etkin dakika ve bekleyen aydınlatma akışını gerçek cihazda doğrula. Üretim veritabanı değişikliğini ve Pages yayınını ayrı onayla uygula.
+- [ ] KVKK hukuk incelemesi. Veri sorumlusu ve başvuru alanları, saklama süreleri, veli ilişkisinin kanıtı, okul veri işleme sözleşmesi, VERBİS ve Tokyo aktarım dayanağı. Standart sözleşme seçilirse Kurum bildirimini takip et.
 - [ ] Maç Özetleri: EuroLeague ve beIN videolarının Türkiye'deki cihazda sayfada oynadığını doğrula; oynamıyorsa o ligi doğrudan YouTube'da aç.

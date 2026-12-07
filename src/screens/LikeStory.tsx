@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { collectFeature } from '../platform/usage';
 import { Celebration } from '../components/Celebration';
 import { FUNDER_STORY, LIKE_STORY, storyPassed, type Story } from '../games/likeStory';
 import { useAppState } from '../state/AppState';
@@ -102,6 +103,7 @@ export function StoryChapter({ story, index }: { story: Story; index: number }) 
   const P = story.i18n;
   const k = `${P}.ch.${ch.key}`;
   const last = index === story.chapters.length - 1;
+  const play = () => { collectFeature('game:'+story.gameId+':start'); setPhase('play'); };
   return (
     <div className={`page page-player like story-${story.id}`}>
       <div className="title-row">
@@ -114,7 +116,7 @@ export function StoryChapter({ story, index }: { story: Story; index: number }) 
         <div className="card story-card">
           <p className="story-text">{tDyn(`${k}.story`, { name })}</p>
           <p className="hint"><b>{t('like.goal')}</b> {tDyn(`${k}.goal`)}</p>
-          <button className="btn btn-primary btn-big" onClick={() => setPhase('play')}>{t('games.start')}</button>
+          <button className="btn btn-primary btn-big" onClick={play}>{t('games.start')}</button>
         </div>
       )}
       {phase === 'play' && (
@@ -123,6 +125,7 @@ export function StoryChapter({ story, index }: { story: Story; index: number }) 
           story={story}
           index={index}
           onDone={(s) => {
+            collectFeature('game:'+story.gameId+':finish');
             setScore(s);
             const ok = storyPassed(story, index, s);
             if (ok) recordGame(story.gameId, index + 1);
@@ -146,7 +149,7 @@ export function StoryChapter({ story, index }: { story: Story; index: number }) 
           <p className="big-score">{t('like.almost')}</p>
           <p>{t('like.score', { n: score, goal: ch.goal })}</p>
           <div className="btn-row">
-            <button className="btn btn-primary btn-big" onClick={() => { setRound(round + 1); setPhase('play'); }}>{t('games.again')}</button>
+            <button className="btn btn-primary btn-big" onClick={() => { setRound(round + 1); play(); }}>{t('games.again')}</button>
             <a className="btn btn-big" href={href(story.route)}>{t('like.map')}</a>
           </div>
         </div>

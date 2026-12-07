@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { FILMS, familyFriendly, isWatched, trailerUrl, watchEntry, type Film } from '../films/data';
+import { FILMS, familyFriendly, filmId, isWatched, trailerUrl, watchEntry, type Film } from '../films/data';
 import { useAppState } from '../state/AppState';
 import { t, tDyn } from '../i18n';
+import { collectFeature } from '../platform/usage';
 
 type Filter = 'all' | 'family' | 'doc' | 'todo' | 'seen';
 const FILTERS: Filter[] = ['all', 'family', 'doc', 'todo', 'seen'];
@@ -50,7 +51,8 @@ export function Films() {
               <span className="film-desc">{f.desc}</span>
             </div>
             <div className="film-actions">
-              <a className="film-trailer" href={trailerUrl(f)} target="_blank" rel="noopener noreferrer" aria-label={t('films.trailerOf', { title: f.title })}>
+              <a className="film-trailer" href={trailerUrl(f)} target="_blank" rel="noopener noreferrer"
+                onClick={()=>collectFeature('film:'+filmId(f)+':trailer')} aria-label={t('films.trailerOf', { title: f.title })}>
                 <span className="video-play" aria-hidden="true" />
               </a>
               {profile && (

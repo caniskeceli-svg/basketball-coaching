@@ -866,3 +866,24 @@ button.tile { font: inherit; text-align: left; cursor: pointer; color: inherit; 
 .hl-meta a { color: var(--primary); font-weight: 700; }
 .hl-panel > .btn { margin-top: 10px; text-decoration: none; display: inline-flex; gap: 6px; }
 .hl-tips ul { margin: 6px 0 0; padding-left: 20px; }
+.privacy-page { max-width: 48rem; }
+.privacy-notice { margin: .8rem 0; overflow-wrap: anywhere; }
+.privacy-notice > div + div { margin-top: .85rem; }
+.privacy-notice dt { font-weight: 700; }
+.privacy-notice dd { margin: .25rem 0 0; }
+.privacy-scroll {
+  max-height: min(34svh, 15rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .6rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+.privacy-form { display: grid; gap: .8rem; min-width: 0; }
+.privacy-form label, .privacy-disclosure summary { cursor: pointer; }
+.privacy-disclosure summary { padding-block: .65rem; font-weight: 700; }
+.privacy-consent-text p { margin: .5rem 0 .85rem; }
+.privacy-players, .privacy-metrics { display: grid; gap: .85rem; min-width: 0; }
+.privacy-metrics { grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+.privacy-status { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }

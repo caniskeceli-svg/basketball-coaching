@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { sessionClient, supabaseConfigured } from '../sync/auth';
 
 export type PortalActor = 'adult' | 'player';
-export type PortalErrorKind = 'access' | 'invalid' | 'duplicate' | 'network' | 'limited' | 'unavailable';
+export type PortalErrorKind = 'access' | 'invalid' | 'duplicate' | 'network' | 'limited' | 'unavailable' | 'notice' | 'consent' | 'school_notice';
 export class PortalError extends Error {
   constructor(readonly kind: PortalErrorKind) { super(kind); }
 }
@@ -12,8 +12,10 @@ const key = (actor: PortalActor) => 'basket-taktik-platform.auth.' + actor;
 const client = (actor: PortalActor) => sessionClient(key(actor));
 export const portalConfigured = supabaseConfigured;
 
-function fail(error: { code?: string; status?: number }, status?: number): never {
+function fail(error: { code?: string; status?: number; message?: string }, status?: number): never {
   const http = status ?? error.status;
+  if (error.message === 'platform_notice') throw new PortalError('notice');
+  if (error.message === 'platform_usage_consent') throw new PortalError('consent');
   if (error.code === '42501' || http === 401 || http === 403) throw new PortalError('access');
   if (error.code === '23505') throw new PortalError('duplicate');
   if (error.code?.startsWith('22') || error.code?.startsWith('23')) throw new PortalError('invalid');
@@ -85,7 +87,7 @@ export const inviteSchema = z.object({
   player: z.string().nullable(), school: z.string().nullable(),
 });
 export const issuedSchema = z.object({ id, code: z.string(), expiresAt: z.string() });
-export const redeemedSchema = z.object({ state: z.enum(['accepted','unavailable','linked','name']) });
+export const redeemedSchema = z.object({ state: z.enum(['accepted','unavailable','linked','name','notice','school_notice']) });
 export const contextSchema = z.object({
   admin: z.boolean(), verified: z.boolean(), schools: z.array(identity), children: z.array(identity),
   player: identity.extend({ device: id }).nullable(),

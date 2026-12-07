@@ -4,47 +4,17 @@ import * as store from '../state/store';
 import { mergeAnswers } from '../stats/answers';
 import { t, tDyn } from '../i18n';
 import { historySchema, platform, PortalError, type History } from './api';
-import { acknowledged, batchPayload, nextBatch, OUTBOX_EVENT, outboxSaveFailed, recordActiveSecond } from './outbox';
+import { acknowledged, batchPayload, isUsage, nextBatch, OUTBOX_EVENT, outboxSaveFailed } from './outbox';
 import { managedPlayer, portalUrl } from './workspace';
-import { gameActivity } from '../gamecenter/activity';
 import { mergeServerGames } from '../gamecenter/progress';
+import { privacyDevice } from './privacyApi';
+import { updateUsageConsent } from './usage';
+import { NoticeReceipt } from './PrivacyPanels';
+import { Modal } from '../components/Modal';
 
 type Status = 'ok' | 'offline' | 'error' | 'access';
-const measuredRoutes = new Set(['ogren', 'iq', 'quiz', 'oyunlar', 'izle', 'mac', 'senaryo', 'pozisyonlar', 'ciz', 'sozluk']);
-
-function useActiveSeconds(section: string | undefined) {
-  useEffect(() => {
-    if (!managedPlayer || !section || !measuredRoutes.has(section)) return;
-    let lastAction = Number.NEGATIVE_INFINITY;
-    let previousTick = performance.now();
-    let counted = -1;
-    const interact = (event: Event) => { if (event.isTrusted) lastAction = performance.now(); };
-    const reset = () => { if (document.hidden) lastAction = Number.NEGATIVE_INFINITY; };
-    window.addEventListener('pointerdown', interact);
-    window.addEventListener('keydown', interact);
-    document.addEventListener('visibilitychange', reset);
-    const timer = window.setInterval(() => {
-      const now = performance.now();
-      const elapsed = now - previousTick;
-      previousTick = now;
-      const seconds = Math.floor(Date.now() / 1000);
-      // Duraklatılmış oyun aktif süre sayılmaz; oynanan oyun etkileşim beklemeden sayılır.
-      const playing = gameActivity();
-      if (!document.hidden && elapsed < 1600 && playing !== 'paused' && (playing === 'running' || now - lastAction <= 60_000) && counted !== seconds) {
-        counted = seconds;
-        recordActiveSecond(seconds);
-      }
-    }, 1000);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('pointerdown', interact);
-      window.removeEventListener('keydown', interact);
-      document.removeEventListener('visibilitychange', reset);
-    };
-  }, [section]);
-}
-
 const HISTORY_REFRESH_MS = 60_000;
+const PRIVACY_REFRESH_MS = 10_000;
 
 function mergeHistory(history: History, id: string) {
   store.update(data => {
@@ -68,14 +38,19 @@ function mergeHistory(history: History, id: string) {
   });
 }
 
-export function PlayerSync({ section }: { section: string | undefined }) {
+export function PlayerSync() {
   const [status, setStatus] = useState<Status>('ok');
-  useActiveSeconds(section);
+  const [notice, setNotice] = useState(false);
+  const [dialog, setDialog] = useState(false);
+  const [revision, setRevision] = useState(0);
   useEffect(() => {
     const binding = managedPlayer;
     if (!binding) return;
     let pending = false;
     let fetched = 0;
+    let checked = 0;
+    let consent: number | null = null;
+    let read = false;
     let disposed = false;
     let scheduled = 0;
     const controller = new AbortController();
@@ -85,14 +60,39 @@ export function PlayerSync({ section }: { section: string | undefined }) {
       if (pending || disposed || !navigator.onLine) return;
       pending = true;
       try {
+        if (Date.now() - checked >= PRIVACY_REFRESH_MS) {
+          const privacy = await platform('privacy_device',privacyDevice,target,'player',controller.signal);
+          if (disposed) return;
+          checked = Date.now();
+          read = privacy.acknowledged;
+          consent = read ? privacy.consent : null;
+          updateUsageConsent(privacy);
+          setNotice(!read);
+        }
         let changed = false;
-        for (let page = 0; page < 8; page++) {
+        for (let page = 0; read && page < 8; page++) {
           const entries = await nextBatch(binding.id);
           if (!entries.length || disposed) break;
-          const accepted = await platform('record', z.boolean(), { ...target, ...batchPayload(entries) }, 'player', controller.signal);
-          if (!accepted) break;
-          await acknowledged(entries);
-          changed ||= entries.some(entry => 'event' in entry);
+          const required = entries.filter(entry => !isUsage(entry));
+          if (required.length) {
+            if (!await platform('record',z.boolean(),{ ...target,...batchPayload(required) },'player',controller.signal)) break;
+            await acknowledged(required);
+            changed ||= required.some(entry => 'event' in entry);
+          }
+          const optional = entries.filter(isUsage);
+          const acceptedEpoch = optional.filter(entry => consent !== null && entry.event.consent === consent);
+          if (acceptedEpoch.length) {
+            try {
+              if (!await platform('record',z.boolean(),{ ...target,...batchPayload(acceptedEpoch) },'player',controller.signal)) break;
+            } catch (error) {
+              // Eski rıza ile bekleyen istatistikler, temel ilerleme kuyruğunu engellemez.
+              if (!(error instanceof PortalError && (error.kind === 'consent' || error.kind === 'invalid'))) throw error;
+              updateUsageConsent();
+              consent = null;
+              checked = 0;
+            }
+          }
+          if (optional.length) await acknowledged(optional);
         }
         // Yetkili hesapların sunucuda yazdığı kayıtlar (ör. Yetenek Kartı) için ara sıra yeniden okunur.
         if ((changed || Date.now() - fetched > HISTORY_REFRESH_MS) && !disposed) {
@@ -102,35 +102,51 @@ export function PlayerSync({ section }: { section: string | undefined }) {
         }
         if (!disposed) setStatus('ok');
       } catch (error) {
-        if (!disposed) setStatus(error instanceof PortalError && error.kind === 'access' ? 'access' : 'error');
+        if (!disposed) {
+          updateUsageConsent();
+          checked = 0;
+          if (error instanceof PortalError && error.kind === 'notice') setNotice(true);
+          else setStatus(error instanceof PortalError && error.kind === 'access' ? 'access' : 'error');
+        }
       } finally {
         pending = false;
       }
     };
     const trigger = () => {
-      if (!scheduled) scheduled = window.setTimeout(() => { scheduled = 0; void run(); }, 1500);
+      if (!scheduled) scheduled = window.setTimeout(() => { scheduled = 0; void run(); }, 2500);
     };
-    const offline = () => setStatus('offline');
-    const visible = () => { if (document.visibilityState === 'visible') trigger(); };
+    const online = () => { checked = 0; trigger(); };
+    const offline = () => { updateUsageConsent(); checked = 0; setStatus('offline'); };
+    const visible = () => { if (document.visibilityState === 'visible') online(); };
     document.addEventListener('visibilitychange', visible);
     window.addEventListener(OUTBOX_EVENT, trigger);
-    window.addEventListener('online', trigger);
+    window.addEventListener('online', online);
     window.addEventListener('offline', offline);
-    const timer = window.setInterval(trigger, 15_000);
-    if (navigator.onLine) trigger();
+    const timer = window.setInterval(trigger,PRIVACY_REFRESH_MS);
+    if (navigator.onLine) void run();
     else offline();
     return () => {
       disposed = true;
       controller.abort();
+      updateUsageConsent();
       window.clearInterval(timer);
       window.clearTimeout(scheduled);
       window.removeEventListener(OUTBOX_EVENT, trigger);
-      window.removeEventListener('online', trigger);
+      window.removeEventListener('online', online);
       window.removeEventListener('offline', offline);
       document.removeEventListener('visibilitychange', visible);
     };
-  }, []);
-  if (status === 'ok') return null;
-  return <p className="banner banner-warn" role="status">{tDyn('platform.sync.' + status)}
-    {status === 'access' && <> <a href={portalUrl('oyuncu')}>{t('platform.playerAccess')}</a></>}</p>;
+  }, [revision]);
+  return <>
+    {notice && <aside className="banner banner-warn">
+      <span>{t('privacy.queueNotice')}</span> <button className="btn" onClick={()=>setDialog(true)}>{t('privacy.readAction')}</button>
+    </aside>}
+    {dialog && managedPlayer && <Modal title={t('privacy.title')} onClose={()=>setDialog(false)}>
+      <NoticeReceipt player={managedPlayer.id} device={managedPlayer.device} done={()=>{
+        setDialog(false); setNotice(false); setRevision(value=>value+1);
+      }}/>
+    </Modal>}
+    {status !== 'ok' && <p className="banner banner-warn" role="status">{tDyn('platform.sync.' + status)}
+      {status === 'access' && <> <a href={portalUrl('oyuncu')}>{t('platform.playerAccess')}</a></>}</p>}
+  </>;
 }

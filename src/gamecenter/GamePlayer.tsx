@@ -9,6 +9,7 @@ import { gameStats, type ApplyResult } from './progress';
 import { setGameActivity } from './activity';
 import { sfx } from './sfx';
 import { Stage } from './Stage';
+import { collectFeature } from '../platform/usage';
 import type { Difficulty, GameModule, GameOutcome, HudItem } from './types';
 
 const PREF = 'basket-taktik.gc.pref.';
@@ -92,6 +93,7 @@ function Player({ entry }: { entry: CatalogEntry }) {
 
   const start = () => {
     sfx.unlock();
+    collectFeature('game:'+entry.id+':start');
     savePref(entry.id, pref);
     active.current = 0;
     session.current = newSession();
@@ -104,6 +106,7 @@ function Player({ entry }: { entry: CatalogEntry }) {
     const applied = recordGameSession(entry.id, {
       id: session.current, outcome, difficulty: pref.difficulty, activeSeconds: active.current, at: Date.now(), categories: entry.categories,
     }, categoriesOf, entry.legacy?.gameId);
+    if (applied) collectFeature('game:'+entry.id+':finish');
     sfx.play(outcome.won === false ? 'lose' : 'win');
     setResult({ outcome, applied });
     setPhase('done');
