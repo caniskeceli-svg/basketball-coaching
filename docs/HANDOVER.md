@@ -1,5 +1,12 @@
 # Devir Kaydı
 
+## 7 Aralık 2026 · Codex · KVKK öz denetimi ve yayın hazırlığı
+
+- **Başlangıç** Uzak ve yerel `main` ile canlı Pages `59ea174`. Aday `b3ff8c0`, çalışma ağacı temiz ve aday `main`den iki commit öndeydi.
+- **Düzeltmeler** Migration güvenli tekrar, iki şema arasında sınırlı eski istemci uyumu, adayın eski sunucuda temel akışa dönüşü, okul dönemine bağlı kullanım silme ve yetişkin makbuzunda tek durum isteği. İki sentetik mevcut cihazın bekleyen ilerlemesi ayrı okuma kayıtlarından sonra eşitlendi.
+- **Testler** 1.031 Vitest, 62 Playwright, 17 native Platform, 12 native aile, iki gerçek paketle geçiş, sıfır uyarılı ESLint, tip ve üretim derlemesi, PWA güncelleme ve geri dönüş geçti. Playwright’ta karşı cihaz profiline ait 6 koşul atlandı. Üretim yedeği, hosted Advisor ve fiziksel telefon bu denetimde prova edilmedi. [A–F kanıtları ve yayın planı](RELEASE_PRIVACY.md)
+- **Yayın kapısı** Önce onaylı metin ve doğrulanmış üretim yedeği. Ardından ayrı izinle yalnız KVKK migration’ı, salt okunur kontrol ve ayrıca onaylı Pages yayını. Migration, main ve dağıtım için bu oturumda üretim değişikliği yapılmadı.
+
 ## 7 Aralık 2026 · Codex · Veli davetinin e-posta metni
 
 - **Değişiklik** `7f2074e` üzerine veli davetinin Türkçe ve İngilizce paylaşım metni güncellendi. Bağlantının hemen altındaki bağımsız satırda, ana ekran uygulamasına yapıştırılacak kod var. Mevcut kopyalama ve paylaşma düğmeleri aynı veli daveti metnini kullanır.

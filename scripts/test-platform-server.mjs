@@ -70,6 +70,33 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
   const school={};
   const example={};
 
+  await context.test('privacy tables have RLS and new public RPCs have only the required grants',async()=>{
+    const tables=await sql`select c.relname,c.relrowsecurity as rls,
+      exists (select 1 from pg_roles r where r.rolname in ('anon','authenticated','service_role')
+        and has_table_privilege(r.oid,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) as granted
+      from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='platform_private'
+      and c.relname in ('account_notices','device_notices','school_declarations','usage_consents','usage_events',
+        'usage_erasures','anonymous_usage','erasure_requests')`;
+    assert.equal(tables.length,8);
+    assert.ok(tables.every(table=>table.rls&&!table.granted));
+    const endpoints=await sql`select p.proname,p.prosecdef as definer, 'search_path=""'=any(p.proconfig) as pinned,
+      has_function_privilege('anon',p.oid,'EXECUTE') as anon,
+      has_function_privilege('authenticated',p.oid,'EXECUTE') as signed_in,
+      has_function_privilege('service_role',p.oid,'EXECUTE') as service
+      from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public'
+      and (p.proname like 'platform_privacy_%' or p.proname in
+        ('platform_record','platform_invite_issue','platform_invite_redeem','platform_usage_report','platform_usage_anonymous'))`;
+    assert.equal(endpoints.length,16);
+    for (const endpoint of endpoints) {
+      const isAvailability=endpoint.proname==='platform_privacy_available';
+      assert.equal(endpoint.definer,!isAvailability,endpoint.proname);
+      assert.ok(endpoint.pinned && endpoint.signed_in && !endpoint.service,endpoint.proname);
+      assert.equal(endpoint.anon,isAvailability||endpoint.proname==='platform_usage_anonymous',endpoint.proname);
+    }
+    assert.equal(await rpc(noSession,'privacy_available'),true);
+    await denies(noSession,'privacy_account');
+  });
+
   await context.test('verified adult notice stores the exact version; acknowledgement grants no analytics rights',async()=>{
     for(const account of [admin,schoolA,schoolB,parentA,parentB]) {
       assert.equal(await rpc(account.client,'privacy_account'),false);
@@ -302,6 +329,20 @@ test('Platform with native Supabase Auth, Data API and PostgreSQL', {timeout:150
     assert.ok((await request(noSession,'usage_anonymous',{p_rows:[{...contribution,kind:'feature',ref:'film:arbitrary-text:trailer'}]})).error);
     assert.ok((await rpc(admin.client,'usage_report')).anonymous.some(row=>row.ref==='ozetler'&&row.seconds>=13));
     assert.equal((await rpc(schoolA.client,'usage_report',{p_school:school.a})).anonymous,null);
+  });
+
+  await context.test('school usage erasure is limited to its current enrollment period',async()=>{
+    const player=school.playerB;
+    const past=id(),current=id();
+    const now=Date.now();
+    await sql`insert into platform_private.usage_events(player_id,device_id,id,kind,ref,at_ms,value)
+      values(${player.player},${player.device},${past},'screen','filmler',${now-86400000},7),
+        (${player.player},${player.device},${current},'screen','filmler',${now},9)`;
+    const args={p_player:player.player,p_confirm:true};
+    await denies(schoolA.client,'privacy_purge_usage',args);
+    assert.equal(await rpc(schoolB.client,'privacy_purge_usage',args),1);
+    assert.deepEqual((await sql`select id from platform_private.usage_events where player_id=${player.player}`).map(row=>row.id),[past]);
+    assert.equal((await rpc(parentB.client,'privacy_state',{p_player:player.player})).status,'closed');
   });
 
   await context.test('only a verified parent can request erasure and only Platform Admin can complete it',async()=>{

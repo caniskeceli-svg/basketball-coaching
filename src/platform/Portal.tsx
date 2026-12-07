@@ -12,12 +12,14 @@ import { z } from 'zod';
 import { NOTICE_VERSION } from '../legal/privacy';
 import { PrivacyLink, PrivacyPage } from '../legal/PrivacyNotice';
 import { NoticeDisclosure, NoticeReceipt, PlayerPrivacy } from './PrivacyPanels';
+import { PrivacyBackend, privacyAvailable, usePrivacyBackend } from './privacyApi';
 import { UsageReport } from './UsageReport';
 import { useAppState } from '../state/AppState';
 import { buildImport, importedFrom, importSummary, stageImport } from './importLocal';
 import './portal.css';
 
 const AcademyReview = lazy(() => import('./academyReview').then((m) => ({ default: m.AcademyReview })));
+const noticeRead = z.boolean();
 
 type Mode = 'admin' | 'okul' | 'veli' | 'oyuncu' | 'inceleme';
 const modes: Mode[] = ['admin','okul','veli','oyuncu','inceleme'];
@@ -51,6 +53,7 @@ function LoginFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
 }
 
 function AdultLogin({ mode }: { mode: Exclude<Mode,'oyuncu'> }) {
+  const privacy = usePrivacyBackend();
   const [email,setEmail]=useState('');
   const [otp,setOtp]=useState('');
   const [password,setPassword]=useState('');
@@ -60,7 +63,7 @@ function AdultLogin({ mode }: { mode: Exclude<Mode,'oyuncu'> }) {
   return <LoginFrame mode={mode}>
     <h2>{ui('login')}</h2>
     <p className="bt-caption">{ui('loginText')}</p>
-    <NoticeDisclosure/>
+    {privacy && <NoticeDisclosure/>}
     <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
       if (testLogin) await portalAuth.testPassword(email,password);
       else if (verify) await portalAuth.verify(email,otp);
@@ -92,6 +95,7 @@ function Exit({ player = false }: { player?: boolean }) {
 }
 
 function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: boolean }) {
+  const privacy = usePrivacyBackend();
   const [kind,setKind]=useState<'player'|'device'>(()=>linkedInvite()?.device ? 'device' : 'player');
   const [code,setCode]=useState(()=>linkedInvite()?.code ?? '');
   const [name,setName]=useState('');
@@ -102,10 +106,11 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
   return <LoginFrame mode="oyuncu">
     <h2>{ui('playerAccess')}</h2>
     <form className="bt-form" onSubmit={event=>action.submit(event,async()=>{
-      if (!declared) return;
+      if (privacy && !declared) return;
       await portalAuth.anonymous();
       const redeem=(k:'player'|'device')=>platform('invite_redeem',redeemedSchema,{
-        p_code:code,p_kind:k,p_name:name,p_label:label,p_notice:NOTICE_VERSION,p_guardian:declared,
+        p_code:code,p_kind:k,p_name:name,p_label:label,
+        ...(privacy ? {p_notice:NOTICE_VERSION,p_guardian:declared} : {}),
       },'player');
       let result=await redeem(kind);
       // Tür yanlış seçildiyse kodu diğer türle bir kez dene: kod tek başına türünü belirler.
@@ -126,9 +131,9 @@ function PlayerConnect({ refresh, signedIn }: { refresh: () => void; signedIn: b
       <label>{ui('inviteCode')}<input required autoComplete="off" spellCheck={false} maxLength={35} value={code} onChange={event=>setCode(event.target.value)}/></label>
       {kind==='player' && <label>{ui('playerName')}<input required={needsName} value={name} maxLength={24} onChange={event=>setName(event.target.value)}/></label>}
       <label>{ui('deviceName')}<input value={label} maxLength={40} onChange={event=>setLabel(event.target.value)}/></label>
-      <NoticeDisclosure expanded/>
-      <label className="bt-check"><input required type="checkbox" checked={declared} onChange={event=>setDeclared(event.target.checked)}/>{t('privacy.guardianDeclaration')}</label>
-      <button className="bt-button bt-primary" disabled={!declared||action.busy}>{ui('redeem')}</button>
+      {privacy && <><NoticeDisclosure expanded/>
+        <label className="bt-check"><input required type="checkbox" checked={declared} onChange={event=>setDeclared(event.target.checked)}/>{t('privacy.guardianDeclaration')}</label></>}
+      <button className="bt-button bt-primary" disabled={(privacy&&!declared)||action.busy}>{ui('redeem')}</button>
       <Feedback notice={action.notice}/>
     </form>
     {signedIn && <Exit player/>}
@@ -177,16 +182,17 @@ function PlayerPortal() {
 }
 
 function ParentReport({ children, selected }: { children: PortalContext['children']; selected: string }) {
+  const privacy = usePrivacyBackend();
   const player=children.find(item=>item.id===selected)??children[0]!;
   const report=useResource('player_report',reportSchema,{p_player:player.id});
   return <>
     <Header title={player.name} caption={ui('parentIntro')} action={children.length>1 ? <label className="bt-filter">{ui('parentPicker')}
       <select value={player.id} onChange={event=>go('platform','veli',event.target.value)}>{children.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
     </label>:null}/>
-    <div className="privacy-players">{children.map(child=><PlayerPrivacy key={child.id} player={child.id}
-      name={children.length>1?child.name:undefined} mode="parent"/>)}</div>
+    {privacy && <div className="privacy-players">{children.map(child=><PlayerPrivacy key={child.id} player={child.id}
+      name={children.length>1?child.name:undefined} mode="parent"/>)}</div>}
     <PlayerSkills key={player.id} player={player.id} name={player.name}/>
-    <UsageReport key={player.id+'-usage'} player={player.id}/>
+    {privacy && <UsageReport key={player.id+'-usage'} player={player.id}/>}
     <Request resource={report}>{data=><ReportBody report={data}/>}</Request>
   </>;
 }
@@ -252,17 +258,23 @@ function AdultPortal({ mode, parts }: { mode: Exclude<Mode,'oyuncu'>; parts: str
 }
 
 function AdultReceiptGate({ mode, parts, user }: { mode: Exclude<Mode,'oyuncu'>; parts: string[]; user: string }) {
+  const privacy = usePrivacyBackend();
   const [read, setRead] = useState(false);
-  const receipt = useResource('privacy_account',z.boolean(),{},0,'adult',!read,user);
-  if (read || receipt.data === true) return <AdultContext mode={mode} parts={parts}/>;
+  const receipt = useResource('privacy_account',noticeRead,{},0,'adult',privacy&&!read,user);
+  if (!privacy || read || receipt.data === true) return <AdultContext mode={mode} parts={parts}/>;
   return <LoginFrame mode={mode}><Request resource={receipt}>{()=><NoticeReceipt done={()=>setRead(true)}/>}</Request><Exit/></LoginFrame>;
 }
 
 export function PlatformPortal({ route }: { route: string[] }) {
   const mode=modes.find(item=>item===route[0])??'admin';
+  const configured=portalConfigured();
+  const privacy=useResource('privacy_available',privacyAvailable,{},0,'adult',configured&&route[0]!=='gizlilik');
   if (route[0]==='gizlilik') return <PrivacyPage platform/>;
+  const portal=(supported: boolean)=><PrivacyBackend.Provider value={supported}>
+    {mode==='oyuncu' ? <PlayerPortal/> : <AdultPortal mode={mode} parts={route.slice(1)}/>}
+  </PrivacyBackend.Provider>;
   return <div className="bt-portal">
-    {!portalConfigured() ? <LoginFrame mode={mode}><Feedback error={ui('noPlatform')}/></LoginFrame>
-      : mode==='oyuncu' ? <PlayerPortal/> : <AdultPortal mode={mode} parts={route.slice(1)}/>}
+    {!configured ? <LoginFrame mode={mode}><Feedback error={ui('noPlatform')}/></LoginFrame>
+      : privacy.missingRpc ? portal(false) : <Request resource={privacy}>{portal}</Request>}
   </div>;
 }

@@ -84,6 +84,8 @@ P0 güvenli yayın veya pilot önkoşulu. P1 yüksek ürün, öğrenme veya tekn
 
 - [x] Kayıtta sürümlü aydınlatma, veli/okul beyanı, çocuk başına ayrı rıza ve geri alma, kapsamlı kullanım raporu, veri dışa aktarma ve silme akışları geliştirme dalında. [Karar](DECISIONS.md#2026-12-07--aydınlatma-kullanım-rızası-ve-veri-hakları)
 - [x] Film ve Maç Özetleri gibi eski sayaç listesinde dışarıda kalan rotalarda etkin dakika üretimini düzelt. Sentetik tarayıcıda gerçek ölçümle denetle.
+- [x] Eski ve yeni istemci ile dolu şemayı doğrula. Migration tekrarını, iki bağlı cihazın aydınlatma sonrası kuyruğunu ve okul kullanım silme sınırını denetle. [Öz denetim](RELEASE_PRIVACY.md)
 - [ ] Üretim onayı sonrası etkin dakika ve bekleyen aydınlatma akışını gerçek cihazda doğrula. Üretim veritabanı değişikliğini ve Pages yayınını ayrı onayla uygula.
+- [ ] Üretim yedeğinin ayrı ortamda geri yüklenmesini ve hosted Advisor sonucunu yayın planına göre kaydet. Amaçlı Data API izinlerini katalog ve rol kontrolleriyle karşılaştır.
 - [ ] KVKK hukuk incelemesi. Veri sorumlusu ve başvuru alanları, saklama süreleri, veli ilişkisinin kanıtı, okul veri işleme sözleşmesi, VERBİS ve Tokyo aktarım dayanağı. Standart sözleşme seçilirse Kurum bildirimini takip et.
 - [ ] Maç Özetleri: EuroLeague ve beIN videolarının Türkiye'deki cihazda sayfada oynadığını doğrula; oynamıyorsa o ligi doğrudan YouTube'da aç.

@@ -12,9 +12,12 @@ export const number = (n: number) => new Intl.NumberFormat(getLang()).format(n);
 export const dateTime = (date: string | number) => new Intl.DateTimeFormat(getLang(), { dateStyle:'medium', timeStyle:'short' }).format(new Date(date));
 export const duration = (seconds: number | null) => seconds === null ? ui('unknown') : seconds < 60
   ? ui('seconds',{n:number(seconds)}) : ui('minutes',{n:number(Math.floor(seconds/60))});
-export const errorText = (error: unknown) => ui('errors.' + (error instanceof PortalError ? error.kind : 'network'));
+export const errorText = (error: unknown) => {
+  const kind = error instanceof PortalError ? error.kind : 'network';
+  return ui('errors.' + (kind==='rpc_missing' ? 'unavailable' : kind));
+};
 
-type State<T> = { key: string; data?: T; error?: string };
+type State<T> = { key: string; data?: T; error?: string; missingRpc?: boolean };
 export function useResource<T>(name: string, schema: z.ZodType<T>, params: Record<string, unknown> = {}, revision = 0, actor: PortalActor = 'adult', enabled = true, identity = '') {
   const encoded = JSON.stringify(params);
   const key = name + ':' + encoded + ':' + actor + ':' + identity;
@@ -25,7 +28,7 @@ export function useResource<T>(name: string, schema: z.ZodType<T>, params: Recor
     platform(name,schema,JSON.parse(encoded),actor,controller.signal).then(data => {
       if (!controller.signal.aborted) setState({key,data});
     }).catch(error => {
-      if (!controller.signal.aborted) setState({key,error:errorText(error)});
+      if (!controller.signal.aborted) setState({key,error:errorText(error),missingRpc:error instanceof PortalError && error.kind==='rpc_missing'});
     });
     return () => controller.abort();
   }, [name,schema,encoded,key,actor,revision,enabled]);

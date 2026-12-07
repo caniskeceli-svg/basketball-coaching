@@ -50,6 +50,7 @@ export function PlayerSync() {
     let fetched = 0;
     let checked = 0;
     let consent: number | null = null;
+    let privacySupported = false;
     let read = false;
     let disposed = false;
     let scheduled = 0;
@@ -61,17 +62,21 @@ export function PlayerSync() {
       pending = true;
       try {
         if (Date.now() - checked >= PRIVACY_REFRESH_MS) {
-          const privacy = await platform('privacy_device',privacyDevice,target,'player',controller.signal);
+          const privacy = await platform('privacy_device',privacyDevice,target,'player',controller.signal).catch(error=>{
+            if (error instanceof PortalError && error.kind==='rpc_missing') return undefined;
+            throw error;
+          });
           if (disposed) return;
           checked = Date.now();
-          read = privacy.acknowledged;
-          consent = read ? privacy.consent : null;
+          privacySupported = privacy !== undefined;
+          read = privacy?.acknowledged ?? true;
+          consent = privacy?.acknowledged ? privacy.consent : null;
           updateUsageConsent(privacy);
           setNotice(!read);
         }
         let changed = false;
         for (let page = 0; read && page < 8; page++) {
-          const entries = await nextBatch(binding.id);
+          const entries = await nextBatch(binding.id,privacySupported);
           if (!entries.length || disposed) break;
           const required = entries.filter(entry => !isUsage(entry));
           if (required.length) {

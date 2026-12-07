@@ -1,4 +1,9 @@
+import { createContext, useContext } from 'react';
 import { z } from 'zod';
+
+export const PrivacyBackend = createContext(false);
+export const usePrivacyBackend = () => useContext(PrivacyBackend);
+export const privacyAvailable = z.literal(true);
 
 const count = z.number().int().nonnegative();
 const instant = z.string();

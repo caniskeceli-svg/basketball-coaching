@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-07 · Codex · KVKK öz denetimi
+
+`b3ff8c0` başlangıç adayında eski ve yeni istemci geçişi ile migration tekrarı sorunları yeniden üretildi ve düzeltildi. Okul yöneticisinin kullanım silmesi kendi erişim dönemiyle sınırlandı. Yetişkin aydınlatma sorgusu sabitlendi. Temiz ve dolu veritabanı, iki sentetik cihaz ve PWA geri dönüşü doğrulandı. Canlı sürüm `59ea174`. Geri yüklenebilir canlı yedek, hukuk incelemesi ve ayrı üretim/yayın onayları açık. [Öz denetim ve canlıya geçiş planı](RELEASE_PRIVACY.md)
+
 ## 2026-12-07 · Codex · KVKK ve kullanım istatistikleri
 
 Çalışma dalı `codex/kvkk-onay-analitik`. Canlı taban `59ea174`. Aydınlatma, çocuk başına isteğe bağlı rıza, kapsamlı kullanım raporları, kişisel veri dışa aktarma ve yönetici onaylı silme ayrı sentetik ortamda geliştirildi. Bağlı cihazların yerel ilerlemesi ve mevcut eşitleme kuyruğu korunur. Film ve maç özeti rotalarında etkin dakika sayımı eklendi. Hukuki metin ve üretim geçişi ayrı değerlendirme bekler. [Devir kaydı](HANDOVER.md) · [Canlı Pages](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47758185183)

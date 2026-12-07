@@ -2246,6 +2246,7 @@
     "errors": {
       "notice": "İşleme devam etmek için güncel aydınlatmayı oku.",
       "consent": "Kullanım istatistiği izni kapalı veya değişmiş.",
+      "usage_unavailable": "Kullanım istatistikleri bu sunucuda henüz kullanılamıyor.",
       "school_notice": "Bu davet için okulun güncel aydınlatma beyanı eksik. Okuldan yeni bir kod iste.",
       "access": "Bu işlem için erişimin yok.",
       "invalid": "Bilgileri kontrol edip tekrar dene.",

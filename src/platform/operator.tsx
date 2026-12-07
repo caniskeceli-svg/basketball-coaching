@@ -8,6 +8,7 @@ import { OverviewPanel, ReportBody } from './reports';
 import { Empty, Feedback, Header, Mark, number, Pager, Panel, Request, ui, useAction, useResource } from './ui';
 import { ErasureQueue, PlayerPrivacy } from './PrivacyPanels';
 import { UsageReport } from './UsageReport';
+import { usePrivacyBackend } from './privacyApi';
 
 const playerPage=pageSchema(playerSchema);
 const schoolPage=pageSchema(schoolSchema);
@@ -16,12 +17,13 @@ const limit=20;
 const statuses=['all','individual','active','pending','disabled'];
 
 export function PortalOverview({ base, school, detailed=false }: { base: string[]; school?: string; detailed?: boolean }) {
+  const privacy=usePrivacyBackend();
   const resource=useResource('overview',overviewSchema,{p_school:school});
   return <>
     <Header title={ui(detailed?'analytics':'overview')} caption={ui(detailed?'usageHelp':school?'schoolHelp':'dashboardHelp')}
       action={!school && !detailed ? <a className="bt-button bt-primary" href={href(...base,'oyuncular','yeni')}>{ui('createPlayer')}</a>:null}/>
     <Request resource={resource}>{data=><OverviewPanel data={data} detailed={detailed}/>}</Request>
-    {detailed && <><UsageReport school={school}/>{!school && <ErasureQueue/>}</>}
+    {detailed && privacy && <><UsageReport school={school}/>{!school && <ErasureQueue/>}</>}
     {!detailed && <Roster base={base} school={school} compact/>}
   </>;
 }
@@ -103,6 +105,7 @@ function PlayerSettings({ player, changed }: { player: PlayerRow; changed: () =>
 }
 
 export function ManagedPlayer({ id, base, admin }: { id: string; base: string[]; admin: boolean }) {
+  const privacy=usePrivacyBackend();
   const [revision,refresh]=useState(0);
   const changed=()=>refresh(value=>value+1);
   const resource=useResource('player_report',reportSchema,{p_player:id},revision);
@@ -120,9 +123,9 @@ export function ManagedPlayer({ id, base, admin }: { id: string; base: string[];
         <Panel title={ui('parent')}><InviteForm kind="parent" player={p.id} onChange={changed}/></Panel>
       </div>}
       {admin && <PlayerSettings key={p.id+':'+p.school+':'+p.status+':'+p.name} player={p} changed={changed}/>}
-      <PlayerPrivacy player={p.id} mode={admin?'admin':'school'}/>
+      {privacy && <PlayerPrivacy player={p.id} mode={admin?'admin':'school'}/>}
       <PlayerSkills player={p.id} name={p.name}/>
-      <UsageReport player={p.id}/>
+      {privacy && <UsageReport player={p.id}/>}
       <ReportBody report={report}/>
       <AccessList player={p.id} showDevices={admin} revision={revision}/>
       <InvitationList player={p.id} revision={revision}/>

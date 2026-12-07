@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { sessionClient, supabaseConfigured } from '../sync/auth';
 
 export type PortalActor = 'adult' | 'player';
-export type PortalErrorKind = 'access' | 'invalid' | 'duplicate' | 'network' | 'limited' | 'unavailable' | 'notice' | 'consent' | 'school_notice';
+export type PortalErrorKind = 'access' | 'invalid' | 'duplicate' | 'network' | 'limited' | 'unavailable' | 'notice' | 'consent' | 'school_notice' | 'rpc_missing' | 'usage_unavailable';
 export class PortalError extends Error {
   constructor(readonly kind: PortalErrorKind) { super(kind); }
 }
@@ -14,6 +14,7 @@ export const portalConfigured = supabaseConfigured;
 
 function fail(error: { code?: string; status?: number; message?: string }, status?: number): never {
   const http = status ?? error.status;
+  if (http === 404 && error.code === 'PGRST202') throw new PortalError('rpc_missing');
   if (error.message === 'platform_notice') throw new PortalError('notice');
   if (error.message === 'platform_usage_consent') throw new PortalError('consent');
   if (error.code === '42501' || http === 401 || http === 403) throw new PortalError('access');

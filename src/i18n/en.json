@@ -2246,6 +2246,7 @@
     "errors": {
       "notice": "Read the current privacy notice to continue.",
       "consent": "Usage consent is off or has changed.",
+      "usage_unavailable": "Usage statistics are not available on this server yet.",
       "school_notice": "This invitation needs the school’s current declaration. Ask your school for a new code.",
       "access": "You do not have access to this action.",
       "invalid": "Check the information and try again.",

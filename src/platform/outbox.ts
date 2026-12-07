@@ -74,11 +74,27 @@ export function recordActiveSecond(second: number) {
   enqueue({ key: managedPlayer.id + ':t:' + second, player: managedPlayer.id, second });
 }
 
-export async function nextBatch(player: string): Promise<Entry[]> {
+export async function nextBatch(player: string, includeUsage = true): Promise<Entry[]> {
   const tx = (await open()).transaction('outbox');
-  return new Promise((resolve, reject) => {
-    const req = tx.objectStore('outbox').index('player').getAll(player, 200);
+  const index = tx.objectStore('outbox').index('player');
+  const limit = 200;
+  if (includeUsage) return new Promise((resolve, reject) => {
+    const req=index.getAll(player,limit);
     req.onsuccess = () => resolve(req.result as Entry[]);
+    req.onerror = () => reject(req.error);
+  });
+  // Eski sunucuya yalnız temel olayları gönder. İsteğe bağlı kayıtları sırada tut.
+  return new Promise((resolve, reject) => {
+    const entries: Entry[] = [];
+    const req=index.openCursor(player);
+    req.onsuccess = () => {
+      const cursor=req.result;
+      if (!cursor) { resolve(entries); return; }
+      const entry=cursor.value as Entry;
+      if (!isUsage(entry)) entries.push(entry);
+      if (entries.length===limit) resolve(entries);
+      else cursor.continue();
+    };
     req.onerror = () => reject(req.error);
   });
 }

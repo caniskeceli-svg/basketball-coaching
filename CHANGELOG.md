@@ -4,6 +4,8 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Aydınlatma geçişinde eski bağlı cihaz güncellenene kadar en çok 24 saat temel ilerlemeyi eşitleyebilir. Yeni paket eski sunucuda temel hesap ve eşitleme akışını korur. Migration tekrar çalıştırıldığında geçiş süresi uzamaz.
+- Okul yöneticisinin kullanım verisi silme işlemi erişimi olan kayıt dönemiyle sınırlı. Yetişkin aydınlatma ekranında aynı durum isteği tekrarlanmaz.
 - Veli davetinin e-postaya yapıştırılabilen paylaşım metninde bağlantı üstte, tek başına kopyalanabilen kod bir alt satırda yer alıyor.
 - Ayarlar ve Platform'da iki dilli kişisel veri aydınlatma taslağı. Kayıt sırasında sürümlü okuma ve veli/okul beyanı.
 - Veli ve okul oyuncu sayfasında çocuk başına isteğe bağlı kullanım izni, geri alma ve kullanım verisini silme. Yöneticiye kapsamlı kullanım tablosu ve silme talepleri.

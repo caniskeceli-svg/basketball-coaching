@@ -1,4 +1,18 @@
 begin;
+set local search_path = pg_catalog;
+select pg_advisory_xact_lock(827512);
+
+do $privacy_migration$
+begin
+if to_regprocedure('public.platform_privacy_available()') is not null then
+  return;
+end if;
+
+-- Yalnız geçişten önce etkin olan cihazlar kısa süre temel eşitlemeyi sürdürebilir.
+alter table platform_private.devices add column legacy_sync_until timestamptz;
+update platform_private.devices d set legacy_sync_until=statement_timestamp()+interval '24 hours'
+  where d.revoked_at is null and exists (select 1 from platform_private.players p
+    where p.id=d.player_id and p.activated_at is not null and p.disabled_at is null);
 
 create table platform_private.account_notices (
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -126,6 +140,23 @@ returns void language sql volatile set search_path='' as $$
   select pg_advisory_xact_lock(hashtextextended(p_player::text,812907));
 $$;
 
+create function platform_private.privacy_playing(p_actor uuid,p_player uuid,p_device uuid)
+returns platform_private.devices language plpgsql set search_path='' as $$
+declare v_device platform_private.devices;
+begin
+  if not exists (select 1 from platform_private.devices where player_id=p_player and id=p_device
+      and user_id=p_actor and revoked_at is null) then
+    raise insufficient_privilege using message='platform_access';
+  end if;
+  perform platform_private.privacy_player_lock(p_player);
+  v_device := platform_private.playing(p_actor);
+  if v_device.id is distinct from p_device or v_device.player_id is distinct from p_player then
+    raise insufficient_privilege using message='platform_access';
+  end if;
+  return v_device;
+end;
+$$;
+
 create function platform_private.privacy_consent_valid(p_entry platform_private.usage_consents)
 returns boolean language sql stable set search_path='' as $$
   select coalesce(p_entry.allowed and p_entry.version=platform_private.privacy_consent_version()
@@ -162,10 +193,8 @@ begin
   if p_player is null and p_device is null and platform_private.adult(v_actor) then
     insert into platform_private.account_notices(user_id,version) values(v_actor,p_version) on conflict do nothing;
   else
-    v_device := platform_private.playing(v_actor);
-    if p_player is distinct from v_device.player_id or p_device is distinct from v_device.id then
-      raise insufficient_privilege using message='platform_access';
-    end if;
+    v_device := platform_private.privacy_playing(v_actor,p_player,p_device);
+    update platform_private.devices set legacy_sync_until=null where id=v_device.id and legacy_sync_until is not null;
     insert into platform_private.device_notices(device_id,version,declared_by,declaration)
       values(v_device.id,p_version,v_actor,'read') on conflict do nothing;
   end if;
@@ -176,13 +205,12 @@ $$;
 create function public.platform_privacy_device(p_player uuid,p_device uuid)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
-  v_device platform_private.devices := platform_private.playing(platform_private.actor());
+  v_device platform_private.devices := platform_private.privacy_playing(platform_private.actor(),p_player,p_device);
   v_consent platform_private.usage_consents;
   v_read boolean;
 begin
-  if v_device.player_id is distinct from p_player or v_device.id is distinct from p_device then
-    raise insufficient_privilege using message='platform_access';
-  end if;
+  -- Güncel istemcinin ilk denetimi, bağlı olduğu cihazın eski protokol penceresini kapatır.
+  update platform_private.devices set legacy_sync_until=null where id=v_device.id and legacy_sync_until is not null;
   select exists (select 1 from platform_private.device_notices
     where device_id=p_device and version=platform_private.privacy_notice_version()) into v_read;
   select * into v_consent from platform_private.usage_consents where player_id=p_player order by id desc limit 1;
@@ -394,17 +422,7 @@ declare
   v_granted bigint;
   v_item record;
 begin
-  if not exists(select 1 from platform_private.devices where player_id=p_player and id=p_device
-      and user_id=v_actor and revoked_at is null) then
-    raise insufficient_privilege using message='platform_access';
-  end if;
-  perform platform_private.privacy_player_lock(p_player);
-  v_device := platform_private.playing(v_actor);
-  if v_device.id is distinct from p_device then raise insufficient_privilege using message='platform_access'; end if;
-  if not exists (select 1 from platform_private.device_notices
-      where device_id=p_device and version=platform_private.privacy_notice_version()) then
-    raise insufficient_privilege using message='platform_notice';
-  end if;
+  v_device := platform_private.privacy_playing(v_actor,p_player,p_device);
   if jsonb_typeof(p_events) is distinct from 'array' or jsonb_typeof(p_minutes) is distinct from 'array'
     or jsonb_array_length(p_events)>250 or jsonb_array_length(p_minutes)>250
     or pg_column_size(p_events)+pg_column_size(p_minutes)>420000 then
@@ -413,6 +431,12 @@ begin
   select coalesce(jsonb_agg(e) filter(where coalesce(e->>'kind','') not in ('screen','feature')),'[]'::jsonb),
     coalesce(jsonb_agg(e) filter(where e->>'kind' in ('screen','feature')),'[]'::jsonb)
     into v_learning,v_usage from jsonb_array_elements(p_events) e;
+  if not exists (select 1 from platform_private.device_notices
+      where device_id=p_device and version=platform_private.privacy_notice_version())
+    and (v_device.legacy_sync_until is null or v_device.legacy_sync_until<=clock_timestamp()
+      or jsonb_array_length(v_usage)>0) then
+    raise insufficient_privilege using message='platform_notice';
+  end if;
   if jsonb_array_length(v_usage)>0 then
     select * into v_consent from platform_private.usage_consents where player_id=p_player order by id desc limit 1;
     if not platform_private.privacy_consent_valid(v_consent) then
@@ -527,6 +551,7 @@ declare
   v_actor uuid := platform_private.actor();
   v_role text;
   v_removed int;
+  v_since bigint := 0;
 begin
   if not platform_private.privacy_read(v_actor) or platform_private.privacy_role(v_actor,p_player) is null then
     raise insufficient_privilege using message='platform_access';
@@ -537,7 +562,8 @@ begin
   if v_role is null or not exists(select 1 from platform_private.players where id=p_player) then
     raise insufficient_privilege using message='platform_access';
   end if;
-  delete from platform_private.usage_events where player_id=p_player;
+  if v_role='school' then v_since := platform_private.report_start(v_actor,p_player); end if;
+  delete from platform_private.usage_events where player_id=p_player and at_ms>=v_since;
   get diagnostics v_removed=row_count;
   insert into platform_private.usage_consents(player_id,actor,actor_role,school_id,version,allowed)
     values(p_player,v_actor,v_role,platform_private.school_of(p_player),platform_private.privacy_consent_version(),false);
@@ -566,7 +592,8 @@ begin
       from platform_private.enrollments n join platform_private.schools s on s.id=n.school_id where n.player_id=p_player),'[]'),
     'accounts',coalesce((select jsonb_agg(jsonb_build_object('email',u.email,'revokedAt',p.revoked_at))
       from platform_private.parents p join auth.users u on u.id=p.user_id where p.player_id=p_player and (v_admin or u.id=v_actor)),'[]'),
-    'devices',coalesce((select jsonb_agg(to_jsonb(d)-'user_id'-'player_id') from platform_private.devices d where player_id=p_player),'[]'),
+    'devices',coalesce((select jsonb_agg(to_jsonb(d)-'user_id'-'player_id'-'legacy_sync_until')
+      from platform_private.devices d where player_id=p_player),'[]'),
     'notice',coalesce((select jsonb_agg(to_jsonb(n)-'declared_by') from platform_private.device_notices n
       join platform_private.devices d on d.id=n.device_id where d.player_id=p_player),'[]'),
     'accountNotice',coalesce((select jsonb_agg(to_jsonb(n)-'user_id') from platform_private.account_notices n
@@ -638,28 +665,35 @@ begin
 end;
 $$;
 
+-- Kimliksiz, yan etkisiz şema özelliği denetimi. Aynı SQL'in başarıyla uygulandığını da işaretler.
+create function public.platform_privacy_available()
+returns boolean language sql stable security invoker set search_path='' as $$ select true $$;
+
 revoke all on function platform_private.privacy_notice_version(),platform_private.privacy_consent_version(),
   platform_private.privacy_read(uuid),platform_private.privacy_parent(uuid,uuid),platform_private.privacy_role(uuid,uuid),
   platform_private.privacy_grant_role(uuid,uuid),
-  platform_private.privacy_player_lock(uuid),platform_private.privacy_consent_valid(platform_private.usage_consents),
+  platform_private.privacy_player_lock(uuid),platform_private.privacy_playing(uuid,uuid,uuid),
+  platform_private.privacy_consent_valid(platform_private.usage_consents),
   platform_private.privacy_consent_state(platform_private.usage_consents),platform_private.privacy_usage_ref(text,text),
   platform_private.privacy_prune_usage() from public,anon,authenticated,service_role;
 
 do $$
-declare signature regprocedure;
+declare endpoint record;
 begin
-  for signature in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  for endpoint in select p.oid::regprocedure as signature,p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
     where n.nspname='public' and (p.proname like 'platform_privacy_%'
       or p.proname in ('platform_record','platform_invite_issue','platform_invite_redeem','platform_usage_report','platform_usage_anonymous'))
   loop
-    execute format('revoke all on function %s from public,anon,authenticated,service_role',signature);
-    if signature::text like 'platform_usage_anonymous(%' or signature::text like 'public.platform_usage_anonymous(%' then
-      execute format('grant execute on function %s to anon,authenticated',signature);
+    execute format('revoke all on function %s from public,anon,authenticated,service_role',endpoint.signature);
+    if endpoint.proname in ('platform_usage_anonymous','platform_privacy_available') then
+      execute format('grant execute on function %s to anon,authenticated',endpoint.signature);
     else
-      execute format('grant execute on function %s to authenticated',signature);
+      execute format('grant execute on function %s to authenticated',endpoint.signature);
     end if;
   end loop;
 end;
 $$;
+end;
+$privacy_migration$;
 notify pgrst, 'reload schema';
 commit;

@@ -13,6 +13,8 @@ import { managedWorkspace, portalUrl } from '../platform/workspace';
 import { ConsentDialog } from '../platform/PrivacyPanels';
 import { PrivacyLink } from '../legal/PrivacyNotice';
 import { anonymousUsageAvailable, anonymousUsageEnabled, setAnonymousUsage } from '../platform/usage';
+import { anonymousUsageReady } from '../sync/auth';
+import { PortalError } from '../platform/api';
 
 function downloadText(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -84,7 +86,8 @@ export function Settings() {
             onChange={event=>event.target.checked?setUsageDialog(true):setAnonymous(setAnonymousUsage(false))}/>
           {t('privacy.anonymousSetting')}
         </label></p>}
-        {usageDialog && <ConsentDialog anonymous cancel={()=>setUsageDialog(false)} accept={()=>{
+        {usageDialog && <ConsentDialog anonymous cancel={()=>setUsageDialog(false)} accept={async()=>{
+          if (!await anonymousUsageReady()) throw new PortalError('usage_unavailable');
           setAnonymous(setAnonymousUsage(true)); setUsageDialog(false);
         }}/>}
       </section>

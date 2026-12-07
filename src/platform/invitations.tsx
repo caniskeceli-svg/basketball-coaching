@@ -4,6 +4,7 @@ import { accessSchema, clearLinkedInvite, inviteLink, inviteSchema, issuedSchema
 import { dateTime, Empty, Feedback, Mark, Pager, Panel, Request, ui, useAction, useResource } from './ui';
 import { NOTICE_VERSION } from '../legal/privacy';
 import { t } from '../i18n';
+import { usePrivacyBackend } from './privacyApi';
 
 const labels: Record<InviteKind, string> = { player:'issuePlayer', parent:'issueParent', device:'issueDevice', school_admin:'issueSchool' };
 const invitePage = pageSchema(inviteSchema);
@@ -15,12 +16,13 @@ function inviteMessage(kind: InviteKind, code: string, link: string) {
 }
 
 export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: { kind: InviteKind; player?: string; school?: string; onChange?: () => void; actor?: PortalActor }) {
+  const privacy = usePrivacyBackend();
   const [email,setEmail] = useState('');
   const [declared,setDeclared] = useState(false);
   const [issued,setIssued] = useState<Issued>();
   const action = useAction();
   const addressRequired = kind==='parent' || kind==='school_admin';
-  const schoolPlayer = kind==='player' && !!school;
+  const schoolPlayer = privacy && kind==='player' && !!school;
   const link = issued ? inviteLink(kind,issued.code) : '';
   const message = issued ? inviteMessage(kind,issued.code,link) : undefined;
   return <div className="bt-invitation">

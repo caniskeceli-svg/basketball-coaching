@@ -17,10 +17,11 @@ function loopback(value, protocol) {
 export function settings() {
   let output;
   let command = process.env.FAMILY_SUPABASE_CLI || 'supabase';
+  const workdir = process.env.FAMILY_SUPABASE_WORKDIR || fileURLToPath(root);
   const args = ['stack', 'status', '--output-format', 'json'];
   if (process.env.FAMILY_SUPABASE_STACK) args.push('--stack', process.env.FAMILY_SUPABASE_STACK);
   if (process.env.FAMILY_SUPABASE_WSL) {
-    const localPath = fileURLToPath(root).match(/^([a-z]):[\\/](.*)$/i);
+    const localPath = workdir.match(/^([a-z]):[\\/](.*)$/i);
     assert.ok(localPath, 'A local Windows drive is required for the WSL runner');
     const wslPath = '/mnt/' + localPath[1].toLowerCase() + '/' + localPath[2].replaceAll('\\', '/');
     args.unshift('--distribution', process.env.FAMILY_SUPABASE_WSL, '--cd', wslPath, '--exec', command);
@@ -28,7 +29,7 @@ export function settings() {
   }
   try {
     output = execFileSync(command, args, {
-      cwd: root, env: { ...process.env, SUPABASE_EXPERIMENTAL_STACK: '1' }, encoding: 'utf8',
+      cwd: workdir, env: { ...process.env, SUPABASE_EXPERIMENTAL_STACK: '1' }, encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'], timeout: 25_000,
     });
   } catch {
