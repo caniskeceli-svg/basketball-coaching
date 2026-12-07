@@ -9,8 +9,10 @@ const labels: Record<InviteKind, string> = { player:'issuePlayer', parent:'issue
 const invitePage = pageSchema(inviteSchema);
 const statuses = ['all','pending','used','expired','revoked'];
 /** Paylaşılan davet metni: bağlantı tarayıcı için, kod ana ekran (PWA) uygulaması için. */
-const inviteMessage = (kind: InviteKind, code: string) =>
-  ui(kind==='player'||kind==='device' ? 'shareLinkMessage' : 'shareLinkMessageAdult', { code });
+function inviteMessage(kind: InviteKind, code: string, link: string) {
+  if (kind==='parent') return {text:ui('shareLinkMessageParent',{link,code})};
+  return {text:ui(kind==='school_admin'?'shareLinkMessageAdult':'shareLinkMessage',{code}),url:link};
+}
 
 export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: { kind: InviteKind; player?: string; school?: string; onChange?: () => void; actor?: PortalActor }) {
   const [email,setEmail] = useState('');
@@ -19,6 +21,8 @@ export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: 
   const action = useAction();
   const addressRequired = kind==='parent' || kind==='school_admin';
   const schoolPlayer = kind==='player' && !!school;
+  const link = issued ? inviteLink(kind,issued.code) : '';
+  const message = issued ? inviteMessage(kind,issued.code,link) : undefined;
   return <div className="bt-invitation">
     <form className="bt-form bt-inline" onSubmit={event => action.submit(event,async () => {
       if (schoolPlayer && !declared) return;
@@ -33,13 +37,14 @@ export function InviteForm({ kind, player, school, onChange, actor = 'adult' }: 
         onChange={event=>setDeclared(event.target.checked)}/>{t('privacy.schoolDeclaration')}</label>}
       <button className="bt-button bt-primary" disabled={action.busy||(schoolPlayer&&!declared)}>{ui(labels[kind])}</button>
     </form>
-    {issued && <div className="bt-code" aria-label={ui('inviteCode')}>
+    {issued && message && <div className="bt-code" aria-label={ui('inviteCode')}>
       <output className="bt-secret">{issued.code}</output>
       <span>{ui('expiry',{time:dateTime(issued.expiresAt)})}</span>
-      <a className="bt-link" href={inviteLink(kind,issued.code)} data-invite-link>{inviteLink(kind,issued.code)}</a>
+      <a className="bt-link" href={link} data-invite-link>{link}</a>
       <div className="bt-actions">
-        <button type="button" className="bt-button bt-primary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(inviteMessage(kind,issued.code)+'\n'+inviteLink(kind,issued.code)),ui('linkCopied'))}>{ui('copyLink')}</button>
-        {typeof navigator.share==='function' && <button type="button" className="bt-button bt-secondary" onClick={()=>void navigator.share({text:inviteMessage(kind,issued.code),url:inviteLink(kind,issued.code)}).catch(()=>{})}>{ui('share')}</button>}
+        <button type="button" className="bt-button bt-primary" onClick={()=>void action.run(()=>
+          navigator.clipboard.writeText(message.url ? `${message.text}\n${message.url}` : message.text),ui('linkCopied'))}>{ui('copyLink')}</button>
+        {typeof navigator.share==='function' && <button type="button" className="bt-button bt-secondary" onClick={()=>void navigator.share(message).catch(()=>{})}>{ui('share')}</button>}
         <button type="button" className="bt-button bt-secondary" onClick={()=>void action.run(()=>navigator.clipboard.writeText(issued.code),ui('copied'))}>{ui('copy')}</button>
         <button type="button" className="bt-button bt-quiet" onClick={()=>void action.run(async()=>{
           await platform('invite_cancel',z.boolean(),{p_invite:issued.id},actor); setIssued(undefined); onChange?.();

@@ -4,6 +4,7 @@ Kullanıcıya yansıyan değişiklikler önce yayımlanmamış bölümde tutulur
 
 ## Yayımlanmamış
 
+- Veli davetinin e-postaya yapıştırılabilen paylaşım metninde bağlantı üstte, tek başına kopyalanabilen kod bir alt satırda yer alıyor.
 - Ayarlar ve Platform'da iki dilli kişisel veri aydınlatma taslağı. Kayıt sırasında sürümlü okuma ve veli/okul beyanı.
 - Veli ve okul oyuncu sayfasında çocuk başına isteğe bağlı kullanım izni, geri alma ve kullanım verisini silme. Yöneticiye kapsamlı kullanım tablosu ve silme talepleri.
 - Bağlı veli ve Platform Admin için kişisel veri JSON dosyası. Veli talepli, yönetici onaylı tam silme.

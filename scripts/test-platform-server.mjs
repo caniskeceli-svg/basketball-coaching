@@ -540,6 +540,10 @@ test('Browser administration, player activation and parent progress', {timeout:1
     return {device,page};
   };
   const admin=await createPage({width:1360,height:920});
+  await admin.page.addInitScript(()=>{
+    Object.defineProperty(navigator.clipboard,'writeText',{value:async text=>{globalThis.copiedInvite=text;}});
+    Object.defineProperty(navigator,'share',{value:async data=>{globalThis.sharedInvite=data;}});
+  });
   const parent=await createPage({width:390,height:844});
   const school=await createPage({width:1024,height:768});
   const login=async (page, route, address, isAdmin=false)=>{
@@ -580,6 +584,13 @@ test('Browser administration, player activation and parent progress', {timeout:1
   assert.equal(links.length,2,JSON.stringify([links,playerCode,parentCode]));
   assert.ok(links[0].includes('davet='+playerCode) && links[0].endsWith('#/platform/oyuncu'));
   assert.ok(links[1].includes('davet='+parentCode) && links[1].endsWith('#/platform/veli'));
+  const parentInvite=admin.page.locator('.bt-invitation').filter({hasText:parentCode});
+  await parentInvite.getByRole('button',{name:'Bağlantıyı ve kodu kopyala',exact:true}).click();
+  const copiedInvite=await admin.page.evaluate(()=>globalThis.copiedInvite);
+  const inviteLines=copiedInvite.split('\n');
+  assert.equal(inviteLines[inviteLines.indexOf(links[1])+1],parentCode);
+  await parentInvite.getByRole('button',{name:'Paylaş',exact:true}).click();
+  assert.deepEqual(await admin.page.evaluate(()=>globalThis.sharedInvite),{text:copiedInvite});
   await login(parent.page,'veli',email('browser-parent'));
   await parent.page.getByLabel('Davet kodu').fill(parentCode);
   await parent.page.getByRole('button',{name:'Kodu kullan',exact:true}).click();

@@ -2302,7 +2302,8 @@
     "importSummary": "{lessons} ders · {games} oyun · {answers} cevap",
     "importDone": "\"{name}\" profilinin ilerlemesi bu oyuncuya aktarıldı.",
     "unnamed": "Adsız profil",
-    "shareLinkMessageAdult": "Basket Taktik daveti. Davet kodu: {code}\nUygulamayı ana ekrandan açıyorsan: Ayarlar → Yönetim ve hesaplar → e-postanla giriş yap → kodu yapıştır.\nTarayıcıda açıyorsan aşağıdaki bağlantıya dokun."
+    "shareLinkMessageAdult": "Basket Taktik daveti. Davet kodu: {code}\nUygulamayı ana ekrandan açıyorsan: Ayarlar → Yönetim ve hesaplar → e-postanla giriş yap → kodu yapıştır.\nTarayıcıda açıyorsan aşağıdaki bağlantıya dokun.",
+    "shareLinkMessageParent": "Basket Taktik veli daveti\n\n{link}\n{code}\n\nAna ekran uygulamasında Ayarlar → Yönetim ve hesaplar → Veli takibi bölümünü aç. Davet adresinle giriş yapıp yukarıdaki kodu yapıştır."
   },
   "gc": {
     "title": "Oyun Salonu",

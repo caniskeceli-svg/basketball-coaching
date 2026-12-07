@@ -2302,7 +2302,8 @@
     "importSummary": "{lessons} lessons · {games} games · {answers} answers",
     "importDone": "Progress from \"{name}\" was moved to this player.",
     "unnamed": "Unnamed profile",
-    "shareLinkMessageAdult": "Basket Taktik invitation. Invite code: {code}\nIf you use the home-screen app: Settings → Administration and accounts → sign in with your email → paste the code.\nIn a browser, tap the link below."
+    "shareLinkMessageAdult": "Basket Taktik invitation. Invite code: {code}\nIf you use the home-screen app: Settings → Administration and accounts → sign in with your email → paste the code.\nIn a browser, tap the link below.",
+    "shareLinkMessageParent": "Basket Taktik parent invitation\n\n{link}\n{code}\n\nIn the home-screen app, open Settings → Administration and accounts → Parent access. Sign in with the invited email address and paste the code above."
   },
   "gc": {
     "title": "Game Center",

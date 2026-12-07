@@ -1,5 +1,11 @@
 # Devir Kaydı
 
+## 7 Aralık 2026 · Codex · Veli davetinin e-posta metni
+
+- **Değişiklik** `7f2074e` üzerine veli davetinin Türkçe ve İngilizce paylaşım metni güncellendi. Bağlantının hemen altındaki bağımsız satırda, ana ekran uygulamasına yapıştırılacak kod var. Mevcut kopyalama ve paylaşma düğmeleri aynı veli daveti metnini kullanır.
+- **Doğrulama** Tip denetimi, uyarısız ESLint ve 1.031 Vitest geçti. İlk Vitest koşusu Windows dosya erişim kısıtına takıldı, depo içinde normal dosya izinleriyle tekrar çalıştı. Yalıtılmış native Supabase’de 15 Platform testi geçti. Chrome gerçek sentetik veli davetinde kopyalanan ve paylaşılan metni ve ardından kodun kabulünü doğruladı.
+- **Yayın durumu** Değişiklik `codex/kvkk-onay-analitik` dalında. Canlı Pages `59ea174`. Üretim yedeği ve geçişi ile aydınlatma metninin onayı bekliyor.
+
 ## 7 Aralık 2026 · Codex · KVKK onayı ve kullanım istatistikleri
 
 - **Git** `codex/kvkk-onay-analitik` dalı `59ea1740ea8a465f2f11c8cd86c068d938cc4feb` tabanından açıldı. Başlangıçta `main` ve `claude/yetenek-karti` aynı commit’teydi. Canlı Pages koşusu `47758185183`, Claude CI koşusu `47758180944`. [Canlı dağıtım](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47758185183) · [Claude CI](https://github.com/caniskeceli-svg/basketball-coaching/actions/runs/47758180944)
