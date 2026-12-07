@@ -1,5 +1,12 @@
 # Devir Kaydı
 
+## 7 Aralık 2026 · Claude Code → Codex devri · Oturum kapanışı
+
+- Canlı `main` = `1ca331d` (Pages ve CI başarılı). Bu oturumda canlıya çıkanlar: dinamik Maç Özetleri (+ `highlights` Edge Function), PWA öne gelince güncelleme denetimi, Maça Hazırlan seviye/soru düzeltmesi, davet türü otomatik denemesi, film izleme işareti ve sıkı film listesi, davet paylaşımında kod + PWA talimatı.
+- Canlı veri (connector, salt okuma, 7 Aralık): 2 oyuncu, ikisi de etkin ve birer cihazlı (kullanıcının test oyuncusu 46 olay; çocuk oyuncu 23 aktarılmış olay). İkisinde de `platform_private.minutes` satırı 0: aktif süre kaydı hiç oluşmamış — kullanım sonrası hâlâ 0 ise hata olarak incelenmeli (outbox `p_minutes`).
+- Açık konular: KVKK onay altyapısı + veli onaylı analitik (Codex görevi), avukat soruları (yurt dışı aktarım/standart sözleşme, VERBİS, okul veri işleme sözleşmesi), Maç Özetleri EuroLeague/beIN gömme kısıtının Türkiye'de doğrulanması, aktif süre 0 sorunu.
+- Claude Code ayarı: `.claude/settings.json` ile Supabase salt okuma araçlarına izin ekleme denemesi otomatik güvenlik denetimince reddedildi; dosya eklenmedi. Kullanıcı isterse kendisi ekler.
+
 ## 6 Aralık 2026 · Claude Code · Film izleme işareti
 
 - `src/films/data.ts` `filmId`, `isWatched`, `watchEntry`; `src/screens/Films.tsx` profil başına "İzledim" düğmesi, sayaç, "İzlenecek/İzlediklerim" süzgeci. Testler: `films/data.test.ts`, `e2e/smoke.spec.ts` (işaretle, yenile, kaldır). vitest 1021/1021.

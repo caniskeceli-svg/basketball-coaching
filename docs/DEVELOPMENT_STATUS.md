@@ -1,5 +1,9 @@
 # Geliştirme Durumu
 
+## 2026-12-07 · Claude Code · Canlı `1ca331d`, Codex'e devir
+
+Canlıda: dinamik Maç Özetleri (Edge Function `highlights`), film izleme işareti ve sıkı liste, Maça Hazırlan seviye düzeltmesi, davet türü otomatik denemesi, davet paylaşımında kod, PWA güncelleme denetimi. Vitest 1021/1021; Playwright tam koşu 55 geçti/5 atlandı (`c4dbc59`), sonraki değişikliklerde ilgili e2e'ler geçti; platform sunucu testi 11/11 (`ea65668` öncesi değişiklikle). Sıradaki iş Codex'te: KVKK onay altyapısı ve veli onaylı kullanım analitiği. [Devir kaydı](HANDOVER.md)
+
 ## 2026-12-05 · Claude Code · Canlı `876f79b`
 
 Yetkili yetenek puanı ve Maç Özetleri canlıda; üç migration canlı veritabanında doğrulandı. [Devir kaydı](HANDOVER.md)
